@@ -6,7 +6,7 @@ import { Island } from '../islands/Island';
 import { cn } from '../cn';
 
 export function MarketingLayout({ children, active }: { children: ReactNode; active?: string }) {
-  const { t, user } = usePage();
+  const { t, user, path } = usePage();
   const links = [
     { href: '/#product', label: t.nav.product, key: 'product' },
     { href: '/features', label: t.nav.features, key: 'features' },
@@ -21,7 +21,14 @@ export function MarketingLayout({ children, active }: { children: ReactNode; act
       </a>
       <header className="sticky top-0 z-30 border-b border-beige/80 bg-cream/92 backdrop-blur supports-[backdrop-filter]:bg-cream/80">
         <div className="mx-auto flex h-16 max-w-[1180px] items-center gap-6 px-4 sm:px-6">
-          <Logo />
+          <div className="flex items-center gap-1">
+            {path !== '/' && (
+              <span className="lg:hidden">
+                <Island name="BackButton" props={{ fallback: '/', label: t.common.back }} />
+              </span>
+            )}
+            <Logo />
+          </div>
           <nav className="ml-4 hidden items-center gap-1 lg:flex" aria-label="Main">
             {links.map((l) => (
               <a

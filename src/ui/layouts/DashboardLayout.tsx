@@ -166,6 +166,7 @@ export function DashboardLayout({ biz, active, children, wide }: { biz: Business
         <div className="min-w-0 flex-1">
           {/* mobile header */}
           <header className="sticky top-0 z-30 flex h-16 items-center gap-2 border-b border-beige bg-paper/95 px-3 backdrop-blur lg:hidden">
+            {active !== 'overview' && <Island name="BackButton" props={{ fallback: '/dashboard', label: 'Back' }} />}
             <div className="min-w-0 flex-1">
               <CafeBlock biz={biz} logo={logo} compact />
             </div>

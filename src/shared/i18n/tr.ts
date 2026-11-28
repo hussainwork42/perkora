@@ -3,6 +3,12 @@ import type { Messages } from './index';
 export const tr: Messages = {
   common: {
     showPassword: 'Şifreyi göster',
+    workOwner: 'Kafeniz: {cafe}',
+    workStaff: '{cafe} çalışanısınız',
+    openDashboard: 'Paneli aç',
+    openCounter: 'Kasayı aç',
+    ownCafe: 'Bu sizin kafeniz',
+    ownCafeBody: 'Müşteriler QR kodunuzu okuttuğunda bu sayfayı görür.',
     hidePassword: 'Şifreyi gizle',
     signIn: 'Giriş yap',
     signOut: 'Çıkış yap',

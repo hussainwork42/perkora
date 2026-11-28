@@ -16,6 +16,7 @@ import PasswordInput from './PasswordInput';
 import ReplyBox from './ReplyBox';
 import InstallPrompt from './InstallPrompt';
 import ColourFromLogo from './ColourFromLogo';
+import BackButton from './BackButton';
 
 export const islandComponents: Record<string, (props: any) => any> = {
   MobileNav,
@@ -35,4 +36,5 @@ export const islandComponents: Record<string, (props: any) => any> = {
   ReplyBox,
   InstallPrompt,
   ColourFromLogo,
+  BackButton,
 };

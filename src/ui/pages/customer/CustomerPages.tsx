@@ -3,7 +3,7 @@ import { usePage } from '../../page-context';
 import { Island } from '../../islands/Island';
 import { CafeMark, Logo, RewardBadgeIcon } from '../../components/brand';
 import { CafeHero } from '../../components/cafe-look';
-import { Alert, Button, Checkbox, DemoBanner, Field, FlashMessage, Form, Input, LanguageSwitcher, PasswordField, Select, TermsNote } from '../../components/ui';
+import { Alert, Button, Checkbox, DemoBanner, Field, FlashMessage, Form, Input, LanguageSwitcher, PasswordField, Select, TermsNote, WorkBar } from '../../components/ui';
 import { PlainCustomerLayout, WalletLayout, type WalletCafe } from '../../layouts/WalletLayout';
 import { ActivityList, ChallengeCard, OfferCard, PassButton, PointsPanel, ProgrammeSummary, StampCardPanel, VoucherCard } from './parts';
 import { fmt, plural, type Messages } from '../../../shared/i18n';
@@ -13,12 +13,13 @@ import { alpha, contrastText, mix } from '../../cn';
 
 /* ---------------------------------------------------------------- public café page */
 
-export function CafePublicPage({ cafe, programmes, offers, state, errors = {}, values = {}, referral, previewToken }: {
+export function CafePublicPage({ cafe, programmes, offers, state, errors = {}, values = {}, referral, previewToken, ownCafe }: {
   cafe: PublicCafe;
   programmes: ProgrammeView[];
   offers: OfferView[];
   state: 'guest' | 'signed-in' | 'member' | 'unavailable' | 'preview';
   previewToken?: string | null;
+  ownCafe?: boolean;
   errors?: Record<string, string>;
   values?: Record<string, string>;
   referral?: { code: string; valid: boolean; on: 'join' | 'first_visit'; friendReward: string } | null;
@@ -28,6 +29,7 @@ export function CafePublicPage({ cafe, programmes, offers, state, errors = {}, v
   return (
     <div className="min-h-screen bg-cream pb-16">
       {cafe.isDemo && <DemoBanner />}
+      {!ownCafe && <WorkBar />}
       {state === 'preview' && (
         <div className="bg-espresso px-4 py-2.5 text-center text-[13.5px] text-cream" role="note">
           <span className="font-semibold">{t.preview.badge}</span> · {fmt(t.preview.notLive, { cafe: cafe.name })}
@@ -43,7 +45,10 @@ export function CafePublicPage({ cafe, programmes, offers, state, errors = {}, v
         title={fmt(t.cafe.joinTitle, { cafe: cafe.name })}
         topBar={
           <>
-            <span className="text-[12.5px] opacity-80">{t.common.poweredBy}</span>
+            <span className="flex items-center gap-1.5">
+              <Island name="BackButton" props={{ fallback: user ? '/wallet' : '/cafes', label: t.common.back, tone: cafe.settings.pageLayout === 'minimal' || (cafe.settings.pageLayout === 'classic' && fg === '#292421') ? 'plain' : 'onColour' }} />
+              <span className="text-[12.5px] opacity-80">{t.common.poweredBy}</span>
+            </span>
             <LanguageSwitcher tone={cafe.settings.pageLayout === 'minimal' || (cafe.settings.pageLayout === 'classic' && fg === '#292421') ? 'light' : 'dark'} />
           </>
         }
@@ -59,7 +64,15 @@ export function CafePublicPage({ cafe, programmes, offers, state, errors = {}, v
 
       <main className="mx-auto -mt-5 max-w-[560px] space-y-4 px-4">
         <FlashMessage />
-        {state === 'unavailable' ? (
+        {ownCafe && state !== 'preview' ? (
+          <section className="card p-5">
+            <h2 className="text-[19px] font-semibold">{t.common.ownCafe}</h2>
+            <p className="mt-1 text-[14.5px] text-muted-ink">{t.common.ownCafeBody}</p>
+            <a href={user?.work?.href ?? '/home'} className="btn btn-primary btn-lg mt-4 w-full">
+              {user?.work?.role === 'staff' ? t.common.openCounter : t.common.openDashboard}
+            </a>
+          </section>
+        ) : state === 'unavailable' ? (
           <Alert tone="warning">{t.cafe.unavailable}</Alert>
         ) : state === 'preview' ? (
           <>
@@ -680,7 +693,7 @@ export function AccountPage({ profile, memberships, errors = {} }: {
 }) {
   const { t } = usePage();
   return (
-    <PlainCustomerLayout title={t.account.title}>
+    <PlainCustomerLayout title={t.account.title} back="/wallet">
       <FlashMessage />
       <section className="card p-5 sm:p-6">
         <h2 className="text-[17px] font-semibold">{t.account.profile}</h2>

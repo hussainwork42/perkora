@@ -43,7 +43,7 @@ export function pageInfo(ctx: Ctx): PageInfo {
     locale: ctx.locale,
     t: ctx.t,
     csrf: ctx.csrfToken,
-    user: ctx.user ? { id: ctx.user.id, name: ctx.user.name, email: ctx.user.email, isAdmin: ctx.user.platformRole === 'admin' } : null,
+    user: ctx.user ? { id: ctx.user.id, name: ctx.user.name, email: ctx.user.email, isAdmin: ctx.user.platformRole === 'admin', work: ctx.user.work ?? null } : null,
     flash: ctx.flash,
     query: Object.fromEntries(ctx.query.entries()),
     badges: (ctx.state.badges as Record<string, number> | undefined) ?? {},

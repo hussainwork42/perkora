@@ -3,12 +3,17 @@ import { usePage } from '../../page-context';
 import { Logo } from '../../components/brand';
 import { Alert, Button, Field, FlashMessage, Form, Input, LanguageSwitcher, PasswordField } from '../../components/ui';
 import { fmt } from '../../../shared/i18n';
+import { Island } from '../../islands/Island';
 
 export function AuthLayout({ children, aside }: { children: ReactNode; aside?: ReactNode }) {
+  const { t } = usePage();
   return (
     <div className="flex min-h-screen flex-col">
       <header className="mx-auto flex h-16 w-full max-w-[1180px] items-center justify-between px-4 sm:px-6">
-        <Logo />
+        <div className="flex items-center gap-1">
+          <Island name="BackButton" props={{ fallback: '/', label: t.common.back }} />
+          <Logo />
+        </div>
         <LanguageSwitcher />
       </header>
       <main className="mx-auto grid grid-cols-1 w-full max-w-[1000px] flex-1 items-start gap-10 px-4 pb-16 pt-8 sm:px-6 md:grid-cols-[1fr_0.9fr] md:pt-14">

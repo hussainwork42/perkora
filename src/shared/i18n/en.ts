@@ -1,6 +1,12 @@
 export const en = {
   common: {
     showPassword: 'Show password',
+    workOwner: 'Your café: {cafe}',
+    workStaff: 'You work at {cafe}',
+    openDashboard: 'Open dashboard',
+    openCounter: 'Open the counter',
+    ownCafe: 'This is your café',
+    ownCafeBody: 'Customers see this page when they scan your QR code.',
     hidePassword: 'Hide password',
     signIn: 'Sign in',
     signOut: 'Sign out',

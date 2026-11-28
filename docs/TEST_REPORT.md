@@ -17,8 +17,8 @@
 | HTTP: auth, roles, tenancy, CSRF, new pages (integration) | `npm run test:integration` | 32 | 32 | 0 |
 | Email: SMTP client, new-message alert, admin replies (integration, local fake mail server) | `npm run test:integration` | 4 | 4 | 0 |
 | Café previews: create, hide, open, claim, plan choice (integration) | `npm run test:integration` | 11 | 11 | 0 |
-| My café, café colours, staying signed in, customer home and offers (integration) | `npm run test:integration` | 7 | 7 | 0 |
-| **Unit and integration total** | `npm test` | **126** | **126** | **0** |
+| My café, café colours, staying signed in, way back to the café, customer home and offers (integration) | `npm run test:integration` | 9 | 9 | 0 |
+| **Unit and integration total** | `npm test` | **128** | **128** | **0** |
 | Browser: 15-step sales demo | `npm run test:e2e` | 11 steps | 11 | 0 |
 | Browser: email-only sign-up, onboarding, café look and a referral | `npm run test:e2e` | 1 | 1 | 0 |
 | Browser: camera scanning (staff terminal and customer) | `npm run test:e2e` | 2 | 2 | 0 |
@@ -171,6 +171,8 @@
 ### Fifth release (November 2026)
 
 **Staying signed in:** the session cookie lasts 400 days and renews itself on use, so people stay signed in until they sign out. Opening the site while signed in goes straight to the café dashboard or the customer's cards (`/?site` still shows the website).
+
+**Never stuck as a customer:** anyone who owns or works at a café sees a bar on every customer page (their cards, account, café pages) that takes them back to their dashboard or counter; on their own café's page they see "This is your café" instead of a join form. Every page that isn't a starting point has an in-app back button (installed on the home screen there is no browser back button); it goes back in history, or to a parent page when opened directly.
 
 **My café:** owners only (staff are refused). Logo, photo, colours, welcome line and location are saved from the page; invalid colours and an empty upload are refused; extra rewards can be removed, the main card reward cannot. The dashboard uses the café's colours, with the main colour darkened where needed so white text stays readable (WCAG contrast 4.6:1 or better).
 

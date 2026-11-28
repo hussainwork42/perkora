@@ -3,7 +3,8 @@ import { LuActivity, LuGift, LuIdCard, LuTicket, LuUserPlus, LuUser } from 'reac
 import { usePage } from '../page-context';
 import { CafeMark, Logo } from '../components/brand';
 import { CafeBar, lightHeader, type CafeLook } from '../components/cafe-look';
-import { DemoBanner, LanguageSwitcher } from '../components/ui';
+import { DemoBanner, LanguageSwitcher, WorkBar } from '../components/ui';
+import { Island } from '../islands/Island';
 import { cn, contrastText } from '../cn';
 
 export interface WalletCafe extends CafeLook {
@@ -25,10 +26,12 @@ export function WalletLayout({ cafe, tab, children, showTabs = true, referralsOn
   return (
     <div className="min-h-screen bg-cream pb-24">
       {cafe.isDemo && <DemoBanner />}
+      <WorkBar />
       <CafeBar
         look={cafe}
         href="/wallet"
         subtitle={t.common.poweredBy}
+        left={(light) => <Island name="BackButton" props={{ fallback: tab === 'card' ? '/wallet' : base, label: t.common.back, tone: light ? 'plain' : 'onColour' }} />}
         right={
           <a href="/account" className={cn('flex h-10 w-10 shrink-0 items-center justify-center rounded-full', lightHeader(cafe) ? 'bg-sand hover:bg-beige' : 'bg-white/15 hover:bg-white/25')} aria-label={t.account.title}>
             <LuUser className="h-5 w-5" aria-hidden="true" />
@@ -59,13 +62,17 @@ export function WalletLayout({ cafe, tab, children, showTabs = true, referralsOn
   );
 }
 
-export function PlainCustomerLayout({ children, title }: { children: ReactNode; title?: string }) {
+export function PlainCustomerLayout({ children, title, back }: { children: ReactNode; title?: string; back?: string }) {
   const { t } = usePage();
   return (
     <div className="min-h-screen bg-cream pb-16">
+      <WorkBar />
       <header className="border-b border-beige bg-paper">
         <div className="mx-auto flex max-w-[640px] items-center justify-between px-4 py-3.5">
-          <Logo />
+          <div className="flex items-center gap-1">
+            {back && <Island name="BackButton" props={{ fallback: back, label: t.common.back }} />}
+            <Logo />
+          </div>
           <div className="flex items-center gap-2">
             <a href="/wallet" className="btn btn-ghost btn-sm">
               {t.nav.wallet}

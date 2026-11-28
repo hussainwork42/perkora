@@ -76,7 +76,7 @@ export function CafeHero({ look, title, topBar, children }: { look: CafeLook; ti
 }
 
 /** Compact header on the customer's card pages. */
-export function CafeBar({ look, href, subtitle, right }: { look: CafeLook; href: string; subtitle: string; right?: ReactNode }) {
+export function CafeBar({ look, href, subtitle, right, left }: { look: CafeLook; href: string; subtitle: string; right?: ReactNode; left?: (light: boolean) => ReactNode }) {
   const name = (light: boolean) => (
     <a href={href} className="flex min-w-0 flex-1 items-center gap-3">
       <CafeMark name={look.name} logoUrl={look.logoUrl} colour={look.layout === 'classic' ? look.primaryColour : look.secondaryColour} size={40} className={light ? 'ring-1 ring-black/5' : 'ring-1 ring-white/25'} />
@@ -91,6 +91,7 @@ export function CafeBar({ look, href, subtitle, right }: { look: CafeLook; href:
       <header className="relative text-white" style={cover(look)}>
         <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-black/25 to-black/10" aria-hidden="true" />
         <div className="relative mx-auto flex max-w-[520px] items-end gap-3 px-4 pb-4 pt-12">
+          {left?.(false)}
           {name(false)}
           {right}
         </div>
@@ -101,6 +102,7 @@ export function CafeBar({ look, href, subtitle, right }: { look: CafeLook; href:
     return (
       <header className="border-b border-beige bg-paper text-ink" style={{ borderTop: `4px solid ${look.primaryColour}` }}>
         <div className="mx-auto flex max-w-[520px] items-center gap-3 px-4 py-3.5">
+          {left?.(true)}
           {name(true)}
           {right}
         </div>
@@ -110,6 +112,7 @@ export function CafeBar({ look, href, subtitle, right }: { look: CafeLook; href:
   return (
     <header className="relative" style={{ background: look.primaryColour, color: contrastText(look.primaryColour) }}>
       <div className="mx-auto flex max-w-[520px] items-center gap-3 px-4 py-4">
+        {left?.(contrastText(look.primaryColour) !== '#FAF6EF')}
         {name(false)}
         {right}
       </div>

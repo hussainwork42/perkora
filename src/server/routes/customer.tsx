@@ -93,6 +93,7 @@ async function cafePage(ctx: Ctx, cafe: PublicCafe, extra: { errors?: Record<str
   const today = localDate(new Date(), cafe.timezone);
   const programmes = await loadProgrammes(db, cafe.id, today);
   const offers = cafe.settings.showOffersPublicly ? await loadRunningOffers(db, cafe.id, today, { publicOnly: true }) : [];
+  const ownCafe = ctx.user ? Boolean(await maybeOne(db, 'select 1 from business_members where business_id = $1 and user_id = $2', [cafe.id, ctx.user.id])) : false;
   let state: 'guest' | 'signed-in' | 'member' | 'unavailable' | 'preview' = 'guest';
   let previewToken: string | null = null;
   if (cafe.status === 'preview') {
@@ -113,7 +114,7 @@ async function cafePage(ctx: Ctx, cafe: PublicCafe, extra: { errors?: Record<str
   }
   return render(
     ctx,
-    <CafePublicPage cafe={cafe} programmes={programmes} offers={offers} state={state} errors={extra.errors} values={extra.values} referral={referral} previewToken={previewToken} />,
+    <CafePublicPage cafe={cafe} programmes={programmes} offers={offers} state={state} errors={extra.errors} values={extra.values} referral={referral} previewToken={previewToken} ownCafe={ownCafe} />,
     { title: fmt(ctx.t.cafe.joinTitle, { cafe: cafe.name }), description: cafe.description ?? undefined, status: extra.status, themeColor: cafe.primaryColour, noindex: state === 'preview' },
   );
 }

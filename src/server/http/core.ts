@@ -8,6 +8,8 @@ export interface SessionUser {
   platformRole: 'admin' | null;
   locale: Locale;
   isDemo: boolean;
+  /** The café this person owns or works at, if any: always shown so they can get back to it. */
+  work?: { name: string; role: 'owner' | 'staff'; href: string } | null;
 }
 
 export interface Flash {

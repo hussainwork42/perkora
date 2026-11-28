@@ -6,7 +6,7 @@ export interface PageInfo {
   locale: Locale;
   t: Messages;
   csrf: string;
-  user: { id: string; name: string; email: string; isAdmin: boolean } | null;
+  user: { id: string; name: string; email: string; isAdmin: boolean; work: { name: string; role: 'owner' | 'staff'; href: string } | null } | null;
   flash: { type: 'success' | 'error' | 'info'; message: string } | null;
   query: Record<string, string>;
   /** Small counters for navigation badges (e.g. unread admin messages). */

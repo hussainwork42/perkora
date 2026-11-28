@@ -39,7 +39,11 @@ export async function loadSession(ctx: Ctx) {
   if (!token || token.length > 100) return;
   const row = await maybeOne<any>(
     db,
-    `select s.id as session_id, s.last_seen_at, u.id, u.name, u.email, u.platform_role, u.locale, u.is_demo
+    `select s.id as session_id, s.last_seen_at, u.id, u.name, u.email, u.platform_role, u.locale, u.is_demo,
+            (select json_build_object('name', b.name, 'role', bm.role, 'status', b.status)
+               from business_members bm join businesses b on b.id = bm.business_id
+              where bm.user_id = u.id and b.status in ('onboarding', 'active')
+              order by bm.role = 'owner' desc, b.created_at limit 1) as work
        from sessions s join users u on u.id = s.user_id
       where s.token_hash = $1 and s.expires_at > now() and u.status = 'active'`,
     [sha256(token)],
@@ -56,6 +60,7 @@ export async function loadSession(ctx: Ctx) {
     platformRole: row.platform_role,
     locale: row.locale,
     isDemo: row.is_demo,
+    work: row.work ? { name: row.work.name, role: row.work.role, href: row.work.status === 'onboarding' ? (row.work.role === 'owner' ? '/onboarding' : '/wallet') : row.work.role === 'owner' ? '/dashboard' : '/terminal' } : null,
   };
   ctx.user = user;
   // sliding expiry, written at most every 10 minutes

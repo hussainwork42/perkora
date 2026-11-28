@@ -2,6 +2,7 @@ import type { ReactNode } from 'react';
 import { cn } from '../cn';
 import { Island } from '../islands/Island';
 import { usePage } from '../page-context';
+import { fmt } from '../../shared/i18n';
 import { LuCircleAlert, LuCircleCheck, LuInfo, LuX } from 'react-icons/lu';
 
 export function CsrfField() {
@@ -354,5 +355,25 @@ export function TermsNote() {
         ),
       )}
     </p>
+  );
+}
+
+/**
+ * For people who own or work at a café: wherever they are (their own cards, account, a café
+ * page), one tap takes them back to their café. Owners are never "stuck" as customers.
+ */
+export function WorkBar() {
+  const { t, user } = usePage();
+  const w = user?.work;
+  if (!w) return null;
+  return (
+    <div className="bg-espresso text-cream">
+      <div className="mx-auto flex max-w-[640px] items-center gap-3 px-4 py-2">
+        <p className="min-w-0 flex-1 truncate text-[13.5px]">{fmt(w.role === 'owner' ? t.common.workOwner : t.common.workStaff, { cafe: w.name })}</p>
+        <a href={w.href} className="inline-flex shrink-0 items-center rounded-full bg-cream px-3 py-1.5 text-[13px] font-semibold text-espresso">
+          {w.role === 'owner' ? t.common.openDashboard : t.common.openCounter}
+        </a>
+      </div>
+    </div>
   );
 }

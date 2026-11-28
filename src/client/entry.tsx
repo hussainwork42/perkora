@@ -19,6 +19,7 @@ const registry: Record<string, () => Promise<{ default: (p: any) => any }>> = {
   ReplyBox: () => import('../ui/islands/ReplyBox'),
   InstallPrompt: () => import('../ui/islands/InstallPrompt'),
   ColourFromLogo: () => import('../ui/islands/ColourFromLogo'),
+  BackButton: () => import('../ui/islands/BackButton'),
 };
 
 for (const el of Array.from(document.querySelectorAll<HTMLElement>('[data-island]'))) {

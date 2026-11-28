@@ -85,6 +85,33 @@ describe('staying signed in', () => {
   });
 });
 
+describe('never stuck as a customer', () => {
+  test('an owner on customer pages always has a way back to their café', async () => {
+    const wallet = await owner.get('/wallet');
+    assert.equal(wallet.status, 200);
+    assert.match(wallet.text, /Your café: Harbour Home Test/);
+    assert.match(wallet.text, /href="\/dashboard"[^>]*>Open dashboard/);
+    const account = await owner.get('/account');
+    assert.match(account.text, /Open dashboard/);
+    assert.match(account.text, /data-island="BackButton"/);
+    const slug = (await one(db, 'select slug from businesses where id = $1', [cafe.businessId])).slug;
+    const own = await owner.get(`/c/${slug}`);
+    assert.match(own.text, /This is your café/);
+    assert.ok(!own.text.includes(`action="/c/${slug}/join"`), 'no join form on your own café');
+    // signing in again still leads to the dashboard
+    assert.match((await owner.get('/home')).location ?? '', /\/dashboard/);
+  });
+
+  test('customers without a café don’t see the bar', async () => {
+    const c = new Client();
+    const slug = (await one(db, 'select slug from businesses where id = $1', [cafe.businessId])).slug;
+    await c.get(`/c/${slug}`);
+    await c.post(`/c/${slug}/join`, { email: 'plain.customer@example.com', password: 'plain-customer-1' });
+    const w = await c.get('/wallet');
+    assert.ok(!w.text.includes('Open dashboard'));
+  });
+});
+
 describe('My café', () => {
   test('shows the café in its own colours with each part ready to change', async () => {
     const r = await owner.get('/dashboard/cafe');
