@@ -100,7 +100,7 @@ Both are plain PostgreSQL to Perkora. Use the direct connection string with `?ss
 
 ## Email
 
-Perkora sends two kinds of email, both optional: your replies to website messages (Admin → Messages → **Reply**) and a notification when someone sends a message or books a demo.
+Perkora sends three kinds of email, all optional: **password reset links** ("Forgot your password?" on the sign-in page), your replies to website messages (Admin → Messages → **Reply**), and a notification when someone sends a message or books a demo. Without these settings, forgotten passwords can't be reset by the person themselves, so add them before real cafés start.
 
 | Variable | Example | Notes |
 |---|---|---|

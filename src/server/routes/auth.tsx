@@ -8,7 +8,9 @@ import { authenticate, createUser, signUpSchema } from '../domain/accounts';
 import { createSession, destroySession } from '../auth/session';
 import { rateLimit } from '../auth/ratelimit';
 import { DomainError } from '../domain/errors';
-import { SignInPage, SignUpPage, type DemoAccounts } from '../../ui/pages/auth/AuthPages';
+import { ForgotPasswordPage, ResetPasswordPage, SignInPage, SignUpPage, type DemoAccounts } from '../../ui/pages/auth/AuthPages';
+import { completePasswordReset, findValidReset, requestPasswordReset, resetEmailAvailable } from '../domain/password-reset';
+import { emailSchema, passwordSchema } from '../domain/accounts';
 import { zodErrors } from './marketing';
 import { loadBusinessContext } from '../auth/guards';
 
@@ -69,6 +71,52 @@ export function authRoutes(r: Router) {
     ctx.user = { id: u.id, name: u.name, email: u.email, platformRole: u.platform_role, locale: u.locale, isDemo: u.is_demo };
     ctx.state = {};
     return redirect(ctx, next || (await homeFor(ctx)));
+  });
+
+  /* ---------- forgotten password */
+
+  r.get('/forgot-password', async (ctx) =>
+    render(ctx, <ForgotPasswordPage email={(ctx.query.get('email') ?? '').slice(0, 254)} available={resetEmailAvailable()} />, { title: ctx.t.auth.forgotTitle, noindex: true }),
+  );
+
+  r.post('/forgot-password', async (ctx) => {
+    const body = await readBody(ctx);
+    const raw = field(body, 'email').trim().slice(0, 254);
+    const page = (opts: { sent?: boolean; error?: string }, status = 200) =>
+      render(ctx, <ForgotPasswordPage email={raw} available={resetEmailAvailable()} {...opts} />, { title: ctx.t.auth.forgotTitle, status, noindex: true });
+    if (!resetEmailAvailable()) return page({});
+    const parsed = emailSchema.safeParse(raw);
+    if (!parsed.success) return page({ error: parsed.error.issues[0].message }, 422);
+    try {
+      await rateLimit(`reset:ip:${ctx.ip}`, 10, 3600);
+    } catch (e) {
+      if (e instanceof DomainError) return page({ error: ctx.t.errors.tooMany }, 429);
+      throw e;
+    }
+    await requestPasswordReset(parsed.data, ctx.locale);
+    // the same answer whether or not the account exists
+    return page({ sent: true });
+  });
+
+  r.get('/reset-password/:token', async (ctx) => {
+    const r = await findValidReset(ctx.params.token);
+    return render(ctx, <ResetPasswordPage token={ctx.params.token} email={r?.email ?? ''} valid={Boolean(r)} />, { title: ctx.t.auth.resetTitle, noindex: true, status: r ? 200 : 410 });
+  });
+
+  r.post('/reset-password/:token', async (ctx) => {
+    const token = ctx.params.token;
+    const r = await findValidReset(token);
+    if (!r) return render(ctx, <ResetPasswordPage token={token} email="" valid={false} />, { title: ctx.t.auth.resetTitle, noindex: true, status: 410 });
+    const body = await readBody(ctx);
+    const pw = passwordSchema.safeParse(field(body, 'password'));
+    if (!pw.success) return render(ctx, <ResetPasswordPage token={token} email={r.email} valid error={pw.error.issues[0].message} />, { title: ctx.t.auth.resetTitle, noindex: true, status: 422 });
+    const userId = await completePasswordReset(token, pw.data);
+    if (!userId) return render(ctx, <ResetPasswordPage token={token} email="" valid={false} />, { title: ctx.t.auth.resetTitle, noindex: true, status: 410 });
+    await createSession(ctx, userId);
+    const u = await maybeOne<any>(db, 'select id, name, email, platform_role, locale, is_demo from users where id = $1', [userId]);
+    ctx.user = { id: u.id, name: u.name, email: u.email, platformRole: u.platform_role, locale: u.locale, isDemo: u.is_demo };
+    ctx.state = {};
+    return redirect(ctx, await homeFor(ctx), { type: 'success', message: ctx.t.auth.resetDone });
   });
 
   r.post('/sign-out', async (ctx) => {

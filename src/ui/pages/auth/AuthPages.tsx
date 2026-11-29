@@ -64,7 +64,12 @@ export function SignInPage({ next, email, error, demo, as = 'customer' }: { next
         <Field label={t.common.email} name="email">
           <Input name="email" type="email" autoComplete="email" required defaultValue={email} autoFocus={!email} />
         </Field>
-        <PasswordField label={t.common.password} autoComplete="current-password" autoFocus={Boolean(email)} />
+        <div>
+          <PasswordField label={t.common.password} autoComplete="current-password" autoFocus={Boolean(email)} />
+          <a className="link mt-2 inline-block text-[13.5px]" href={`/forgot-password${email ? `?email=${encodeURIComponent(email)}` : ''}`}>
+            {t.auth.forgot}
+          </a>
+        </div>
         <Button size="lg">{t.common.signIn}</Button>
       </Form>
       <div className="mt-6 border-t border-beige pt-5">
@@ -186,6 +191,71 @@ export function SignUpPage({ next, values = {}, errors = {}, business, plan }: {
           {t.common.signIn}
         </a>
       </p>
+    </AuthLayout>
+  );
+}
+
+export function ForgotPasswordPage({ email = '', sent, available, error }: { email?: string; sent?: boolean; available: boolean; error?: string }) {
+  const { t } = usePage();
+  return (
+    <AuthLayout>
+      <h1 className="text-[26px] font-semibold">{t.auth.forgotTitle}</h1>
+      {!available ? (
+        <>
+          <p className="mt-3 text-muted-ink">{t.auth.forgotNoEmail}</p>
+          <a className="btn btn-secondary mt-6 w-full" href="/contact">
+            {t.auth.forgotContact}
+          </a>
+        </>
+      ) : sent ? (
+        <Alert tone="success" className="mt-5">
+          {fmt(t.auth.forgotSent, { email })}
+        </Alert>
+      ) : (
+        <>
+          <p className="mt-1.5 text-muted-ink">{t.auth.forgotIntro}</p>
+          <Form action="/forgot-password" className="mt-6 grid gap-5">
+            {error && <Alert tone="error">{error}</Alert>}
+            <Field label={t.common.email} name="email">
+              <Input name="email" type="email" inputMode="email" autoComplete="email" autoCapitalize="none" required maxLength={254} defaultValue={email} autoFocus />
+            </Field>
+            <Button size="lg">{t.auth.forgotSend}</Button>
+          </Form>
+        </>
+      )}
+      <p className="mt-6 border-t border-beige pt-5 text-[14.5px] text-muted-ink">
+        <a className="link" href="/sign-in">
+          {t.common.signIn}
+        </a>
+      </p>
+    </AuthLayout>
+  );
+}
+
+export function ResetPasswordPage({ token, email, valid, error }: { token: string; email: string; valid: boolean; error?: string }) {
+  const { t } = usePage();
+  return (
+    <AuthLayout>
+      <h1 className="text-[26px] font-semibold">{t.auth.resetTitle}</h1>
+      {!valid ? (
+        <>
+          <Alert tone="warning" className="mt-5">
+            {t.auth.resetInvalid}
+          </Alert>
+          <a className="btn btn-primary mt-6 w-full" href="/forgot-password">
+            {t.auth.resetAgain}
+          </a>
+        </>
+      ) : (
+        <>
+          <p className="mt-1.5 text-muted-ink">{fmt(t.auth.resetFor, { email })}</p>
+          <Form action={`/reset-password/${token}`} className="mt-6 grid gap-5">
+            <input type="text" name="username" autoComplete="username" defaultValue={email} className="hidden" readOnly aria-hidden="true" tabIndex={-1} />
+            <PasswordField label={t.common.password} hint={t.auth.passwordHint} error={error} autoComplete="new-password" autoFocus />
+            <Button size="lg">{t.auth.resetSave}</Button>
+          </Form>
+        </>
+      )}
     </AuthLayout>
   );
 }

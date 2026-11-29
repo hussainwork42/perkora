@@ -7386,6 +7386,24 @@ var init_en2 = __esm({
         forBusinessLink: "Set up your caf\xE9",
         invalid: "That email and password don\u2019t match an account.",
         passwordHint: "At least 8 characters.",
+        forgot: "Forgot your password?",
+        forgotTitle: "Reset your password",
+        forgotIntro: "Enter the email you signed up with. We\u2019ll send you a link to choose a new password.",
+        forgotSend: "Send me a link",
+        forgotSent: "If {email} has a Perkora account, a link is on its way. It works for one hour. Check your spam folder too.",
+        forgotNoEmail: "Password reset by email isn\u2019t switched on yet. Ask at the caf\xE9 counter or write to us, and we\u2019ll help you get back in.",
+        forgotContact: "Contact us",
+        resetTitle: "Choose a new password",
+        resetFor: "For {email}",
+        resetSave: "Save new password",
+        resetDone: "Password changed. You\u2019re signed in.",
+        resetInvalid: "This link has expired or was already used. Ask for a new one.",
+        resetAgain: "Send a new link",
+        resetEmailSubject: "Reset your Perkora password",
+        resetEmailHello: "Hi {name},",
+        resetEmailHelloPlain: "Hi,",
+        resetEmailBody: "Someone asked to reset the password for your Perkora account. To choose a new password, open this link (it works once, for one hour):",
+        resetEmailIgnore: "If it wasn\u2019t you, ignore this email. Your password stays the same.",
         emailTaken: "An account with this email already exists. Sign in instead.",
         demoAccounts: "Demo accounts",
         demoAccountsBody: "Use these fictional accounts to explore. Password for all: {password}",
@@ -7948,6 +7966,24 @@ var init_tr = __esm({
         forBusinessLink: "Kafenizi kurun",
         invalid: "Bu e-posta ve \u015Fifre bir hesapla e\u015Fle\u015Fmiyor.",
         passwordHint: "En az 8 karakter.",
+        forgot: "\u015Eifrenizi mi unuttunuz?",
+        forgotTitle: "\u015Eifrenizi s\u0131f\u0131rlay\u0131n",
+        forgotIntro: "Kay\u0131t oldu\u011Funuz e-postay\u0131 girin. Yeni \u015Fifre se\xE7meniz i\xE7in bir ba\u011Flant\u0131 g\xF6nderece\u011Fiz.",
+        forgotSend: "Ba\u011Flant\u0131 g\xF6nder",
+        forgotSent: "{email} i\xE7in bir Perkora hesab\u0131 varsa ba\u011Flant\u0131 yolda. Bir saat ge\xE7erlidir. Gereksiz (spam) klas\xF6r\xFCne de bak\u0131n.",
+        forgotNoEmail: "E-postayla \u015Fifre s\u0131f\u0131rlama hen\xFCz a\xE7\u0131k de\u011Fil. Kafede kasaya sorun ya da bize yaz\u0131n; tekrar girmenize yard\u0131m edelim.",
+        forgotContact: "Bize yaz\u0131n",
+        resetTitle: "Yeni \u015Fifre se\xE7in",
+        resetFor: "{email} i\xE7in",
+        resetSave: "Yeni \u015Fifreyi kaydet",
+        resetDone: "\u015Eifreniz de\u011Fi\u015Fti. Giri\u015F yapt\u0131n\u0131z.",
+        resetInvalid: "Bu ba\u011Flant\u0131n\u0131n s\xFCresi dolmu\u015F ya da kullan\u0131lm\u0131\u015F. Yeni bir ba\u011Flant\u0131 isteyin.",
+        resetAgain: "Yeni ba\u011Flant\u0131 g\xF6nder",
+        resetEmailSubject: "Perkora \u015Fifrenizi s\u0131f\u0131rlay\u0131n",
+        resetEmailHello: "Merhaba {name},",
+        resetEmailHelloPlain: "Merhaba,",
+        resetEmailBody: "Perkora hesab\u0131n\u0131z\u0131n \u015Fifresini s\u0131f\u0131rlamak i\xE7in bir istek ald\u0131k. Yeni \u015Fifre se\xE7mek i\xE7in bu ba\u011Flant\u0131y\u0131 a\xE7\u0131n (bir kez ve bir saat boyunca \xE7al\u0131\u015F\u0131r):",
+        resetEmailIgnore: "Bu iste\u011Fi siz yapmad\u0131ysan\u0131z bu e-postay\u0131 dikkate almay\u0131n. \u015Eifreniz de\u011Fi\u015Fmez.",
         emailTaken: "Bu e-postayla bir hesap zaten var. Bunun yerine giri\u015F yap\u0131n.",
         demoAccounts: "Demo hesaplar\u0131",
         demoAccountsBody: "Ke\u015Ffetmek i\xE7in bu kurgusal hesaplar\u0131 kullan\u0131n. Hepsinin \u015Fifresi: {password}",
@@ -30969,7 +31005,10 @@ function SignInPage({ next, email, error, demo, as = "customer" }) {
       /* @__PURE__ */ (0, import_jsx_runtime34.jsx)("input", { type: "hidden", name: "next", value: next }),
       /* @__PURE__ */ (0, import_jsx_runtime34.jsx)("input", { type: "hidden", name: "as", value: as }),
       /* @__PURE__ */ (0, import_jsx_runtime34.jsx)(Field, { label: t.common.email, name: "email", children: /* @__PURE__ */ (0, import_jsx_runtime34.jsx)(Input, { name: "email", type: "email", autoComplete: "email", required: true, defaultValue: email, autoFocus: !email }) }),
-      /* @__PURE__ */ (0, import_jsx_runtime34.jsx)(PasswordField, { label: t.common.password, autoComplete: "current-password", autoFocus: Boolean(email) }),
+      /* @__PURE__ */ (0, import_jsx_runtime34.jsxs)("div", { children: [
+        /* @__PURE__ */ (0, import_jsx_runtime34.jsx)(PasswordField, { label: t.common.password, autoComplete: "current-password", autoFocus: Boolean(email) }),
+        /* @__PURE__ */ (0, import_jsx_runtime34.jsx)("a", { className: "link mt-2 inline-block text-[13.5px]", href: `/forgot-password${email ? `?email=${encodeURIComponent(email)}` : ""}`, children: t.auth.forgot })
+      ] }),
       /* @__PURE__ */ (0, import_jsx_runtime34.jsx)(Button, { size: "lg", children: t.common.signIn })
     ] }),
     /* @__PURE__ */ (0, import_jsx_runtime34.jsx)("div", { className: "mt-6 border-t border-beige pt-5", children: cafe ? /* @__PURE__ */ (0, import_jsx_runtime34.jsxs)(import_jsx_runtime34.Fragment, { children: [
@@ -31044,6 +31083,41 @@ function SignUpPage({ next, values = {}, errors = {}, business, plan }) {
     }
   );
 }
+function ForgotPasswordPage({ email = "", sent, available, error }) {
+  const { t } = usePage();
+  return /* @__PURE__ */ (0, import_jsx_runtime34.jsxs)(AuthLayout, { children: [
+    /* @__PURE__ */ (0, import_jsx_runtime34.jsx)("h1", { className: "text-[26px] font-semibold", children: t.auth.forgotTitle }),
+    !available ? /* @__PURE__ */ (0, import_jsx_runtime34.jsxs)(import_jsx_runtime34.Fragment, { children: [
+      /* @__PURE__ */ (0, import_jsx_runtime34.jsx)("p", { className: "mt-3 text-muted-ink", children: t.auth.forgotNoEmail }),
+      /* @__PURE__ */ (0, import_jsx_runtime34.jsx)("a", { className: "btn btn-secondary mt-6 w-full", href: "/contact", children: t.auth.forgotContact })
+    ] }) : sent ? /* @__PURE__ */ (0, import_jsx_runtime34.jsx)(Alert, { tone: "success", className: "mt-5", children: fmt(t.auth.forgotSent, { email }) }) : /* @__PURE__ */ (0, import_jsx_runtime34.jsxs)(import_jsx_runtime34.Fragment, { children: [
+      /* @__PURE__ */ (0, import_jsx_runtime34.jsx)("p", { className: "mt-1.5 text-muted-ink", children: t.auth.forgotIntro }),
+      /* @__PURE__ */ (0, import_jsx_runtime34.jsxs)(Form, { action: "/forgot-password", className: "mt-6 grid gap-5", children: [
+        error && /* @__PURE__ */ (0, import_jsx_runtime34.jsx)(Alert, { tone: "error", children: error }),
+        /* @__PURE__ */ (0, import_jsx_runtime34.jsx)(Field, { label: t.common.email, name: "email", children: /* @__PURE__ */ (0, import_jsx_runtime34.jsx)(Input, { name: "email", type: "email", inputMode: "email", autoComplete: "email", autoCapitalize: "none", required: true, maxLength: 254, defaultValue: email, autoFocus: true }) }),
+        /* @__PURE__ */ (0, import_jsx_runtime34.jsx)(Button, { size: "lg", children: t.auth.forgotSend })
+      ] })
+    ] }),
+    /* @__PURE__ */ (0, import_jsx_runtime34.jsx)("p", { className: "mt-6 border-t border-beige pt-5 text-[14.5px] text-muted-ink", children: /* @__PURE__ */ (0, import_jsx_runtime34.jsx)("a", { className: "link", href: "/sign-in", children: t.common.signIn }) })
+  ] });
+}
+function ResetPasswordPage({ token, email, valid, error }) {
+  const { t } = usePage();
+  return /* @__PURE__ */ (0, import_jsx_runtime34.jsxs)(AuthLayout, { children: [
+    /* @__PURE__ */ (0, import_jsx_runtime34.jsx)("h1", { className: "text-[26px] font-semibold", children: t.auth.resetTitle }),
+    !valid ? /* @__PURE__ */ (0, import_jsx_runtime34.jsxs)(import_jsx_runtime34.Fragment, { children: [
+      /* @__PURE__ */ (0, import_jsx_runtime34.jsx)(Alert, { tone: "warning", className: "mt-5", children: t.auth.resetInvalid }),
+      /* @__PURE__ */ (0, import_jsx_runtime34.jsx)("a", { className: "btn btn-primary mt-6 w-full", href: "/forgot-password", children: t.auth.resetAgain })
+    ] }) : /* @__PURE__ */ (0, import_jsx_runtime34.jsxs)(import_jsx_runtime34.Fragment, { children: [
+      /* @__PURE__ */ (0, import_jsx_runtime34.jsx)("p", { className: "mt-1.5 text-muted-ink", children: fmt(t.auth.resetFor, { email }) }),
+      /* @__PURE__ */ (0, import_jsx_runtime34.jsxs)(Form, { action: `/reset-password/${token}`, className: "mt-6 grid gap-5", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime34.jsx)("input", { type: "text", name: "username", autoComplete: "username", defaultValue: email, className: "hidden", readOnly: true, "aria-hidden": "true", tabIndex: -1 }),
+        /* @__PURE__ */ (0, import_jsx_runtime34.jsx)(PasswordField, { label: t.common.password, hint: t.auth.passwordHint, error, autoComplete: "new-password", autoFocus: true }),
+        /* @__PURE__ */ (0, import_jsx_runtime34.jsx)(Button, { size: "lg", children: t.auth.resetSave })
+      ] })
+    ] })
+  ] });
+}
 var import_jsx_runtime34;
 var init_AuthPages = __esm({
   "src/ui/pages/auth/AuthPages.tsx"() {
@@ -31054,6 +31128,74 @@ var init_AuthPages = __esm({
     init_i18n();
     init_Island();
     import_jsx_runtime34 = __toESM(require_jsx_runtime(), 1);
+  }
+});
+
+// src/server/domain/password-reset.ts
+function resetEmailAvailable() {
+  return mailSettings() !== null;
+}
+async function requestPasswordReset(email, fallbackLocale) {
+  const user = await maybeOne(
+    db,
+    `select u.id, u.name, u.email, u.locale from users u join user_credentials c on c.user_id = u.id
+      where lower(u.email) = lower($1) and u.status = 'active' and not u.is_demo`,
+    [email]
+  );
+  if (!user) return;
+  const recent = await maybeOne(db, `select count(*)::int as n from password_resets where user_id = $1 and created_at > now() - interval '1 hour'`, [user.id]);
+  if ((recent?.n ?? 0) >= 3) return;
+  const token = randomToken(32);
+  await db.query(`insert into password_resets (user_id, token_hash, expires_at) values ($1, $2, now() + make_interval(mins => $3))`, [user.id, sha256(token), TTL_MINUTES]);
+  const t = getMessages(user.locale ?? fallbackLocale).auth;
+  const link = `${config().APP_URL.replace(/\/$/, "")}/reset-password/${token}`;
+  const first = (user.name || "").split(" ")[0];
+  try {
+    await sendMail({
+      to: user.email,
+      subject: t.resetEmailSubject,
+      text: [first ? t.resetEmailHello.replace("{name}", first) : t.resetEmailHelloPlain, "", t.resetEmailBody, "", link, "", t.resetEmailIgnore, "", "Perkora"].join("\n")
+    });
+  } catch (e) {
+    console.error("[mail] password reset email failed:", e.message);
+  }
+}
+async function findValidReset(token) {
+  if (!/^[A-Za-z0-9_-]{20,100}$/.test(token)) return null;
+  const r2 = await maybeOne(
+    db,
+    `select p.id, p.user_id, u.email from password_resets p join users u on u.id = p.user_id
+      where p.token_hash = $1 and p.used_at is null and p.expires_at > now() and u.status = 'active'`,
+    [sha256(token)]
+  );
+  return r2 ? { id: r2.id, userId: r2.user_id, email: r2.email } : null;
+}
+async function completePasswordReset(token, password) {
+  const hash = await hashPassword(password);
+  return tx(async (q) => {
+    const r2 = await maybeOne(
+      q,
+      `select id, user_id from password_resets where token_hash = $1 and used_at is null and expires_at > now() for update`,
+      [sha256(token)]
+    );
+    if (!r2) return null;
+    await q.query("update user_credentials set password_hash = $2, updated_at = now() where user_id = $1", [r2.user_id, hash]);
+    await q.query("update password_resets set used_at = now() where user_id = $1 and used_at is null", [r2.user_id]);
+    await q.query("delete from sessions where user_id = $1", [r2.user_id]);
+    await q.query(`insert into audit_logs (actor_user_id, action, target_type, target_id) values ($1, 'user.password_reset', 'user', $2)`, [r2.user_id, r2.user_id]);
+    return r2.user_id;
+  });
+}
+var TTL_MINUTES;
+var init_password_reset = __esm({
+  "src/server/domain/password-reset.ts"() {
+    "use strict";
+    init_db();
+    init_config();
+    init_crypto();
+    init_smtp();
+    init_i18n();
+    TTL_MINUTES = 60;
   }
 });
 
@@ -31226,6 +31368,45 @@ function authRoutes(r2) {
     ctx.state = {};
     return redirect(ctx, next || await homeFor(ctx));
   });
+  r2.get(
+    "/forgot-password",
+    async (ctx) => render(ctx, /* @__PURE__ */ (0, import_jsx_runtime35.jsx)(ForgotPasswordPage, { email: (ctx.query.get("email") ?? "").slice(0, 254), available: resetEmailAvailable() }), { title: ctx.t.auth.forgotTitle, noindex: true })
+  );
+  r2.post("/forgot-password", async (ctx) => {
+    const body = await readBody(ctx);
+    const raw = field(body, "email").trim().slice(0, 254);
+    const page = (opts, status = 200) => render(ctx, /* @__PURE__ */ (0, import_jsx_runtime35.jsx)(ForgotPasswordPage, { email: raw, available: resetEmailAvailable(), ...opts }), { title: ctx.t.auth.forgotTitle, status, noindex: true });
+    if (!resetEmailAvailable()) return page({});
+    const parsed = emailSchema.safeParse(raw);
+    if (!parsed.success) return page({ error: parsed.error.issues[0].message }, 422);
+    try {
+      await rateLimit(`reset:ip:${ctx.ip}`, 10, 3600);
+    } catch (e) {
+      if (e instanceof DomainError) return page({ error: ctx.t.errors.tooMany }, 429);
+      throw e;
+    }
+    await requestPasswordReset(parsed.data, ctx.locale);
+    return page({ sent: true });
+  });
+  r2.get("/reset-password/:token", async (ctx) => {
+    const r3 = await findValidReset(ctx.params.token);
+    return render(ctx, /* @__PURE__ */ (0, import_jsx_runtime35.jsx)(ResetPasswordPage, { token: ctx.params.token, email: r3?.email ?? "", valid: Boolean(r3) }), { title: ctx.t.auth.resetTitle, noindex: true, status: r3 ? 200 : 410 });
+  });
+  r2.post("/reset-password/:token", async (ctx) => {
+    const token = ctx.params.token;
+    const r3 = await findValidReset(token);
+    if (!r3) return render(ctx, /* @__PURE__ */ (0, import_jsx_runtime35.jsx)(ResetPasswordPage, { token, email: "", valid: false }), { title: ctx.t.auth.resetTitle, noindex: true, status: 410 });
+    const body = await readBody(ctx);
+    const pw = passwordSchema.safeParse(field(body, "password"));
+    if (!pw.success) return render(ctx, /* @__PURE__ */ (0, import_jsx_runtime35.jsx)(ResetPasswordPage, { token, email: r3.email, valid: true, error: pw.error.issues[0].message }), { title: ctx.t.auth.resetTitle, noindex: true, status: 422 });
+    const userId = await completePasswordReset(token, pw.data);
+    if (!userId) return render(ctx, /* @__PURE__ */ (0, import_jsx_runtime35.jsx)(ResetPasswordPage, { token, email: "", valid: false }), { title: ctx.t.auth.resetTitle, noindex: true, status: 410 });
+    await createSession(ctx, userId);
+    const u = await maybeOne(db, "select id, name, email, platform_role, locale, is_demo from users where id = $1", [userId]);
+    ctx.user = { id: u.id, name: u.name, email: u.email, platformRole: u.platform_role, locale: u.locale, isDemo: u.is_demo };
+    ctx.state = {};
+    return redirect(ctx, await homeFor(ctx), { type: "success", message: ctx.t.auth.resetDone });
+  });
   r2.post("/sign-out", async (ctx) => {
     const next = safeNext(field(await readBody(ctx), "next"), "/");
     await destroySession(ctx);
@@ -31283,6 +31464,8 @@ var init_auth = __esm({
     init_ratelimit();
     init_errors2();
     init_AuthPages();
+    init_password_reset();
+    init_accounts();
     init_marketing();
     init_guards();
     import_jsx_runtime35 = __toESM(require_jsx_runtime(), 1);

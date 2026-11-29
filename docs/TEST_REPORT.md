@@ -18,7 +18,8 @@
 | Email: SMTP client, new-message alert, admin replies (integration, local fake mail server) | `npm run test:integration` | 4 | 4 | 0 |
 | Café previews: create, hide, open, claim, plan choice (integration) | `npm run test:integration` | 11 | 11 | 0 |
 | My café, café colours, staying signed in, way back to the café, customer home and offers (integration) | `npm run test:integration` | 9 | 9 | 0 |
-| **Unit and integration total** | `npm test` | **128** | **128** | **0** |
+| Forgotten passwords by email (integration, local fake mail server) | `npm run test:integration` | 5 | 5 | 0 |
+| **Unit and integration total** | `npm test` | **133** | **133** | **0** |
 | Browser: 15-step sales demo | `npm run test:e2e` | 11 steps | 11 | 0 |
 | Browser: email-only sign-up, onboarding, café look and a referral | `npm run test:e2e` | 1 | 1 | 0 |
 | Browser: camera scanning (staff terminal and customer) | `npm run test:e2e` | 2 | 2 | 0 |
@@ -167,6 +168,10 @@
 **Café look:** layout, stamp design and welcome message are saved and shown on the join page; unknown values fall back to safe defaults. The onboarding browser test uploads a banner photo (resized in the browser before upload) and checks it on the public page.
 
 **Campaign names:** any name is accepted ("Student exam week").
+
+### Sixth release (November 2026)
+
+**Forgotten passwords:** "Forgot your password?" on the sign-in page. Unknown and demo emails get the same answer and no email; the email is in the person's own language; only a hash of the link's token is stored; the link works once and for one hour; at most three links an hour go to one account; resetting signs the person in here and out everywhere else, the old password stops working. Tested with a local fake mail server, **not against a real mail provider** — request one reset for your own account after adding the settings.
 
 ### Fifth release (November 2026)
 
