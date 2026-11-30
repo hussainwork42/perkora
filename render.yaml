@@ -38,7 +38,9 @@ services:
 
 databases:
   - name: perkora-db
-    plan: free
+    # Paid since 30 Nov 2026 (the free plan expires after 30 days). Keep this in step with the
+    # plan chosen in the Render dashboard so a Blueprint sync never tries to change it.
+    plan: basic-256mb
     region: frankfurt
     databaseName: perkora
     user: perkora
