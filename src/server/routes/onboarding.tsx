@@ -3,6 +3,8 @@ import { loadReferralProgramme, saveReferralProgramme } from '../domain/referral
 import type { Ctx } from '../http/core';
 import { field, formObject, readBody, redirect } from '../http/core';
 import { render } from '../http/render';
+import { ownerText } from '../../shared/i18n/owner';
+import type { Locale } from '../../shared/i18n';
 import { db, many, maybeOne, one, tx } from '../db';
 import type { Queryable } from '../db';
 import { config } from '../config';
@@ -49,13 +51,17 @@ async function ownerBusiness(ctx: Ctx) {
   return biz;
 }
 
-function summarise(p: any, rewardName: string | null, rewardCost: number | null, currency: string) {
-  if (p.programme_type === 'stamps') return `Collect ${p.config.stampsRequired} stamps and receive ${rewardName ?? 'a reward'}`;
-  const per = p.config.earnMode === 'per_currency_unit' ? `${p.config.pointsPerUnit} point${p.config.pointsPerUnit === 1 ? '' : 's'} per ${currency === 'EUR' ? '€1' : '₺1'}` : `${p.config.pointsPerPurchase} points per purchase`;
-  return rewardName ? `${per}; ${rewardCost} points for ${rewardName}` : per;
+function summarise(p: any, rewardName: string | null, rewardCost: number | null, currency: string, locale: Locale) {
+  const T = (en: string, vars?: Record<string, string | number>) => ownerText(locale, en, vars);
+  if (p.programme_type === 'stamps') return T('Collect {0} stamps and receive {1}', { 0: p.config.stampsRequired, 1: rewardName ?? T('a reward') });
+  const per =
+    p.config.earnMode === 'per_currency_unit'
+      ? T(p.config.pointsPerUnit === 1 ? '{0} point per {1}' : '{0} points per {1}', { 0: p.config.pointsPerUnit, 1: currency === 'EUR' ? '€1' : '₺1' })
+      : T('{0} points per purchase', { 0: p.config.pointsPerPurchase });
+  return rewardName ? T('{0}; {1} points for {2}', { 0: per, 1: rewardCost ?? 0, 2: rewardName }) : per;
 }
 
-async function programmeSummaries(bizId: string, currency: string) {
+async function programmeSummaries(bizId: string, currency: string, locale: Locale) {
   const progs = await many<any>(db, `select * from loyalty_programmes where business_id = $1 and status <> 'archived' order by created_at`, [bizId]);
   const out = [];
   for (const p of progs) {
@@ -66,7 +72,7 @@ async function programmeSummaries(bizId: string, currency: string) {
         : `select name, points_cost as cost from rewards where programme_id = $1 and points_cost is not null order by points_cost limit 1`,
       [p.id],
     );
-    out.push({ name: p.name, type: p.programme_type, summary: summarise(p, r?.name ?? null, r?.cost ?? null, currency) });
+    out.push({ name: p.name, type: p.programme_type, summary: summarise(p, r?.name ?? null, r?.cost ?? null, currency, locale) });
   }
   return out;
 }
@@ -143,7 +149,7 @@ export function onboardingRoutes(r: Router) {
     }
     if (step === 4) return step4(ctx, biz, b, maxStep);
     const card = await maybeOne<any>(db, `select p.config from loyalty_programmes p where p.business_id = $1 and p.programme_type = 'stamps' limit 1`, [biz.id]);
-    return render(ctx, <OnboardingStep5 cafe={{ ...b, stamps_required: card?.config?.stampsRequired ?? 9 }} programmes={await programmeSummaries(biz.id, biz.currency)} plan={biz.plan.name} maxStep={maxStep} />, {
+    return render(ctx, <OnboardingStep5 cafe={{ ...b, stamps_required: card?.config?.stampsRequired ?? 9 }} programmes={await programmeSummaries(biz.id, biz.currency, ctx.locale)} plan={biz.plan.name} maxStep={maxStep} />, {
       title: 'Review',
       noindex: true,
     });
@@ -231,18 +237,18 @@ export function onboardingRoutes(r: Router) {
       if (want.has('stamps') && !existing.some((p) => p.programme_type === 'stamps')) {
         const p = await one<{ id: string }>(
           q,
-          `insert into loyalty_programmes (business_id, name, programme_type, config) values ($1, 'Coffee Club', 'stamps', $2) returning id`,
-          [biz.id, { stampsRequired: 9, eligiblePurchase: 'Any handcrafted coffee drink', maxStampsPerTransaction: 2, allowWithOtherPromotions: false }],
+          `insert into loyalty_programmes (business_id, name, programme_type, config) values ($1, $3, 'stamps', $2) returning id`,
+          [biz.id, { stampsRequired: 9, eligiblePurchase: ownerText(ctx.locale, 'Any handcrafted coffee drink'), maxStampsPerTransaction: 2, allowWithOtherPromotions: false }, ownerText(ctx.locale, 'Coffee Club')],
         );
-        await q.query(`insert into rewards (business_id, programme_id, name, reward_type, icon, stamps_cost, is_card_reward, validity_days) values ($1,$2,'Free Regular Coffee','free_item','coffee',9,true,30)`, [biz.id, p.id]);
+        await q.query(`insert into rewards (business_id, programme_id, name, reward_type, icon, stamps_cost, is_card_reward, validity_days) values ($1,$2,$3,'free_item','coffee',9,true,30)`, [biz.id, p.id, ownerText(ctx.locale, 'Free Regular Coffee')]);
       }
       if (want.has('points') && !existing.some((p) => p.programme_type === 'points')) {
         const p = await one<{ id: string }>(
           q,
-          `insert into loyalty_programmes (business_id, name, programme_type, config) values ($1, 'Coffee Points', 'points', $2) returning id`,
-          [biz.id, { earnMode: 'per_currency_unit', pointsPerUnit: 1, pointsPerPurchase: 10, minSpendMinor: 0, maxPointsPerTransaction: 500, eligiblePurchase: 'Any purchase', allowWithOtherPromotions: false }],
+          `insert into loyalty_programmes (business_id, name, programme_type, config) values ($1, $3, 'points', $2) returning id`,
+          [biz.id, { earnMode: 'per_currency_unit', pointsPerUnit: 1, pointsPerPurchase: 10, minSpendMinor: 0, maxPointsPerTransaction: 500, eligiblePurchase: ownerText(ctx.locale, 'Any purchase'), allowWithOtherPromotions: false }, ownerText(ctx.locale, 'Coffee Points')],
         );
-        await q.query(`insert into rewards (business_id, programme_id, name, reward_type, icon, points_cost) values ($1,$2,'Free Coffee Upgrade','free_upgrade','cup',40)`, [biz.id, p.id]);
+        await q.query(`insert into rewards (business_id, programme_id, name, reward_type, icon, points_cost) values ($1,$2,$3,'free_upgrade','cup',40)`, [biz.id, p.id, ownerText(ctx.locale, 'Free Coffee Upgrade')]);
       }
       await q.query(`update businesses set onboarding_step = greatest(onboarding_step, 3), settings = settings || $2, updated_at = now() where id = $1`, [biz.id, { onboardingChoice: choice }]);
     });
@@ -299,7 +305,7 @@ export function onboardingRoutes(r: Router) {
           const b = Math.min(1000, Math.max(0, n(v.referral_referred) || 0));
           await saveReferralProgramme(q, biz, {
             enabled: on,
-            name: existing?.name ?? 'Bring a friend',
+            name: existing?.name ?? ownerText(ctx.locale, 'Bring a friend'),
             description: null,
             config: {
               referrerGrant: { kind: 'bonus', programmeId: target.id, amount: a },
@@ -363,7 +369,7 @@ export function onboardingRoutes(r: Router) {
     if (biz.status === 'onboarding') return redirect(ctx, '/onboarding');
     const cafe = await one<any>(db, 'select * from businesses where id = $1', [biz.id]);
     const url = `${appUrl()}/c/${cafe.slug}`;
-    return render(ctx, <OnboardingDone cafe={cafe} url={url} svg={qrSvg(url, { ecc: 'Q' })} programmes={await programmeSummaries(biz.id, biz.currency)} />, { title: 'You’re live', noindex: true });
+    return render(ctx, <OnboardingDone cafe={cafe} url={url} svg={qrSvg(url, { ecc: 'Q' })} programmes={await programmeSummaries(biz.id, biz.currency, ctx.locale)} />, { title: 'You’re live', noindex: true });
   });
 }
 

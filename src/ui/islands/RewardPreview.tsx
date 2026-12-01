@@ -12,7 +12,9 @@ interface P {
 }
 
 /** Live preview of a reward as it will appear in the customer's card. */
-export default function RewardPreview({ formId, initial }: { formId: string; initial: P }) {
+const EN = { name: 'Reward name', points: '{n} points', ready: 'Ready to redeem', valid: ' · valid {n} days', tell: 'Tell the staff you’d like to use it, and show your card.' };
+
+export default function RewardPreview({ formId, initial, s = EN }: { formId: string; initial: P; s?: typeof EN }) {
   const [v, setV] = useState<P>(initial);
   useEffect(() => {
     const form = document.getElementById(formId) as HTMLFormElement | null;
@@ -35,13 +37,13 @@ export default function RewardPreview({ formId, initial }: { formId: string; ini
         <Icon className="h-5 w-5" aria-hidden="true" />
       </span>
       <div className="min-w-0 flex-1">
-        <p className="text-[15.5px] font-semibold leading-snug">{v.name || 'Reward name'}</p>
+        <p className="text-[15.5px] font-semibold leading-snug">{v.name || s.name}</p>
         {v.description && <p className="mt-0.5 text-[14px] text-muted-ink">{v.description}</p>}
         <p className="mt-1 text-[13px] text-terracotta-ink">
-          {v.cost ? `${v.cost} points` : 'Ready to redeem'}
-          {v.validity ? ` · valid ${v.validity} days` : ''}
+          {v.cost ? s.points.replace('{n}', v.cost) : s.ready}
+          {v.validity ? s.valid.replace('{n}', v.validity) : ''}
         </p>
-        <p className="mt-2 text-[13px] text-muted-ink">Tell the staff you’d like to use it, and show your card.</p>
+        <p className="mt-2 text-[13px] text-muted-ink">{s.tell}</p>
       </div>
     </div>
   );

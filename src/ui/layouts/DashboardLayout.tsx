@@ -19,11 +19,12 @@ import {
 } from 'react-icons/lu';
 import { usePage } from '../page-context';
 import { CafeMark, LogoMark } from '../components/brand';
-import { DemoBanner, Form, FlashMessage, Alert } from '../components/ui';
+import { DemoBanner, Form, FlashMessage, Alert, LanguageSwitcher } from '../components/ui';
 import { Island } from '../islands/Island';
 import type { BusinessContext } from '../../server/auth/guards';
 import { can } from '../../server/auth/guards';
 import { cafeTheme, cn, contrastText, mix } from '../cn';
+import { L } from '../L';
 
 export interface NavItem {
   key: string;
@@ -37,19 +38,19 @@ export interface NavItem {
 export function dashboardNav(biz: BusinessContext): NavItem[] {
   const owner = biz.role === 'owner';
   return [
-    { key: 'cafe', href: '/dashboard/cafe', label: 'My café', Icon: LuStore, show: owner, group: '' },
-    { key: 'overview', href: '/dashboard', label: 'Overview', Icon: LuLayoutDashboard, show: owner || can(biz, 'view_reports'), group: '' },
-    { key: 'customers', href: '/dashboard/customers', label: 'Customers', Icon: LuUsers, show: can(biz, 'view_customers'), group: 'Customers' },
-    { key: 'transactions', href: '/dashboard/transactions', label: 'Visits & stamps', Icon: LuReceiptText, show: true, group: 'Customers' },
-    { key: 'referrals', href: '/dashboard/referrals', label: 'Referrals', Icon: LuUserPlus, show: owner, group: 'Customers' },
-    { key: 'programmes', href: '/dashboard/programmes', label: 'Loyalty card', Icon: LuStamp, show: owner, group: 'Loyalty' },
-    { key: 'rewards', href: '/dashboard/rewards', label: 'Rewards', Icon: LuGift, show: can(biz, 'manage_rewards'), group: 'Loyalty' },
-    { key: 'campaigns', href: '/dashboard/campaigns', label: 'Offers & campaigns', Icon: LuMegaphone, show: can(biz, 'manage_rewards'), group: 'Loyalty' },
-    { key: 'analytics', href: '/dashboard/analytics', label: 'Reports', Icon: LuChartColumn, show: can(biz, 'view_reports'), group: 'Business' },
-    { key: 'team', href: '/dashboard/team', label: 'Team', Icon: LuUserCog, show: owner, group: 'Business' },
-    { key: 'settings', href: '/dashboard/settings', label: 'Settings', Icon: LuSettings, show: owner, group: 'Business' },
-    { key: 'subscription', href: '/dashboard/subscription', label: 'Subscription', Icon: LuCreditCard, show: owner, group: 'Business' },
-    { key: 'help', href: '/dashboard/help', label: 'Help', Icon: LuLifeBuoy, show: true, group: 'Business' },
+    { key: 'cafe', href: '/dashboard/cafe', label: L('My café'), Icon: LuStore, show: owner, group: '' },
+    { key: 'overview', href: '/dashboard', label: L('Overview'), Icon: LuLayoutDashboard, show: owner || can(biz, 'view_reports'), group: '' },
+    { key: 'customers', href: '/dashboard/customers', label: L('Customers'), Icon: LuUsers, show: can(biz, 'view_customers'), group: 'Customers' },
+    { key: 'transactions', href: '/dashboard/transactions', label: L('Visits & stamps'), Icon: LuReceiptText, show: true, group: 'Customers' },
+    { key: 'referrals', href: '/dashboard/referrals', label: L('Referrals'), Icon: LuUserPlus, show: owner, group: 'Customers' },
+    { key: 'programmes', href: '/dashboard/programmes', label: L('Loyalty card'), Icon: LuStamp, show: owner, group: 'Loyalty' },
+    { key: 'rewards', href: '/dashboard/rewards', label: L('Rewards'), Icon: LuGift, show: can(biz, 'manage_rewards'), group: 'Loyalty' },
+    { key: 'campaigns', href: '/dashboard/campaigns', label: L('Offers & campaigns'), Icon: LuMegaphone, show: can(biz, 'manage_rewards'), group: 'Loyalty' },
+    { key: 'analytics', href: '/dashboard/analytics', label: L('Reports'), Icon: LuChartColumn, show: can(biz, 'view_reports'), group: 'Business' },
+    { key: 'team', href: '/dashboard/team', label: L('Team'), Icon: LuUserCog, show: owner, group: 'Business' },
+    { key: 'settings', href: '/dashboard/settings', label: L('Settings'), Icon: LuSettings, show: owner, group: 'Business' },
+    { key: 'subscription', href: '/dashboard/subscription', label: L('Subscription'), Icon: LuCreditCard, show: owner, group: 'Business' },
+    { key: 'help', href: '/dashboard/help', label: L('Help'), Icon: LuLifeBuoy, show: true, group: 'Business' },
   ].filter((i) => i.show);
 }
 
@@ -63,12 +64,12 @@ function CafeBlock({ biz, logo, compact }: { biz: BusinessContext; logo: string 
       href={biz.role === 'owner' ? '/dashboard/cafe' : '/dashboard'}
       className={cn('dash-link relative flex items-center gap-3 overflow-hidden rounded-[16px] p-3 transition-transform active:scale-[0.98]', compact && 'rounded-[12px] p-2')}
       style={{ color: fg, background: banner ? `linear-gradient(160deg, ${mix(biz.primaryColour, '#000000', 0.05)}e6, ${mix(biz.primaryColour, '#000000', 0.35)}f0), center/cover url(${banner})` : bg }}
-      title={biz.role === 'owner' ? 'My café' : biz.name}
+      title={biz.role === 'owner' ? L('My café') : biz.name}
     >
       <CafeMark name={biz.name} logoUrl={logo} colour={mix(biz.primaryColour, '#ffffff', 0.15)} size={compact ? 30 : 40} className="ring-2 ring-white/30" />
       <span className="dash-label min-w-0">
         <span className={cn('block truncate font-semibold leading-tight', compact ? 'text-[15px]' : 'text-[15.5px]')}>{biz.name}</span>
-        {!compact && <span className="block truncate text-[12.5px] opacity-80">{biz.role === 'owner' ? `My café · ${biz.plan.name}` : 'Staff'}</span>}
+        {!compact && <span className="block truncate text-[12.5px] opacity-80">{biz.role === 'owner' ? L('My café · {0}', { 0: biz.plan.name }) : L('Staff')}</span>}
       </span>
     </a>
   );
@@ -83,7 +84,7 @@ export function DashboardLayout({ biz, active, children, wide }: { biz: Business
     <div className="space-y-3">
       {groups.map((g) => (
         <div key={g || 'main'}>
-          {g && <p className="dash-label px-3 pb-1 text-[12px] font-semibold text-muted-ink">{g}</p>}
+          {g && <p className="dash-label px-3 pb-1 text-[12px] font-semibold text-muted-ink">{L(g)}</p>}
           <ul className="space-y-0.5">
             {nav
               .filter((n) => n.group === g)
@@ -119,12 +120,12 @@ export function DashboardLayout({ biz, active, children, wide }: { biz: Business
           </div>
           {biz.memberships.length > 1 && <CafeSwitcher biz={biz} />}
           <div className="px-3 pb-3">
-            <a href="/terminal" className="dash-link btn btn-accent btn-sm w-full" title="Counter terminal">
+            <a href="/terminal" className="dash-link btn btn-accent btn-sm w-full" title={L('Counter terminal')}>
               <LuScanLine className="h-4 w-4 shrink-0" aria-hidden="true" />
-              <span className="dash-label">Counter terminal</span>
+              <span className="dash-label">{L('Counter terminal')}</span>
             </a>
           </div>
-          <nav className="flex-1 overflow-y-auto px-3" aria-label="Dashboard">
+          <nav className="flex-1 overflow-y-auto px-3" aria-label={L('Dashboard')}>
             {navList}
           </nav>
           <div className="border-t border-beige p-3">
@@ -133,20 +134,20 @@ export function DashboardLayout({ biz, active, children, wide }: { biz: Business
                 <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-sand text-[13px] font-semibold">{(user?.name ?? '?').slice(0, 1).toUpperCase()}</span>
                 <span className="dash-label min-w-0 flex-1">
                   <span className="block truncate text-[13.5px] font-medium">{user?.name}</span>
-                  <span className="block truncate text-[12px] text-muted-ink">{biz.role === 'owner' ? 'Owner' : 'Staff'}</span>
+                  <span className="block truncate text-[12px] text-muted-ink">{biz.role === 'owner' ? L('Owner') : L('Staff')}</span>
                 </span>
                 <LuChevronDown className="dash-label h-4 w-4 text-muted-ink" aria-hidden="true" />
               </summary>
               <div className="absolute bottom-full left-0 mb-2 w-56 rounded-[12px] border border-beige bg-paper p-1.5 shadow-lg">
                 <a href="/account" className="block rounded-lg px-3 py-2 text-[14px] hover:bg-sand">
-                  Account settings
+                  {L('Account settings')}
                 </a>
                 <a href="/privacy" className="block rounded-lg px-3 py-2 text-[14px] hover:bg-sand">
-                  Privacy policy
+                  {L('Privacy policy')}
                 </a>
                 <Form action="/sign-out">
                   <button className="block w-full rounded-lg px-3 py-2 text-left text-[14px] hover:bg-sand" type="submit">
-                    Sign out
+                    {L('Sign out')}
                   </button>
                 </Form>
               </div>
@@ -155,6 +156,7 @@ export function DashboardLayout({ biz, active, children, wide }: { biz: Business
               <a href="/" className="flex items-center gap-1.5 text-[12px] text-muted-ink">
                 <LogoMark className="h-4 w-4" /> <span className="dash-label">Perkora</span>
               </a>
+              <LanguageSwitcher className="dash-label" />
               <Island name="SidebarToggle" props={{}} />
             </div>
           </div>
@@ -163,26 +165,30 @@ export function DashboardLayout({ biz, active, children, wide }: { biz: Business
         <div className="min-w-0 flex-1">
           {/* mobile header */}
           <header className="sticky top-0 z-30 flex h-16 items-center gap-2 border-b border-beige bg-paper/95 px-3 backdrop-blur lg:hidden">
-            {active !== 'overview' && <Island name="BackButton" props={{ fallback: '/dashboard', label: 'Back' }} />}
+            {active !== 'overview' && <Island name="BackButton" props={{ fallback: '/dashboard', label: L('Back') }} />}
             <div className="min-w-0 flex-1">
               <CafeBlock biz={biz} logo={logo} compact />
             </div>
-            <a href="/terminal" className="btn btn-accent btn-sm" aria-label="Counter terminal">
+            <a href="/terminal" className="btn btn-accent btn-sm" aria-label={L('Counter terminal')}>
               <LuScanLine className="h-4 w-4" aria-hidden="true" />
             </a>
             <details className="relative">
-              <summary className="btn btn-ghost btn-sm list-none" aria-label="Menu">
+              <summary className="btn btn-ghost btn-sm list-none" aria-label={L('Menu')}>
                 <LuMenu className="h-5 w-5" aria-hidden="true" />
               </summary>
               <div className="absolute right-0 top-full mt-2 max-h-[80vh] w-64 overflow-y-auto rounded-[14px] border border-beige bg-paper p-2 shadow-xl">
                 {navList}
                 <div className="mt-2 border-t border-beige pt-2">
+                  <div className="flex items-center justify-between px-3 py-2 text-[14px]">
+                    <span>{L('Language')}</span>
+                    <LanguageSwitcher />
+                  </div>
                   <a href="/account" className="block rounded-lg px-3 py-2 text-[14px] hover:bg-sand">
-                    Account settings
+                    {L('Account settings')}
                   </a>
                   <Form action="/sign-out">
                     <button className="block w-full rounded-lg px-3 py-2 text-left text-[14px] hover:bg-sand" type="submit">
-                      Sign out
+                      {L('Sign out')}
                     </button>
                   </Form>
                 </div>
@@ -192,8 +198,8 @@ export function DashboardLayout({ biz, active, children, wide }: { biz: Business
           <main className={cn('mx-auto px-4 py-6 sm:px-6 lg:px-8 lg:py-8', wide ? 'max-w-[1320px]' : 'max-w-[1180px]')}>
             {biz.status === 'suspended' && (
               <div className="mb-5">
-                <Alert tone="error" title="This café account is suspended">
-                  Customers can’t join or collect rewards and the counter terminal is disabled. Contact Perkora support to restore access.
+                <Alert tone="error" title={L('This café account is suspended')}>
+                  {L('Customers can’t join or collect rewards and the counter terminal is disabled. Contact Perkora support to restore access.')}
                 </Alert>
               </div>
             )}
@@ -210,17 +216,17 @@ function CafeSwitcher({ biz }: { biz: BusinessContext }) {
   return (
     <Form action="/dashboard/switch" className="px-3 pb-3">
       <label className="sr-only" htmlFor="switch-cafe">
-        Switch café
+        {L('Switch café')}
       </label>
       <select id="switch-cafe" name="business_id" className="select dash-label text-[14px]" defaultValue={biz.id} data-autosubmit="1">
         {biz.memberships.map((m) => (
           <option key={m.id} value={m.id}>
-            {m.name} ({m.role})
+            {m.name} ({m.role === 'owner' ? L('Owner') : L('Staff')})
           </option>
         ))}
       </select>
       <button className="btn btn-secondary btn-sm dash-label mt-2 w-full" type="submit">
-        Switch café
+        {L('Switch café')}
       </button>
     </Form>
   );

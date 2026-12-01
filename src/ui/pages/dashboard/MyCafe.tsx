@@ -8,6 +8,7 @@ import { PreviewPhone } from '../preview/PreviewPages';
 import { contrastText, mix } from '../../cn';
 import type { BusinessContext } from '../../../server/auth/guards';
 import type { PublicCafe } from '../../../server/domain/views';
+import { L } from '../../L';
 
 export interface MyCafeData {
   cafe: PublicCafe;
@@ -45,9 +46,8 @@ function Part({ id, icon, title, summary, open, action, children }: { id: string
       <summary className="flex cursor-pointer list-none items-center gap-3.5 [&::-webkit-details-marker]:hidden">
         {head}
         <span className="btn btn-secondary btn-sm shrink-0 group-open:hidden">
-          <LuPencil className="h-3.5 w-3.5" aria-hidden="true" /> Change
-        </span>
-        <span className="btn btn-ghost btn-sm hidden shrink-0 group-open:inline-flex">Close</span>
+          <LuPencil className="h-3.5 w-3.5" aria-hidden="true" /> {' '}{L('Change')}</span>
+        <span className="btn btn-ghost btn-sm hidden shrink-0 group-open:inline-flex">{L('Close')}</span>
       </summary>
       <div className="mt-4 border-t border-beige pt-4">{children}</div>
     </details>
@@ -71,8 +71,8 @@ export function MyCafePage({ biz, d, open }: { biz: BusinessContext; d: MyCafeDa
         <div className="flex min-h-[230px] flex-col justify-end gap-5 p-5 sm:min-h-[270px] sm:p-8">
           <div className="absolute right-4 top-4 flex gap-2 sm:right-6 sm:top-6">
             <a href={`/c/${c.slug}`} target="_blank" rel="noopener" className="btn btn-sm border border-white/30 bg-white/15 backdrop-blur hover:bg-white/25" style={{ color: heroFg }}>
-              <LuExternalLink className="h-4 w-4" aria-hidden="true" /> <span className="hidden sm:inline">See it as a customer</span>
-              <span className="sm:hidden">Customer view</span>
+              <LuExternalLink className="h-4 w-4" aria-hidden="true" /> <span className="hidden sm:inline">{L('See it as a customer')}</span>
+              <span className="sm:hidden">{L('Customer view')}</span>
             </a>
           </div>
           <div className="flex items-end gap-4">
@@ -89,7 +89,7 @@ export function MyCafePage({ biz, d, open }: { biz: BusinessContext; d: MyCafeDa
                   </span>
                 )}
                 <span className="inline-flex items-center gap-1">
-                  <LuUsers className="h-3.5 w-3.5" aria-hidden="true" /> {d.members} {d.members === 1 ? 'member' : 'members'}
+                  <LuUsers className="h-3.5 w-3.5" aria-hidden="true" /> {L(d.members === 1 ? '{0} member' : '{0} members', { 0: d.members })}
                 </span>
               </p>
             </div>
@@ -101,16 +101,16 @@ export function MyCafePage({ biz, d, open }: { biz: BusinessContext; d: MyCafeDa
         <div className="space-y-6">
           {/* how it looks */}
           <section>
-            <h2 className="mb-3 text-[18px] font-semibold">How your café looks</h2>
+            <h2 className="mb-3 text-[18px] font-semibold">{L('How your café looks')}</h2>
             <div className="grid grid-cols-1 gap-3">
-              <Part id="logo" open={open === 'logo'} icon={<LuCamera className="h-[18px] w-[18px]" />} title="Logo" summary={c.logoUrl ? 'Shown on cards, the poster and the café list.' : 'No logo yet — add one so customers recognise you.'}>
+              <Part id="logo" open={open === 'logo'} icon={<LuCamera className="h-[18px] w-[18px]" />} title={L('Logo')} summary={c.logoUrl ? L('Shown on cards, the poster and the café list.') : L('No logo yet — add one so customers recognise you.')}>
                 <Form action="/dashboard/cafe/image/logo" multipart className="grid gap-3">
-                  <Island name="ImagePicker" props={{ name: 'logo', label: 'Logo', current: c.logoUrl, maxSide: 600, shape: 'square', hint: 'PNG, JPEG or WebP. A square picture works best.' }} />
+                  <Island name="ImagePicker" props={{ name: 'logo', label: L('Logo'), current: c.logoUrl, maxSide: 600, shape: 'square', hint: L('PNG, JPEG or WebP. A square picture works best.') }} />
                   <div className="flex flex-wrap gap-2">
-                    <Button size="sm">Save logo</Button>
+                    <Button size="sm">{L('Save logo')}</Button>
                     {c.logoUrl && (
                       <button type="submit" name="remove" value="1" className="btn btn-ghost btn-sm text-error" formNoValidate>
-                        Remove logo
+                        {L('Remove logo')}
                       </button>
                     )}
                   </div>
@@ -121,16 +121,16 @@ export function MyCafePage({ biz, d, open }: { biz: BusinessContext; d: MyCafeDa
                 id="banner"
                 open={open === 'banner'}
                 icon={<LuImage className="h-[18px] w-[18px]" />}
-                title="Café photo"
-                summary={c.bannerUrl ? 'Shown across the top of your page.' : 'Add a photo of your café, counter or coffee.'}
+                title={L('Café photo')}
+                summary={c.bannerUrl ? L('Shown across the top of your page.') : L('Add a photo of your café, counter or coffee.')}
               >
                 <Form action="/dashboard/cafe/image/banner" multipart className="grid gap-3">
-                  <Island name="ImagePicker" props={{ name: 'banner', label: 'Café photo', current: c.bannerUrl, maxSide: 1600, shape: 'wide', hint: 'A wide photo works best. Large photos are made smaller automatically.' }} />
+                  <Island name="ImagePicker" props={{ name: 'banner', label: L('Café photo'), current: c.bannerUrl, maxSide: 1600, shape: 'wide', hint: L('A wide photo works best. Large photos are made smaller automatically.') }} />
                   <div className="flex flex-wrap gap-2">
-                    <Button size="sm">Save photo</Button>
+                    <Button size="sm">{L('Save photo')}</Button>
                     {c.bannerUrl && (
                       <button type="submit" name="remove" value="1" className="btn btn-ghost btn-sm text-error" formNoValidate>
-                        Remove photo
+                        {L('Remove photo')}
                       </button>
                     )}
                   </div>
@@ -141,37 +141,37 @@ export function MyCafePage({ biz, d, open }: { biz: BusinessContext; d: MyCafeDa
                 id="colours"
                 open={open === 'colours'}
                 icon={<LuPalette className="h-[18px] w-[18px]" />}
-                title="Colours"
+                title={L('Colours')}
                 summary={
                   <span className="flex items-center gap-2">
                     <span className="flex shrink-0 -space-x-1">
                       <span className="inline-block h-4 w-4 rounded-full ring-2 ring-paper" style={{ background: c.primaryColour }} />
                       <span className="inline-block h-4 w-4 rounded-full ring-2 ring-paper" style={{ background: c.secondaryColour }} />
                     </span>
-                    <span>Your card, stamps and this dashboard use them.</span>
+                    <span>{L('Your card, stamps and this dashboard use them.')}</span>
                   </span>
                 }
               >
                 <Form action="/dashboard/cafe/colours" className="grid gap-4">
                   <div className="flex flex-wrap gap-6">
                     <label className="grid gap-1.5 text-[14px] font-medium">
-                      Main colour
-                      <input type="color" name="primary_colour" defaultValue={c.primaryColour} className="h-11 w-16 cursor-pointer rounded-[10px] border border-beige-strong bg-paper p-1" />
+                      {L('Main colour')}<input type="color" name="primary_colour" defaultValue={c.primaryColour} className="h-11 w-16 cursor-pointer rounded-[10px] border border-beige-strong bg-paper p-1" />
                     </label>
                     <label className="grid gap-1.5 text-[14px] font-medium">
-                      Stamp colour
-                      <input type="color" name="secondary_colour" defaultValue={c.secondaryColour} className="h-11 w-16 cursor-pointer rounded-[10px] border border-beige-strong bg-paper p-1" />
+                      {L('Stamp colour')}<input type="color" name="secondary_colour" defaultValue={c.secondaryColour} className="h-11 w-16 cursor-pointer rounded-[10px] border border-beige-strong bg-paper p-1" />
                     </label>
                   </div>
                   <div>
-                    <Button size="sm">Save colours</Button>
+                    <Button size="sm">{L('Save colours')}</Button>
                   </div>
                   <p className="text-[13px] text-muted-ink">
-                    Layout and stamp design are in{' '}
-                    <a className="link" href="/dashboard/settings/branding">
-                      Settings → Branding
-                    </a>
-                    .
+                    {L('Layout and stamp design are in {0}.', {
+                      0: (
+                        <a className="link" href="/dashboard/settings/branding">
+                          {L('Settings → Branding')}
+                        </a>
+                      ),
+                    })}
                   </p>
                 </Form>
               </Part>
@@ -180,16 +180,16 @@ export function MyCafePage({ biz, d, open }: { biz: BusinessContext; d: MyCafeDa
                 id="welcome"
                 open={open === 'welcome'}
                 icon={<LuMessageSquareText className="h-[18px] w-[18px]" />}
-                title="Welcome line"
-                summary={c.settings.tagline ? `“${c.settings.tagline}”` : 'A short line under your name, like “Fresh coffee by the harbour”.'}
+                title={L('Welcome line')}
+                summary={c.settings.tagline ? `“${c.settings.tagline}”` : L('A short line under your name, like “Fresh coffee by the harbour”.')}
               >
                 <Form action="/dashboard/cafe/welcome" className="grid gap-3">
                   <label className="sr-only" htmlFor="tagline">
-                    Welcome line
+                    {L('Welcome line')}
                   </label>
-                  <Input id="tagline" name="tagline" maxLength={140} defaultValue={c.settings.tagline} placeholder="Fresh coffee by the harbour" />
+                  <Input id="tagline" name="tagline" maxLength={140} defaultValue={c.settings.tagline} placeholder={L('Fresh coffee by the harbour')} />
                   <div>
-                    <Button size="sm">Save</Button>
+                    <Button size="sm">{L('Save')}</Button>
                   </div>
                 </Form>
               </Part>
@@ -198,28 +198,24 @@ export function MyCafePage({ biz, d, open }: { biz: BusinessContext; d: MyCafeDa
                 id="location"
                 open={open === 'location'}
                 icon={<LuMapPin className="h-[18px] w-[18px]" />}
-                title="Where to find you"
-                summary={[place, d.phone, instagram].filter(Boolean).join(' · ') || 'Add your address, phone and Instagram.'}
+                title={L('Where to find you')}
+                summary={[place, d.phone, instagram].filter(Boolean).join(' · ') || L('Add your address, phone and Instagram.')}
               >
                 <Form action="/dashboard/cafe/location" className="grid gap-3 sm:grid-cols-2">
                   <label className="grid gap-1.5 text-[14px] font-medium">
-                    Address or area
-                    <Input name="address" maxLength={160} defaultValue={c.address ?? ''} />
+                    {L('Address or area')}<Input name="address" maxLength={160} defaultValue={c.address ?? ''} />
                   </label>
                   <label className="grid gap-1.5 text-[14px] font-medium">
-                    City
-                    <Input name="city" maxLength={80} defaultValue={c.city ?? ''} />
+                    {L('City')}<Input name="city" maxLength={80} defaultValue={c.city ?? ''} />
                   </label>
                   <label className="grid gap-1.5 text-[14px] font-medium">
-                    Phone
-                    <Input name="phone" type="tel" maxLength={40} defaultValue={d.phone ?? ''} />
+                    {L('Phone')}<Input name="phone" type="tel" maxLength={40} defaultValue={d.phone ?? ''} />
                   </label>
                   <label className="grid gap-1.5 text-[14px] font-medium">
-                    Instagram
-                    <Input name="instagram" maxLength={80} defaultValue={instagram} placeholder="@yourcafe" autoCapitalize="none" />
+                    {L('Instagram')}<Input name="instagram" maxLength={80} defaultValue={instagram} placeholder={L('@yourcafe')} autoCapitalize="none" />
                   </label>
                   <div className="sm:col-span-2">
-                    <Button size="sm">Save details</Button>
+                    <Button size="sm">{L('Save details')}</Button>
                   </div>
                 </Form>
               </Part>
@@ -228,16 +224,16 @@ export function MyCafePage({ biz, d, open }: { biz: BusinessContext; d: MyCafeDa
 
           {/* what customers get */}
           <section>
-            <h2 className="mb-3 text-[18px] font-semibold">What customers get</h2>
+            <h2 className="mb-3 text-[18px] font-semibold">{L('What customers get')}</h2>
             <div className="grid grid-cols-1 gap-3">
               <Part
                 id="card"
                 icon={<LuStamp className="h-[18px] w-[18px]" />}
-                title="Loyalty card"
-                summary={d.card ? `${d.card.need} stamps → ${d.card.reward}${d.card.eligible ? ` · a stamp for: ${d.card.eligible.toLowerCase()}` : ''}` : 'No stamp card yet.'}
+                title={L('Loyalty card')}
+                summary={d.card ? (d.card.eligible ? L('{0} stamps → {1} · a stamp for: {2}', { 0: d.card.need, 1: d.card.reward, 2: d.card.eligible.toLowerCase() }) : L('{0} stamps → {1}', { 0: d.card.need, 1: d.card.reward })) : L('No stamp card yet.')}
                 action={
                   <a className="btn btn-secondary btn-sm shrink-0" href={d.card ? `/dashboard/programmes/${d.card.programmeId}` : '/dashboard/programmes/new'}>
-                    <LuPencil className="h-3.5 w-3.5" aria-hidden="true" /> {d.card ? 'Change' : 'Create'}
+                    <LuPencil className="h-3.5 w-3.5" aria-hidden="true" /> {d.card ? L('Change') : L('Create')}
                   </a>
                 }
               />
@@ -247,12 +243,11 @@ export function MyCafePage({ biz, d, open }: { biz: BusinessContext; d: MyCafeDa
                     <LuGift className="h-[18px] w-[18px]" />
                   </span>
                   <span className="min-w-0 flex-1">
-                    <span className="block text-[15.5px] font-semibold">Extra rewards</span>
-                    <span className="block text-[13.5px] text-muted-ink">For points, birthdays, or anything you give by hand.</span>
+                    <span className="block text-[15.5px] font-semibold">{L('Extra rewards')}</span>
+                    <span className="block text-[13.5px] text-muted-ink">{L('For points, birthdays, or anything you give by hand.')}</span>
                   </span>
                   <a href="/dashboard/rewards/new" className="btn btn-primary btn-sm shrink-0">
-                    <LuPlus className="h-4 w-4" aria-hidden="true" /> Add
-                  </a>
+                    <LuPlus className="h-4 w-4" aria-hidden="true" /> {' '}{L('Add')}</a>
                 </div>
                 {extraRewards.length > 0 && (
                   <ul className="mt-3 divide-y divide-beige border-t border-beige">
@@ -261,13 +256,13 @@ export function MyCafePage({ biz, d, open }: { biz: BusinessContext; d: MyCafeDa
                         <a href={`/dashboard/rewards/${r.id}`} className="min-w-0 flex-1 hover:underline">
                           <span className="block truncate text-[14.5px] font-medium">{r.name}</span>
                           <span className="block text-[12.5px] text-muted-ink">
-                            {r.cost}
-                            {r.status !== 'active' ? ' · hidden' : ''}
+                            {L(r.cost)}
+                            {r.status !== 'active' ? L(' · hidden') : ''}
                           </span>
                         </a>
                         <Form action={`/dashboard/cafe/rewards/${r.id}/remove`}>
-                          <button type="submit" className="btn btn-ghost btn-sm text-error" aria-label={`Remove ${r.name}`}>
-                            <LuTrash2 className="h-4 w-4" aria-hidden="true" /> <span className="hidden sm:inline">Remove</span>
+                          <button type="submit" className="btn btn-ghost btn-sm text-error" aria-label={L('Remove {0}', { 0: r.name })}>
+                            <LuTrash2 className="h-4 w-4" aria-hidden="true" /> <span className="hidden sm:inline">{L('Remove')}</span>
                           </button>
                         </Form>
                       </li>
@@ -281,16 +276,15 @@ export function MyCafePage({ biz, d, open }: { biz: BusinessContext; d: MyCafeDa
                     <LuMegaphone className="h-[18px] w-[18px]" />
                   </span>
                   <span className="min-w-0 flex-1">
-                    <span className="block text-[15.5px] font-semibold">Offers</span>
-                    <span className="block text-[13.5px] text-muted-ink">{d.canOffers ? 'Double stamps, happy hour, a treat for regulars.' : 'Offers and campaigns come with Premium.'}</span>
+                    <span className="block text-[15.5px] font-semibold">{L('Offers')}</span>
+                    <span className="block text-[13.5px] text-muted-ink">{d.canOffers ? L('Double stamps, happy hour, a treat for regulars.') : L('Offers and campaigns come with Premium.')}</span>
                   </span>
                   {d.canOffers ? (
                     <a href="/dashboard/campaigns/new" className="btn btn-primary btn-sm shrink-0">
-                      <LuPlus className="h-4 w-4" aria-hidden="true" /> Add
-                    </a>
+                      <LuPlus className="h-4 w-4" aria-hidden="true" /> {' '}{L('Add')}</a>
                   ) : (
                     <a href="/dashboard/subscription" className="btn btn-secondary btn-sm shrink-0">
-                      See plans
+                      {L('See plans')}
                     </a>
                   )}
                 </div>
@@ -301,9 +295,9 @@ export function MyCafePage({ biz, d, open }: { biz: BusinessContext; d: MyCafeDa
                         <a href={`/dashboard/campaigns/${o.id}`} className="flex items-center gap-3 py-2.5 hover:underline">
                           <span className="min-w-0 flex-1">
                             <span className="block truncate text-[14.5px] font-medium">{o.name}</span>
-                            {o.benefit && <span className="block truncate text-[12.5px] text-muted-ink">{o.benefit}</span>}
+                            {o.benefit && <span className="block truncate text-[12.5px] text-muted-ink">{L(o.benefit)}</span>}
                           </span>
-                          <Badge tone={o.status === 'published' ? 'success' : o.status === 'paused' ? 'warning' : 'neutral'}>{o.status === 'published' ? 'Live' : o.status === 'paused' ? 'Paused' : 'Draft'}</Badge>
+                          <Badge tone={o.status === 'published' ? 'success' : o.status === 'paused' ? 'warning' : 'neutral'}>{o.status === 'published' ? L('Live') : o.status === 'paused' ? L('Paused') : L('Draft')}</Badge>
                         </a>
                       </li>
                     ))}
@@ -318,19 +312,17 @@ export function MyCafePage({ biz, d, open }: { biz: BusinessContext; d: MyCafeDa
         <aside className="space-y-4 lg:sticky lg:top-6 lg:self-start">
           {d.card && (
             <div>
-              <p className="mb-2 text-center text-[13px] font-medium text-muted-ink">What customers see</p>
+              <p className="mb-2 text-center text-[13px] font-medium text-muted-ink">{L('What customers see')}</p>
               <PreviewPhone cafe={c} rule={{ need: d.card.need, reward: d.card.reward }} filled={Math.max(1, Math.round(d.card.need * 0.6))} />
             </div>
           )}
           <div className="card p-4 text-center">
             <p className="flex items-center justify-center gap-1.5 text-[15px] font-semibold">
-              <LuQrCode className="h-4 w-4" aria-hidden="true" /> Your QR code
-            </p>
+              <LuQrCode className="h-4 w-4" aria-hidden="true" /> {' '}{L('Your QR code')}</p>
             <div className="mx-auto mt-3 w-[150px] rounded-[12px] bg-white p-2 [&>svg]:h-auto [&>svg]:w-full" aria-hidden="true" dangerouslySetInnerHTML={{ __html: d.qr }} />
-            <p className="mt-2 text-[13px] text-muted-ink">Customers scan it to get your card.</p>
+            <p className="mt-2 text-[13px] text-muted-ink">{L('Customers scan it to get your card.')}</p>
             <a href="/dashboard/settings/qr" className="btn btn-primary btn-sm mt-3 w-full">
-              <LuDownload className="h-4 w-4" aria-hidden="true" /> Download poster
-            </a>
+              <LuDownload className="h-4 w-4" aria-hidden="true" /> {' '}{L('Download poster')}</a>
           </div>
         </aside>
       </div>

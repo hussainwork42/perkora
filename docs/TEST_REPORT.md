@@ -1,6 +1,6 @@
 # Test report
 
-**Run date:** 1 December 2026, on the build delivered with this report (eighth release: one-tap counter with Undo).
+**Run date:** 1 December 2026, on the build delivered with this report (eighth release: one-tap counter with Undo; owner and staff screens in Turkish).
 
 **Environment:**
 
@@ -11,15 +11,15 @@
 
 | Suite | Command | Tests | Passed | Failed |
 |---|---|---:|---:|---:|
-| Unit | `npm run test:unit` | 23 | 23 | 0 |
+| Unit (incl. Turkish owner-screen dictionary) | `npm run test:unit` | 26 | 26 | 0 |
 | Loyalty engine (integration, real PostgreSQL) | `npm run test:integration` | 43 | 43 | 0 |
 | New features: referrals, plans (integration) | `npm run test:integration` | 6 | 6 | 0 |
-| HTTP: auth, roles, tenancy, CSRF, new pages, counter Undo (integration) | `npm run test:integration` | 35 | 35 | 0 |
+| HTTP: auth, roles, tenancy, CSRF, new pages, counter Undo, Turkish dashboard (integration) | `npm run test:integration` | 36 | 36 | 0 |
 | Email: SMTP client, new-message alert, admin replies (integration, local fake mail server) | `npm run test:integration` | 4 | 4 | 0 |
 | Café previews: create, hide, open, claim, plan choice (integration) | `npm run test:integration` | 12 | 12 | 0 |
 | My café, café colours, staying signed in, café and customer accounts kept apart, customer home and offers (integration) | `npm run test:integration` | 11 | 11 | 0 |
 | Forgotten passwords by email (integration, local fake mail server) | `npm run test:integration` | 5 | 5 | 0 |
-| **Unit and integration total** | `npm test` | **139** | **139** | **0** |
+| **Unit and integration total** | `npm test` | **143** | **143** | **0** |
 | Browser: 15-step sales demo | `npm run test:e2e` | 11 steps | 11 | 0 |
 | Browser: email-only sign-up, onboarding, café look and a referral | `npm run test:e2e` | 1 | 1 | 0 |
 | Browser: camera scanning (staff terminal and customer) | `npm run test:e2e` | 2 | 2 | 0 |
@@ -172,6 +172,8 @@
 ### Eighth release (December 2026)
 
 **One-tap counter.** With "Quick stamp" on (the default, remembered per device), scanning or finding a customer adds one stamp straight away and shows a large ✓ with the customer's name, the card's progress, **Undo**, **Add one more** and **Open their card**. Scanning does not stamp automatically when a reward is waiting (the card opens with a note) or when the café has more than one stamp card. On the card, Add stamp is one tap; "More options" opens the full sheet (quantity, receipt number, other promotion). Tested over HTTP: Undo works for the person who added the stamp, only at their café, within 3 minutes and only once; customers and other cafés are refused; undoing the stamp that completed a card cancels the unused reward; an undone stamp no longer triggers the double-scan warning. Tested in the browser: scan → stamped → Undo → one-tap Add stamp; switching Quick stamp off brings back the confirm sheet.
+
+**Owner and staff screens in Turkish.** The dashboard, My café, onboarding, settings, team, subscription and help pages follow the EN/TR switch (bottom of the menu; on phones, in the ☰ menu). Page titles, flash messages, form errors and counter error messages are translated too, and dates and numbers use Turkish formats. Defaults created during onboarding (card name, first reward, qualifying purchase) are created in the owner's language. Tested: every dictionary entry keeps only placeholders the English text has; text built elsewhere is matched by template; a Turkish owner sees Turkish menu, title, "Renkler güncellendi." after saving and a Turkish counter error; switching back to English works. Checked by hand with Turkish screenshots of onboarding, Overview, My café, Customers, Help and the counter.
 
 ### Seventh release (December 2026)
 

@@ -2,6 +2,7 @@ import { StampMark } from './brand';
 import { Checkbox, Field, Input } from './ui';
 import { Island } from '../islands/Island';
 import { cn } from '../cn';
+import { L } from '../L';
 
 const LAYOUTS: { key: 'classic' | 'banner' | 'minimal'; title: string; body: string }[] = [
   { key: 'classic', title: 'Classic', body: 'Your colour across the top' },
@@ -54,39 +55,39 @@ export function LookFields({ values, errors = {}, primary, secondary, bannerUrl,
   return (
     <>
       <fieldset>
-        <legend className="label">Page layout</legend>
+        <legend className="label">{L('Page layout')}</legend>
         <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-3">
           {LAYOUTS.map((l) => (
             <label key={l.key} className="cursor-pointer">
               <input type="radio" name="page_layout" value={l.key} defaultChecked={layout === l.key} className="peer sr-only" />
               <span className="block rounded-[14px] border-2 border-beige p-2.5 peer-checked:border-espresso peer-focus-visible:ring-2 peer-focus-visible:ring-terracotta">
                 <LayoutThumb k={l.key} primary={primary} secondary={secondary} />
-                <span className="mt-2 block text-[14px] font-semibold">{l.title}</span>
-                <span className="block text-[12.5px] text-muted-ink">{l.body}</span>
+                <span className="mt-2 block text-[14px] font-semibold">{L(l.title)}</span>
+                <span className="block text-[12.5px] text-muted-ink">{L(l.body)}</span>
               </span>
             </label>
           ))}
         </div>
       </fieldset>
-      <Field label="Banner photo" name="banner" optional hint="Used by the Photo banner layout. A wide photo of your café, counter or coffee works best." error={errors.banner}>
-        <Island name="ImagePicker" props={{ name: 'banner', label: 'Banner photo', current: bannerUrl, maxSide: 1600, shape: 'wide', hint: 'JPEG, PNG or WebP. Large photos are resized automatically.' }} />
+      <Field label={L('Banner photo')} name="banner" optional hint={L('Used by the Photo banner layout. A wide photo of your café, counter or coffee works best.')} error={errors.banner}>
+        <Island name="ImagePicker" props={{ name: 'banner', label: L('Banner photo'), current: bannerUrl, maxSide: 1600, shape: 'wide', hint: L('JPEG, PNG or WebP. Large photos are resized automatically.') }} />
       </Field>
-      {showRemoveBanner && bannerUrl && <Checkbox name="remove_banner" value="1" label="Remove the current banner" />}
+      {showRemoveBanner && bannerUrl && <Checkbox name="remove_banner" value="1" label={L('Remove the current banner')} />}
       <fieldset>
-        <legend className="label">Stamp design</legend>
+        <legend className="label">{L('Stamp design')}</legend>
         <div className="flex flex-wrap gap-2">
           {ICONS.map((i) => (
-            <label key={i.key} className="cursor-pointer" title={i.label}>
+            <label key={i.key} className="cursor-pointer" title={L(i.label)}>
               <input type="radio" name="stamp_icon" value={i.key} defaultChecked={icon === i.key} className="peer sr-only" />
               <span className={cn('flex flex-col items-center gap-1 rounded-[12px] border-2 border-beige px-2.5 py-2 peer-checked:border-espresso peer-focus-visible:ring-2 peer-focus-visible:ring-terracotta')}>
                 <StampMark index={0} color={secondary} icon={i.key} size={34} />
-                <span className="text-[12px] text-muted-ink">{i.label}</span>
+                <span className="text-[12px] text-muted-ink">{L(i.label)}</span>
               </span>
             </label>
           ))}
         </div>
       </fieldset>
-      <Field label="Welcome message" name="tagline" optional hint="A short line under your name, e.g. “Fresh coffee by the harbour since 2019”." error={errors.tagline}>
+      <Field label={L('Welcome message')} name="tagline" optional hint={L('A short line under your name, e.g. “Fresh coffee by the harbour since 2019”.')} error={errors.tagline}>
         <Input name="tagline" maxLength={140} defaultValue={values.tagline} error={errors.tagline} />
       </Field>
     </>

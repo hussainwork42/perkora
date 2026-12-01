@@ -7,6 +7,7 @@ import { can } from '../../../server/auth/guards';
 import type { MemberView } from '../../../server/domain/views';
 import { dateShort, dateTime, formatMemberCode, num, relative } from '../../../shared/format';
 import { cn } from '../../cn';
+import { L } from '../../L';
 
 export interface CustomerRow {
   id: string;
@@ -61,18 +62,16 @@ export function CustomersPage({ biz, rows, total, page, pageSize, q, segment, so
   return (
     <DashboardLayout biz={biz} active="customers" wide>
       <PageHeader
-        title="Customers"
-        description={`${num(total)} ${segment === 'all' && !q ? 'loyalty members' : 'matching members'}`}
+        title={L('Customers')}
+        description={segment === 'all' && !q ? L('{0} loyalty members', { 0: num(total) }) : L('{0} matching members', { 0: num(total) })}
         actions={
           <>
             {biz.role === 'owner' && (
               <a className="btn btn-secondary btn-sm" href={`/dashboard/customers/export.csv?${new URLSearchParams({ q, segment }).toString()}`}>
-                <LuDownload className="h-4 w-4" aria-hidden="true" /> Export CSV
-              </a>
+                <LuDownload className="h-4 w-4" aria-hidden="true" /> {' '}{L('Export CSV')}</a>
             )}
             <a className="btn btn-primary btn-sm" href="/dashboard/customers/new">
-              <LuUserPlus className="h-4 w-4" aria-hidden="true" /> Add customer
-            </a>
+              <LuUserPlus className="h-4 w-4" aria-hidden="true" /> {' '}{L('Add customer')}</a>
           </>
         }
       />
@@ -80,50 +79,50 @@ export function CustomersPage({ biz, rows, total, page, pageSize, q, segment, so
         <form method="get" action="/dashboard/customers" className="flex flex-col gap-3 border-b border-beige p-4 sm:flex-row sm:items-center">
           <div className="relative flex-1">
             <LuSearch className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted" aria-hidden="true" />
-            <input name="q" defaultValue={q} placeholder={showContacts ? 'Search name, email, phone or member code' : 'Search name or member code'} className="input pl-9" aria-label="Search customers" />
+            <input name="q" defaultValue={q} placeholder={showContacts ? L('Search name, email, phone or member code') : L('Search name or member code')} className="input pl-9" aria-label={L('Search customers')} />
           </div>
           {segmentsAllowed ? (
-            <select name="segment" defaultValue={segment} className="select sm:w-56" aria-label="Segment">
+            <select name="segment" defaultValue={segment} className="select sm:w-56" aria-label={L('Segment')}>
               {SEGMENT_OPTIONS.map(([k, l]) => (
                 <option key={k} value={k}>
-                  {l}
+                  {L(l)}
                 </option>
               ))}
             </select>
           ) : (
-            <select name="segment" defaultValue={segment} className="select sm:w-56" aria-label="Segment">
+            <select name="segment" defaultValue={segment} className="select sm:w-56" aria-label={L('Segment')}>
               {SEGMENT_OPTIONS.filter(([k]) => ['all', 'new', 'no_visits'].includes(k)).map(([k, l]) => (
                 <option key={k} value={k}>
-                  {l}
+                  {L(l)}
                 </option>
               ))}
             </select>
           )}
           <input type="hidden" name="sort" value={sort} />
           <Button variant="secondary" size="sm">
-            Apply
+            {L('Apply')}
           </Button>
         </form>
-        {segment !== 'all' && <p className="border-b border-beige bg-sand/50 px-4 py-2 text-[13px] text-muted-ink">{segmentHelp}</p>}
+        {segment !== 'all' && <p className="border-b border-beige bg-sand/50 px-4 py-2 text-[13px] text-muted-ink">{L(segmentHelp)}</p>}
         {rows.length === 0 ? (
           <EmptyState
             icon={<LuUsers className="h-6 w-6" />}
-            title={q || segment !== 'all' ? 'No members match' : 'No members yet'}
-            body={q || segment !== 'all' ? 'Try a different search or segment.' : 'Customers appear here when they join with your QR code or you add them.'}
+            title={q || segment !== 'all' ? L('No members match') : L('No members yet')}
+            body={q || segment !== 'all' ? L('Try a different search or segment.') : L('Customers appear here when they join with your QR code or you add them.')}
           />
         ) : (
           <div className="overflow-x-auto">
             <table className="table">
               <thead>
                 <tr>
-                  <th>{sortLink('name', 'Customer')}</th>
-                  {showContacts && <th className="col-wide">Contact</th>}
-                  <th className="col-wide">{sortLink('joined', 'Joined')}</th>
-                  <th>Balance</th>
-                  <th className="col-wide">{sortLink('recent', 'Last visit')}</th>
-                  <th className="text-right">{sortLink('visits', 'Visits')}</th>
-                  <th className="col-wide text-right">Rewards</th>
-                  <th className="col-wide">Status</th>
+                  <th>{sortLink('name', L('Customer'))}</th>
+                  {showContacts && <th className="col-wide">{L('Contact')}</th>}
+                  <th className="col-wide">{sortLink('joined', L('Joined'))}</th>
+                  <th>{L('Balance')}</th>
+                  <th className="col-wide">{sortLink('recent', L('Last visit'))}</th>
+                  <th className="text-right">{sortLink('visits', L('Visits'))}</th>
+                  <th className="col-wide text-right">{L('Rewards')}</th>
+                  <th className="col-wide">{L('Status')}</th>
                 </tr>
               </thead>
               <tbody>
@@ -134,7 +133,7 @@ export function CustomersPage({ biz, rows, total, page, pageSize, q, segment, so
                         {r.name}
                       </a>
                       <div className="text-[12px] text-muted-ink tnum">{formatMemberCode(r.member_code)}</div>
-                      <div className="text-[12px] text-muted-ink md:hidden">{r.last_visit_at ? relative(r.last_visit_at) : 'No visit yet'}</div>
+                      <div className="text-[12px] text-muted-ink md:hidden">{r.last_visit_at ? relative(r.last_visit_at) : L('No visit yet')}</div>
                     </td>
                     {showContacts && (
                       <td className="col-wide text-[13.5px] text-muted-ink">
@@ -144,12 +143,12 @@ export function CustomersPage({ biz, rows, total, page, pageSize, q, segment, so
                       </td>
                     )}
                     <td className="col-wide whitespace-nowrap text-muted-ink">{dateShort(r.joined_at, tz)}</td>
-                    <td className="whitespace-nowrap tnum">{r.balances ?? '—'}</td>
-                    <td className="col-wide whitespace-nowrap text-muted-ink">{r.last_visit_at ? relative(r.last_visit_at) : 'No visit yet'}</td>
+                    <td className="whitespace-nowrap tnum">{r.balances ? L(r.balances) : '—'}</td>
+                    <td className="col-wide whitespace-nowrap text-muted-ink">{r.last_visit_at ? relative(r.last_visit_at) : L('No visit yet')}</td>
                     <td className="text-right tnum">{r.visit_count}</td>
                     <td className="col-wide text-right">{r.rewards > 0 ? <Badge tone="accent">{r.rewards}</Badge> : <span className="text-muted">0</span>}</td>
                     <td className="col-wide">
-                      <Badge tone={r.status === 'active' ? 'success' : 'neutral'}>{r.status}</Badge>
+                      <Badge tone={r.status === 'active' ? 'success' : 'neutral'}>{L(r.status)}</Badge>
                     </td>
                   </tr>
                 ))}
@@ -166,23 +165,23 @@ export function CustomersPage({ biz, rows, total, page, pageSize, q, segment, so
 export function CustomerNewPage({ biz, values = {}, errors = {} }: { biz: BusinessContext; values?: Record<string, string>; errors?: Record<string, string> }) {
   return (
     <DashboardLayout biz={biz} active="customers">
-      <PageHeader title="Add customer" back={{ href: '/dashboard/customers', label: 'Customers' }} description="Register a customer at the counter. They can attach this membership to their own account later with a claim link." />
+      <PageHeader title={L('Add customer')} back={{ href: '/dashboard/customers', label: L('Customers') }} description={L('Register a customer at the counter. They can attach this membership to their own account later with a claim link.')} />
       <Card className="max-w-2xl p-6">
         <Form action="/dashboard/customers/new" className="grid gap-5" noValidate>
-          <Field label="Name" name="name" error={errors.name}>
+          <Field label={L('Name')} name="name" error={errors.name}>
             <Input name="name" required maxLength={120} defaultValue={values.name} error={errors.name} />
           </Field>
           <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
-            <Field label="Email" name="email" optional error={errors.email}>
+            <Field label={L('Email')} name="email" optional error={errors.email}>
               <Input name="email" type="email" maxLength={254} defaultValue={values.email} error={errors.email} />
             </Field>
-            <Field label="Phone" name="phone" optional error={errors.phone}>
+            <Field label={L('Phone')} name="phone" optional error={errors.phone}>
               <Input name="phone" type="tel" maxLength={40} defaultValue={values.phone} error={errors.phone} />
             </Field>
           </div>
-          <Checkbox name="marketing" value="1" defaultChecked={values.marketing === '1'} label="The customer agreed to receive offers from us" hint="Only tick this if the customer said yes. It is optional and does not affect their stamps or rewards." />
+          <Checkbox name="marketing" value="1" defaultChecked={values.marketing === '1'} label={L('The customer agreed to receive offers from us')} hint={L('Only tick this if the customer said yes. It is optional and does not affect their stamps or rewards.')} />
           <div>
-            <Button>Add customer</Button>
+            <Button>{L('Add customer')}</Button>
           </div>
         </Form>
       </Card>
@@ -208,11 +207,11 @@ export function CustomerDetailPage({ biz, view, visits, referral, campaigns, cla
     <DashboardLayout biz={biz} active="customers" wide>
       <PageHeader
         title={view.customer.name}
-        back={{ href: '/dashboard/customers', label: 'Customers' }}
-        description={`Member ${formatMemberCode(m.memberCode)} · joined ${dateShort(m.joinedAt, tz)} · ${m.visitCount} verified visit${m.visitCount === 1 ? '' : 's'}`}
+        back={{ href: '/dashboard/customers', label: L('Customers') }}
+        description={L('Member {0} · joined {1} · {2} verified visit{3}', { 0: formatMemberCode(m.memberCode), 1: dateShort(m.joinedAt, tz), 2: m.visitCount, 3: m.visitCount === 1 ? '' : 's' })}
         actions={
           <a href={`/terminal?m=${m.id}`} className="btn btn-primary btn-sm">
-            Open in terminal
+            {L('Open in terminal')}
           </a>
         }
       />
@@ -224,19 +223,19 @@ export function CustomerDetailPage({ biz, view, visits, referral, campaigns, cla
                 <p className="text-[13px] text-muted-ink">{p.name}</p>
                 <p className="mt-1 font-display text-[30px] font-semibold tnum">
                   {num(p.balance)}
-                  <span className="ml-1 text-[15px] font-normal text-muted-ink">{p.type === 'stamps' ? `/ ${p.config?.stampsRequired} stamps` : 'points'}</span>
+                  <span className="ml-1 text-[15px] font-normal text-muted-ink">{p.type === 'stamps' ? L('/ {0} stamps', { 0: p.config?.stampsRequired }) : L('points')}</span>
                 </p>
                 <p className="text-[12.5px] text-muted-ink">
-                  Earned {num(p.lifetimeEarned)} · used {num(p.lifetimeSpent)}
+                  {L('Earned {0} · used {1}', { 0: num(p.lifetimeEarned), 1: num(p.lifetimeSpent) })}
                 </p>
               </Card>
             ))}
           </div>
 
           <Card>
-            <CardHeader title="Rewards" description={`${available.length} ready to use`} />
+            <CardHeader title={L('Rewards')} description={L('{0} ready to use', { 0: available.length })} />
             {view.vouchers.length === 0 ? (
-              <p className="px-5 pb-5 text-[14px] text-muted-ink">No rewards earned yet.</p>
+              <p className="px-5 pb-5 text-[14px] text-muted-ink">{L('No rewards earned yet.')}</p>
             ) : (
               <ul className="divide-y divide-beige px-5 pb-2">
                 {view.vouchers.map((v) => (
@@ -245,9 +244,9 @@ export function CustomerDetailPage({ biz, view, visits, referral, campaigns, cla
                     <div className="min-w-0 flex-1">
                       <p className="text-[14.5px] font-medium">{v.name}</p>
                       <p className="text-[12.5px] text-muted-ink">
-                        {v.source.replace('_', ' ')} · issued {dateShort(v.issuedAt, tz)}
+                        {L('{0} · issued {1}', { 0: v.source.replace('_', ' '), 1: dateShort(v.issuedAt, tz) })}
                         {v.expiresAt && ` · ${v.status === 'expired' ? 'expired' : 'expires'} ${dateShort(v.expiresAt, tz)}`}
-                        {v.redeemedAt && ` · redeemed ${dateShort(v.redeemedAt, tz)}`}
+                        {v.redeemedAt && L(' · redeemed {0}', { 0: dateShort(v.redeemedAt, tz) })}
                       </p>
                     </div>
                     <Badge tone={v.status === 'available' ? 'accent' : v.status === 'redeemed' ? 'success' : 'neutral'}>{v.status}</Badge>
@@ -255,9 +254,9 @@ export function CustomerDetailPage({ biz, view, visits, referral, campaigns, cla
                       <Form action={`/dashboard/customers/${m.id}/void`} className="flex items-center gap-2">
                         <input type="hidden" name="voucher_id" value={v.id} />
                         <input type="hidden" name="idempotency_key" value={`void-${v.id}`} />
-                        <input name="reason" className="input h-9 min-h-0 w-40 text-[13px]" placeholder="Reason" required minLength={3} aria-label="Reason for cancelling" />
+                        <input name="reason" className="input h-9 min-h-0 w-40 text-[13px]" placeholder={L('Reason')} required minLength={3} aria-label={L('Reason for cancelling')} />
                         <Button variant="danger-ghost" size="sm">
-                          Cancel reward
+                          {L('Cancel reward')}
                         </Button>
                       </Form>
                     )}
@@ -268,15 +267,15 @@ export function CustomerDetailPage({ biz, view, visits, referral, campaigns, cla
           </Card>
 
           <Card>
-            <CardHeader title="Recent transactions" action={<a className="text-[13.5px] link" href={`/dashboard/transactions?member=${m.id}`}>All</a>} />
+            <CardHeader title={L('Recent transactions')} action={<a className="text-[13.5px] link" href={`/dashboard/transactions?member=${m.id}`}>{L('All')}</a>} />
             <ul className="divide-y divide-beige px-5 pb-2">
-              {view.activity.length === 0 && <li className="py-3 text-[14px] text-muted-ink">No transactions yet.</li>}
+              {view.activity.length === 0 && <li className="py-3 text-[14px] text-muted-ink">{L('No transactions yet.')}</li>}
               {view.activity.map((a) => (
                 <li key={a.id} className="flex items-center gap-3 py-2.5">
                   <div className="min-w-0 flex-1">
-                    <p className="truncate text-[14px]">{a.description}</p>
+                    <p className="truncate text-[14px]">{L(a.description)}</p>
                     <p className="text-[12px] text-muted-ink">
-                      {a.programmeName ?? 'Reward'} · {dateTime(a.createdAt, tz)}
+                      {a.programmeName ?? L('Reward')} · {dateTime(a.createdAt, tz)}
                     </p>
                   </div>
                   {a.delta !== 0 && <span className={cn('text-[14px] font-semibold tnum', a.delta > 0 ? 'text-success' : 'text-terracotta-ink')}>{a.delta > 0 ? `+${a.delta}` : a.delta}</span>}
@@ -288,10 +287,10 @@ export function CustomerDetailPage({ biz, view, visits, referral, campaigns, cla
 
         <div className="space-y-4">
           <Card className="p-5">
-            <h2 className="text-[16px] font-semibold">Details</h2>
+            <h2 className="text-[16px] font-semibold">{L('Details')}</h2>
             <dl className="mt-3 space-y-2 text-[14px]">
               <div className="flex justify-between gap-3">
-                <dt className="text-muted-ink">Status</dt>
+                <dt className="text-muted-ink">{L('Status')}</dt>
                 <dd>
                   <Badge tone={m.status === 'active' ? 'success' : 'neutral'}>{m.status}</Badge>
                 </dd>
@@ -299,35 +298,35 @@ export function CustomerDetailPage({ biz, view, visits, referral, campaigns, cla
               {can(biz, 'view_customers') && (
                 <>
                   <div className="flex justify-between gap-3">
-                    <dt className="text-muted-ink">Email</dt>
+                    <dt className="text-muted-ink">{L('Email')}</dt>
                     <dd className="truncate">{view.customer.email ?? '—'}</dd>
                   </div>
                   <div className="flex justify-between gap-3">
-                    <dt className="text-muted-ink">Phone</dt>
+                    <dt className="text-muted-ink">{L('Phone')}</dt>
                     <dd>{view.customer.phone ?? '—'}</dd>
                   </div>
                 </>
               )}
               <div className="flex justify-between gap-3">
-                <dt className="text-muted-ink">Marketing</dt>
-                <dd>{m.marketingConsent ? 'Opted in' : 'Not opted in'}</dd>
+                <dt className="text-muted-ink">{L('Marketing')}</dt>
+                <dd>{m.marketingConsent ? L('Opted in') : L('Not opted in')}</dd>
               </div>
               <div className="flex justify-between gap-3">
-                <dt className="text-muted-ink">Account</dt>
-                <dd>{hasAccount ? 'Self-service account' : 'Added at the counter'}</dd>
+                <dt className="text-muted-ink">{L('Account')}</dt>
+                <dd>{hasAccount ? L('Self-service account') : L('Added at the counter')}</dd>
               </div>
               <div className="flex justify-between gap-3">
-                <dt className="text-muted-ink">Last visit</dt>
-                <dd>{m.lastVisitAt ? relative(m.lastVisitAt) : 'No visit yet'}</dd>
+                <dt className="text-muted-ink">{L('Last visit')}</dt>
+                <dd>{m.lastVisitAt ? relative(m.lastVisitAt) : L('No visit yet')}</dd>
               </div>
               <div className="flex justify-between gap-3">
-                <dt className="text-muted-ink">Referred by</dt>
+                <dt className="text-muted-ink">{L('Referred by')}</dt>
                 <dd>{referral.referredBy ?? '—'}</dd>
               </div>
               <div className="flex justify-between gap-3">
-                <dt className="text-muted-ink">Referrals</dt>
+                <dt className="text-muted-ink">{L('Referrals')}</dt>
                 <dd className="tnum">
-                  {referral.qualified} qualified / {referral.referred}
+                  {L('{0} qualified / {1}', { 0: referral.qualified, 1: referral.referred })}
                 </dd>
               </div>
             </dl>
@@ -335,14 +334,14 @@ export function CustomerDetailPage({ biz, view, visits, referral, campaigns, cla
 
           {!hasAccount && (
             <Card className="p-5">
-              <h2 className="text-[16px] font-semibold">Claim link</h2>
-              <p className="mt-1 text-[13.5px] text-muted-ink">Let the customer attach this membership to their own Perkora account so they can see their card on their phone. Each link works once and expires after 7 days.</p>
+              <h2 className="text-[16px] font-semibold">{L('Claim link')}</h2>
+              <p className="mt-1 text-[13.5px] text-muted-ink">{L('Let the customer attach this membership to their own Perkora account so they can see their card on their phone. Each link works once and expires after 7 days.')}</p>
               {claimLink ? (
-                <Island name="CopyField" props={{ value: claimLink, copyLabel: 'Copy', copiedLabel: 'Copied' }} />
+                <Island name="CopyField" props={{ value: claimLink, copyLabel: L('Copy'), copiedLabel: L('Copied') }} />
               ) : (
                 <Form action={`/dashboard/customers/${m.id}/claim`} className="mt-3">
                   <Button variant="secondary" size="sm">
-                    Create claim link
+                    {L('Create claim link')}
                   </Button>
                 </Form>
               )}
@@ -351,11 +350,11 @@ export function CustomerDetailPage({ biz, view, visits, referral, campaigns, cla
 
           {canAdjust && view.programmes.length > 0 && (
             <Card className="p-5">
-              <h2 className="text-[16px] font-semibold">Correct balance</h2>
-              <p className="mt-1 text-[13.5px] text-muted-ink">For mistakes or moving a paper card across. The change is recorded with your name and reason; nothing is deleted.</p>
+              <h2 className="text-[16px] font-semibold">{L('Correct balance')}</h2>
+              <p className="mt-1 text-[13.5px] text-muted-ink">{L('For mistakes or moving a paper card across. The change is recorded with your name and reason; nothing is deleted.')}</p>
               <Form action={`/dashboard/customers/${m.id}/adjust`} className="mt-4 grid gap-3">
                 <input type="hidden" name="idempotency_key" value={`adj-${m.id}-${Date.now()}`} />
-                <Field label="Programme" name="programme_id">
+                <Field label={L('Programme')} name="programme_id">
                   <Select name="programme_id">
                     {view.programmes.map((p) => (
                       <option key={p.id} value={p.id}>
@@ -364,15 +363,15 @@ export function CustomerDetailPage({ biz, view, visits, referral, campaigns, cla
                     ))}
                   </Select>
                 </Field>
-                <Field label="Change" name="delta" hint="Use a minus sign to remove, e.g. -2">
+                <Field label={L('Change')} name="delta" hint={L('Use a minus sign to remove, e.g. -2')}>
                   <Input name="delta" type="number" step="1" required />
                 </Field>
-                <Field label="Reason" name="reason">
+                <Field label={L('Reason')} name="reason">
                   <Textarea name="reason" rows={2} required minLength={3} maxLength={200} className="min-h-[64px]" />
                 </Field>
                 <div>
                   <Button variant="secondary" size="sm">
-                    Save correction
+                    {L('Save correction')}
                   </Button>
                 </div>
               </Form>
@@ -380,9 +379,9 @@ export function CustomerDetailPage({ biz, view, visits, referral, campaigns, cla
           )}
 
           <Card className="p-5">
-            <h2 className="text-[16px] font-semibold">Visit history</h2>
+            <h2 className="text-[16px] font-semibold">{L('Visit history')}</h2>
             {visits.length === 0 ? (
-              <p className="mt-2 text-[14px] text-muted-ink">No verified visits yet.</p>
+              <p className="mt-2 text-[14px] text-muted-ink">{L('No verified visits yet.')}</p>
             ) : (
               <ul className="mt-2 divide-y divide-beige">
                 {visits.map((v, i) => (
@@ -396,9 +395,9 @@ export function CustomerDetailPage({ biz, view, visits, referral, campaigns, cla
           </Card>
 
           <Card className="p-5">
-            <h2 className="text-[16px] font-semibold">Campaign participation</h2>
+            <h2 className="text-[16px] font-semibold">{L('Campaign participation')}</h2>
             {campaigns.length === 0 ? (
-              <p className="mt-2 text-[14px] text-muted-ink">No recorded campaign activity.</p>
+              <p className="mt-2 text-[14px] text-muted-ink">{L('No recorded campaign activity.')}</p>
             ) : (
               <ul className="mt-2 divide-y divide-beige">
                 {campaigns.map((c, i) => (
@@ -414,7 +413,7 @@ export function CustomerDetailPage({ biz, view, visits, referral, campaigns, cla
           </Card>
         </div>
       </div>
-      {csrfOk === false && <Alert tone="error">Session expired.</Alert>}
+      {csrfOk === false && <Alert tone="error">{L('Session expired.')}</Alert>}
     </DashboardLayout>
   );
 }

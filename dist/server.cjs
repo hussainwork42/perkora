@@ -7067,6 +7067,1146 @@ var init_loyalty = __esm({
   }
 });
 
+// src/shared/i18n/owner-tr.ts
+var ownerTr;
+var init_owner_tr = __esm({
+  "src/shared/i18n/owner-tr.ts"() {
+    "use strict";
+    ownerTr = {
+      "My caf\xE9": "Kafem",
+      "My caf\xE9 \xB7 {0}": "Kafem \xB7 {0}",
+      "Staff": "Personel",
+      "Counter terminal": "Kasa ekran\u0131",
+      "Dashboard": "Panel",
+      "Owner": "Sahip",
+      "Account settings": "Hesap ayarlar\u0131",
+      "Privacy policy": "Gizlilik politikas\u0131",
+      "Sign out": "\xC7\u0131k\u0131\u015F yap",
+      "Menu": "Men\xFC",
+      "Customers can\u2019t join or collect rewards and the counter terminal is disabled. Contact Perkora support to restore access.": "M\xFC\u015Fteriler kat\u0131lamaz, \xF6d\xFCl alamaz ve kasa ekran\u0131 kapal\u0131d\u0131r. Eri\u015Fimi geri a\xE7mak i\xE7in Perkora destek ile ileti\u015Fime ge\xE7in.",
+      "This caf\xE9 account is suspended": "Bu kafe hesab\u0131 ask\u0131ya al\u0131nd\u0131",
+      "Switch caf\xE9": "Kafe de\u011Fi\u015Ftir",
+      "Overview": "Genel bak\u0131\u015F",
+      "Customers": "M\xFC\u015Fteriler",
+      "Visits & stamps": "Ziyaretler ve damgalar",
+      "Referrals": "Arkada\u015F daveti",
+      "Loyalty card": "Sadakat kart\u0131",
+      "Rewards": "\xD6d\xFCller",
+      "Offers & campaigns": "Teklifler ve kampanyalar",
+      "Reports": "Raporlar",
+      "Team": "Ekip",
+      "Settings": "Ayarlar",
+      "Subscription": "Abonelik",
+      "Help": "Yard\u0131m",
+      "Back": "Geri",
+      "Date range": "Tarih aral\u0131\u011F\u0131",
+      "Custom range": "\xD6zel aral\u0131k",
+      "From": "Ba\u015Flang\u0131\xE7",
+      "To": "Biti\u015F",
+      "Apply": "Uygula",
+      "How this is calculated: {0}": "Nas\u0131l hesaplan\u0131r: {0}",
+      "Get started": "Ba\u015Flarken",
+      "{0} of {1} done": "{1} ad\u0131mdan {0} tamam",
+      "Getting started": "Ba\u015Flarken",
+      "Done": "Tamam",
+      "Not done yet": "Hen\xFCz yap\u0131lmad\u0131",
+      "Hello, {0}": "Merhaba, {0}",
+      "Here\u2019s how {0} is doing.": "{0} nas\u0131l gidiyor, i\u015Fte \xF6zet.",
+      "No customers yet": "Hen\xFCz m\xFC\u015Fteri yok",
+      "When customers scan your QR code and join, you\u2019ll see them here: who joined, who came back and who collected a reward.": "M\xFC\u015Fteriler QR kodunuzu okutup kat\u0131ld\u0131\u011F\u0131nda burada g\xF6r\xFCn\xFCrler: kim kat\u0131ld\u0131, kim tekrar geldi, kim \xF6d\xFCl ald\u0131.",
+      "Download QR poster": "QR afi\u015Fini indir",
+      "on your card": "kart\u0131n\u0131zda",
+      "Visits": "Ziyaretler",
+      "New customers": "Yeni m\xFC\u015Fteriler",
+      "Rewards collected": "Kullan\u0131lan \xF6d\xFCller",
+      "Customers who got a stamp or points, per day": "G\xFCnl\xFCk damga ya da puan alan m\xFC\u015Fteriler",
+      "Visits over time": "Zaman i\xE7inde ziyaretler",
+      "Worth knowing": "Bilmekte fayda var",
+      "From your own customers.": "Kendi m\xFC\u015Fterilerinizden.",
+      "Tips appear here once there is more activity.": "Daha fazla hareket olunca burada ipu\xE7lar\u0131 g\xF6r\xFCn\xFCr.",
+      "What\u2019s happening": "Neler oluyor",
+      "See all": "T\xFCm\xFCn\xFC g\xF6r",
+      "Loyalty programme activity from your own records. Hover the \u24D8 icons for each definition.": "Kendi kay\u0131tlar\u0131n\u0131zdan sadakat program\u0131 hareketleri. Her tan\u0131m i\xE7in \u24D8 simgelerinin \xFCzerine gelin.",
+      "Export CSV": "CSV indir",
+      "No data yet": "Hen\xFCz veri yok",
+      "Analytics appear once customers join and staff record visits.": "M\xFC\u015Fteriler kat\u0131l\u0131p personel ziyaret kaydettik\xE7e raporlar g\xF6r\xFCn\xFCr.",
+      "Enrolled members": "Kay\u0131tl\u0131 \xFCyeler",
+      "New members": "Yeni \xFCyeler",
+      "Active members": "Aktif \xFCyeler",
+      "last {0} days": "son {0} g\xFCn",
+      "Verified visits": "Do\u011Frulanm\u0131\u015F ziyaretler",
+      "{0} unique members": "{0} farkl\u0131 \xFCye",
+      "Stamps issued": "Verilen damgalar",
+      "Points issued": "Verilen puanlar",
+      "Rewards unlocked": "Kazan\u0131lan \xF6d\xFCller",
+      "Rewards redeemed": "Kullan\u0131lan \xF6d\xFCller",
+      "Redemption rate": "Kullan\u0131m oran\u0131",
+      "no rewards issued yet": "hen\xFCz \xF6d\xFCl verilmedi",
+      "{0} of {1} used": "{1} \xF6d\xFClden {0} kullan\u0131ld\u0131",
+      "Returning members": "Tekrar gelen \xFCyeler",
+      "needs 5+ visiting members": "en az 5 ziyaret\xE7i \xFCye gerekir",
+      "of {0} who visited": "ziyaret eden {0} \xFCyeden",
+      "Visits per visiting member": "Ziyaret\xE7i \xFCye ba\u015F\u0131na ziyaret",
+      "Verified visits over time": "Zaman i\xE7inde do\u011Frulanm\u0131\u015F ziyaretler",
+      "Rewards unlocked vs redeemed": "Kazan\u0131lan ve kullan\u0131lan \xF6d\xFCller",
+      "Rewards unlocked over time": "Zaman i\xE7inde kazan\u0131lan \xF6d\xFCller",
+      "Rewards redeemed over time": "Zaman i\xE7inde kullan\u0131lan \xF6d\xFCller",
+      "People who joined your card, per day": "G\xFCnl\xFCk kart\u0131n\u0131za kat\u0131lan ki\u015Filer",
+      "New customers over time": "Zaman i\xE7inde yeni m\xFC\u015Fteriler",
+      "Most redeemed rewards": "En \xE7ok kullan\u0131lan \xF6d\xFCller",
+      "No redemptions in this period.": "Bu d\xF6nemde kullan\u0131lan \xF6d\xFCl yok.",
+      "Customer segments": "M\xFC\u015Fteri gruplar\u0131",
+      "Current counts": "G\xFCncel say\u0131lar",
+      "Customer segmentation is included in the Premium plan.": "M\xFC\u015Fteri gruplar\u0131 Premium plana dahildir.",
+      "Campaign performance": "Kampanya performans\u0131",
+      "Only events Perkora records are shown: views inside the card, rewards issued, bonuses and redemptions.": "Yaln\u0131zca Perkora\u2019n\u0131n kaydetti\u011Fi olaylar g\xF6sterilir: kart i\xE7indeki g\xF6r\xFCnt\xFClemeler, verilen \xF6d\xFCller, bonuslar ve kullan\u0131mlar.",
+      "No campaigns yet.": "Hen\xFCz kampanya yok.",
+      "Campaign": "Kampanya",
+      "Status": "Durum",
+      "Viewed by": "G\xF6r\xFCnt\xFCleyen",
+      "Rewards issued": "Verilen \xF6d\xFCller",
+      "Bonuses": "Bonuslar",
+      "Redeemed": "Kullan\u0131ld\u0131",
+      "Perkora does not see your till, so it cannot measure revenue. These figures describe loyalty members only, not every customer who visits your caf\xE9.": "Perkora kasan\u0131z\u0131 g\xF6rmez, bu y\xFCzden ciroyu \xF6l\xE7emez. Bu say\u0131lar kafenize gelen her m\xFC\u015Fteriyi de\u011Fil, yaln\u0131zca sadakat \xFCyelerini anlat\u0131r.",
+      "Last 7 days": "Son 7 g\xFCn",
+      "Last 30 days": "Son 30 g\xFCn",
+      "Last 90 days": "Son 90 g\xFCn",
+      "Scan a card": "Kart okut",
+      "Add a stamp or give a reward": "Damga ekle ya da \xF6d\xFCl ver",
+      "Add a customer": "M\xFC\u015Fteri ekle",
+      "For someone without a phone": "Telefonu olmayan biri i\xE7in",
+      "QR poster": "QR afi\u015Fi",
+      "Print it for the counter": "Kasa i\xE7in yazd\u0131r\u0131n",
+      "Active": "Aktif",
+      "Frequent visitors": "S\u0131k gelenler",
+      "Close to a reward": "\xD6d\xFCle yak\u0131n",
+      "Holding unused rewards": "Kullan\u0131lmam\u0131\u015F \xF6d\xFCl\xFC olanlar",
+      "Not visited recently": "Bir s\xFCredir gelmeyenler",
+      "Joined, no visit yet": "Kat\u0131ld\u0131, hen\xFCz gelmedi",
+      "Change": "De\u011Fi\u015Ftir",
+      "Close": "Kapat",
+      "See it as a customer": "M\xFC\u015Fteri g\xF6z\xFCyle g\xF6r",
+      "Customer view": "M\xFC\u015Fteri g\xF6r\xFCn\xFCm\xFC",
+      "How your caf\xE9 looks": "Kafeniz nas\u0131l g\xF6r\xFCn\xFCyor",
+      "Logo": "Logo",
+      "Shown on cards, the poster and the caf\xE9 list.": "Kartlarda, afi\u015Fte ve kafe listesinde g\xF6r\xFCn\xFCr.",
+      "No logo yet \u2014 add one so customers recognise you.": "Hen\xFCz logo yok \u2014 m\xFC\u015Fteriler sizi tan\u0131s\u0131n diye bir logo ekleyin.",
+      "Save logo": "Logoyu kaydet",
+      "Remove logo": "Logoyu kald\u0131r",
+      "Caf\xE9 photo": "Kafe foto\u011Fraf\u0131",
+      "Shown across the top of your page.": "Sayfan\u0131z\u0131n \xFCst k\u0131sm\u0131nda g\xF6r\xFCn\xFCr.",
+      "Add a photo of your caf\xE9, counter or coffee.": "Kafenizin, tezg\xE2h\u0131n\u0131z\u0131n ya da kahvenizin bir foto\u011Fraf\u0131n\u0131 ekleyin.",
+      "Save photo": "Foto\u011Fraf\u0131 kaydet",
+      "Remove photo": "Foto\u011Fraf\u0131 kald\u0131r",
+      "Colours": "Renkler",
+      "Your card, stamps and this dashboard use them.": "Kart\u0131n\u0131z, damgalar\u0131n\u0131z ve bu panel bu renkleri kullan\u0131r.",
+      "Main colour": "Ana renk",
+      "Stamp colour": "Damga rengi",
+      "Save colours": "Renkleri kaydet",
+      "Settings \u2192 Branding": "Ayarlar \u2192 Marka",
+      "Welcome line": "Kar\u015F\u0131lama c\xFCmlesi",
+      "A short line under your name, like \u201CFresh coffee by the harbour\u201D.": "Ad\u0131n\u0131z\u0131n alt\u0131nda k\u0131sa bir c\xFCmle, \xF6rne\u011Fin \u201CLiman\u0131n yan\u0131nda taze kahve\u201D.",
+      "Fresh coffee by the harbour": "Liman\u0131n yan\u0131nda taze kahve",
+      "Save": "Kaydet",
+      "Where to find you": "Sizi nerede bulurlar",
+      "Add your address, phone and Instagram.": "Adresinizi, telefonunuzu ve Instagram hesab\u0131n\u0131z\u0131 ekleyin.",
+      "Address or area": "Adres ya da semt",
+      "City": "\u015Eehir",
+      "Phone": "Telefon",
+      "@yourcafe": "@kafeniz",
+      "Save details": "Bilgileri kaydet",
+      "What customers get": "M\xFC\u015Fteriler ne kazan\u0131r",
+      "{0} stamps \u2192 {1}{2}": "{0} damga \u2192 {1}{2}",
+      "No stamp card yet.": "Hen\xFCz damga kart\u0131 yok.",
+      "Create": "Olu\u015Ftur",
+      "Extra rewards": "Ek \xF6d\xFCller",
+      "For points, birthdays, or anything you give by hand.": "Puanlar, do\u011Fum g\xFCnleri ya da elden verdi\u011Finiz her \u015Fey i\xE7in.",
+      "Add": "Ekle",
+      " \xB7 hidden": " \xB7 gizli",
+      "Remove {0}": "Kald\u0131r: {0}",
+      "Remove": "Kald\u0131r",
+      "Offers": "Teklifler",
+      "Double stamps, happy hour, a treat for regulars.": "\xC7ift damga, mutlu saat, m\xFCdavimlere ikram.",
+      "Offers and campaigns come with Premium.": "Teklifler ve kampanyalar Premium ile gelir.",
+      "See plans": "Planlar\u0131 g\xF6r",
+      "Live": "Yay\u0131nda",
+      "Paused": "Duraklat\u0131ld\u0131",
+      "Draft": "Taslak",
+      "What customers see": "M\xFC\u015Fteriler ne g\xF6r\xFCr",
+      "Your QR code": "QR kodunuz",
+      "Customers scan it to get your card.": "M\xFC\u015Fteriler kart\u0131n\u0131z\u0131 almak i\xE7in bunu okutur.",
+      "Download poster": "Afi\u015Fi indir",
+      "PNG, JPEG or WebP. A square picture works best.": "PNG, JPEG ya da WebP. Kare bir g\xF6rsel en iyi sonucu verir.",
+      "A wide photo works best. Large photos are made smaller automatically.": "Geni\u015F bir foto\u011Fraf en iyi sonucu verir. B\xFCy\xFCk foto\u011Fraflar otomatik k\xFC\xE7\xFClt\xFCl\xFCr.",
+      "Add customer": "M\xFC\u015Fteri ekle",
+      "Search name, email, phone or member code": "Ad, e-posta, telefon ya da \xFCye kodu ara",
+      "Search name or member code": "Ad ya da \xFCye kodu ara",
+      "Search customers": "M\xFC\u015Fteri ara",
+      "Segment": "Grup",
+      "No members match": "E\u015Fle\u015Fen \xFCye yok",
+      "No members yet": "Hen\xFCz \xFCye yok",
+      "Try a different search or segment.": "Farkl\u0131 bir arama ya da grup deneyin.",
+      "Customers appear here when they join with your QR code or you add them.": "M\xFC\u015Fteriler QR kodunuzla kat\u0131ld\u0131\u011F\u0131nda ya da siz ekledi\u011Finizde burada g\xF6r\xFCn\xFCr.",
+      "Contact": "\u0130leti\u015Fim",
+      "Balance": "Bakiye",
+      "No visit yet": "Hen\xFCz ziyaret yok",
+      "Register a customer at the counter. They can attach this membership to their own account later with a claim link.": "Kasada bir m\xFC\u015Fteri kaydedin. M\xFC\u015Fteri bu \xFCyeli\u011Fi daha sonra bir sahiplenme ba\u011Flant\u0131s\u0131yla kendi hesab\u0131na ba\u011Flayabilir.",
+      "Name": "Ad",
+      "Email": "E-posta",
+      "The customer agreed to receive offers from us": "M\xFC\u015Fteri bizden teklif almay\u0131 kabul etti",
+      "Only tick this if the customer said yes. It is optional and does not affect their stamps or rewards.": "Bunu yaln\u0131zca m\xFC\u015Fteri evet dediyse i\u015Faretleyin. \u0130ste\u011Fe ba\u011Fl\u0131d\u0131r; damgalar\u0131n\u0131 ya da \xF6d\xFCllerini etkilemez.",
+      "Member {0} \xB7 joined {1} \xB7 {2} verified visit{3}": "\xDCye {0} \xB7 kat\u0131l\u0131m {1} \xB7 {2} do\u011Frulanm\u0131\u015F ziyaret",
+      "Open in terminal": "Kasa ekran\u0131nda a\xE7",
+      "Earned {0} \xB7 used {1}": "Kazan\u0131lan {0} \xB7 kullan\u0131lan {1}",
+      "{0} ready to use": "{0} kullan\u0131ma haz\u0131r",
+      "No rewards earned yet.": "Hen\xFCz kazan\u0131lm\u0131\u015F \xF6d\xFCl yok.",
+      "{0} \xB7 issued {1}": "{0} \xB7 verildi {1}",
+      " \xB7 redeemed {0}": " \xB7 kullan\u0131ld\u0131 {0}",
+      "Reason": "Neden",
+      "Reason for cancelling": "\u0130ptal nedeni",
+      "Cancel reward": "\xD6d\xFCl\xFC iptal et",
+      "Recent transactions": "Son i\u015Flemler",
+      "All": "T\xFCm\xFC",
+      "No transactions yet.": "Hen\xFCz i\u015Flem yok.",
+      "Reward": "\xD6d\xFCl",
+      "Details": "Ayr\u0131nt\u0131lar",
+      "Marketing": "Pazarlama",
+      "Opted in": "\u0130zin verdi",
+      "Not opted in": "\u0130zin vermedi",
+      "Account": "Hesap",
+      "Self-service account": "Kendi hesab\u0131",
+      "Added at the counter": "Kasada eklendi",
+      "Last visit": "Son ziyaret",
+      "Referred by": "Davet eden",
+      "{0} qualified / {1}": "{0} ge\xE7erli / {1}",
+      "Claim link": "Sahiplenme ba\u011Flant\u0131s\u0131",
+      "Let the customer attach this membership to their own Perkora account so they can see their card on their phone. Each link works once and expires after 7 days.": "M\xFC\u015Fterinin bu \xFCyeli\u011Fi kendi Perkora hesab\u0131na ba\u011Flamas\u0131n\u0131 sa\u011Flay\u0131n; b\xF6ylece kart\u0131n\u0131 telefonunda g\xF6r\xFCr. Her ba\u011Flant\u0131 bir kez \xE7al\u0131\u015F\u0131r ve 7 g\xFCn sonra ge\xE7ersiz olur.",
+      "Create claim link": "Sahiplenme ba\u011Flant\u0131s\u0131 olu\u015Ftur",
+      "Correct balance": "Bakiyeyi d\xFCzelt",
+      "For mistakes or moving a paper card across. The change is recorded with your name and reason; nothing is deleted.": "Hatalar i\xE7in ya da k\xE2\u011F\u0131t kart\u0131 aktarmak i\xE7in. De\u011Fi\u015Fiklik ad\u0131n\u0131z ve nedenle kaydedilir; hi\xE7bir \u015Fey silinmez.",
+      "Programme": "Program",
+      "Use a minus sign to remove, e.g. -2": "\xC7\u0131karmak i\xE7in eksi i\u015Fareti kullan\u0131n, \xF6rn. -2",
+      "Save correction": "D\xFCzeltmeyi kaydet",
+      "Visit history": "Ziyaret ge\xE7mi\u015Fi",
+      "No verified visits yet.": "Hen\xFCz do\u011Frulanm\u0131\u015F ziyaret yok.",
+      "Campaign participation": "Kampanya kat\u0131l\u0131m\u0131",
+      "No recorded campaign activity.": "Kay\u0131tl\u0131 kampanya hareketi yok.",
+      "Session expired.": "Oturum s\xFCresi doldu.",
+      "Customer": "M\xFC\u015Fteri",
+      "Joined": "Kat\u0131l\u0131m",
+      "Copy": "Kopyala",
+      "Copied": "Kopyaland\u0131",
+      "Not included in the {0} plan.": "{0} plan\u0131na dahil de\u011Fil.",
+      "Compare plans": "Planlar\u0131 kar\u015F\u0131la\u015Ft\u0131r",
+      "Loyalty Programmes": "Sadakat programlar\u0131",
+      "How customers earn. Stamp cards turn full cards into rewards; points programmes let customers spend points on rewards you choose.": "M\xFC\u015Fteriler nas\u0131l kazan\u0131r. Damga kartlar\u0131nda dolan kart \xF6d\xFCle d\xF6n\xFC\u015F\xFCr; puan programlar\u0131nda m\xFC\u015Fteriler puanlar\u0131n\u0131 se\xE7ti\u011Finiz \xF6d\xFCllere harcar.",
+      "New programme": "Yeni program",
+      "Stamp card": "Damga kart\u0131",
+      "Points": "Puan",
+      "Example card": "\xD6rnek kart",
+      "Collect {0} stamps \u2192": "{0} damga topla \u2192",
+      "no reward set": "\xF6d\xFCl se\xE7ilmedi",
+      "{0} point{1} per {2} spent": "Harcanan her {2} i\xE7in {0} puan",
+      "{0} points per qualifying purchase": "Ge\xE7erli her al\u0131\u015Fveri\u015Fte {0} puan",
+      "Qualifying: {0}": "Ge\xE7erli al\u0131\u015Fveri\u015F: {0}",
+      "{0} members with a balance": "Bakiyesi olan {0} \xFCye",
+      "Edit": "D\xFCzenle",
+      "Points-based loyalty": "Puan tabanl\u0131 sadakat",
+      "Visit challenges": "Ziyaret g\xF6revleri",
+      "Optional streaks such as \u201Cvisit on three different days this week\u201D. Only verified visits count; several purchases in one visit count once.": "\u201CBu hafta \xFC\xE7 farkl\u0131 g\xFCn gel\u201D gibi iste\u011Fe ba\u011Fl\u0131 seriler. Yaln\u0131zca do\u011Frulanm\u0131\u015F ziyaretler say\u0131l\u0131r; tek ziyaretteki birden fazla al\u0131\u015Fveri\u015F bir kez say\u0131l\u0131r.",
+      "New challenge": "Yeni g\xF6rev",
+      "Configurable visit streaks": "Ayarlanabilir ziyaret serileri",
+      "No challenges yet": "Hen\xFCz g\xF6rev yok",
+      "Challenges are optional. Create one if you want to reward regular visits.": "G\xF6revler iste\u011Fe ba\u011Fl\u0131d\u0131r. D\xFCzenli ziyaretleri \xF6d\xFCllendirmek isterseniz bir tane olu\u015Fturun.",
+      "Challenge": "G\xF6rev",
+      "Rule": "Kural",
+      "Dates": "Tarihler",
+      "Completed": "Tamamlanan",
+      "New loyalty programme": "Yeni sadakat program\u0131",
+      "Edit {0}": "{0} d\xFCzenle",
+      "Points (Premium plan)": "Puan (Premium plan)",
+      "Programme name": "Program ad\u0131",
+      "Shown to customers, e.g. \u201CCoffee Club\u201D.": "M\xFC\u015Fterilere g\xF6sterilir, \xF6rn. \u201CKahve Kul\xFCb\xFC\u201D.",
+      "Qualifying purchases": "Ge\xE7erli al\u0131\u015Fveri\u015Fler",
+      "Be specific so staff and customers know what counts.": "Personel ve m\xFC\u015Fteriler neyin say\u0131ld\u0131\u011F\u0131n\u0131 bilsin diye net yaz\u0131n.",
+      "Any handcrafted coffee drink": "El yap\u0131m\u0131 her kahve i\xE7ece\u011Fi",
+      "Any purchase": "Her al\u0131\u015Fveri\u015F",
+      "Stamps for a reward": "\xD6d\xFCl i\xE7in gereken damga",
+      "Most stamps per purchase": "Al\u0131\u015Fveri\u015F ba\u015F\u0131na en fazla damga",
+      "Stops typing mistakes at the counter.": "Kasada yaz\u0131m hatalar\u0131n\u0131 \xF6nler.",
+      "Reward for a full card": "Dolu kart\u0131n \xF6d\xFCl\xFC",
+      "Reward name": "\xD6d\xFCl ad\u0131",
+      "Description": "A\xE7\u0131klama",
+      "Valid for (days after unlocking)": "Ge\xE7erlilik (kazan\u0131ld\u0131ktan sonra g\xFCn)",
+      "Leave empty for no expiry.": "S\xFCresiz i\xE7in bo\u015F b\u0131rak\u0131n.",
+      "Icon": "Simge",
+      "How customers earn": "M\xFC\u015Fteriler nas\u0131l kazan\u0131r",
+      "spent": "harcamada",
+      "Fixed points per qualifying purchase": "Her ge\xE7erli al\u0131\u015Fveri\u015Fte sabit puan",
+      "Points per {0}": "{0} ba\u015F\u0131na puan",
+      "Points per purchase": "Al\u0131\u015Fveri\u015F ba\u015F\u0131na puan",
+      "Most points per purchase": "Al\u0131\u015Fveri\u015F ba\u015F\u0131na en fazla puan",
+      "Minimum spend ({0})": "En az harcama ({0})",
+      "Purchases below this earn no points.": "Bunun alt\u0131ndaki al\u0131\u015Fveri\u015Fler puan kazand\u0131rmaz.",
+      "Add rewards customers can spend points on under Rewards after saving.": "Kaydettikten sonra m\xFC\u015Fterilerin puan harcayabilece\u011Fi \xF6d\xFClleri \xD6d\xFCller b\xF6l\xFCm\xFCnden ekleyin.",
+      "Give credit for purchases that already used another discount or promotion": "Ba\u015Fka bir indirim ya da promosyon kullan\u0131lm\u0131\u015F al\u0131\u015Fveri\u015Flere de kazan\u0131m ver",
+      "Programme terms": "Program ko\u015Fullar\u0131",
+      "Shown on your public loyalty page.": "Herkese a\xE7\u0131k sadakat sayfan\u0131zda g\xF6r\xFCn\xFCr.",
+      "Archived": "Ar\u015Fivlendi",
+      "Starts": "Ba\u015Flang\u0131\xE7",
+      "Ends": "Biti\u015F",
+      "Create programme": "Program\u0131 olu\u015Ftur",
+      "Save changes": "De\u011Fi\u015Fiklikleri kaydet",
+      "Cancel": "\u0130ptal",
+      "New visit challenge": "Yeni ziyaret g\xF6revi",
+      "Challenge name": "G\xF6rev ad\u0131",
+      "Three-day week": "\xDC\xE7 g\xFCnl\xFCk hafta",
+      "Explain the rule in one sentence for customers.": "Kural\u0131 m\xFC\u015Fteriler i\xE7in tek c\xFCmleyle anlat\u0131n.",
+      "Visit on three different days this week and get a free pastry.": "Bu hafta \xFC\xE7 farkl\u0131 g\xFCn gel, bir hamur i\u015Fi bizden.",
+      "Count": "Say\u0131lan",
+      "Different visit days": "Farkl\u0131 ziyaret g\xFCnleri",
+      "Required": "Gereken",
+      "Within": "S\xFCre",
+      "Each week (Mon\u2013Sun)": "Her hafta (Pzt\u2013Paz)",
+      "Each month": "Her ay",
+      "The whole challenge": "G\xF6revin tamam\u0131",
+      "Type": "T\xFCr",
+      "A reward": "Bir \xF6d\xFCl",
+      "Bonus stamps or points": "Bonus damga ya da puan",
+      "Choose\u2026": "Se\xE7in\u2026",
+      "Bonus": "Bonus",
+      "Create a campaign reward under Rewards to use it here.": "Burada kullanmak i\xE7in \xD6d\xFCller b\xF6l\xFCm\xFCnde bir kampanya \xF6d\xFCl\xFC olu\u015Fturun.",
+      "Times a customer can complete it": "Bir m\xFC\u015Fterinin tamamlayabilece\u011Fi kez",
+      "Who can take part": "Kimler kat\u0131labilir",
+      "All members": "T\xFCm \xFCyeler",
+      "Visibility": "G\xF6r\xFCn\xFCrl\xFCk",
+      "Shown to eligible members": "Uygun \xFCyelere g\xF6sterilir",
+      "Invitation only": "Yaln\u0131zca davetle",
+      "Invitation-only challenges enrol the members who are in the chosen group when you activate it.": "Yaln\u0131zca davetle g\xF6revlerde, g\xF6revi ba\u015Flatt\u0131\u011F\u0131n\u0131z anda se\xE7ili gruptaki \xFCyeler kaydedilir.",
+      "Ended": "Bitti",
+      "Create challenge": "G\xF6revi olu\u015Ftur",
+      "What customers can unlock. Unavailable rewards are never shown as redeemable.": "M\xFC\u015Fterilerin kazanabilece\u011Fi \xF6d\xFCller. Kullan\u0131lamayan \xF6d\xFCller asla kullan\u0131labilir gibi g\xF6sterilmez.",
+      "Create reward": "\xD6d\xFCl olu\u015Ftur",
+      "None yet.": "Hen\xFCz yok.",
+      "Cost": "Maliyet",
+      "Validity": "Ge\xE7erlilik",
+      "Issued": "Verilen",
+      "{0} points": "{0} puan",
+      "{0} stamps": "{0} damga",
+      "{0} days after unlock": "kazan\u0131ld\u0131ktan sonra {0} g\xFCn",
+      "No expiry": "S\xFCresiz",
+      "until {0}": "{0} tarihine kadar",
+      "How it is earned": "Nas\u0131l kazan\u0131l\u0131r",
+      "Bought with points": "Puanla al\u0131n\u0131r",
+      "Given by a campaign, challenge or referral": "Bir kampanya, g\xF6rev ya da davetle verilir",
+      "Free pastry": "\xDCcretsiz hamur i\u015Fi",
+      "Any pastry from the counter": "Tezg\xE2htan herhangi bir hamur i\u015Fi",
+      "Free item": "\xDCcretsiz \xFCr\xFCn",
+      "Discount": "\u0130ndirim",
+      "Free upgrade": "\xDCcretsiz b\xFCy\xFCtme",
+      "Custom": "\xD6zel",
+      "Points programme": "Puan program\u0131",
+      "Points cost": "Puan bedeli",
+      "Valid for (days)": "Ge\xE7erlilik (g\xFCn)",
+      "After it is given.": "Verildikten sonra.",
+      "Available from": "\u015Eu tarihten itibaren",
+      "Available until": "\u015Eu tarihe kadar",
+      "Limit per customer": "M\xFC\u015Fteri ba\u015F\u0131na s\u0131n\u0131r",
+      "Total limit": "Toplam s\u0131n\u0131r",
+      "Across all customers.": "T\xFCm m\xFC\u015Fteriler i\xE7in toplam.",
+      "Terms and restrictions": "Ko\u015Fullar ve k\u0131s\u0131tlamalar",
+      "Not valid with other offers.": "Ba\u015Fka tekliflerle birle\u015Ftirilemez.",
+      "Inactive": "Pasif",
+      "Customer preview": "M\xFC\u015Fteri \xF6nizlemesi",
+      "How this reward appears in a customer\u2019s card.": "Bu \xF6d\xFCl m\xFC\u015Fterinin kart\u0131nda b\xF6yle g\xF6r\xFCn\xFCr.",
+      "Performance": "Performans",
+      "Campaigns": "Kampanyalar",
+      "Offers shown inside customers\u2019 cards. Perkora doesn\u2019t send email or SMS; for win-back campaigns it gives you a contact list of members who opted in.": "M\xFC\u015Fterilerin kart\u0131nda g\xF6r\xFCnen teklifler. Perkora e-posta ya da SMS g\xF6ndermez; geri kazanma kampanyalar\u0131nda pazarlama iznini veren \xFCyelerin listesini size verir.",
+      "Create campaign": "Kampanya olu\u015Ftur",
+      "Campaign management and promotional offers": "Kampanya y\xF6netimi ve promosyon teklifleri",
+      "No campaigns yet": "Hen\xFCz kampanya yok",
+      "Start with a welcome offer or a weekday afternoon promotion.": "Bir ho\u015F geldin teklifiyle ya da hafta i\xE7i \xF6\u011Fleden sonra promosyonuyla ba\u015Flay\u0131n.",
+      "Benefit": "Kazan\u0131m",
+      "no end": "biti\u015F yok",
+      "{0} type": "{0} t\xFCr\xFC",
+      "Bonus stamps/points": "Bonus damga/puan",
+      "Amount": "Miktar",
+      "Reward\u2026": "\xD6d\xFCl\u2026",
+      "Campaign name": "Kampanya ad\u0131",
+      "Call it anything you like. Customers see this name on their card.": "\u0130stedi\u011Finiz ad\u0131 verin. M\xFC\u015Fteriler bu ad\u0131 kartlar\u0131nda g\xF6r\xFCr.",
+      "Student exam week": "S\u0131nav haftas\u0131 \xF6\u011Frenci teklifi",
+      "What kind of offer is it?": "Ne t\xFCr bir teklif?",
+      "This only decides how the offer works. The name above is what customers see.": "Bu yaln\u0131zca teklifin nas\u0131l \xE7al\u0131\u015Faca\u011F\u0131n\u0131 belirler. M\xFC\u015Fterilerin g\xF6rd\xFC\u011F\xFC, yukar\u0131daki add\u0131r.",
+      "Double stamps on weekday afternoons.": "Hafta i\xE7i \xF6\u011Fleden sonralar\u0131 \xE7ift damga.",
+      "What members get": "\xDCyeler ne kazan\u0131r",
+      "Bonus stamps or points on qualifying purchases": "Ge\xE7erli al\u0131\u015Fveri\u015Flerde bonus damga ya da puan",
+      "A reward added to their card": "Kartlar\u0131na eklenen bir \xF6d\xFCl",
+      "Nothing automatic (information only)": "Otomatik bir \u015Fey yok (yaln\u0131zca bilgi)",
+      "Bonus mode": "Bonus t\xFCr\xFC",
+      "Extra": "Ek",
+      "Multiply by": "\xC7arpan",
+      "Who and when": "Kime ve ne zaman",
+      "Target customers": "Hedef m\xFC\u015Fteriler",
+      "Not visited recently ({0}+ days)": "Bir s\xFCredir gelmeyenler ({0}+ g\xFCn)",
+      "Days": "G\xFCnler",
+      "Leave all unticked for every day.": "Her g\xFCn i\xE7in hepsini bo\u015F b\u0131rak\u0131n.",
+      "From time": "Ba\u015Flang\u0131\xE7 saati",
+      "Until time": "Biti\u015F saati",
+      "Time-of-day windows (flexible campaign rules)": "G\xFCn\xFCn belirli saatleri (esnek kampanya kurallar\u0131)",
+      "Uses per customer": "M\xFC\u015Fteri ba\u015F\u0131na kullan\u0131m",
+      "Total uses": "Toplam kullan\u0131m",
+      "Birthday window (days either side)": "Do\u011Fum g\xFCn\xFC aral\u0131\u011F\u0131 (\xF6ncesi ve sonras\u0131 g\xFCn)",
+      "The reward appears this many days before and after the birthday.": "\xD6d\xFCl do\u011Fum g\xFCn\xFCnden bu kadar g\xFCn \xF6nce ve sonra g\xF6r\xFCn\xFCr.",
+      "Referral rewards": "Davet \xF6d\xFClleri",
+      "Rewarded referrals per member": "\xDCye ba\u015F\u0131na \xF6d\xFCll\xFC davet",
+      "A referral qualifies after the new member\u2019s first verified visit. Customers can\u2019t refer themselves.": "Davet, yeni \xFCyenin ilk do\u011Frulanm\u0131\u015F ziyaretinden sonra ge\xE7erli olur. M\xFC\u015Fteriler kendilerini davet edemez.",
+      "How customers use it": "M\xFC\u015Fteriler nas\u0131l kullan\u0131r",
+      "Show your card when you order.": "Sipari\u015F verirken kart\u0131n\u0131z\u0131 g\xF6sterin.",
+      "Also show on the public join page (only for campaigns open to all members)": "Herkese a\xE7\u0131k kat\u0131l\u0131m sayfas\u0131nda da g\xF6ster (yaln\u0131zca t\xFCm \xFCyelere a\xE7\u0131k kampanyalar i\xE7in)",
+      "Save and preview": "Kaydet ve \xF6nizle",
+      "Publish": "Yay\u0131nla",
+      "Resume": "Devam ettir",
+      "Pause": "Duraklat",
+      "End campaign": "Kampanyay\u0131 bitir",
+      "Delete draft": "Tasla\u011F\u0131 sil",
+      "Draft campaigns are never shown to customers. Published campaigns become active on their start date and complete after their end date.": "Taslak kampanyalar m\xFC\u015Fterilere asla g\xF6sterilmez. Yay\u0131nlanan kampanyalar ba\u015Flang\u0131\xE7 tarihinde ba\u015Flar, biti\u015F tarihinden sonra sona erer.",
+      "\u201CViewed\u201D counts members who opened the Offers tab while the campaign ran. Perkora does not track email or SMS opens because it does not send messages.": "\u201CG\xF6r\xFCnt\xFClenme\u201D, kampanya s\xFCrerken Teklifler sekmesini a\xE7an \xFCyeleri sayar. Perkora mesaj g\xF6ndermedi\u011Fi i\xE7in e-posta ya da SMS a\xE7\u0131lmalar\u0131n\u0131 izlemez.",
+      "Add the reward to eligible cards": "\xD6d\xFCl\xFC uygun kartlara ekle",
+      "Add reward to {0} card": "\xD6d\xFCl\xFC {0} karta ekle",
+      "Manual contact list": "Elle ileti\u015Fim listesi",
+      "Perkora does not send messages. These eligible members agreed to hear from you; contact them yourself with the template below.": "Perkora mesaj g\xF6ndermez. Bu uygun \xFCyeler sizden haber almay\u0131 kabul etti; a\u015Fa\u011F\u0131daki \u015Fablonla onlara kendiniz ula\u015F\u0131n.",
+      "Hi! We\u2019ve missed you at {0}.": "Merhaba! Sizi \xF6zledik \u2014 {0}",
+      "Valid until {0}.": "{0} tarihine kadar ge\xE7erli.",
+      "Reply STOP to opt out.": "Almak istemiyorsan\u0131z DUR yaz\u0131n.",
+      "No eligible members have opted in to marketing.": "Pazarlama izni veren uygun \xFCye yok.",
+      "As shown in the Offers tab of a member\u2019s card.": "Bir \xFCyenin kart\u0131ndaki Teklifler sekmesinde b\xF6yle g\xF6r\xFCn\xFCr.",
+      "Free Regular Coffee": "\xDCcretsiz normal boy kahve",
+      "Stamp card rewards": "Damga kart\u0131 \xF6d\xFClleri",
+      "Unlocked automatically when a card is full. Edit them with the programme.": "Kart dolunca otomatik kazan\u0131l\u0131r. Programla birlikte d\xFCzenlenir.",
+      "Points rewards": "Puan \xF6d\xFClleri",
+      "Customers spend points on these at the counter.": "M\xFC\u015Fteriler bunlara kasada puan harcar.",
+      "Campaign, challenge and referral rewards": "Kampanya, g\xF6rev ve davet \xF6d\xFClleri",
+      "Given by campaigns, challenges and referrals. They have no cost.": "Kampanyalar, g\xF6revler ve davetlerle verilir. Bedelleri yoktur.",
+      "Unused": "Kullan\u0131lmad\u0131",
+      "Ideas:": "Fikirler:",
+      "Happy hour": "Mutlu saat",
+      "Rainy day special": "Ya\u011Fmurlu g\xFCn teklifi",
+      "Weekend treat": "Hafta sonu ikram\u0131",
+      "Morning commuter offer": "Sabah i\u015Fe gidenlere teklif",
+      "Thank-you week": "Te\u015Fekk\xFCr haftas\u0131",
+      "Reward for the member who invites": "Davet eden \xFCyeye \xF6d\xFCl",
+      "Reward for the new member": "Yeni \xFCyeye \xF6d\xFCl",
+      "Eligible now": "\u015Eu an uygun",
+      "Viewed in card": "Kartta g\xF6r\xFCnt\xFClenme",
+      "Referrals qualified": "Ge\xE7erli davetler",
+      "Bonuses given": "Verilen bonuslar",
+      "{0}: type": "{0}: t\xFCr",
+      "Stamps or points": "Damga ya da puan",
+      "Nothing": "Hi\xE7bir \u015Fey",
+      "How many": "Ka\xE7 tane",
+      "Choose a reward\u2026": "Bir \xF6d\xFCl se\xE7in\u2026",
+      "Create one": "bir \xF6d\xFCl olu\u015Fturun",
+      "Reward customers who bring their friends. Each customer gets a personal invite link to share.": "Arkada\u015Flar\u0131n\u0131 getiren m\xFC\u015Fterileri \xF6d\xFCllendirin. Her m\xFC\u015Fteri payla\u015Fabilece\u011Fi ki\u015Fisel bir davet ba\u011Flant\u0131s\u0131 al\u0131r.",
+      "Referral rewards aren\u2019t included in your current plan.": "Arkada\u015F daveti \xF6d\xFClleri mevcut plan\u0131n\u0131za dahil de\u011Fil.",
+      "Turn on referral rewards": "Arkada\u015F daveti \xF6d\xFCllerini a\xE7",
+      "Customers see an \u201CInvite friends\u201D page with their own link. Turn it off at any time; rewards already earned stay on their cards.": "M\xFC\u015Fteriler kendi ba\u011Flant\u0131lar\u0131yla bir \u201CArkada\u015F\u0131n\u0131 davet et\u201D sayfas\u0131 g\xF6r\xFCr. \u0130stedi\u011Finiz zaman kapatabilirsiniz; kazan\u0131lm\u0131\u015F \xF6d\xFCller kartlarda kal\u0131r.",
+      "Name customers see": "M\xFC\u015Fterilerin g\xF6rd\xFC\u011F\xFC ad",
+      "For example \u201CBring a friend\u201D or \u201CCoffee buddies\u201D.": "\xD6rne\u011Fin \u201CArkada\u015F\u0131n\u0131 getir\u201D ya da \u201CKahve arkada\u015Flar\u0131\u201D.",
+      "Set up a stamp card or points programme first, then choose the referral rewards here.": "\xD6nce bir damga kart\u0131 ya da puan program\u0131 kurun, sonra davet \xF6d\xFCllerini burada se\xE7in.",
+      "When does the inviter get the reward?": "Davet eden \xF6d\xFCl\xFC ne zaman al\u0131r?",
+      "When the friend makes their first purchase (recommended)": "Arkada\u015F\u0131 ilk al\u0131\u015Fveri\u015Fini yapt\u0131\u011F\u0131nda (\xF6nerilen)",
+      "Staff confirm the visit at the counter, so nobody can earn rewards with made-up accounts.": "Ziyareti kasada personel onaylar; kimse uydurma hesaplarla \xF6d\xFCl kazanamaz.",
+      "As soon as the friend joins": "Arkada\u015F\u0131 kat\u0131l\u0131r kat\u0131lmaz",
+      "Faster, but someone could invite fake accounts. The limit below caps this.": "Daha h\u0131zl\u0131, ama biri sahte hesaplar davet edebilir. A\u015Fa\u011F\u0131daki s\u0131n\u0131r bunu k\u0131s\u0131tlar.",
+      "Most rewards one customer can earn": "Bir m\xFC\u015Fterinin kazanabilece\u011Fi en fazla \xF6d\xFCl",
+      "Customers can\u2019t refer themselves, and each friend can only be referred once.": "M\xFC\u015Fteriler kendilerini davet edemez ve her arkada\u015F yaln\u0131zca bir kez davet edilebilir.",
+      "Save referral settings": "Davet ayarlar\u0131n\u0131 kaydet",
+      "Referral rewards are off. Customers don\u2019t see an invite page.": "Arkada\u015F daveti \xF6d\xFClleri kapal\u0131. M\xFC\u015Fteriler davet sayfas\u0131 g\xF6rmez.",
+      "Friends invited": "Davet edilen arkada\u015Flar",
+      "joined with a link": "ba\u011Flant\u0131yla kat\u0131ld\u0131",
+      "Rewards earned": "Kazan\u0131lan \xF6d\xFCller",
+      "referrals that counted": "ge\xE7erli say\u0131lan davetler",
+      "Top inviters": "En \xE7ok davet edenler",
+      "Bring a friend": "Arkada\u015F\u0131n\u0131 getir",
+      "The customer who invites gets": "Davet eden m\xFC\u015Fteri kazan\u0131r:",
+      "Their friend gets": "Arkada\u015F\u0131 kazan\u0131r:",
+      "Transactions": "Ziyaretler ve damgalar",
+      "History for {0}": "{0} i\xE7in ge\xE7mi\u015F",
+      "Every change to a loyalty balance, newest first. Corrections are added as new rows; nothing is deleted.": "Bir sadakat bakiyesindeki her de\u011Fi\u015Fiklik, en yenisi en \xFCstte. D\xFCzeltmeler yeni sat\u0131r olarak eklenir; hi\xE7bir \u015Fey silinmez.",
+      "All types": "T\xFCm t\xFCrler",
+      "Receipt number": "Fi\u015F numaras\u0131",
+      "Filter": "Filtrele",
+      "No transactions": "\u0130\u015Flem yok",
+      "Stamps, points and redemptions recorded at the counter appear here.": "Kasada kaydedilen damgalar, puanlar ve \xF6d\xFCl kullan\u0131mlar\u0131 burada g\xF6r\xFCn\xFCr.",
+      "When": "Ne zaman",
+      "Member": "\xDCye",
+      "By": "Kaydeden",
+      "Actions": "\u0130\u015Flemler",
+      "reversed": "geri al\u0131nd\u0131",
+      "Automatic": "Otomatik",
+      "Reverse\u2026": "Geri al\u2026",
+      "e.g. order refunded": "\xF6rn. sipari\u015F iade edildi",
+      "Include bonuses from the same purchase": "Ayn\u0131 al\u0131\u015Fveri\u015Fin bonuslar\u0131n\u0131 da dahil et",
+      "Reverse": "Geri al",
+      "Undo\u2026": "Geri al\u2026",
+      "e.g. redeemed by mistake": "\xF6rn. yanl\u0131\u015Fl\u0131kla kullan\u0131ld\u0131",
+      "The reward (or points) go back to the member.": "\xD6d\xFCl (ya da puanlar) \xFCyeye geri d\xF6ner.",
+      "Undo redemption": "Kullan\u0131m\u0131 geri al",
+      "Setup progress": "Kurulum ad\u0131mlar\u0131",
+      "Tell us about your caf\xE9": "Bize kafenizi anlat\u0131n",
+      "Customers see your name, logo and colours on their loyalty card.": "M\xFC\u015Fteriler sadakat kartlar\u0131nda ad\u0131n\u0131z\u0131, logonuzu ve renklerinizi g\xF6r\xFCr.",
+      "Caf\xE9 name": "Kafe ad\u0131",
+      "Owner\u2019s name": "Sahibin ad\u0131",
+      "Business email": "\u0130\u015Fletme e-postas\u0131",
+      "Website": "Web sitesi",
+      "Address": "Adres",
+      "PNG, JPEG or WebP, max 1 MB.": "PNG, JPEG ya da WebP, en fazla 1 MB.",
+      "Primary colour": "Birinci renk",
+      "Secondary colour": "\u0130kinci renk",
+      "Currency": "Para birimi",
+      "Points are calculated in this currency.": "Puanlar bu para birimine g\xF6re hesaplan\u0131r.",
+      "Euro (EUR)": "Euro (EUR)",
+      "Turkish lira (TRY)": "T\xFCrk liras\u0131 (TRY)",
+      "Timezone": "Saat dilimi",
+      "Northern Cyprus (Asia/Famagusta)": "Kuzey K\u0131br\u0131s (Asia/Famagusta)",
+      "Turkey (Europe/Istanbul)": "T\xFCrkiye (Europe/Istanbul)",
+      "Cyprus (Asia/Nicosia)": "K\u0131br\u0131s (Asia/Nicosia)",
+      "UK (Europe/London)": "Birle\u015Fik Krall\u0131k (Europe/London)",
+      "Save and continue": "Kaydet ve devam et",
+      "What happens next": "S\u0131rada ne var",
+      "Choose how customers earn, set your first reward and download your QR code. Nothing goes live until you activate it in the last step.": "M\xFC\u015Fterilerin nas\u0131l kazanaca\u011F\u0131n\u0131 se\xE7in, ilk \xF6d\xFCl\xFCn\xFCz\xFC belirleyin ve QR kodunuzu indirin. Son ad\u0131mda etkinle\u015Ftirene kadar hi\xE7bir \u015Fey yay\u0131na girmez.",
+      "How should customers earn?": "M\xFC\u015Fteriler nas\u0131l kazans\u0131n?",
+      "You can add or change programmes later.": "Programlar\u0131 daha sonra ekleyip de\u011Fi\u015Ftirebilirsiniz.",
+      "Recommended": "\xD6nerilen",
+      "Points are included in the Premium plan.": "Puanlar Premium plana dahildir.",
+      "Continue": "Devam",
+      "Set your first reward": "\u0130lk \xF6d\xFCl\xFCn\xFCz\xFC belirleyin",
+      "For example: \u201CCollect 9 stamps and receive 1 free regular coffee.\u201D": "\xD6rne\u011Fin: \u201C9 damga topla, 1 normal boy kahve bizden.\u201D",
+      "Qualifying purchase": "Ge\xE7erli al\u0131\u015Fveri\u015F",
+      "Stamps required": "Gereken damga",
+      "Reward valid for (days)": "\xD6d\xFCl ge\xE7erlili\u011Fi (g\xFCn)",
+      "After the card is completed. Empty means no expiry.": "Kart dolduktan sonra. Bo\u015F b\u0131rak\u0131l\u0131rsa s\xFCresizdir.",
+      "Restrictions": "K\u0131s\u0131tlamalar",
+      "Give a stamp even when the purchase used another promotion": "Al\u0131\u015Fveri\u015Fte ba\u015Fka bir promosyon kullan\u0131lsa bile damga ver",
+      "First points reward": "\u0130lk puan \xF6d\xFCl\xFC",
+      "Costs (points)": "Bedel (puan)",
+      "Reward customers who bring a friend": "Arkada\u015F\u0131n\u0131 getiren m\xFC\u015Fteriyi \xF6d\xFCllendirin",
+      "Each customer gets an invite link. When their friend makes a first purchase, both of them get a reward. You can change this later under Referrals.": "Her m\xFC\u015Fteri bir davet ba\u011Flant\u0131s\u0131 al\u0131r. Arkada\u015F\u0131 ilk al\u0131\u015Fveri\u015Fini yapt\u0131\u011F\u0131nda ikisi de \xF6d\xFCl kazan\u0131r. Bunu daha sonra Arkada\u015F daveti b\xF6l\xFCm\xFCnden de\u011Fi\u015Ftirebilirsiniz.",
+      "The inviter gets ({0})": "Davet eden kazan\u0131r ({0})",
+      "Their friend gets ({0})": "Arkada\u015F\u0131 kazan\u0131r ({0})",
+      "Leave empty for nothing.": "Hi\xE7bir \u015Fey i\xE7in bo\u015F b\u0131rak\u0131n.",
+      "Make it yours": "Size \xF6zel olsun",
+      "Pick how your page and stamp card look to customers. Everything here is optional and can be changed later in Caf\xE9 Settings.": "Sayfan\u0131z\u0131n ve damga kart\u0131n\u0131z\u0131n m\xFC\u015Fterilere nas\u0131l g\xF6r\xFCnece\u011Fini se\xE7in. Buradaki her \u015Fey iste\u011Fe ba\u011Fl\u0131d\u0131r ve sonra Kafe Ayarlar\u0131\u2019ndan de\u011Fi\u015Ftirilebilir.",
+      "Continue to review": "\u0130ncelemeye ge\xE7",
+      "Live preview": "Canl\u0131 \xF6nizleme",
+      "Customers scan it to open your page and join:": "M\xFC\u015Fteriler sayfan\u0131z\u0131 a\xE7\u0131p kat\u0131lmak i\xE7in bunu okutur:",
+      "Download QR code": "QR kodu indir",
+      "Print-ready poster": "Bask\u0131ya haz\u0131r afi\u015F",
+      "The page says \u201Cnot available yet\u201D until you activate in the next step.": "Sonraki ad\u0131mda etkinle\u015Ftirene kadar sayfada \u201Chen\xFCz kullan\u0131lam\u0131yor\u201D yazar.",
+      "Review and activate": "\u0130ncele ve etkinle\u015Ftir",
+      "Activate loyalty programme": "Sadakat program\u0131n\u0131 etkinle\u015Ftir",
+      "Preview of the stamp card": "Damga kart\u0131 \xF6nizlemesi",
+      "Customer card preview": "M\xFC\u015Fteri kart\u0131 \xF6nizlemesi",
+      "{0} is live on Perkora": "{0} art\u0131k Perkora\u2019da yay\u0131nda",
+      "Customers can join now by scanning your QR code.": "M\xFC\u015Fteriler QR kodunuzu okutarak hemen kat\u0131labilir.",
+      "Your programme": "Program\u0131n\u0131z",
+      "Enrolment link": "Kat\u0131l\u0131m ba\u011Flant\u0131s\u0131",
+      "Instructions for staff": "Personel i\xE7in talimatlar",
+      "Open perkora on the till device and sign in, then open the Counter terminal.": "Kasadaki cihazda perkora\u2019y\u0131 a\xE7\u0131p giri\u015F yap\u0131n, sonra Kasa ekran\u0131n\u0131 a\xE7\u0131n.",
+      "When a reward is ready, tap Redeem and confirm before handing it over.": "Bir \xF6d\xFCl haz\u0131r oldu\u011Funda, \xFCr\xFCn\xFC vermeden \xF6nce Kullan\u2019a dokunup onaylay\u0131n.",
+      "Invite staff accounts under Team.": "Personel hesaplar\u0131n\u0131 Ekip b\xF6l\xFCm\xFCnden davet edin.",
+      "Open the dashboard": "Panele git",
+      "View your loyalty page": "Sadakat sayfan\u0131z\u0131 g\xF6r\xFCn",
+      "Digital stamp card": "Dijital damga kart\u0131",
+      "Recommended to start. \u201CCollect 9 stamps, get a free coffee.\u201D Easy for customers and staff.": "Ba\u015Flamak i\xE7in \xF6nerilir. \u201C9 damga topla, bir kahve bizden.\u201D M\xFC\u015Fteriler ve personel i\xE7in kolay.",
+      "Customers earn points per euro or per purchase and spend them on rewards you choose.": "M\xFC\u015Fteriler her euro ya da her al\u0131\u015Fveri\u015F i\xE7in puan kazan\u0131r ve se\xE7ti\u011Finiz \xF6d\xFCllere harcar.",
+      "Both, side by side": "\u0130kisi birlikte",
+      "A stamp card for coffee plus points on everything else. Each balance is separate.": "Kahve i\xE7in damga kart\u0131, di\u011Fer her \u015Fey i\xE7in puan. Her bakiye ayr\u0131d\u0131r.",
+      "Any regular-size hot or iced coffee": "Normal boy her s\u0131cak ya da so\u011Fuk kahve",
+      "Free Coffee Upgrade": "\xDCcretsiz boy b\xFCy\xFCtme",
+      "One stamp per qualifying drink. Rewards have no cash value and cannot be exchanged.": "Ge\xE7erli her i\xE7ecek i\xE7in bir damga. \xD6d\xFCllerin nakit de\u011Feri yoktur ve de\u011Fi\u015Ftirilemez.",
+      "Loyalty by Perkora": "Perkora ile sadakat",
+      "Preview of the customer card": "M\xFC\u015Fteri kart\u0131 \xF6nizlemesi",
+      "Caf\xE9": "Kafe",
+      "Currency and timezone": "Para birimi ve saat dilimi",
+      "Plan": "Plan",
+      "Loyalty": "Sadakat",
+      "Business": "\u0130\u015Fletme",
+      "Unused rewards": "Kullan\u0131lmam\u0131\u015F \xF6d\xFCller",
+      "Bonus on purchases or a reward (most offers)": "Al\u0131\u015Fveri\u015Flerde bonus ya da \xF6d\xFCl (\xE7o\u011Fu teklif)",
+      "Certain days or hours (e.g. happy hour)": "Belirli g\xFCn ya da saatler (\xF6rn. mutlu saat)",
+      "A reward added to members\u2019 cards": "\xDCyelerin kart\u0131na eklenen \xF6d\xFCl",
+      "Extra points or stamps for a period": "Bir d\xF6nem boyunca ek puan ya da damga",
+      "Welcome gift for new members": "Yeni \xFCyelere ho\u015F geldin hediyesi",
+      "Birthday treat": "Do\u011Fum g\xFCn\xFC ikram\u0131",
+      "Win back customers who stopped coming": "Gelmeyi b\u0131rakan m\xFC\u015Fterileri geri kazan\u0131n",
+      "Referral (managed on the Referrals page)": "Arkada\u015F daveti (Arkada\u015F daveti sayfas\u0131ndan y\xF6netilir)",
+      "Mon": "Pzt",
+      "Tue": "Sal",
+      "Wed": "\xC7ar",
+      "Thu": "Per",
+      "Fri": "Cum",
+      "Sat": "Cmt",
+      "Sun": "Paz",
+      "Purchase": "Al\u0131\u015Fveri\u015F",
+      "Card completed": "Kart tamamland\u0131",
+      "Adjustment": "D\xFCzeltme",
+      "Reversal": "Geri alma",
+      "Reward cancelled": "\xD6d\xFCl iptal edildi",
+      "Welcome": "Ho\u015F geldin",
+      "Referral": "Arkada\u015F daveti",
+      "Reward issued": "\xD6d\xFCl verildi",
+      "Business information": "\u0130\u015Fletme bilgileri",
+      "Loyalty programme": "Sadakat program\u0131",
+      "Look & QR code": "G\xF6r\xFCn\xFCm ve QR kodu",
+      "Review": "\u0130nceleme",
+      "no end date": "biti\u015F tarihi yok",
+      "Staff accounts for the counter terminal. {0} of {1} staff seats used on the {2} plan.": "Kasa ekran\u0131 i\xE7in personel hesaplar\u0131. {2} plan\u0131nda {1} personel hakk\u0131ndan {0} tanesi kullan\u0131l\u0131yor.",
+      "Perkora doesn\u2019t send email yet, so share this one-time link with your staff member directly. It expires in 7 days.": "Perkora hen\xFCz e-posta g\xF6ndermiyor; bu tek kullan\u0131ml\u0131k ba\u011Flant\u0131y\u0131 personelinize kendiniz iletin. 7 g\xFCn sonra ge\xE7ersiz olur.",
+      "Invitation created": "Davet olu\u015Fturuldu",
+      "Person": "Ki\u015Fi",
+      "Role": "Rol",
+      "Permissions": "\u0130zinler",
+      "Last sign-in": "Son giri\u015F",
+      "deactivated": "devre d\u0131\u015F\u0131",
+      "Everything": "Her \u015Fey",
+      "Always: counter terminal": "Her zaman: kasa ekran\u0131",
+      "Save permissions": "\u0130zinleri kaydet",
+      "Never": "Hi\xE7",
+      "Deactivate": "Devre d\u0131\u015F\u0131 b\u0131rak",
+      "Reactivate": "Yeniden etkinle\u015Ftir",
+      "Pending invitations": "Bekleyen davetler",
+      "\xB7 expires {0}": "\xB7 {0} ge\xE7ersiz olur",
+      "Revoke": "\u0130ptal et",
+      "Invite staff": "Personel davet et",
+      "Staff can always use the counter terminal. Give extra access only if they need it. Staff can never change your plan or ownership.": "Personel kasa ekran\u0131n\u0131 her zaman kullanabilir. Ek eri\u015Fimi yaln\u0131zca gerekiyorsa verin. Personel plan\u0131n\u0131z\u0131 ya da sahipli\u011Fi asla de\u011Fi\u015Ftiremez.",
+      "All {0} staff seats are in use. Deactivate someone or change plan to invite more.": "{0} personel hakk\u0131n\u0131n tamam\u0131 kullan\u0131l\u0131yor. Daha fazla davet i\xE7in birini devre d\u0131\u015F\u0131 b\u0131rak\u0131n ya da plan\u0131 de\u011Fi\u015Ftirin.",
+      "They must sign up or sign in with this email to accept.": "Daveti kabul etmek i\xE7in bu e-postayla kaydolmalar\u0131 ya da giri\u015F yapmalar\u0131 gerekir.",
+      "Extra access": "Ek eri\u015Fim",
+      "Create invitation link": "Davet ba\u011Flant\u0131s\u0131 olu\u015Ftur",
+      "Caf\xE9 Settings": "Kafe ayarlar\u0131",
+      "Short description": "K\u0131sa a\xE7\u0131klama",
+      "Used for visit days, streaks, campaign dates and reports.": "Ziyaret g\xFCnleri, seriler, kampanya tarihleri ve raporlar i\xE7in kullan\u0131l\u0131r.",
+      "Asia/Famagusta (Northern Cyprus)": "Asia/Famagusta (Kuzey K\u0131br\u0131s)",
+      "Points are calculated in this currency. Perkora never converts currencies.": "Puanlar bu para birimine g\xF6re hesaplan\u0131r. Perkora para birimi \xE7evirmez.",
+      "Public loyalty page": "Herkese a\xE7\u0131k sadakat sayfas\u0131",
+      "Choose how your caf\xE9 looks to customers on its join page and loyalty card.": "Kat\u0131l\u0131m sayfan\u0131z\u0131n ve sadakat kart\u0131n\u0131z\u0131n m\xFC\u015Fterilere nas\u0131l g\xF6r\xFCnece\u011Fini se\xE7in.",
+      "Square images look best.": "Kare g\xF6rseller en iyi g\xF6r\xFCn\xFCr.",
+      "Remove the current logo": "Mevcut logoyu kald\u0131r",
+      "Header and buttons.": "\xDCst k\u0131s\u0131m ve d\xFC\u011Fmeler.",
+      "Stamps, logo background and accents.": "Damgalar, logo arka plan\u0131 ve vurgular.",
+      "Show my caf\xE9 in the Perkora caf\xE9 list": "Kafemi Perkora kafe listesinde g\xF6ster",
+      "Customers can find you at Find a caf\xE9 and join without scanning your QR code.": "M\xFC\u015Fteriler sizi \u201CKafe bul\u201D b\xF6l\xFCm\xFCnde bulup QR kodunuzu okutmadan kat\u0131labilir.",
+      "Save look": "G\xF6r\xFCn\xFCm\xFC kaydet",
+      "Live preview of a customer\u2019s card": "M\xFC\u015Fteri kart\u0131n\u0131n canl\u0131 \xF6nizlemesi",
+      "Open your join page": "Kat\u0131l\u0131m sayfan\u0131z\u0131 a\xE7\u0131n",
+      "Inactive after (days)": "Pasif say\u0131lma s\xFCresi (g\xFCn)",
+      "\u201CNew member\u201D for (days)": "\u201CYeni \xFCye\u201D s\xFCresi (g\xFCn)",
+      "Frequent visitor: visits in 30 days": "S\u0131k gelen: 30 g\xFCnde ziyaret",
+      "\u201CClose to a reward\u201D: stamps to go": "\u201C\xD6d\xFCle yak\u0131n\u201D: kalan damga",
+      "One visit lasts (minutes)": "Bir ziyaret s\xFCresi (dakika)",
+      "Several awards within this window count as one verified visit.": "Bu s\xFCre i\xE7indeki birden fazla kazan\u0131m tek do\u011Frulanm\u0131\u015F ziyaret say\u0131l\u0131r.",
+      "Repeat-award check (seconds)": "Tekrar kazan\u0131m kontrol\xFC (saniye)",
+      "Staff confirm when the same member earns again this quickly. 0 turns it off.": "Ayn\u0131 \xFCye bu kadar k\u0131sa s\xFCrede tekrar kazan\u0131rsa personel onaylar. 0 kapat\u0131r.",
+      "When a purchase is refunded": "Bir al\u0131\u015Fveri\u015F iade edildi\u011Finde",
+      "Reverse the stamps or points it earned (from Transactions)": "Kazand\u0131rd\u0131\u011F\u0131 damga ya da puanlar\u0131 geri al (\u0130\u015Flemler\u2019den)",
+      "Let the customer keep them": "M\xFC\u015Fteride kals\u0131n",
+      "Notes for staff": "Personel i\xE7in notlar",
+      "Shown on the counter terminal.": "Kasa ekran\u0131nda g\xF6r\xFCn\xFCr.",
+      "One stamp per hot or iced coffee. Ask for the receipt number on orders over \u20AC20.": "Her s\u0131cak ya da so\u011Fuk kahve i\xE7in bir damga. 20 \u20AC \xFCzeri sipari\u015Flerde fi\u015F numaras\u0131n\u0131 sorun.",
+      "Save settings": "Ayarlar\u0131 kaydet",
+      "Customer communication": "M\xFC\u015Fteri ileti\u015Fimi",
+      "{0} of {1} members have agreed to receive offers from {2}. Customers manage this themselves in their account; joining never depends on it.": "{1} \xFCyeden {0} tanesi {2} taraf\u0131ndan teklif g\xF6nderilmesini kabul etti. M\xFC\u015Fteriler bunu hesaplar\u0131ndan kendileri y\xF6netir; kat\u0131l\u0131m buna asla ba\u011Fl\u0131 de\u011Fildir.",
+      "Email and SMS delivery: not configured": "E-posta ve SMS g\xF6nderimi: ayarl\u0131 de\u011Fil",
+      "Perkora shows offers inside customers\u2019 cards. It does not send email or SMS yet, so automated win-back messages are unavailable. Campaign pages give you a contact list of members who opted in.": "Perkora teklifleri m\xFC\u015Fterilerin kart\u0131nda g\xF6sterir. Hen\xFCz e-posta ya da SMS g\xF6ndermez, bu y\xFCzden otomatik geri kazanma mesajlar\u0131 yoktur. Kampanya sayfalar\u0131 size pazarlama iznini veren \xFCyelerin listesini verir.",
+      "Display and alerts": "G\xF6r\xFCn\xFCm ve uyar\u0131lar",
+      "Show offers open to everyone on the public join page": "Herkese a\xE7\u0131k teklifleri kat\u0131l\u0131m sayfas\u0131nda g\xF6ster",
+      "Show operational alerts on the dashboard": "Panelde i\u015Fletme uyar\u0131lar\u0131n\u0131 g\xF6ster",
+      "For example, a reward that can\u2019t be issued because it is inactive.": "\xD6rne\u011Fin pasif oldu\u011Fu i\xE7in verilemeyen bir \xF6d\xFCl.",
+      "Your enrolment QR code": "Kat\u0131l\u0131m QR kodunuz",
+      "Customers scan this to open your loyalty page and join. Place it by the till, on tables or on receipts.": "M\xFC\u015Fteriler sadakat sayfan\u0131z\u0131 a\xE7\u0131p kat\u0131lmak i\xE7in bunu okutur. Kasan\u0131n yan\u0131na, masalara ya da fi\u015Flere koyun.",
+      "Download SVG": "SVG indir",
+      "SVG files scale to any size without losing quality, so they print sharply on stickers and table cards.": "SVG dosyalar\u0131 her boyutta netli\u011Fini korur; etiket ve masa kartlar\u0131nda keskin bas\u0131l\u0131r.",
+      "Current plan": "Mevcut plan",
+      "Subscription status": "Abonelik durumu",
+      "Payment": "\xD6deme",
+      "Paid": "\xD6dendi",
+      "Failed": "Ba\u015Far\u0131s\u0131z",
+      "No payment taken (billing not configured)": "\xD6deme al\u0131nmad\u0131 (faturalama ayarl\u0131 de\u011Fil)",
+      "Trial ends": "Deneme biti\u015Fi",
+      "Requested change": "\u0130stenen de\u011Fi\u015Fiklik",
+      "{0} (awaiting confirmation)": "{0} (onay bekliyor)",
+      "Online payment isn\u2019t set up yet. During the pilot, our team arranges billing with you directly and activates your plan. Nothing is charged automatically.": "Online \xF6deme hen\xFCz kurulu de\u011Fil. Pilot d\xF6nemde ekibimiz faturalamay\u0131 sizinle do\u011Frudan ayarlar ve plan\u0131n\u0131z\u0131 etkinle\u015Ftirir. Otomatik hi\xE7bir \xFCcret al\u0131nmaz.",
+      "Contact us": "Bize ula\u015F\u0131n",
+      "Usage": "Kullan\u0131m",
+      "Included features": "Dahil \xF6zellikler",
+      "Included": "Dahil",
+      "Not included": "Dahil de\u011Fil",
+      "Change plan": "Plan\u0131 de\u011Fi\u015Ftir",
+      "Not available in the demo": "Demoda kullan\u0131lamaz",
+      "Switch to {0}": "{0} plan\u0131na ge\xE7",
+      "Request {0}": "{0} plan\u0131n\u0131 iste",
+      "Prices are introductory proposals and may change. Taxes, payment processing fees and messaging charges may be additional.": "Fiyatlar ba\u015Flang\u0131\xE7 \xF6nerileridir ve de\u011Fi\u015Febilir. Vergiler, \xF6deme i\u015Flem \xFCcretleri ve mesaj \xFCcretleri ayr\u0131ca eklenebilir.",
+      "How to run your programme day to day.": "Program\u0131n\u0131z\u0131 g\xFCn g\xFCn nas\u0131l y\xFCr\xFCt\xFCrs\xFCn\xFCz.",
+      "At the counter": "Kasada",
+      "Open the Counter terminal on the till device and stay signed in.": "Kasadaki cihazda Kasa ekran\u0131n\u0131 a\xE7\u0131n ve oturumu a\xE7\u0131k tutun.",
+      "Ask the customer to open their card and tap \u201CShow at the counter\u201D.": "M\xFC\u015Fteriden kart\u0131n\u0131 a\xE7\u0131p \u201CTezg\xE2hta g\xF6sterin\u201De dokunmas\u0131n\u0131 isteyin.",
+      "Tap \u201CScan customer QR\u201D, or type the 8-character member code under the code.": "\u201CM\xFC\u015Fteri QR\u2019\u0131n\u0131 okut\u201Da dokunun ya da kodun alt\u0131ndaki 8 karakterlik \xFCye kodunu yaz\u0131n.",
+      "To use a reward, tap Redeem next to it and confirm. Give the customer the item.": "Bir \xF6d\xFCl\xFC kullanmak i\xE7in yan\u0131ndaki Kullan\u2019a dokunup onaylay\u0131n. \xDCr\xFCn\xFC m\xFC\u015Fteriye verin.",
+      "Tip: on phones and tablets you can also scan the customer\u2019s code with the normal camera app. The link opens the terminal on that customer, as long as the device is signed in.": "\u0130pucu: telefon ve tabletlerde m\xFC\u015Fterinin kodunu normal kamera uygulamas\u0131yla da okutabilirsiniz. Cihazda oturum a\xE7\u0131ksa ba\u011Flant\u0131 kasa ekran\u0131n\u0131 o m\xFC\u015Fteriyle a\xE7ar.",
+      "Fixing mistakes": "Hatalar\u0131 d\xFCzeltme",
+      "Redeemed by mistake? Choose Undo on the redemption row; the reward goes back on the card.": "Yanl\u0131\u015Fl\u0131kla m\u0131 kullan\u0131ld\u0131? Kullan\u0131m sat\u0131r\u0131nda Geri al\u2019\u0131 se\xE7in; \xF6d\xFCl karta geri d\xF6ner.",
+      "Moving a paper card across? Open the customer and use Correct balance with a reason.": "K\xE2\u011F\u0131t kart m\u0131 aktar\u0131yorsunuz? M\xFC\u015Fteriyi a\xE7\u0131n ve bir nedenle Bakiyeyi d\xFCzelt\u2019i kullan\u0131n.",
+      "Every correction is added as a new, signed record. Nothing is ever deleted.": "Her d\xFCzeltme yeni, imzal\u0131 bir kay\u0131t olarak eklenir. Hi\xE7bir \u015Fey silinmez.",
+      "How numbers are calculated": "Say\u0131lar nas\u0131l hesaplan\u0131r",
+      "Customer groups": "M\xFC\u015Fteri gruplar\u0131",
+      "Need help?": "Yard\u0131m m\u0131 laz\u0131m?",
+      "Contact the Perkora team": "Perkora ekibine yaz\u0131n",
+      "This invitation isn\u2019t valid": "Bu davet ge\xE7erli de\u011Fil",
+      "It may have expired, been revoked or already been used. Ask the caf\xE9 owner for a new link.": "S\xFCresi dolmu\u015F, iptal edilmi\u015F ya da kullan\u0131lm\u0131\u015F olabilir. Kafe sahibinden yeni bir ba\u011Flant\u0131 isteyin.",
+      "Join {0} on Perkora": "Perkora\u2019da {0} ekibine kat\u0131l\u0131n",
+      "You\u2019ve been invited as staff to use the counter terminal. The invitation is for {0}.": "Kasa ekran\u0131n\u0131 kullanmak i\xE7in personel olarak davet edildiniz. Davet {0} adresi i\xE7in.",
+      "You\u2019re signed in with a different email. Sign out and sign in or create an account with {0}.": "Farkl\u0131 bir e-postayla giri\u015F yapt\u0131n\u0131z. \xC7\u0131k\u0131\u015F yap\u0131n ve {0} ile giri\u015F yap\u0131n ya da hesap olu\u015Fturun.",
+      "Accept invitation": "Daveti kabul et",
+      "Create an account": "Hesap olu\u015Ftur",
+      "I already have an account": "Zaten hesab\u0131m var",
+      "Copy link": "Ba\u011Flant\u0131y\u0131 kopyala",
+      "Business profile": "\u0130\u015Fletme profili",
+      "Branding": "Marka",
+      "Loyalty settings": "Sadakat ayarlar\u0131",
+      "Notifications": "Bildirimler",
+      "QR code": "QR kodu",
+      "PNG, JPEG or WebP. Large images are resized automatically.": "PNG, JPEG ya da WebP. B\xFCy\xFCk g\xF6rseller otomatik k\xFC\xE7\xFClt\xFCl\xFCr.",
+      "Print": "Yazd\u0131r",
+      "Demo account \u2014 no billing": "Demo hesap \u2014 faturalama yok",
+      "Free trial": "\xDCcretsiz deneme",
+      "Waiting for activation by Perkora": "Perkora\u2019n\u0131n etkinle\u015Ftirmesi bekleniyor",
+      "Payment overdue": "\xD6deme gecikti",
+      "Cancelled": "\u0130ptal edildi",
+      "Visit streaks": "Ziyaret serileri",
+      "Campaign management and offers": "Kampanya y\xF6netimi ve teklifler",
+      "Customer segmentation": "M\xFC\u015Fteri gruplar\u0131",
+      "Inactive-customer reporting": "Pasif m\xFC\u015Fteri raporlar\u0131",
+      "Time-of-day campaign rules": "G\xFCn\xFCn saatine g\xF6re kampanya kurallar\u0131",
+      "Advanced insights": "Geli\u015Fmi\u015F i\xE7g\xF6r\xFCler",
+      "CSV export": "CSV d\u0131\u015Fa aktarma",
+      "Priority support": "\xD6ncelikli destek",
+      "Loyalty programmes": "Sadakat programlar\u0131",
+      "Staff seats": "Personel haklar\u0131",
+      "Running campaigns": "S\xFCren kampanyalar",
+      "Caf\xE9 locations": "Kafe \u015Fubeleri",
+      "Sections": "B\xF6l\xFCmler",
+      "{0}\u2013{1} of {2}": "{2} kay\u0131ttan {0}\u2013{1}",
+      "Previous": "\xD6nceki",
+      "Next": "Sonraki",
+      "Page layout": "Sayfa d\xFCzeni",
+      "Banner photo": "Kapak foto\u011Fraf\u0131",
+      "Used by the Photo banner layout. A wide photo of your caf\xE9, counter or coffee works best.": "Foto\u011Frafl\u0131 d\xFCzende kullan\u0131l\u0131r. Kafenizin, tezg\xE2h\u0131n\u0131z\u0131n ya da kahvenizin geni\u015F bir foto\u011Fraf\u0131 en iyi sonucu verir.",
+      "Remove the current banner": "Mevcut kapak foto\u011Fraf\u0131n\u0131 kald\u0131r",
+      "Stamp design": "Damga tasar\u0131m\u0131",
+      "Welcome message": "Kar\u015F\u0131lama mesaj\u0131",
+      "A short line under your name, e.g. \u201CFresh coffee by the harbour since 2019\u201D.": "Ad\u0131n\u0131z\u0131n alt\u0131nda k\u0131sa bir c\xFCmle, \xF6rn. \u201C2019\u2019dan beri liman\u0131n yan\u0131nda taze kahve\u201D.",
+      "JPEG, PNG or WebP. Large photos are resized automatically.": "JPEG, PNG ya da WebP. B\xFCy\xFCk foto\u011Fraflar otomatik k\xFC\xE7\xFClt\xFCl\xFCr.",
+      "Classic": "Klasik",
+      "Your colour across the top": "Renginiz \xFCstte",
+      "Photo banner": "Foto\u011Frafl\u0131",
+      "A photo of your caf\xE9 on top": "\xDCstte kafenizin foto\u011Fraf\u0131",
+      "Light": "Sade",
+      "Clean and light, colour as an accent": "Temiz ve a\xE7\u0131k, renk vurgu olarak",
+      "Coffee bean": "Kahve \xE7ekirde\u011Fi",
+      "Cup": "Fincan",
+      "Star": "Y\u0131ld\u0131z",
+      "Heart": "Kalp",
+      "Leaf": "Yaprak",
+      "Tick": "Onay i\u015Fareti",
+      "Language": "Dil",
+      "Layout and stamp design are in {0}.": "D\xFCzen ve damga tasar\u0131m\u0131: {0}.",
+      "No rewards yet. {0} first.": "Hen\xFCz \xF6d\xFCl yok. \xD6nce {0}.",
+      "Qualifying: {0} \xB7 up to {1} per purchase": "Ge\xE7erli al\u0131\u015Fveri\u015F: {0} \xB7 al\u0131\u015Fveri\u015F ba\u015F\u0131na en fazla {1}",
+      "{0} different days per {1}": "{1} i\xE7inde {0} farkl\u0131 g\xFCn",
+      "{0} visits per {1}": "{1} i\xE7inde {0} ziyaret",
+      "week": "hafta",
+      "month": "ay",
+      "challenge": "g\xF6rev s\xFCresi",
+      "Points per {0} spent": "Harcanan her {0} i\xE7in puan",
+      "Looking for \u201Cbring a friend\u201D rewards? Set them up on the {0} page.": "\u201CArkada\u015F\u0131n\u0131 getir\u201D \xF6d\xFCllerini mi ar\u0131yorsunuz? {0} sayfas\u0131ndan kurun.",
+      "{0} member currently matches this campaign. Adding the reward places it in their card; members who already received it are skipped.": "\u015Eu an {0} \xFCye bu kampanyaya uyuyor. \xD6d\xFCl\xFC eklemek onu kartlar\u0131na koyar; zaten alm\u0131\u015F olan \xFCyeler atlan\u0131r.",
+      "{0} members currently match this campaign. Adding the reward places it in their card; members who already received it are skipped.": "\u015Eu an {0} \xFCye bu kampanyaya uyuyor. \xD6d\xFCl\xFC eklemek onu kartlar\u0131na koyar; zaten alm\u0131\u015F olan \xFCyeler atlan\u0131r.",
+      "Programme type, earning rules, reward costs and expiry are set per programme under {0} and {1}.": "Program t\xFCr\xFC, kazan\u0131m kurallar\u0131, \xF6d\xFCl bedelleri ve ge\xE7erlilik her program i\xE7in {0} ve {1} b\xF6l\xFCmlerinden ayarlan\u0131r.",
+      "{0} loyalty members": "{0} sadakat \xFCyesi",
+      "{0} matching members": "{0} e\u015Fle\u015Fen \xFCye",
+      "Scan the customer\u2019s card or type their member code. With Quick stamp on, one stamp is added straight away.": "M\xFC\u015Fterinin kart\u0131n\u0131 okutun ya da \xFCye kodunu yaz\u0131n. H\u0131zl\u0131 damga a\xE7\u0131ksa hemen bir damga eklenir.",
+      "Wrong person or tapped twice? Tap Undo on the green screen.": "Yanl\u0131\u015F ki\u015Fi mi, iki kez mi dokundunuz? Ye\u015Fil ekranda Geri al\u2019a dokunun.",
+      "With Quick stamp on (the switch under the scan button), one stamp is added straight away and a green \u2713 shows the customer\u2019s name. Bought two? Tap Add one more.": "H\u0131zl\u0131 damga a\xE7\u0131kken (okut d\xFC\u011Fmesinin alt\u0131ndaki anahtar) hemen bir damga eklenir ve ye\u015Fil \u2713 m\xFC\u015Fterinin ad\u0131n\u0131 g\xF6sterir. \u0130ki tane mi ald\u0131? Bir tane daha\u2019ya dokunun.",
+      "For points, several stamps or a receipt number, open their card and use More options. The customer\u2019s card updates on their phone within a few seconds.": "Puan, birden fazla damga ya da fi\u015F numaras\u0131 i\xE7in kart\u0131n\u0131 a\xE7\u0131p Di\u011Fer se\xE7enekler\u2019i kullan\u0131n. M\xFC\u015Fterinin kart\u0131 birka\xE7 saniye i\xE7inde telefonunda g\xFCncellenir.",
+      "Added a stamp to the wrong person? Tap Undo on the green screen straight away. Later, open Visits & stamps and choose Reverse on that row.": "Yanl\u0131\u015F ki\u015Fiye mi damga eklediniz? Hemen ye\u015Fil ekranda Geri al\u2019a dokunun. Daha sonra fark ederseniz Ziyaretler ve damgalar\u2019\u0131 a\xE7\u0131p o sat\u0131rda Geri al\u2019\u0131 se\xE7in.",
+      "total members": "toplam \xFCye",
+      "active members": "aktif \xFCye",
+      "visits": "ziyaret",
+      "unique visitors": "farkl\u0131 ziyaret\xE7i",
+      "rewards redeemed": "kullan\u0131lan \xF6d\xFCl",
+      "new members": "yeni \xFCye",
+      "returning rate": "tekrar gelme oran\u0131",
+      "stamps issued": "verilen damga",
+      "points issued": "verilen puan",
+      "rewards issued": "verilen \xF6d\xFCl",
+      "redemption rate": "kullan\u0131m oran\u0131",
+      "Make it look like your caf\xE9": "Kafenize benzetin",
+      "Add your logo and a photo.": "Logonuzu ve bir foto\u011Fraf ekleyin.",
+      "Open My caf\xE9": "Kafem\u2019i a\xE7",
+      "Put your QR code by the till": "QR kodunuzu kasan\u0131n yan\u0131na koyun",
+      "Give your first stamp": "\u0130lk damgan\u0131z\u0131 verin",
+      "Scan a customer\u2019s card at the counter.": "Kasada bir m\xFC\u015Fterinin kart\u0131n\u0131 okutun.",
+      "Open the counter": "Kasay\u0131 a\xE7",
+      "Add your staff": "Personelinizi ekleyin",
+      "So they can scan cards too. Optional.": "Onlar da kart okutabilsin. \u0130ste\u011Fe ba\u011Fl\u0131.",
+      "CSV export is not included in your plan.": "CSV d\u0131\u015Fa aktarma plan\u0131n\u0131za dahil de\u011Fil.",
+      "Enter a valid phone number.": "Ge\xE7erli bir telefon numaras\u0131 girin.",
+      "A member with this email already exists. Search for them instead.": "Bu e-postayla bir \xFCye zaten var. Onu arat\u0131n.",
+      "{0} added. Their member code is shown below.": "{0} eklendi. \xDCye kodu a\u015Fa\u011F\u0131da.",
+      "Balance corrected. The change is recorded in the transaction history.": "Bakiye d\xFCzeltildi. De\u011Fi\u015Fiklik i\u015Flem ge\xE7mi\u015Fine kaydedildi.",
+      "Reward cancelled.": "\xD6d\xFCl iptal edildi.",
+      "This member already has their own account.": "Bu \xFCyenin zaten kendi hesab\u0131 var.",
+      "Claim link created. Share it with the customer; it works once.": "Sahiplenme ba\u011Flant\u0131s\u0131 olu\u015Fturuldu. M\xFC\u015Fteriyle payla\u015F\u0131n; bir kez \xE7al\u0131\u015F\u0131r.",
+      "Reversed. A correcting transaction was added to the history.": "Geri al\u0131nd\u0131. Ge\xE7mi\u015Fe d\xFCzeltici bir i\u015Flem eklendi.",
+      "Redemption undone. The reward is back on the member\u2019s card.": "Kullan\u0131m geri al\u0131nd\u0131. \xD6d\xFCl \xFCyenin kart\u0131na geri d\xF6nd\xFC.",
+      "Given by you": "Sizin verdi\u011Finiz",
+      "Choose a picture first.": "\xD6nce bir g\xF6rsel se\xE7in.",
+      "{0} updated. Customers see it straight away.": "{0} g\xFCncellendi. M\xFC\u015Fteriler hemen g\xF6r\xFCr.",
+      "Logo updated. Customers see it straight away.": "Logo g\xFCncellendi. M\xFC\u015Fteriler hemen g\xF6r\xFCr.",
+      "Caf\xE9 photo updated. Customers see it straight away.": "Kafe foto\u011Fraf\u0131 g\xFCncellendi. M\xFC\u015Fteriler hemen g\xF6r\xFCr.",
+      "Choose both colours.": "\u0130ki rengi de se\xE7in.",
+      "Colours updated.": "Renkler g\xFCncellendi.",
+      "Keep the welcome line under 140 characters.": "Kar\u015F\u0131lama c\xFCmlesi 140 karakteri ge\xE7mesin.",
+      "Welcome line updated.": "Kar\u015F\u0131lama c\xFCmlesi g\xFCncellendi.",
+      "Welcome line removed.": "Kar\u015F\u0131lama c\xFCmlesi kald\u0131r\u0131ld\u0131.",
+      "Enter the Instagram name, like @yourcafe.": "Instagram ad\u0131n\u0131 girin, \xF6rne\u011Fin @kafeniz.",
+      "Details updated.": "Bilgiler g\xFCncellendi.",
+      "The main card reward can be changed, not removed.": "Ana kart \xF6d\xFCl\xFC de\u011Fi\u015Ftirilebilir ama kald\u0131r\u0131lamaz.",
+      "Reward removed. Rewards customers already hold stay valid.": "\xD6d\xFCl kald\u0131r\u0131ld\u0131. M\xFC\u015Fterilerin elindeki \xF6d\xFCller ge\xE7erli kal\u0131r.",
+      "Logo removed.": "Logo kald\u0131r\u0131ld\u0131.",
+      "Caf\xE9 photo removed.": "Kafe foto\u011Fraf\u0131 kald\u0131r\u0131ld\u0131.",
+      "The image is larger than {0} MB. Choose a smaller photo.": "G\xF6rsel {0} MB\u2019tan b\xFCy\xFCk. Daha k\xFC\xE7\xFCk bir foto\u011Fraf se\xE7in.",
+      "Upload a PNG, JPEG or WebP image.": "PNG, JPEG ya da WebP g\xF6rsel y\xFCkleyin.",
+      "Use up to 140 characters.": "En fazla 140 karakter kullan\u0131n.",
+      "Enter a valid email address.": "Ge\xE7erli bir e-posta adresi girin.",
+      "All staff seats are in use.": "T\xFCm personel haklar\u0131 kullan\u0131l\u0131yor.",
+      "This person is already on your team.": "Bu ki\u015Fi zaten ekibinizde.",
+      "Invitation revoked.": "Davet iptal edildi.",
+      "Team member": "Ekip \xFCyesi",
+      "Permissions saved.": "\u0130zinler kaydedildi.",
+      "Access restored.": "Eri\u015Fim geri verildi.",
+      "Access removed. They can no longer use the terminal.": "Eri\u015Fim kald\u0131r\u0131ld\u0131. Art\u0131k kasa ekran\u0131n\u0131 kullanamaz.",
+      "This invitation was already used.": "Bu davet zaten kullan\u0131ld\u0131.",
+      "Enter your caf\xE9\u2019s name.": "Kafenizin ad\u0131n\u0131 girin.",
+      "Enter a full address starting with https://": "https:// ile ba\u015Flayan tam bir adres girin",
+      "Purchases have already been recorded in the current currency. Contact support to change it.": "Mevcut para biriminde al\u0131\u015Fveri\u015Fler zaten kaydedildi. De\u011Fi\u015Ftirmek i\xE7in destekle ileti\u015Fime ge\xE7in.",
+      "Profile saved.": "Profil kaydedildi.",
+      "Choose a colour.": "Bir renk se\xE7in.",
+      "Saved. Customers see the new look straight away.": "Kaydedildi. M\xFC\u015Fteriler yeni g\xF6r\xFCn\xFCm\xFC hemen g\xF6r\xFCr.",
+      "Enter a number in the allowed range.": "\u0130zin verilen aral\u0131kta bir say\u0131 girin.",
+      "Loyalty settings saved.": "Sadakat ayarlar\u0131 kaydedildi.",
+      "Join QR code": "Kat\u0131l\u0131m QR kodu",
+      "Collect {0} stamps and receive {1}.": "{0} damga topla, {1} kazan.",
+      "Collect {0} stamps and receive {1}": "{0} damga topla, {1} kazan",
+      "a reward": "bir \xF6d\xFCl",
+      "Plans can\u2019t be changed on the demo caf\xE9.": "Demo kafede plan de\u011Fi\u015Ftirilemez.",
+      "Your trial now uses the {0} plan. No payment was taken.": "Denemeniz art\u0131k {0} plan\u0131n\u0131 kullan\u0131yor. \xD6deme al\u0131nmad\u0131.",
+      "Request sent. Our team will confirm the {0} plan with you before anything changes.": "\u0130stek g\xF6nderildi. Bir \u015Fey de\u011Fi\u015Fmeden \xF6nce ekibimiz {0} plan\u0131n\u0131 sizinle teyit edecek.",
+      "Only the caf\xE9 owner can set up the programme.": "Program\u0131 yaln\u0131zca kafe sahibi kurabilir.",
+      "{0} points per purchase": "Al\u0131\u015Fveri\u015F ba\u015F\u0131na {0} puan",
+      "{0}; {1} points for {2}": "{0}; {2} i\xE7in {1} puan",
+      "Use a separate account": "Ayr\u0131 bir hesap kullan\u0131n",
+      "Set up your caf\xE9": "Kafenizi kurun",
+      "First reward": "\u0130lk \xF6d\xFCl",
+      "Enter the owner\u2019s name.": "Sahibin ad\u0131n\u0131 girin.",
+      "Enter the city.": "\u015Eehri girin.",
+      "The image is larger than 1 MB.": "G\xF6rsel 1 MB\u2019tan b\xFCy\xFCk.",
+      "Choose between 2 and 30 stamps.": "2 ile 30 aras\u0131nda damga se\xE7in.",
+      "Describe the reward.": "\xD6d\xFCl\xFC tan\u0131mlay\u0131n.",
+      "Say which purchases earn a stamp.": "Hangi al\u0131\u015Fveri\u015Flerin damga kazand\u0131rd\u0131\u011F\u0131n\u0131 yaz\u0131n.",
+      "Enter 1\u2013730 days or leave empty.": "1\u2013730 g\xFCn girin ya da bo\u015F b\u0131rak\u0131n.",
+      "Name a reward.": "Bir \xF6d\xFCl ad\u0131 girin.",
+      "Enter a points cost.": "Bir puan bedeli girin.",
+      "Choose a loyalty programme first.": "\xD6nce bir sadakat program\u0131 se\xE7in.",
+      "You\u2019re live": "Yay\u0131ndas\u0131n\u0131z",
+      "Your most redeemed reward this month is {0} ({1} redeemed).": "Bu ay en \xE7ok kullan\u0131lan \xF6d\xFCl\xFCn\xFCz {0} ({1} kez kullan\u0131ld\u0131).",
+      "{0} member has not made a verified visit in the last {1} days.": "{0} \xFCye son {1} g\xFCnd\xFCr do\u011Frulanm\u0131\u015F ziyaret yapmad\u0131.",
+      "{0} members have not made a verified visit in the last {1} days.": "{0} \xFCye son {1} g\xFCnd\xFCr do\u011Frulanm\u0131\u015F ziyaret yapmad\u0131.",
+      "Your loyalty programme gained {0} member this month.": "Sadakat program\u0131n\u0131z bu ay {0} yeni \xFCye kazand\u0131.",
+      "Your loyalty programme gained {0} members this month.": "Sadakat program\u0131n\u0131z bu ay {0} yeni \xFCye kazand\u0131.",
+      "{0} member is close to unlocking a reward.": "{0} \xFCye bir \xF6d\xFCl kazanmaya yak\u0131n.",
+      "{0} members are close to unlocking a reward.": "{0} \xFCye bir \xF6d\xFCl kazanmaya yak\u0131n.",
+      "{0} member holds a reward they haven\u2019t used yet.": "{0} \xFCyenin hen\xFCz kullanmad\u0131\u011F\u0131 bir \xF6d\xFCl\xFC var.",
+      "{0} members hold a reward they haven\u2019t used yet.": "{0} \xFCyenin hen\xFCz kullanmad\u0131\u011F\u0131 bir \xF6d\xFCl\xFC var.",
+      "Active loyalty memberships at this caf\xE9 today (closed memberships are excluded).": "Bug\xFCn bu kafedeki aktif sadakat \xFCyelikleri (kapat\u0131lan \xFCyelikler hari\xE7).",
+      "Members with at least one verified visit in the last N days, where N is your inactivity threshold.": "Son N g\xFCn i\xE7inde en az bir do\u011Frulanm\u0131\u015F ziyareti olan \xFCyeler; N, pasiflik e\u015Fi\u011Finizdir.",
+      "Verified visits in the period. Awards for the same member within your visit window count as one visit.": "D\xF6nemdeki do\u011Frulanm\u0131\u015F ziyaretler. Ayn\u0131 \xFCyeye ziyaret s\xFCresi i\xE7inde verilen kazan\u0131mlar tek ziyaret say\u0131l\u0131r.",
+      "Distinct members with at least one verified visit in the period.": "D\xF6nemde en az bir do\u011Frulanm\u0131\u015F ziyareti olan farkl\u0131 \xFCyeler.",
+      "Rewards redeemed at the counter in the period (reversed redemptions excluded).": "D\xF6nemde kasada kullan\u0131lan \xF6d\xFCller (geri al\u0131nan kullan\u0131mlar hari\xE7).",
+      "Members who joined in the period.": "D\xF6nemde kat\u0131lan \xFCyeler.",
+      "Of members who visited in the period, the share with at least two verified visits in total up to the end of the period. Shown only when at least 5 members visited. It describes loyalty members only, not all caf\xE9 customers.": "D\xF6nemde gelen \xFCyelerden, d\xF6nem sonuna kadar toplamda en az iki do\u011Frulanm\u0131\u015F ziyareti olanlar\u0131n oran\u0131. Yaln\u0131zca en az 5 \xFCye geldiyse g\xF6sterilir. T\xFCm kafe m\xFC\u015Fterilerini de\u011Fil, yaln\u0131zca sadakat \xFCyelerini anlat\u0131r.",
+      "Stamps given in the period (purchases, bonuses, challenges, referrals and adjustments), net of reversals.": "D\xF6nemde verilen damgalar (al\u0131\u015Fveri\u015Fler, bonuslar, g\xF6revler, davetler ve d\xFCzeltmeler), geri almalar d\xFC\u015F\xFClm\xFC\u015F.",
+      "Points given in the period, net of reversals.": "D\xF6nemde verilen puanlar, geri almalar d\xFC\u015F\xFClm\xFC\u015F.",
+      "Rewards unlocked or granted in the period: filled stamp cards, campaign, challenge and referral rewards, and points rewards claimed.": "D\xF6nemde kazan\u0131lan ya da verilen \xF6d\xFCller: dolan damga kartlar\u0131, kampanya, g\xF6rev ve davet \xF6d\xFClleri ile puanla al\u0131nan \xF6d\xFCller.",
+      "Of the rewards issued in the period, the share already redeemed. Shown only when at least one reward was issued.": "D\xF6nemde verilen \xF6d\xFCllerden kullan\u0131lm\u0131\u015F olanlar\u0131n oran\u0131. Yaln\u0131zca en az bir \xF6d\xFCl verildiyse g\xF6sterilir.",
+      "Every active loyalty member.": "Her aktif sadakat \xFCyesi.",
+      "Joined in the last {0} days.": "Son {0} g\xFCn i\xE7inde kat\u0131ld\u0131.",
+      "Made a verified visit in the last {0} days.": "Son {0} g\xFCn i\xE7inde do\u011Frulanm\u0131\u015F ziyaret yapt\u0131.",
+      "{0} or more verified visits in the last 30 days.": "Son 30 g\xFCnde {0} ya da daha fazla do\u011Frulanm\u0131\u015F ziyaret.",
+      "{0} or fewer stamps to go, or within 20% of a points reward.": "{0} ya da daha az damga kald\u0131, ya da bir puan \xF6d\xFCl\xFCne %20\u2019den az kald\u0131.",
+      "Holding at least one reward that has not been redeemed or expired.": "Kullan\u0131lmam\u0131\u015F ve s\xFCresi dolmam\u0131\u015F en az bir \xF6d\xFCl\xFC var.",
+      "Visited before, but no verified visit in the last {0} days.": "Daha \xF6nce geldi ama son {0} g\xFCnd\xFCr do\u011Frulanm\u0131\u015F ziyareti yok.",
+      "Joined the programme but has no verified visit yet.": "Programa kat\u0131ld\u0131 ama hen\xFCz do\u011Frulanm\u0131\u015F ziyareti yok.",
+      "Joined the programme": "Programa kat\u0131ld\u0131",
+      "Campaign created: {0}": "Kampanya olu\u015Fturuldu: {0}",
+      "Card completed: {0} unlocked": "Kart tamamland\u0131: {0} kazan\u0131ld\u0131",
+      "+{0} stamp for a qualifying purchase": "Al\u0131\u015Fveri\u015F i\xE7in +{0} damga",
+      "+{0} stamps for a qualifying purchase": "Al\u0131\u015Fveri\u015F i\xE7in +{0} damga",
+      "+{0} points for a qualifying purchase": "Al\u0131\u015Fveri\u015F i\xE7in +{0} puan",
+      "{0}: +{1} stamp": "{0}: +{1} damga",
+      "{0}: +{1} stamps": "{0}: +{1} damga",
+      "{0}: +{1} points": "{0}: +{1} puan",
+      "+{0} stamp": "+{0} damga",
+      "+{0} stamps": "+{0} damga",
+      "+{0} points": "+{0} puan",
+      "Challenge complete \u2014 {0}": "G\xF6rev tamamland\u0131 \u2014 {0}",
+      "Welcome referral reward": "Davetle kat\u0131l\u0131m \xF6d\xFCl\xFC",
+      "Referral reward": "Davet \xF6d\xFCl\xFC",
+      "Redeemed: {0}": "Kullan\u0131ld\u0131: {0}",
+      "Reversal: {0}": "Geri alma: {0}",
+      "Undone at the counter right after it was added": "Eklendikten hemen sonra kasada geri al\u0131nd\u0131",
+      "Reward cancelled ({0}); {1} stamps returned": "\xD6d\xFCl iptal edildi ({0}); {1} damga iade edildi",
+      "Reward cancelled: {0}": "\xD6d\xFCl iptal edildi: {0}",
+      "Redemption reversed ({0}); {1} points returned": "Kullan\u0131m geri al\u0131nd\u0131 ({0}); {1} puan iade edildi",
+      "Redemption reversed ({0}); reward returned": "Kullan\u0131m geri al\u0131nd\u0131 ({0}); \xF6d\xFCl iade edildi",
+      "Adjustment +{0} stamps: {1}": "D\xFCzeltme +{0} damga: {1}",
+      "Adjustment {0} stamps: {1}": "D\xFCzeltme {0} damga: {1}",
+      "Adjustment +{0} points: {1}": "D\xFCzeltme +{0} puan: {1}",
+      "Adjustment {0} points: {1}": "D\xFCzeltme {0} puan: {1}",
+      "{0}/{1} stamps \xB7 {2} pts": "{0}/{1} damga \xB7 {2} puan",
+      "{0}/{1} stamps": "{0}/{1} damga",
+      "{0} pts": "{0} puan",
+      "Coffee Club": "Kahve Kul\xFCb\xFC",
+      "Coffee Points": "Kahve Puanlar\u0131",
+      "Information only": "Yaln\u0131zca bilgi",
+      "Choose a reward.": "Bir \xF6d\xFCl se\xE7in.",
+      "Enter a number from 1 to 1,000.": "1 ile 1.000 aras\u0131nda bir say\u0131 girin.",
+      "Choose which stamp card or points programme the reward goes on.": "\xD6d\xFCl\xFCn hangi damga kart\u0131na ya da puan program\u0131na gidece\u011Fini se\xE7in.",
+      "Use up to 80 characters.": "En fazla 80 karakter kullan\u0131n.",
+      "Enter a number from 1 to 100.": "1 ile 100 aras\u0131nda bir say\u0131 girin.",
+      "Set up a stamp card or points programme first.": "\xD6nce bir damga kart\u0131 ya da puan program\u0131 kurun.",
+      "Check the referral rewards.": "Davet \xF6d\xFCllerini kontrol edin.",
+      "Referral rewards are on. Customers can now invite friends from their card.": "Davet \xF6d\xFClleri a\xE7\u0131k. M\xFC\u015Fteriler art\u0131k kartlar\u0131ndan arkada\u015F davet edebilir.",
+      "Referral settings saved. Rewards are off.": "Davet ayarlar\u0131 kaydedildi. \xD6d\xFCller kapal\u0131.",
+      "Enter a name up to 80 characters.": "En fazla 80 karakterlik bir ad girin.",
+      "The end date must be after the start date.": "Biti\u015F tarihi ba\u015Flang\u0131\xE7 tarihinden sonra olmal\u0131.",
+      "Enter a whole number.": "Tam say\u0131 girin.",
+      "Name the reward for a full card.": "Dolu kart\u0131n \xF6d\xFCl\xFCne bir ad verin.",
+      "Enter 1\u2013730 days, or leave empty.": "1\u2013730 g\xFCn girin ya da bo\u015F b\u0131rak\u0131n.",
+      "Enter an amount like 5.00": "5.00 gibi bir tutar girin",
+      "Your {0} plan includes {1} programme. Archive one or change plan.": "{0} plan\u0131n\u0131z {1} program i\xE7erir. Birini ar\u015Fivleyin ya da plan\u0131 de\u011Fi\u015Ftirin.",
+      "Your {0} plan includes {1} programmes. Archive one or change plan.": "{0} plan\u0131n\u0131z {1} program i\xE7erir. Birini ar\u015Fivleyin ya da plan\u0131 de\u011Fi\u015Ftirin.",
+      "Visit challenge": "Ziyaret g\xF6revi",
+      "Enter a name.": "Bir ad girin.",
+      "Choose a start date.": "Bir ba\u015Flang\u0131\xE7 tarihi se\xE7in.",
+      "Choose an end date.": "Bir biti\u015F tarihi se\xE7in.",
+      "Enter a bonus amount and programme.": "Bir bonus miktar\u0131 ve program girin.",
+      "Choose a programme.": "Bir program se\xE7in.",
+      "Challenge saved.": "G\xF6rev kaydedildi.",
+      "Enter a points cost between 1 and 100,000.": "1 ile 100.000 aras\u0131nda bir puan bedeli girin.",
+      "Choose a points programme.": "Bir puan program\u0131 se\xE7in.",
+      "Referral campaigns": "Davet kampanyalar\u0131",
+      "Choose a reward (create one under Rewards first).": "Bir \xF6d\xFCl se\xE7in (\xF6nce \xD6d\xFCller b\xF6l\xFCm\xFCnde olu\u015Fturun).",
+      "Enter a bonus between 1 and 10,000.": "1 ile 10.000 aras\u0131nda bir bonus girin.",
+      "A multiplier must be 2 or more.": "\xC7arpan 2 ya da daha fazla olmal\u0131.",
+      "Welcome and birthday bonuses must be a fixed amount.": "Ho\u015F geldin ve do\u011Fum g\xFCn\xFC bonuslar\u0131 sabit bir miktar olmal\u0131.",
+      "Birthday offers give a reward. Choose one.": "Do\u011Fum g\xFCn\xFC teklifleri bir \xF6d\xFCl verir. Birini se\xE7in.",
+      "Set a valid reward for both the inviting member and the new member.": "Hem davet eden hem de yeni \xFCye i\xE7in ge\xE7erli bir \xF6d\xFCl belirleyin.",
+      "Check the referral settings.": "Davet ayarlar\u0131n\u0131 kontrol edin.",
+      "The end time must be after the start time.": "Biti\u015F saati ba\u015Flang\u0131\xE7 saatinden sonra olmal\u0131.",
+      "Draft saved. Review the preview, then publish.": "Taslak kaydedildi. \xD6nizlemeyi kontrol edin, sonra yay\u0131nlay\u0131n.",
+      "Campaign saved.": "Kampanya kaydedildi.",
+      "Your {0} plan allows {1} running campaign. End one to publish this.": "{0} plan\u0131n\u0131z ayn\u0131 anda {1} kampanyaya izin verir. Bunu yay\u0131nlamak i\xE7in birini bitirin.",
+      "Your {0} plan allows {1} running campaigns. End one to publish this.": "{0} plan\u0131n\u0131z ayn\u0131 anda {1} kampanyaya izin verir. Bunu yay\u0131nlamak i\xE7in birini bitirin.",
+      "This campaign\u2019s end date has passed. Edit the dates to publish it.": "Bu kampanyan\u0131n biti\u015F tarihi ge\xE7ti. Yay\u0131nlamak i\xE7in tarihleri d\xFCzenleyin.",
+      "Unknown status": "Bilinmeyen durum",
+      "The end date has passed. Edit the dates first.": "Biti\u015F tarihi ge\xE7ti. \xD6nce tarihleri d\xFCzenleyin.",
+      "Your plan\u2019s running-campaign limit has been reached.": "Plan\u0131n\u0131z\u0131n ayn\u0131 anda kampanya s\u0131n\u0131r\u0131na ula\u015F\u0131ld\u0131.",
+      "Only one referral campaign can run at a time.": "Ayn\u0131 anda yaln\u0131zca bir davet kampanyas\u0131 \xE7al\u0131\u015Fabilir.",
+      "Published. It becomes active on its start date.": "Yay\u0131nland\u0131. Ba\u015Flang\u0131\xE7 tarihinde etkin olur.",
+      "Published. Customers can see it now.": "Yay\u0131nland\u0131. M\xFC\u015Fteriler art\u0131k g\xF6rebilir.",
+      "Campaign paused.": "Kampanya duraklat\u0131ld\u0131.",
+      "Campaign ended.": "Kampanya bitirildi.",
+      "Only drafts can be deleted. End the campaign instead.": "Yaln\u0131zca taslaklar silinebilir. Bunun yerine kampanyay\u0131 bitirin.",
+      "Draft deleted.": "Taslak silindi.",
+      "Reward added to {0} card.": "\xD6d\xFCl {0} karta eklendi.",
+      "Reward added to {0} cards.": "\xD6d\xFCl {0} karta eklendi.",
+      "No new members to add the reward to.": "\xD6d\xFCl\xFCn eklenece\u011Fi yeni \xFCye yok.",
+      "This caf\xE9\u2019s loyalty programme is not active right now.": "Bu kafenin sadakat program\u0131 \u015Fu anda etkin de\u011Fil.",
+      "This membership is not active.": "Bu \xFCyelik etkin de\u011Fil.",
+      "{0} is not active.": "{0} etkin de\u011Fil.",
+      "{0} starts on {1}.": "{0}, {1} tarihinde ba\u015Fl\u0131yor.",
+      "{0} ended on {1}.": "{0}, {1} tarihinde sona erdi.",
+      "This purchase reference has already earned credit.": "Bu al\u0131\u015Fveri\u015F numaras\u0131 zaten kazan\u0131m sa\u011Flad\u0131.",
+      "This transaction has already been reversed.": "Bu i\u015Flem zaten geri al\u0131nd\u0131.",
+      "This programme does not give credit for purchases already discounted by another promotion.": "Bu program ba\u015Fka bir promosyonla indirim alm\u0131\u015F al\u0131\u015Fveri\u015Flere kazan\u0131m vermez.",
+      "Between 1 and {0} stamp can be added per purchase.": "Al\u0131\u015Fveri\u015F ba\u015F\u0131na 1 ile {0} aras\u0131nda damga eklenebilir.",
+      "Between 1 and {0} stamps can be added per purchase.": "Al\u0131\u015Fveri\u015F ba\u015F\u0131na 1 ile {0} aras\u0131nda damga eklenebilir.",
+      "Enter the purchase amount.": "Al\u0131\u015Fveri\u015F tutar\u0131n\u0131 girin.",
+      "Amounts must be entered in {0}. Perkora does not convert currencies.": "Tutarlar {0} olarak girilmeli. Perkora para birimi \xE7evirmez.",
+      "This purchase is below the minimum spend for points.": "Bu al\u0131\u015Fveri\u015F puan i\xE7in en az harcaman\u0131n alt\u0131nda.",
+      "This amount is too small to earn points.": "Bu tutar puan kazanmak i\xE7in \xE7ok k\xFC\xE7\xFCk.",
+      "Between 1 and 10 qualifying purchases can be recorded at once.": "Bir seferde 1 ile 10 aras\u0131nda ge\xE7erli al\u0131\u015Fveri\u015F kaydedilebilir.",
+      "A single purchase can earn at most {0} points. Check the amount.": "Tek bir al\u0131\u015Fveri\u015F en fazla {0} puan kazand\u0131rabilir. Tutar\u0131 kontrol edin.",
+      "This member received credit moments ago. Confirm that this is a separate purchase.": "Bu \xFCye az \xF6nce kazan\u0131m ald\u0131. Bunun ayr\u0131 bir al\u0131\u015Fveri\u015F oldu\u011Funu onaylay\u0131n.",
+      "This reward has already been redeemed.": "Bu \xF6d\xFCl zaten kullan\u0131ld\u0131.",
+      "This reward was cancelled and cannot be redeemed.": "Bu \xF6d\xFCl iptal edildi ve kullan\u0131lamaz.",
+      "This reward has expired.": "Bu \xF6d\xFCl\xFCn s\xFCresi doldu.",
+      "This reward is not available for points.": "Bu \xF6d\xFCl puanla al\u0131namaz.",
+      "This reward is not available yet.": "Bu \xF6d\xFCl hen\xFCz kullan\u0131lamaz.",
+      "This reward is no longer available.": "Bu \xF6d\xFCl art\u0131k mevcut de\u011Fil.",
+      "The redemption limit for this reward has been reached.": "Bu \xF6d\xFCl\xFCn kullan\u0131m s\u0131n\u0131r\u0131na ula\u015F\u0131ld\u0131.",
+      "This reward is not active.": "Bu \xF6d\xFCl etkin de\u011Fil.",
+      "Needs {0} points; the member has {1}.": "{0} puan gerekiyor; \xFCyenin {1} puan\u0131 var.",
+      "Give a short reason for the correction.": "D\xFCzeltme i\xE7in k\u0131sa bir neden yaz\u0131n.",
+      "Only credit-giving transactions can be reversed. Use \u201CReverse redemption\u201D for redemptions.": "Yaln\u0131zca kazan\u0131m veren i\u015Flemler geri al\u0131nabilir. Kullan\u0131mlar i\xE7in \u201CKullan\u0131m\u0131 geri al\u201D\u0131 kullan\u0131n.",
+      "These credits have already been used for a redeemed reward, so they cannot be reversed automatically. Make a manual adjustment instead.": "Bu kazan\u0131mlar kullan\u0131lm\u0131\u015F bir \xF6d\xFCl i\xE7in harcand\u0131, bu y\xFCzden otomatik geri al\u0131namaz. Bunun yerine elle d\xFCzeltme yap\u0131n.",
+      "Nothing left to reverse for this purchase.": "Bu al\u0131\u015Fveri\u015F i\xE7in geri al\u0131nacak bir \u015Fey kalmad\u0131.",
+      "Only unused rewards can be cancelled.": "Yaln\u0131zca kullan\u0131lmam\u0131\u015F \xF6d\xFCller iptal edilebilir.",
+      "Give a short reason for cancelling this reward.": "Bu \xF6d\xFCl\xFC iptal etmek i\xE7in k\u0131sa bir neden yaz\u0131n.",
+      "This redemption has already been reversed.": "Bu kullan\u0131m zaten geri al\u0131nd\u0131.",
+      "Enter a whole number other than zero.": "S\u0131f\u0131r d\u0131\u015F\u0131nda bir tam say\u0131 girin.",
+      "Give a short reason for the adjustment.": "D\xFCzeltme i\xE7in k\u0131sa bir neden yaz\u0131n.",
+      "The balance is {0}; it cannot go below zero.": "Bakiye {0}; s\u0131f\u0131r\u0131n alt\u0131na inemez.",
+      "Only a running campaign can issue rewards.": "Yaln\u0131zca s\xFCren bir kampanya \xF6d\xFCl verebilir.",
+      "View customer list": "M\xFC\u015Fteri listesini g\xF6rme",
+      "See names, contact details and history in the dashboard.": "Paneldeki adlar\u0131, ileti\u015Fim bilgilerini ve ge\xE7mi\u015Fi g\xF6rme.",
+      "View reports": "Raporlar\u0131 g\xF6rme",
+      "Open analytics and the full transaction log.": "Raporlar\u0131 ve t\xFCm i\u015Flem kayd\u0131n\u0131 a\xE7ma.",
+      "Manage rewards and offers": "\xD6d\xFClleri ve teklifleri y\xF6netme",
+      "Create and edit rewards, campaigns and challenges.": "\xD6d\xFCl, kampanya ve g\xF6rev olu\u015Fturup d\xFCzenleme.",
+      "Correct balances": "Bakiyeleri d\xFCzeltme",
+      "Reverse transactions and make audited manual adjustments.": "\u0130\u015Flemleri geri alma ve kay\u0131tl\u0131 elle d\xFCzeltme yapma.",
+      "Only the caf\xE9 owner can do this.": "Bunu yaln\u0131zca kafe sahibi yapabilir.",
+      "Your account does not have permission to do this.": "Hesab\u0131n\u0131z\u0131n bunu yapma izni yok.",
+      "{0} is not included in the {1} plan. Change plan under Subscription.": "{0}, {1} plan\u0131na dahil de\u011Fil. Plan\u0131 Abonelik b\xF6l\xFCm\xFCnden de\u011Fi\u015Ftirin.",
+      "This caf\xE9 is still being set up by its owner.": "Bu kafe hen\xFCz sahibi taraf\u0131ndan kuruluyor.",
+      "Sign in with a staff account to use the terminal.": "Kasa ekran\u0131n\u0131 kullanmak i\xE7in personel hesab\u0131yla giri\u015F yap\u0131n.",
+      "This caf\xE9\u2019s account is suspended. Contact Perkora support.": "Bu kafenin hesab\u0131 ask\u0131ya al\u0131nd\u0131. Perkora destek ile ileti\u015Fime ge\xE7in.",
+      "Enter the amount as a number, for example 4.50.": "Tutar\u0131 say\u0131 olarak girin, \xF6rne\u011Fin 4.50.",
+      "Loyalty programme not found": "Sadakat program\u0131 bulunamad\u0131",
+      "Member not found": "\xDCye bulunamad\u0131",
+      "Analytics": "Raporlar",
+      "Invitation": "Davet",
+      "{0} QR poster": "{0} QR afi\u015Fi",
+      "in this period": "bu d\xF6nemde",
+      "in range": "se\xE7ili aral\u0131kta",
+      "active": "aktif",
+      "scheduled": "planland\u0131",
+      "draft": "taslak",
+      "paused": "duraklat\u0131ld\u0131",
+      "ended": "bitti",
+      "archived": "ar\u015Fivlendi",
+      "inactive": "pasif",
+      "completed": "tamamland\u0131",
+      "closed": "kapat\u0131ld\u0131",
+      "owner": "sahip",
+      "staff": "personel",
+      "{0} stamps \u2192 {1} \xB7 a stamp for: {2}": "{0} damga \u2192 {1} \xB7 damga i\xE7in: {2}",
+      "{0} stamps \u2192 {1}": "{0} damga \u2192 {1}",
+      "{0} member": "{0} \xFCye",
+      "{0} members": "{0} \xFCye",
+      "/ {0} stamps": "/ {0} damga",
+      "points": "puan",
+      "stamps": "damga",
+      "{0} stamp": "{0} damga",
+      "{0}\xD7 stamps": "{0}\xD7 damga",
+      "{0}\xD7 points": "{0}\xD7 puan",
+      "+{0} point": "+{0} puan",
+      "nothing": "hi\xE7bir \u015Fey",
+      "a {0}": "{0}",
+      "\u201C{0}\u201D: invite a friend and get {1} as soon as they join.": "\u201C{0}\u201D: bir arkada\u015F\u0131n\u0131 davet et, arkada\u015F\u0131n kat\u0131l\u0131r kat\u0131lmaz {1} kazan.",
+      "\u201C{0}\u201D: invite a friend and get {1} after their first purchase.": "\u201C{0}\u201D: bir arkada\u015F\u0131n\u0131 davet et, arkada\u015F\u0131n\u0131n ilk al\u0131\u015Fveri\u015Finden sonra {1} kazan.",
+      "Your friend gets {0}.": "Arkada\u015F\u0131n {0} kazan\u0131r.",
+      "A digital stamp card with rewards and referrals.": "\xD6d\xFCller ve arkada\u015F davetiyle dijital damga kart\u0131.",
+      "Points, campaigns and insights to bring regulars back more often.": "M\xFCdavimleri daha s\u0131k geri getirmek i\xE7in puanlar, kampanyalar ve i\xE7g\xF6r\xFCler.",
+      "{n} points": "{n} puan",
+      "Ready to redeem": "Kullan\u0131ma haz\u0131r",
+      " \xB7 valid {n} days": " \xB7 {n} g\xFCn ge\xE7erli",
+      "Tell the staff you\u2019d like to use it, and show your card.": "Kullanmak istedi\u011Finizi personele s\xF6yleyin ve kart\u0131n\u0131z\u0131 g\xF6sterin.",
+      "{0} point per {1}": "{1} ba\u015F\u0131na {0} puan",
+      "{0} points per {1}": "{1} ba\u015F\u0131na {0} puan",
+      "{0} \u2014 free trial, no payment taken": "{0} \u2014 \xFCcretsiz deneme, \xF6deme al\u0131nmad\u0131"
+    };
+  }
+});
+
+// src/shared/i18n/owner.ts
+function fill(s, vars) {
+  return vars ? s.replace(/\{(\w+)\}/g, (m, k) => k in vars ? String(vars[k]) : m) : s;
+}
+function templatePatterns() {
+  if (!patterns) {
+    patterns = [];
+    for (const [en2, tr2] of Object.entries(ownerTr)) {
+      if (!/\{\w+\}/.test(en2)) continue;
+      const names = [];
+      const src = en2.split(/(\{\w+\})/).map((part) => {
+        const m = /^\{(\w+)\}$/.exec(part);
+        if (m) {
+          names.push(m[1]);
+          return "(.+?)";
+        }
+        return part.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+      }).join("");
+      patterns.push({ re: new RegExp(`^${src}$`, "s"), names, tr: tr2 });
+    }
+  }
+  return patterns;
+}
+function lookupTr(en2) {
+  const exact = ownerTr[en2];
+  if (exact !== void 0) return exact;
+  if (en2.length > 400 || !/[A-Za-z]/.test(en2)) return null;
+  for (const p of templatePatterns()) {
+    const m = p.re.exec(en2);
+    if (m) {
+      const vars = {};
+      p.names.forEach((n, i) => vars[n] = NESTED.has(m[i + 1]) ? ownerTr[m[i + 1]] ?? m[i + 1] : m[i + 1]);
+      return fill(p.tr, vars);
+    }
+  }
+  return null;
+}
+function ownerText(locale2, en2, vars) {
+  if (locale2 !== "tr") return fill(en2, vars);
+  if (vars) return fill(ownerTr[en2] ?? en2, vars);
+  return lookupTr(en2) ?? en2;
+}
+function withRenderLocale(locale2, fn) {
+  const prev = renderLocale;
+  renderLocale = locale2;
+  try {
+    return fn();
+  } finally {
+    renderLocale = prev;
+  }
+}
+function currentRenderLocale() {
+  return renderLocale;
+}
+var NESTED, patterns, renderLocale;
+var init_owner = __esm({
+  "src/shared/i18n/owner.ts"() {
+    "use strict";
+    init_owner_tr();
+    NESTED = /* @__PURE__ */ new Set(["Undone at the counter right after it was added"]);
+    patterns = null;
+    renderLocale = "en";
+  }
+});
+
 // src/server/http/router.ts
 var Router;
 var init_router = __esm({
@@ -7826,7 +8966,7 @@ var init_tr = __esm({
         previewTitle: "Tek \xFCr\xFCn, \xFC\xE7 g\xF6r\xFCn\xFCm",
         previewBody: "M\xFC\u015Fteriler kart\u0131n\u0131 g\xF6r\xFCr. Personel h\u0131zl\u0131 bir kasa ekran\u0131 kullan\u0131r. Siz neyin i\u015Fe yarad\u0131\u011F\u0131n\u0131 g\xF6r\xFCrs\xFCn\xFCz.",
         previewCustomer: "M\xFC\u015Fteri kart\u0131",
-        previewStaff: "Tezg\xE2h terminali",
+        previewStaff: "Kasa ekran\u0131",
         previewOwner: "Y\xF6netim paneli",
         pricingTitle: "Basit ayl\u0131k planlar",
         pricingNote: "Pilot d\xF6nemi i\xE7in tan\u0131t\u0131m fiyatlar\u0131. Ba\u015Flamak i\xE7in kart gerekmez.",
@@ -8168,7 +9308,7 @@ var init_tr = __esm({
         wrongPassword: "Mevcut \u015Fifre do\u011Fru de\u011Fil."
       },
       terminal: {
-        title: "Tezg\xE2h terminali",
+        title: "Kasa ekran\u0131",
         scan: "M\xFC\u015Fteri QR kodunu okut",
         scanning: "Kameray\u0131 m\xFC\u015Fterinin koduna tutun",
         stopScan: "Kameray\u0131 kapat",
@@ -8228,7 +9368,7 @@ var init_tr = __esm({
         undone: "Geri al\u0131nd\u0131",
         undoneBody: "{name} kart\u0131na hi\xE7bir \u015Fey eklenmedi.",
         undoExpired: "Burada geri almak i\xE7in \xE7ok ge\xE7. Kafe sahibi \u201CZiyaretler ve damgalar\u201D b\xF6l\xFCm\xFCnden geri alabilir.",
-        oneMore: "Bir tane daha ekle",
+        oneMore: "Bir tane daha",
         moreOptions: "Di\u011Fer se\xE7enekler",
         openCard: "Kart\u0131n\u0131 a\xE7",
         rewardWaitingChoose: "Bu m\xFC\u015Fterinin bekleyen bir \xF6d\xFCl\xFC var. \xD6d\xFCl\xFC verin ya da damga ekleyin.",
@@ -8236,7 +9376,7 @@ var init_tr = __esm({
         resetIn: "{n} sn i\xE7inde s\u0131radaki m\xFC\u015Fteriye haz\u0131r",
         recentConfirm: "Bu m\xFC\u015Fteri {n} sn \xF6nce damga ya da puan ald\u0131. Bu ayr\u0131 bir al\u0131\u015Fveri\u015F mi?",
         yesSeparate: "Evet, ayr\u0131 al\u0131\u015Fveri\u015F",
-        recent: "Bu tezg\xE2hta son i\u015Flemler",
+        recent: "Bu kasada son i\u015Flemler",
         noRecent: "Bug\xFCn hen\xFCz i\u015Flem yok.",
         cannotAfford: "{n} puan daha gerekli",
         insufficient: "Bu \xF6d\xFCl i\xE7in yeterli puan yok.",
@@ -8426,7 +9566,7 @@ var require_react_production = __commonJS({
     function cloneAndReplaceKey(oldElement, newKey) {
       return ReactElement(oldElement.type, newKey, oldElement.props);
     }
-    function isValidElement(object) {
+    function isValidElement2(object) {
       return "object" === typeof object && null !== object && object.$$typeof === REACT_ELEMENT_TYPE;
     }
     function escape(key) {
@@ -8493,7 +9633,7 @@ var require_react_production = __commonJS({
       if (invokeCallback)
         return callback = callback(children), invokeCallback = "" === nameSoFar ? "." + getElementKey(children, 0) : nameSoFar, isArrayImpl(callback) ? (escapedPrefix = "", null != invokeCallback && (escapedPrefix = invokeCallback.replace(userProvidedKeyEscapeRegex, "$&/") + "/"), mapIntoArray(callback, array, escapedPrefix, "", function(c) {
           return c;
-        })) : null != callback && (isValidElement(callback) && (callback = cloneAndReplaceKey(
+        })) : null != callback && (isValidElement2(callback) && (callback = cloneAndReplaceKey(
           callback,
           escapedPrefix + (null == callback.key || children && children.key === callback.key ? "" : ("" + callback.key).replace(
             userProvidedKeyEscapeRegex,
@@ -8602,7 +9742,7 @@ var require_react_production = __commonJS({
         }) || [];
       },
       only: function(children) {
-        if (!isValidElement(children))
+        if (!isValidElement2(children))
           throw Error(
             "React.Children.only expected to receive a single React element child."
           );
@@ -8689,7 +9829,7 @@ var require_react_production = __commonJS({
     exports2.forwardRef = function(render2) {
       return { $$typeof: REACT_FORWARD_REF_TYPE, render: render2 };
     };
-    exports2.isValidElement = isValidElement;
+    exports2.isValidElement = isValidElement2;
     exports2.lazy = function(ctor) {
       return {
         $$typeof: REACT_LAZY_TYPE,
@@ -21551,46 +22691,46 @@ function df(key, make) {
   }
   return f;
 }
-function money(minor, currency, locale2 = "en") {
+function money(minor, currency, locale2 = currentRenderLocale()) {
   return nf(`m:${locale2}:${currency}`, () => new Intl.NumberFormat(intlLocale(locale2), { style: "currency", currency, minimumFractionDigits: 2 })).format(
     minor / 100
   );
 }
-function moneyWhole(minor, currency, locale2 = "en") {
+function moneyWhole(minor, currency, locale2 = currentRenderLocale()) {
   const whole = minor % 100 === 0;
   return nf(
     `mw:${locale2}:${currency}:${whole}`,
     () => new Intl.NumberFormat(intlLocale(locale2), { style: "currency", currency, minimumFractionDigits: whole ? 0 : 2, maximumFractionDigits: 2 })
   ).format(minor / 100);
 }
-function num2(n, locale2 = "en") {
+function num2(n, locale2 = currentRenderLocale()) {
   return nf(`n:${locale2}`, () => new Intl.NumberFormat(intlLocale(locale2))).format(n);
 }
-function pct(ratio, locale2 = "en", digits = 0) {
+function pct(ratio, locale2 = currentRenderLocale(), digits = 0) {
   return nf(`p:${locale2}:${digits}`, () => new Intl.NumberFormat(intlLocale(locale2), { style: "percent", maximumFractionDigits: digits })).format(ratio);
 }
-function dateShort(d, tz, locale2 = "en") {
+function dateShort(d, tz, locale2 = currentRenderLocale()) {
   const date = typeof d === "string" ? new Date(d.length === 10 ? d + "T12:00:00Z" : d) : d;
   const zone = typeof d === "string" && d.length === 10 ? "UTC" : tz;
   return df(`ds:${locale2}:${zone}`, () => new Intl.DateTimeFormat(intlLocale(locale2), { day: "numeric", month: "short", year: "numeric", timeZone: zone })).format(date);
 }
-function dateNoYear(d, tz, locale2 = "en") {
+function dateNoYear(d, tz, locale2 = currentRenderLocale()) {
   const date = typeof d === "string" ? new Date(d.length === 10 ? d + "T12:00:00Z" : d) : d;
   const zone = typeof d === "string" && d.length === 10 ? "UTC" : tz;
   return df(`dn:${locale2}:${zone}`, () => new Intl.DateTimeFormat(intlLocale(locale2), { day: "numeric", month: "short", timeZone: zone })).format(date);
 }
-function dateTime(d, tz, locale2 = "en") {
+function dateTime(d, tz, locale2 = currentRenderLocale()) {
   const date = typeof d === "string" ? new Date(d) : d;
   return df(
     `dt:${locale2}:${tz}`,
     () => new Intl.DateTimeFormat(intlLocale(locale2), { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit", timeZone: tz, hourCycle: "h23" })
   ).format(date);
 }
-function timeOnly(d, tz, locale2 = "en") {
+function timeOnly(d, tz, locale2 = currentRenderLocale()) {
   const date = typeof d === "string" ? new Date(d) : d;
   return df(`t:${locale2}:${tz}`, () => new Intl.DateTimeFormat(intlLocale(locale2), { hour: "2-digit", minute: "2-digit", timeZone: tz, hourCycle: "h23" })).format(date);
 }
-function relative(d, locale2 = "en", now = /* @__PURE__ */ new Date()) {
+function relative(d, locale2 = currentRenderLocale(), now = /* @__PURE__ */ new Date()) {
   const date = typeof d === "string" ? new Date(d) : d;
   const diff = (date.getTime() - now.getTime()) / 1e3;
   const rtf = new Intl.RelativeTimeFormat(intlLocale(locale2), { numeric: "auto" });
@@ -21620,6 +22760,7 @@ var cache;
 var init_format = __esm({
   "src/shared/format.ts"() {
     "use strict";
+    init_owner();
     init_i18n();
     cache = /* @__PURE__ */ new Map();
   }
@@ -22309,7 +23450,7 @@ var init_SidebarToggle = __esm({
 });
 
 // src/ui/islands/RewardPreview.tsx
-function RewardPreview({ formId, initial }) {
+function RewardPreview({ formId, initial, s = EN }) {
   const [v, setV] = (0, import_react10.useState)(initial);
   (0, import_react10.useEffect)(() => {
     const form = document.getElementById(formId);
@@ -22329,17 +23470,17 @@ function RewardPreview({ formId, initial }) {
   return /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("div", { className: "flex items-start gap-3.5 rounded-[14px] border border-terracotta/40 bg-paper p-4", children: [
     /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("span", { className: "inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-terracotta-tint text-terracotta-ink", children: /* @__PURE__ */ (0, import_jsx_runtime7.jsx)(Icon, { className: "h-5 w-5", "aria-hidden": "true" }) }),
     /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("div", { className: "min-w-0 flex-1", children: [
-      /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("p", { className: "text-[15.5px] font-semibold leading-snug", children: v.name || "Reward name" }),
+      /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("p", { className: "text-[15.5px] font-semibold leading-snug", children: v.name || s.name }),
       v.description && /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("p", { className: "mt-0.5 text-[14px] text-muted-ink", children: v.description }),
       /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("p", { className: "mt-1 text-[13px] text-terracotta-ink", children: [
-        v.cost ? `${v.cost} points` : "Ready to redeem",
-        v.validity ? ` \xB7 valid ${v.validity} days` : ""
+        v.cost ? s.points.replace("{n}", v.cost) : s.ready,
+        v.validity ? s.valid.replace("{n}", v.validity) : ""
       ] }),
-      /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("p", { className: "mt-2 text-[13px] text-muted-ink", children: "Tell the staff you\u2019d like to use it, and show your card." })
+      /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("p", { className: "mt-2 text-[13px] text-muted-ink", children: s.tell })
     ] })
   ] });
 }
-var import_react10, import_jsx_runtime7, ICONS;
+var import_react10, import_jsx_runtime7, ICONS, EN;
 var init_RewardPreview = __esm({
   "src/ui/islands/RewardPreview.tsx"() {
     "use strict";
@@ -22347,6 +23488,7 @@ var init_RewardPreview = __esm({
     init_lu();
     import_jsx_runtime7 = __toESM(require_jsx_runtime(), 1);
     ICONS = { coffee: LuCoffee, cup: LuCupSoda, croissant: LuCroissant, cake: LuCake, gift: LuGift, percent: LuPercent, sparkles: LuSparkles, star: LuStar, heart: LuHeart };
+    EN = { name: "Reward name", points: "{n} points", ready: "Ready to redeem", valid: " \xB7 valid {n} days", tell: "Tell the staff you\u2019d like to use it, and show your card." };
   }
 });
 
@@ -25857,8 +26999,8 @@ function contrastText(hex3) {
     const s = c / 255;
     return s <= 0.03928 ? s / 12.92 : ((s + 0.055) / 1.055) ** 2.4;
   });
-  const L = 0.2126 * r2 + 0.7152 * g + 0.0722 * b;
-  return L > 0.42 ? "#292421" : "#FAF6EF";
+  const L2 = 0.2126 * r2 + 0.7152 * g + 0.0722 * b;
+  return L2 > 0.42 ? "#292421" : "#FAF6EF";
 }
 function mix(hex3, other, ratio) {
   const p = (h) => {
@@ -26640,7 +27782,7 @@ function pageInfo(ctx) {
     t: ctx.t,
     csrf: ctx.csrfToken,
     user: ctx.user ? { id: ctx.user.id, name: ctx.user.name, email: ctx.user.email, isAdmin: ctx.user.platformRole === "admin", work: ctx.user.work ?? null } : null,
-    flash: ctx.flash,
+    flash: ctx.flash ? { ...ctx.flash, message: ownerText(ctx.locale, ctx.flash.message) } : null,
     query: Object.fromEntries(ctx.query.entries()),
     badges: ctx.state.badges ?? {}
   };
@@ -26650,7 +27792,7 @@ function render(ctx, node, opts) {
   const collected = beginIslandCollection();
   let html;
   try {
-    html = (0, import_server.renderToString)(/* @__PURE__ */ (0, import_jsx_runtime21.jsx)(PageContext.Provider, { value: info, children: node }));
+    html = withRenderLocale(ctx.locale, () => (0, import_server.renderToString)(/* @__PURE__ */ (0, import_jsx_runtime21.jsx)(PageContext.Provider, { value: info, children: node })));
   } finally {
     endIslandCollection();
   }
@@ -26662,7 +27804,8 @@ function render(ctx, node, opts) {
     html = html.replace(`<template data-island-slot="${island.id}"></template>`, markup);
   }
   const m = assetManifest();
-  const title = escapeHtml(opts.title.includes("Perkora") ? opts.title : `${opts.title} \u2014 Perkora`);
+  const pageTitle = ownerText(ctx.locale, opts.title);
+  const title = escapeHtml(pageTitle.includes("Perkora") ? pageTitle : `${pageTitle} \u2014 Perkora`);
   const doc = `<!doctype html>
 <html lang="${ctx.locale}">
 <head>
@@ -26697,6 +27840,7 @@ var init_render = __esm({
     import_node_fs2 = __toESM(require("node:fs"), 1);
     import_node_path = __toESM(require("node:path"), 1);
     import_server = __toESM(require_server_node(), 1);
+    init_owner();
     init_core();
     init_registry_server();
     init_Island();
@@ -27018,6 +28162,34 @@ var init_ratelimit = __esm({
   }
 });
 
+// src/ui/L.tsx
+function L(en2, vars) {
+  const tr2 = currentRenderLocale() === "tr";
+  if (!vars) return tr2 ? lookupTr(en2) ?? en2 : en2;
+  const s = tr2 ? ownerTr[en2] ?? en2 : en2;
+  const plain = Object.values(vars).every((v) => typeof v === "string" || typeof v === "number");
+  if (plain) return s.replace(/\{(\w+)\}/g, (m, k) => k in vars ? String(vars[k]) : m);
+  const parts = [];
+  let last = 0;
+  s.replace(/\{(\w+)\}/g, (m, k, at) => {
+    if (at > last) parts.push(s.slice(last, at));
+    parts.push(k in vars ? vars[k] : m);
+    last = at + m.length;
+    return m;
+  });
+  if (last < s.length) parts.push(s.slice(last));
+  return (0, import_react20.createElement)(import_react20.Fragment, null, ...parts.map((p, i) => (0, import_react20.isValidElement)(p) ? (0, import_react20.createElement)(import_react20.Fragment, { key: i }, p) : p));
+}
+var import_react20;
+var init_L = __esm({
+  "src/ui/L.tsx"() {
+    "use strict";
+    import_react20 = __toESM(require_react(), 1);
+    init_owner();
+    init_owner_tr();
+  }
+});
+
 // src/ui/components/ui.tsx
 function CsrfField() {
   const { csrf } = usePage();
@@ -27044,7 +28216,7 @@ function Field({ label, name, hint, error, children, className, optional }) {
       ] })
     ] }),
     children,
-    error ? /* @__PURE__ */ (0, import_jsx_runtime22.jsx)("p", { className: "error-text", id: `${name}-error`, children: error }) : hint ? /* @__PURE__ */ (0, import_jsx_runtime22.jsx)("p", { className: "hint", id: `${name}-hint`, children: hint }) : null
+    error ? /* @__PURE__ */ (0, import_jsx_runtime22.jsx)("p", { className: "error-text", id: `${name}-error`, children: L(error) }) : hint ? /* @__PURE__ */ (0, import_jsx_runtime22.jsx)("p", { className: "hint", id: `${name}-hint`, children: hint }) : null
   ] });
 }
 function PasswordField({ name = "password", label, hint, error, autoComplete, autoFocus }) {
@@ -27108,7 +28280,7 @@ function Alert({ tone = "info", title, children, className }) {
     /* @__PURE__ */ (0, import_jsx_runtime22.jsx)(Icon, { className: cn("mt-0.5 h-[18px] w-[18px] shrink-0", iconColor), "aria-hidden": "true" }),
     /* @__PURE__ */ (0, import_jsx_runtime22.jsxs)("div", { className: "min-w-0", children: [
       title && /* @__PURE__ */ (0, import_jsx_runtime22.jsx)("p", { className: "font-medium", children: title }),
-      children && /* @__PURE__ */ (0, import_jsx_runtime22.jsx)("div", { className: cn(title && "mt-0.5 text-muted-ink"), children })
+      children && /* @__PURE__ */ (0, import_jsx_runtime22.jsx)("div", { className: cn(title && "mt-0.5 text-muted-ink"), children: typeof children === "string" ? L(children) : children })
     ] })
   ] });
 }
@@ -27151,7 +28323,7 @@ function ProgressBar({ value, max, tone = "terracotta", label }) {
   return /* @__PURE__ */ (0, import_jsx_runtime22.jsx)("div", { role: "progressbar", "aria-label": label, "aria-valuemin": 0, "aria-valuemax": max, "aria-valuenow": value, className: "h-2 w-full overflow-hidden rounded-full bg-beige", children: /* @__PURE__ */ (0, import_jsx_runtime22.jsx)("div", { className: cn("h-full rounded-full", tone === "sage" ? "bg-sage" : "bg-terracotta"), style: { width: `${pctVal}%` } }) });
 }
 function Tabs({ items, current: current2 }) {
-  return /* @__PURE__ */ (0, import_jsx_runtime22.jsx)("nav", { className: "mb-5 flex gap-1 overflow-x-auto border-b border-beige", "aria-label": "Sections", children: items.map((i) => /* @__PURE__ */ (0, import_jsx_runtime22.jsxs)(
+  return /* @__PURE__ */ (0, import_jsx_runtime22.jsx)("nav", { className: "mb-5 flex gap-1 overflow-x-auto border-b border-beige", "aria-label": L("Sections"), children: items.map((i) => /* @__PURE__ */ (0, import_jsx_runtime22.jsxs)(
     "a",
     {
       href: i.href,
@@ -27174,16 +28346,10 @@ function Pagination({ page, pageSize, total, hrefFor }) {
   const from = (page - 1) * pageSize + 1;
   const to = Math.min(total, page * pageSize);
   return /* @__PURE__ */ (0, import_jsx_runtime22.jsxs)("div", { className: "flex items-center justify-between gap-3 px-4 py-3 text-sm text-muted-ink", children: [
-    /* @__PURE__ */ (0, import_jsx_runtime22.jsxs)("span", { className: "tnum", children: [
-      from,
-      "\u2013",
-      to,
-      " of ",
-      total
-    ] }),
+    /* @__PURE__ */ (0, import_jsx_runtime22.jsx)("span", { className: "tnum", children: L("{0}\u2013{1} of {2}", { 0: from, 1: to, 2: total }) }),
     /* @__PURE__ */ (0, import_jsx_runtime22.jsxs)("div", { className: "flex gap-2", children: [
-      page > 1 ? /* @__PURE__ */ (0, import_jsx_runtime22.jsx)("a", { className: "btn btn-secondary btn-sm", href: hrefFor(page - 1), children: "Previous" }) : /* @__PURE__ */ (0, import_jsx_runtime22.jsx)("span", { className: "btn btn-secondary btn-sm", "aria-disabled": "true", children: "Previous" }),
-      page < pages ? /* @__PURE__ */ (0, import_jsx_runtime22.jsx)("a", { className: "btn btn-secondary btn-sm", href: hrefFor(page + 1), children: "Next" }) : /* @__PURE__ */ (0, import_jsx_runtime22.jsx)("span", { className: "btn btn-secondary btn-sm", "aria-disabled": "true", children: "Next" })
+      page > 1 ? /* @__PURE__ */ (0, import_jsx_runtime22.jsx)("a", { className: "btn btn-secondary btn-sm", href: hrefFor(page - 1), children: L("Previous") }) : /* @__PURE__ */ (0, import_jsx_runtime22.jsx)("span", { className: "btn btn-secondary btn-sm", "aria-disabled": "true", children: L("Previous") }),
+      page < pages ? /* @__PURE__ */ (0, import_jsx_runtime22.jsx)("a", { className: "btn btn-secondary btn-sm", href: hrefFor(page + 1), children: L("Next") }) : /* @__PURE__ */ (0, import_jsx_runtime22.jsx)("span", { className: "btn btn-secondary btn-sm", "aria-disabled": "true", children: L("Next") })
     ] })
   ] });
 }
@@ -27208,7 +28374,7 @@ function LanguageSwitcher({ className, tone = "light" }) {
           "rounded-full px-2.5 py-1 font-medium",
           locale2 === l ? tone === "dark" ? "bg-cream text-coffee" : "bg-espresso text-cream" : tone === "dark" ? "text-cream/75" : "text-muted-ink hover:text-ink"
         ),
-        children: l === "en" ? "EN" : "TR"
+        children: l === "en" ? L("EN") : L("TR")
       },
       l
     )) })
@@ -27238,6 +28404,7 @@ var init_ui = __esm({
     init_page_context();
     init_i18n();
     init_lu();
+    init_L();
     import_jsx_runtime22 = __toESM(require_jsx_runtime(), 1);
   }
 });
@@ -28663,10 +29830,10 @@ function locale_default(locale2) {
   var group = locale2.grouping === void 0 || locale2.thousands === void 0 ? identity_default : formatGroup_default(map.call(locale2.grouping, Number), locale2.thousands + ""), currencyPrefix = locale2.currency === void 0 ? "" : locale2.currency[0] + "", currencySuffix = locale2.currency === void 0 ? "" : locale2.currency[1] + "", decimal = locale2.decimal === void 0 ? "." : locale2.decimal + "", numerals = locale2.numerals === void 0 ? identity_default : formatNumerals_default(map.call(locale2.numerals, String)), percent = locale2.percent === void 0 ? "%" : locale2.percent + "", minus = locale2.minus === void 0 ? "\u2212" : locale2.minus + "", nan = locale2.nan === void 0 ? "NaN" : locale2.nan + "";
   function newFormat(specifier, options) {
     specifier = formatSpecifier(specifier);
-    var fill = specifier.fill, align = specifier.align, sign3 = specifier.sign, symbol = specifier.symbol, zero3 = specifier.zero, width = specifier.width, comma = specifier.comma, precision = specifier.precision, trim = specifier.trim, type = specifier.type;
+    var fill2 = specifier.fill, align = specifier.align, sign3 = specifier.sign, symbol = specifier.symbol, zero3 = specifier.zero, width = specifier.width, comma = specifier.comma, precision = specifier.precision, trim = specifier.trim, type = specifier.type;
     if (type === "n") comma = true, type = "g";
     else if (!formatTypes_default[type]) precision === void 0 && (precision = 12), trim = true, type = "g";
-    if (zero3 || fill === "0" && align === "=") zero3 = true, fill = "0", align = "=";
+    if (zero3 || fill2 === "0" && align === "=") zero3 = true, fill2 = "0", align = "=";
     var prefix = (options && options.prefix !== void 0 ? options.prefix : "") + (symbol === "$" ? currencyPrefix : symbol === "#" && /[boxX]/.test(type) ? "0" + type.toLowerCase() : ""), suffix = (symbol === "$" ? currencySuffix : /[%p]/.test(type) ? percent : "") + (options && options.suffix !== void 0 ? options.suffix : "");
     var formatType = formatTypes_default[type], maybeSuffix = /[defgprs%]/.test(type);
     precision = precision === void 0 ? 6 : /[gprs]/.test(type) ? Math.max(1, Math.min(21, precision)) : Math.max(0, Math.min(20, precision));
@@ -28695,7 +29862,7 @@ function locale_default(locale2) {
         }
       }
       if (comma && !zero3) value = group(value, Infinity);
-      var length = valuePrefix.length + value.length + valueSuffix.length, padding = length < width ? new Array(width - length + 1).join(fill) : "";
+      var length = valuePrefix.length + value.length + valueSuffix.length, padding = length < width ? new Array(width - length + 1).join(fill2) : "";
       if (comma && zero3) value = group(padding + value, padding.length ? width - valueSuffix.length : Infinity), padding = "";
       switch (align) {
         case "<":
@@ -33296,19 +34463,19 @@ var init_analytics = __esm({
 function dashboardNav(biz) {
   const owner = biz.role === "owner";
   return [
-    { key: "cafe", href: "/dashboard/cafe", label: "My caf\xE9", Icon: LuStore, show: owner, group: "" },
-    { key: "overview", href: "/dashboard", label: "Overview", Icon: LuLayoutDashboard, show: owner || can(biz, "view_reports"), group: "" },
-    { key: "customers", href: "/dashboard/customers", label: "Customers", Icon: LuUsers, show: can(biz, "view_customers"), group: "Customers" },
-    { key: "transactions", href: "/dashboard/transactions", label: "Visits & stamps", Icon: LuReceiptText, show: true, group: "Customers" },
-    { key: "referrals", href: "/dashboard/referrals", label: "Referrals", Icon: LuUserPlus, show: owner, group: "Customers" },
-    { key: "programmes", href: "/dashboard/programmes", label: "Loyalty card", Icon: LuStamp, show: owner, group: "Loyalty" },
-    { key: "rewards", href: "/dashboard/rewards", label: "Rewards", Icon: LuGift, show: can(biz, "manage_rewards"), group: "Loyalty" },
-    { key: "campaigns", href: "/dashboard/campaigns", label: "Offers & campaigns", Icon: LuMegaphone, show: can(biz, "manage_rewards"), group: "Loyalty" },
-    { key: "analytics", href: "/dashboard/analytics", label: "Reports", Icon: LuChartColumn, show: can(biz, "view_reports"), group: "Business" },
-    { key: "team", href: "/dashboard/team", label: "Team", Icon: LuUserCog, show: owner, group: "Business" },
-    { key: "settings", href: "/dashboard/settings", label: "Settings", Icon: LuSettings, show: owner, group: "Business" },
-    { key: "subscription", href: "/dashboard/subscription", label: "Subscription", Icon: LuCreditCard, show: owner, group: "Business" },
-    { key: "help", href: "/dashboard/help", label: "Help", Icon: LuLifeBuoy, show: true, group: "Business" }
+    { key: "cafe", href: "/dashboard/cafe", label: L("My caf\xE9"), Icon: LuStore, show: owner, group: "" },
+    { key: "overview", href: "/dashboard", label: L("Overview"), Icon: LuLayoutDashboard, show: owner || can(biz, "view_reports"), group: "" },
+    { key: "customers", href: "/dashboard/customers", label: L("Customers"), Icon: LuUsers, show: can(biz, "view_customers"), group: "Customers" },
+    { key: "transactions", href: "/dashboard/transactions", label: L("Visits & stamps"), Icon: LuReceiptText, show: true, group: "Customers" },
+    { key: "referrals", href: "/dashboard/referrals", label: L("Referrals"), Icon: LuUserPlus, show: owner, group: "Customers" },
+    { key: "programmes", href: "/dashboard/programmes", label: L("Loyalty card"), Icon: LuStamp, show: owner, group: "Loyalty" },
+    { key: "rewards", href: "/dashboard/rewards", label: L("Rewards"), Icon: LuGift, show: can(biz, "manage_rewards"), group: "Loyalty" },
+    { key: "campaigns", href: "/dashboard/campaigns", label: L("Offers & campaigns"), Icon: LuMegaphone, show: can(biz, "manage_rewards"), group: "Loyalty" },
+    { key: "analytics", href: "/dashboard/analytics", label: L("Reports"), Icon: LuChartColumn, show: can(biz, "view_reports"), group: "Business" },
+    { key: "team", href: "/dashboard/team", label: L("Team"), Icon: LuUserCog, show: owner, group: "Business" },
+    { key: "settings", href: "/dashboard/settings", label: L("Settings"), Icon: LuSettings, show: owner, group: "Business" },
+    { key: "subscription", href: "/dashboard/subscription", label: L("Subscription"), Icon: LuCreditCard, show: owner, group: "Business" },
+    { key: "help", href: "/dashboard/help", label: L("Help"), Icon: LuLifeBuoy, show: true, group: "Business" }
   ].filter((i) => i.show);
 }
 function CafeBlock({ biz, logo, compact }) {
@@ -33321,12 +34488,12 @@ function CafeBlock({ biz, logo, compact }) {
       href: biz.role === "owner" ? "/dashboard/cafe" : "/dashboard",
       className: cn("dash-link relative flex items-center gap-3 overflow-hidden rounded-[16px] p-3 transition-transform active:scale-[0.98]", compact && "rounded-[12px] p-2"),
       style: { color: fg, background: banner ? `linear-gradient(160deg, ${mix(biz.primaryColour, "#000000", 0.05)}e6, ${mix(biz.primaryColour, "#000000", 0.35)}f0), center/cover url(${banner})` : bg },
-      title: biz.role === "owner" ? "My caf\xE9" : biz.name,
+      title: biz.role === "owner" ? L("My caf\xE9") : biz.name,
       children: [
         /* @__PURE__ */ (0, import_jsx_runtime39.jsx)(CafeMark, { name: biz.name, logoUrl: logo, colour: mix(biz.primaryColour, "#ffffff", 0.15), size: compact ? 30 : 40, className: "ring-2 ring-white/30" }),
         /* @__PURE__ */ (0, import_jsx_runtime39.jsxs)("span", { className: "dash-label min-w-0", children: [
           /* @__PURE__ */ (0, import_jsx_runtime39.jsx)("span", { className: cn("block truncate font-semibold leading-tight", compact ? "text-[15px]" : "text-[15.5px]"), children: biz.name }),
-          !compact && /* @__PURE__ */ (0, import_jsx_runtime39.jsx)("span", { className: "block truncate text-[12.5px] opacity-80", children: biz.role === "owner" ? `My caf\xE9 \xB7 ${biz.plan.name}` : "Staff" })
+          !compact && /* @__PURE__ */ (0, import_jsx_runtime39.jsx)("span", { className: "block truncate text-[12.5px] opacity-80", children: biz.role === "owner" ? L("My caf\xE9 \xB7 {0}", { 0: biz.plan.name }) : L("Staff") })
         ] })
       ]
     }
@@ -33338,7 +34505,7 @@ function DashboardLayout({ biz, active, children, wide }) {
   const logo = biz.logoUploadId ? `/media/${biz.logoUploadId}` : null;
   const groups = [...new Set(nav.map((n) => n.group))];
   const navList = /* @__PURE__ */ (0, import_jsx_runtime39.jsx)("div", { className: "space-y-3", children: groups.map((g) => /* @__PURE__ */ (0, import_jsx_runtime39.jsxs)("div", { children: [
-    g && /* @__PURE__ */ (0, import_jsx_runtime39.jsx)("p", { className: "dash-label px-3 pb-1 text-[12px] font-semibold text-muted-ink", children: g }),
+    g && /* @__PURE__ */ (0, import_jsx_runtime39.jsx)("p", { className: "dash-label px-3 pb-1 text-[12px] font-semibold text-muted-ink", children: L(g) }),
     /* @__PURE__ */ (0, import_jsx_runtime39.jsx)("ul", { className: "space-y-0.5", children: nav.filter((n) => n.group === g).map(({ key, href, label, Icon }) => /* @__PURE__ */ (0, import_jsx_runtime39.jsx)("li", { children: /* @__PURE__ */ (0, import_jsx_runtime39.jsxs)(
       "a",
       {
@@ -33362,25 +34529,25 @@ function DashboardLayout({ biz, active, children, wide }) {
       /* @__PURE__ */ (0, import_jsx_runtime39.jsxs)("aside", { className: "dash-sidebar sticky top-0 hidden h-screen w-[252px] shrink-0 flex-col border-r border-beige bg-paper lg:flex", children: [
         /* @__PURE__ */ (0, import_jsx_runtime39.jsx)("div", { className: "px-3 pb-3 pt-4", children: /* @__PURE__ */ (0, import_jsx_runtime39.jsx)(CafeBlock, { biz, logo }) }),
         biz.memberships.length > 1 && /* @__PURE__ */ (0, import_jsx_runtime39.jsx)(CafeSwitcher, { biz }),
-        /* @__PURE__ */ (0, import_jsx_runtime39.jsx)("div", { className: "px-3 pb-3", children: /* @__PURE__ */ (0, import_jsx_runtime39.jsxs)("a", { href: "/terminal", className: "dash-link btn btn-accent btn-sm w-full", title: "Counter terminal", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime39.jsx)("div", { className: "px-3 pb-3", children: /* @__PURE__ */ (0, import_jsx_runtime39.jsxs)("a", { href: "/terminal", className: "dash-link btn btn-accent btn-sm w-full", title: L("Counter terminal"), children: [
           /* @__PURE__ */ (0, import_jsx_runtime39.jsx)(LuScanLine, { className: "h-4 w-4 shrink-0", "aria-hidden": "true" }),
-          /* @__PURE__ */ (0, import_jsx_runtime39.jsx)("span", { className: "dash-label", children: "Counter terminal" })
+          /* @__PURE__ */ (0, import_jsx_runtime39.jsx)("span", { className: "dash-label", children: L("Counter terminal") })
         ] }) }),
-        /* @__PURE__ */ (0, import_jsx_runtime39.jsx)("nav", { className: "flex-1 overflow-y-auto px-3", "aria-label": "Dashboard", children: navList }),
+        /* @__PURE__ */ (0, import_jsx_runtime39.jsx)("nav", { className: "flex-1 overflow-y-auto px-3", "aria-label": L("Dashboard"), children: navList }),
         /* @__PURE__ */ (0, import_jsx_runtime39.jsxs)("div", { className: "border-t border-beige p-3", children: [
           /* @__PURE__ */ (0, import_jsx_runtime39.jsxs)("details", { className: "group relative", children: [
             /* @__PURE__ */ (0, import_jsx_runtime39.jsxs)("summary", { className: "flex cursor-pointer list-none items-center gap-2.5 rounded-[10px] px-2 py-2 hover:bg-sand", children: [
               /* @__PURE__ */ (0, import_jsx_runtime39.jsx)("span", { className: "flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-sand text-[13px] font-semibold", children: (user?.name ?? "?").slice(0, 1).toUpperCase() }),
               /* @__PURE__ */ (0, import_jsx_runtime39.jsxs)("span", { className: "dash-label min-w-0 flex-1", children: [
                 /* @__PURE__ */ (0, import_jsx_runtime39.jsx)("span", { className: "block truncate text-[13.5px] font-medium", children: user?.name }),
-                /* @__PURE__ */ (0, import_jsx_runtime39.jsx)("span", { className: "block truncate text-[12px] text-muted-ink", children: biz.role === "owner" ? "Owner" : "Staff" })
+                /* @__PURE__ */ (0, import_jsx_runtime39.jsx)("span", { className: "block truncate text-[12px] text-muted-ink", children: biz.role === "owner" ? L("Owner") : L("Staff") })
               ] }),
               /* @__PURE__ */ (0, import_jsx_runtime39.jsx)(LuChevronDown, { className: "dash-label h-4 w-4 text-muted-ink", "aria-hidden": "true" })
             ] }),
             /* @__PURE__ */ (0, import_jsx_runtime39.jsxs)("div", { className: "absolute bottom-full left-0 mb-2 w-56 rounded-[12px] border border-beige bg-paper p-1.5 shadow-lg", children: [
-              /* @__PURE__ */ (0, import_jsx_runtime39.jsx)("a", { href: "/account", className: "block rounded-lg px-3 py-2 text-[14px] hover:bg-sand", children: "Account settings" }),
-              /* @__PURE__ */ (0, import_jsx_runtime39.jsx)("a", { href: "/privacy", className: "block rounded-lg px-3 py-2 text-[14px] hover:bg-sand", children: "Privacy policy" }),
-              /* @__PURE__ */ (0, import_jsx_runtime39.jsx)(Form, { action: "/sign-out", children: /* @__PURE__ */ (0, import_jsx_runtime39.jsx)("button", { className: "block w-full rounded-lg px-3 py-2 text-left text-[14px] hover:bg-sand", type: "submit", children: "Sign out" }) })
+              /* @__PURE__ */ (0, import_jsx_runtime39.jsx)("a", { href: "/account", className: "block rounded-lg px-3 py-2 text-[14px] hover:bg-sand", children: L("Account settings") }),
+              /* @__PURE__ */ (0, import_jsx_runtime39.jsx)("a", { href: "/privacy", className: "block rounded-lg px-3 py-2 text-[14px] hover:bg-sand", children: L("Privacy policy") }),
+              /* @__PURE__ */ (0, import_jsx_runtime39.jsx)(Form, { action: "/sign-out", children: /* @__PURE__ */ (0, import_jsx_runtime39.jsx)("button", { className: "block w-full rounded-lg px-3 py-2 text-left text-[14px] hover:bg-sand", type: "submit", children: L("Sign out") }) })
             ] })
           ] }),
           /* @__PURE__ */ (0, import_jsx_runtime39.jsxs)("div", { className: "mt-2 flex items-center justify-between px-2", children: [
@@ -33389,28 +34556,33 @@ function DashboardLayout({ biz, active, children, wide }) {
               " ",
               /* @__PURE__ */ (0, import_jsx_runtime39.jsx)("span", { className: "dash-label", children: "Perkora" })
             ] }),
+            /* @__PURE__ */ (0, import_jsx_runtime39.jsx)(LanguageSwitcher, { className: "dash-label" }),
             /* @__PURE__ */ (0, import_jsx_runtime39.jsx)(Island, { name: "SidebarToggle", props: {} })
           ] })
         ] })
       ] }),
       /* @__PURE__ */ (0, import_jsx_runtime39.jsxs)("div", { className: "min-w-0 flex-1", children: [
         /* @__PURE__ */ (0, import_jsx_runtime39.jsxs)("header", { className: "sticky top-0 z-30 flex h-16 items-center gap-2 border-b border-beige bg-paper/95 px-3 backdrop-blur lg:hidden", children: [
-          active !== "overview" && /* @__PURE__ */ (0, import_jsx_runtime39.jsx)(Island, { name: "BackButton", props: { fallback: "/dashboard", label: "Back" } }),
+          active !== "overview" && /* @__PURE__ */ (0, import_jsx_runtime39.jsx)(Island, { name: "BackButton", props: { fallback: "/dashboard", label: L("Back") } }),
           /* @__PURE__ */ (0, import_jsx_runtime39.jsx)("div", { className: "min-w-0 flex-1", children: /* @__PURE__ */ (0, import_jsx_runtime39.jsx)(CafeBlock, { biz, logo, compact: true }) }),
-          /* @__PURE__ */ (0, import_jsx_runtime39.jsx)("a", { href: "/terminal", className: "btn btn-accent btn-sm", "aria-label": "Counter terminal", children: /* @__PURE__ */ (0, import_jsx_runtime39.jsx)(LuScanLine, { className: "h-4 w-4", "aria-hidden": "true" }) }),
+          /* @__PURE__ */ (0, import_jsx_runtime39.jsx)("a", { href: "/terminal", className: "btn btn-accent btn-sm", "aria-label": L("Counter terminal"), children: /* @__PURE__ */ (0, import_jsx_runtime39.jsx)(LuScanLine, { className: "h-4 w-4", "aria-hidden": "true" }) }),
           /* @__PURE__ */ (0, import_jsx_runtime39.jsxs)("details", { className: "relative", children: [
-            /* @__PURE__ */ (0, import_jsx_runtime39.jsx)("summary", { className: "btn btn-ghost btn-sm list-none", "aria-label": "Menu", children: /* @__PURE__ */ (0, import_jsx_runtime39.jsx)(LuMenu, { className: "h-5 w-5", "aria-hidden": "true" }) }),
+            /* @__PURE__ */ (0, import_jsx_runtime39.jsx)("summary", { className: "btn btn-ghost btn-sm list-none", "aria-label": L("Menu"), children: /* @__PURE__ */ (0, import_jsx_runtime39.jsx)(LuMenu, { className: "h-5 w-5", "aria-hidden": "true" }) }),
             /* @__PURE__ */ (0, import_jsx_runtime39.jsxs)("div", { className: "absolute right-0 top-full mt-2 max-h-[80vh] w-64 overflow-y-auto rounded-[14px] border border-beige bg-paper p-2 shadow-xl", children: [
               navList,
               /* @__PURE__ */ (0, import_jsx_runtime39.jsxs)("div", { className: "mt-2 border-t border-beige pt-2", children: [
-                /* @__PURE__ */ (0, import_jsx_runtime39.jsx)("a", { href: "/account", className: "block rounded-lg px-3 py-2 text-[14px] hover:bg-sand", children: "Account settings" }),
-                /* @__PURE__ */ (0, import_jsx_runtime39.jsx)(Form, { action: "/sign-out", children: /* @__PURE__ */ (0, import_jsx_runtime39.jsx)("button", { className: "block w-full rounded-lg px-3 py-2 text-left text-[14px] hover:bg-sand", type: "submit", children: "Sign out" }) })
+                /* @__PURE__ */ (0, import_jsx_runtime39.jsxs)("div", { className: "flex items-center justify-between px-3 py-2 text-[14px]", children: [
+                  /* @__PURE__ */ (0, import_jsx_runtime39.jsx)("span", { children: L("Language") }),
+                  /* @__PURE__ */ (0, import_jsx_runtime39.jsx)(LanguageSwitcher, {})
+                ] }),
+                /* @__PURE__ */ (0, import_jsx_runtime39.jsx)("a", { href: "/account", className: "block rounded-lg px-3 py-2 text-[14px] hover:bg-sand", children: L("Account settings") }),
+                /* @__PURE__ */ (0, import_jsx_runtime39.jsx)(Form, { action: "/sign-out", children: /* @__PURE__ */ (0, import_jsx_runtime39.jsx)("button", { className: "block w-full rounded-lg px-3 py-2 text-left text-[14px] hover:bg-sand", type: "submit", children: L("Sign out") }) })
               ] })
             ] })
           ] })
         ] }),
         /* @__PURE__ */ (0, import_jsx_runtime39.jsxs)("main", { className: cn("mx-auto px-4 py-6 sm:px-6 lg:px-8 lg:py-8", wide ? "max-w-[1320px]" : "max-w-[1180px]"), children: [
-          biz.status === "suspended" && /* @__PURE__ */ (0, import_jsx_runtime39.jsx)("div", { className: "mb-5", children: /* @__PURE__ */ (0, import_jsx_runtime39.jsx)(Alert, { tone: "error", title: "This caf\xE9 account is suspended", children: "Customers can\u2019t join or collect rewards and the counter terminal is disabled. Contact Perkora support to restore access." }) }),
+          biz.status === "suspended" && /* @__PURE__ */ (0, import_jsx_runtime39.jsx)("div", { className: "mb-5", children: /* @__PURE__ */ (0, import_jsx_runtime39.jsx)(Alert, { tone: "error", title: L("This caf\xE9 account is suspended"), children: L("Customers can\u2019t join or collect rewards and the counter terminal is disabled. Contact Perkora support to restore access.") }) }),
           /* @__PURE__ */ (0, import_jsx_runtime39.jsx)(FlashMessage, {}),
           children
         ] })
@@ -33420,14 +34592,14 @@ function DashboardLayout({ biz, active, children, wide }) {
 }
 function CafeSwitcher({ biz }) {
   return /* @__PURE__ */ (0, import_jsx_runtime39.jsxs)(Form, { action: "/dashboard/switch", className: "px-3 pb-3", children: [
-    /* @__PURE__ */ (0, import_jsx_runtime39.jsx)("label", { className: "sr-only", htmlFor: "switch-cafe", children: "Switch caf\xE9" }),
+    /* @__PURE__ */ (0, import_jsx_runtime39.jsx)("label", { className: "sr-only", htmlFor: "switch-cafe", children: L("Switch caf\xE9") }),
     /* @__PURE__ */ (0, import_jsx_runtime39.jsx)("select", { id: "switch-cafe", name: "business_id", className: "select dash-label text-[14px]", defaultValue: biz.id, "data-autosubmit": "1", children: biz.memberships.map((m) => /* @__PURE__ */ (0, import_jsx_runtime39.jsxs)("option", { value: m.id, children: [
       m.name,
       " (",
-      m.role,
+      m.role === "owner" ? L("Owner") : L("Staff"),
       ")"
     ] }, m.id)) }),
-    /* @__PURE__ */ (0, import_jsx_runtime39.jsx)("button", { className: "btn btn-secondary btn-sm dash-label mt-2 w-full", type: "submit", children: "Switch caf\xE9" })
+    /* @__PURE__ */ (0, import_jsx_runtime39.jsx)("button", { className: "btn btn-secondary btn-sm dash-label mt-2 w-full", type: "submit", children: L("Switch caf\xE9") })
   ] });
 }
 var import_jsx_runtime39;
@@ -33441,6 +34613,7 @@ var init_DashboardLayout = __esm({
     init_Island();
     init_guards();
     init_cn();
+    init_L();
     import_jsx_runtime39 = __toESM(require_jsx_runtime(), 1);
   }
 });
@@ -33448,25 +34621,25 @@ var init_DashboardLayout = __esm({
 // src/ui/pages/dashboard/Overview.tsx
 function RangeFilter({ range: range2, base }) {
   const opts = [
-    ["7", "Last 7 days"],
-    ["30", "Last 30 days"],
-    ["90", "Last 90 days"]
+    ["7", L("Last 7 days")],
+    ["30", L("Last 30 days")],
+    ["90", L("Last 90 days")]
   ];
   return /* @__PURE__ */ (0, import_jsx_runtime40.jsxs)("div", { className: "flex flex-wrap items-center gap-2", children: [
-    /* @__PURE__ */ (0, import_jsx_runtime40.jsx)("div", { className: "inline-flex rounded-[10px] border border-beige-strong bg-paper p-0.5", role: "group", "aria-label": "Date range", children: opts.map(([k, label]) => /* @__PURE__ */ (0, import_jsx_runtime40.jsx)("a", { href: `${base}?range=${k}`, "aria-current": range2.key === k ? "true" : void 0, className: cn("rounded-[8px] px-3 py-1.5 text-[13.5px] font-medium", range2.key === k ? "bg-espresso text-cream" : "text-muted-ink hover:text-ink"), children: label }, k)) }),
+    /* @__PURE__ */ (0, import_jsx_runtime40.jsx)("div", { className: "inline-flex rounded-[10px] border border-beige-strong bg-paper p-0.5", role: "group", "aria-label": L("Date range"), children: opts.map(([k, label]) => /* @__PURE__ */ (0, import_jsx_runtime40.jsx)("a", { href: `${base}?range=${k}`, "aria-current": range2.key === k ? "true" : void 0, className: cn("rounded-[8px] px-3 py-1.5 text-[13.5px] font-medium", range2.key === k ? "bg-espresso text-cream" : "text-muted-ink hover:text-ink"), children: label }, k)) }),
     /* @__PURE__ */ (0, import_jsx_runtime40.jsxs)("details", { className: "relative", open: range2.key === "custom" ? true : void 0, children: [
-      /* @__PURE__ */ (0, import_jsx_runtime40.jsx)("summary", { className: cn("btn btn-sm list-none", range2.key === "custom" ? "btn-primary" : "btn-secondary"), children: "Custom range" }),
+      /* @__PURE__ */ (0, import_jsx_runtime40.jsx)("summary", { className: cn("btn btn-sm list-none", range2.key === "custom" ? "btn-primary" : "btn-secondary"), children: L("Custom range") }),
       /* @__PURE__ */ (0, import_jsx_runtime40.jsxs)("form", { method: "get", action: base, className: "absolute right-0 z-20 mt-2 flex w-[290px] flex-col gap-3 rounded-[14px] border border-beige bg-paper p-4 shadow-xl sm:left-0 sm:right-auto", children: [
         /* @__PURE__ */ (0, import_jsx_runtime40.jsx)("input", { type: "hidden", name: "range", value: "custom" }),
         /* @__PURE__ */ (0, import_jsx_runtime40.jsxs)("label", { className: "text-[13px] font-medium", children: [
-          "From",
+          L("From"),
           /* @__PURE__ */ (0, import_jsx_runtime40.jsx)("input", { type: "date", name: "from", defaultValue: range2.from, className: "input mt-1", required: true })
         ] }),
         /* @__PURE__ */ (0, import_jsx_runtime40.jsxs)("label", { className: "text-[13px] font-medium", children: [
-          "To",
+          L("To"),
           /* @__PURE__ */ (0, import_jsx_runtime40.jsx)("input", { type: "date", name: "to", defaultValue: range2.to, className: "input mt-1", required: true })
         ] }),
-        /* @__PURE__ */ (0, import_jsx_runtime40.jsx)("button", { className: "btn btn-primary btn-sm", type: "submit", children: "Apply" })
+        /* @__PURE__ */ (0, import_jsx_runtime40.jsx)("button", { className: "btn btn-primary btn-sm", type: "submit", children: L("Apply") })
       ] })
     ] })
   ] });
@@ -33484,10 +34657,10 @@ function seriesPoints(series, key, tz) {
   return series.map((d) => ({ label: dateNoYear(d.date, tz), value: d[key], title: dateNoYear(d.date, tz) }));
 }
 function MetricHelp({ k }) {
-  const def = METRIC_DEFINITIONS[k];
+  const def = METRIC_DEFINITIONS[k] ? L(METRIC_DEFINITIONS[k]) : void 0;
   if (!def) return null;
   return /* @__PURE__ */ (0, import_jsx_runtime40.jsxs)("span", { className: "group relative ml-1 inline-flex align-middle", children: [
-    /* @__PURE__ */ (0, import_jsx_runtime40.jsx)("button", { type: "button", className: "text-muted hover:text-ink", "aria-label": `How this is calculated: ${def}`, children: /* @__PURE__ */ (0, import_jsx_runtime40.jsx)(LuInfo, { className: "h-3.5 w-3.5", "aria-hidden": "true" }) }),
+    /* @__PURE__ */ (0, import_jsx_runtime40.jsx)("button", { type: "button", className: "text-muted hover:text-ink", "aria-label": L("How this is calculated: {0}", { 0: def }), children: /* @__PURE__ */ (0, import_jsx_runtime40.jsx)(LuInfo, { className: "h-3.5 w-3.5", "aria-hidden": "true" }) }),
     /* @__PURE__ */ (0, import_jsx_runtime40.jsx)("span", { role: "tooltip", className: "pointer-events-none absolute bottom-full left-1/2 z-20 mb-2 hidden w-64 -translate-x-1/2 rounded-[10px] bg-coffee px-3 py-2 text-[12.5px] leading-snug text-cream shadow-lg group-hover:block group-focus-within:block", children: def })
   ] });
 }
@@ -33508,15 +34681,10 @@ function NextSteps({ steps }) {
   return /* @__PURE__ */ (0, import_jsx_runtime40.jsxs)("section", { className: "card mb-6 overflow-hidden", children: [
     /* @__PURE__ */ (0, import_jsx_runtime40.jsxs)("div", { className: "flex flex-wrap items-center justify-between gap-3 px-5 pt-5", children: [
       /* @__PURE__ */ (0, import_jsx_runtime40.jsxs)("div", { children: [
-        /* @__PURE__ */ (0, import_jsx_runtime40.jsx)("h2", { className: "text-[18px] font-semibold", children: "Get started" }),
-        /* @__PURE__ */ (0, import_jsx_runtime40.jsxs)("p", { className: "text-[13.5px] text-muted-ink", children: [
-          done,
-          " of ",
-          steps.length,
-          " done"
-        ] })
+        /* @__PURE__ */ (0, import_jsx_runtime40.jsx)("h2", { className: "text-[18px] font-semibold", children: L("Get started") }),
+        /* @__PURE__ */ (0, import_jsx_runtime40.jsx)("p", { className: "text-[13.5px] text-muted-ink", children: L("{0} of {1} done", { 0: done, 1: steps.length }) })
       ] }),
-      /* @__PURE__ */ (0, import_jsx_runtime40.jsx)("div", { className: "h-2 w-40 overflow-hidden rounded-full bg-sand", role: "progressbar", "aria-valuemin": 0, "aria-valuemax": steps.length, "aria-valuenow": done, "aria-label": "Getting started", children: /* @__PURE__ */ (0, import_jsx_runtime40.jsx)("div", { className: "h-full rounded-full bg-espresso", style: { width: `${done / steps.length * 100}%` } }) })
+      /* @__PURE__ */ (0, import_jsx_runtime40.jsx)("div", { className: "h-2 w-40 overflow-hidden rounded-full bg-sand", role: "progressbar", "aria-valuemin": 0, "aria-valuemax": steps.length, "aria-valuenow": done, "aria-label": L("Getting started"), children: /* @__PURE__ */ (0, import_jsx_runtime40.jsx)("div", { className: "h-full rounded-full bg-espresso", style: { width: `${done / steps.length * 100}%` } }) })
     ] }),
     /* @__PURE__ */ (0, import_jsx_runtime40.jsx)("ol", { className: "mt-4 divide-y divide-beige border-t border-beige", children: steps.map((x2, i) => /* @__PURE__ */ (0, import_jsx_runtime40.jsxs)("li", { className: cn("flex items-center gap-3.5 px-5 py-3.5", x2 === next && "bg-sand/60"), children: [
       /* @__PURE__ */ (0, import_jsx_runtime40.jsx)(
@@ -33528,24 +34696,24 @@ function NextSteps({ steps }) {
         }
       ),
       /* @__PURE__ */ (0, import_jsx_runtime40.jsxs)("span", { className: "min-w-0 flex-1", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime40.jsx)("span", { className: cn("block text-[15px] font-semibold", x2.done && "text-muted-ink line-through decoration-1"), children: x2.title }),
-        !x2.done && /* @__PURE__ */ (0, import_jsx_runtime40.jsx)("span", { className: "block text-[13.5px] text-muted-ink", children: x2.body }),
-        /* @__PURE__ */ (0, import_jsx_runtime40.jsx)("span", { className: "sr-only", children: x2.done ? "Done" : "Not done yet" })
+        /* @__PURE__ */ (0, import_jsx_runtime40.jsx)("span", { className: cn("block text-[15px] font-semibold", x2.done && "text-muted-ink line-through decoration-1"), children: L(x2.title) }),
+        !x2.done && /* @__PURE__ */ (0, import_jsx_runtime40.jsx)("span", { className: "block text-[13.5px] text-muted-ink", children: L(x2.body) }),
+        /* @__PURE__ */ (0, import_jsx_runtime40.jsx)("span", { className: "sr-only", children: x2.done ? L("Done") : L("Not done yet") })
       ] }),
-      !x2.done && /* @__PURE__ */ (0, import_jsx_runtime40.jsx)("a", { href: x2.href, className: cn("btn btn-sm shrink-0", x2 === next ? "btn-primary" : "btn-secondary"), children: x2.cta })
+      !x2.done && /* @__PURE__ */ (0, import_jsx_runtime40.jsx)("a", { href: x2.href, className: cn("btn btn-sm shrink-0", x2 === next ? "btn-primary" : "btn-secondary"), children: L(x2.cta) })
     ] }, x2.key)) })
   ] });
 }
 function OverviewPage({ biz, range: range2, m, series, activity, insights: insights2, hasMembers, steps, firstName }) {
   const tz = biz.timezone;
-  const label = range2.key === "custom" ? "in this period" : `last ${range2.days} days`;
+  const label = range2.key === "custom" ? L("in this period") : L("last {0} days", { 0: range2.days });
   const actions = [
-    { href: "/terminal", label: "Scan a card", body: "Add a stamp or give a reward", Icon: LuScanLine, primary: true },
-    { href: "/dashboard/customers/new", label: "Add a customer", body: "For someone without a phone", Icon: LuUserPlus },
-    { href: "/dashboard/settings/qr", label: "QR poster", body: "Print it for the counter", Icon: LuQrCode }
+    { href: "/terminal", label: L("Scan a card"), body: L("Add a stamp or give a reward"), Icon: LuScanLine, primary: true },
+    { href: "/dashboard/customers/new", label: L("Add a customer"), body: L("For someone without a phone"), Icon: LuUserPlus },
+    { href: "/dashboard/settings/qr", label: L("QR poster"), body: L("Print it for the counter"), Icon: LuQrCode }
   ];
   return /* @__PURE__ */ (0, import_jsx_runtime40.jsxs)(DashboardLayout, { biz, active: "overview", children: [
-    /* @__PURE__ */ (0, import_jsx_runtime40.jsx)(PageHeader, { title: firstName ? `Hello, ${firstName}` : "Overview", description: `Here\u2019s how ${biz.name} is doing.`, actions: hasMembers ? /* @__PURE__ */ (0, import_jsx_runtime40.jsx)(RangeFilter, { range: range2, base: "/dashboard" }) : void 0 }),
+    /* @__PURE__ */ (0, import_jsx_runtime40.jsx)(PageHeader, { title: firstName ? L("Hello, {0}", { 0: firstName }) : L("Overview"), description: L("Here\u2019s how {0} is doing.", { 0: biz.name }), actions: hasMembers ? /* @__PURE__ */ (0, import_jsx_runtime40.jsx)(RangeFilter, { range: range2, base: "/dashboard" }) : void 0 }),
     /* @__PURE__ */ (0, import_jsx_runtime40.jsx)(NextSteps, { steps }),
     /* @__PURE__ */ (0, import_jsx_runtime40.jsx)("div", { className: "mb-6 grid grid-cols-1 gap-3 sm:grid-cols-3", children: actions.map(({ href, label: l, body, Icon, primary }) => /* @__PURE__ */ (0, import_jsx_runtime40.jsxs)(
       "a",
@@ -33569,41 +34737,43 @@ function OverviewPage({ biz, range: range2, m, series, activity, insights: insig
       EmptyState,
       {
         icon: /* @__PURE__ */ (0, import_jsx_runtime40.jsx)(LuQrCode, { className: "h-6 w-6", "aria-hidden": "true" }),
-        title: "No customers yet",
-        body: "When customers scan your QR code and join, you\u2019ll see them here: who joined, who came back and who collected a reward.",
+        title: L("No customers yet"),
+        body: L("When customers scan your QR code and join, you\u2019ll see them here: who joined, who came back and who collected a reward."),
         action: /* @__PURE__ */ (0, import_jsx_runtime40.jsxs)("a", { href: "/dashboard/settings/qr", className: "btn btn-primary", children: [
           /* @__PURE__ */ (0, import_jsx_runtime40.jsx)(LuDownload, { className: "h-4 w-4", "aria-hidden": "true" }),
-          " Download QR poster"
+          " ",
+          " ",
+          L("Download QR poster")
         ] })
       }
     ) }) : /* @__PURE__ */ (0, import_jsx_runtime40.jsxs)(import_jsx_runtime40.Fragment, { children: [
       /* @__PURE__ */ (0, import_jsx_runtime40.jsxs)("div", { className: "grid grid-cols-2 gap-3 lg:grid-cols-4", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime40.jsx)(MetricTile, { label: "Customers", k: "totalMembers", value: num2(m.totalMembers), hint: "on your card" }),
-        /* @__PURE__ */ (0, import_jsx_runtime40.jsx)(MetricTile, { label: "Visits", k: "visits", value: num2(m.visits), hint: label }),
-        /* @__PURE__ */ (0, import_jsx_runtime40.jsx)(MetricTile, { label: "New customers", k: "newMembers", value: num2(m.newMembers), hint: label }),
-        /* @__PURE__ */ (0, import_jsx_runtime40.jsx)(MetricTile, { label: "Rewards collected", k: "rewardsRedeemed", value: num2(m.rewardsRedeemed), hint: label })
+        /* @__PURE__ */ (0, import_jsx_runtime40.jsx)(MetricTile, { label: L("Customers"), k: "totalMembers", value: num2(m.totalMembers), hint: L("on your card") }),
+        /* @__PURE__ */ (0, import_jsx_runtime40.jsx)(MetricTile, { label: L("Visits"), k: "visits", value: num2(m.visits), hint: label }),
+        /* @__PURE__ */ (0, import_jsx_runtime40.jsx)(MetricTile, { label: L("New customers"), k: "newMembers", value: num2(m.newMembers), hint: label }),
+        /* @__PURE__ */ (0, import_jsx_runtime40.jsx)(MetricTile, { label: L("Rewards collected"), k: "rewardsRedeemed", value: num2(m.rewardsRedeemed), hint: label })
       ] }),
       /* @__PURE__ */ (0, import_jsx_runtime40.jsxs)("div", { className: "mt-5 grid grid-cols-1 gap-4 xl:grid-cols-[1.4fr_1fr]", children: [
         /* @__PURE__ */ (0, import_jsx_runtime40.jsxs)(Card, { children: [
-          /* @__PURE__ */ (0, import_jsx_runtime40.jsx)(CardHeader, { title: "Visits", description: "Customers who got a stamp or points, per day", action: /* @__PURE__ */ (0, import_jsx_runtime40.jsx)("a", { href: "/dashboard/analytics", className: "text-[13.5px] link", children: "Reports" }) }),
-          /* @__PURE__ */ (0, import_jsx_runtime40.jsx)("div", { className: "px-4 pb-4", children: /* @__PURE__ */ (0, import_jsx_runtime40.jsx)(BarChart, { ariaLabel: "Visits over time", data: seriesPoints(series, "visits", tz), color: biz.primaryColour }) })
+          /* @__PURE__ */ (0, import_jsx_runtime40.jsx)(CardHeader, { title: L("Visits"), description: L("Customers who got a stamp or points, per day"), action: /* @__PURE__ */ (0, import_jsx_runtime40.jsx)("a", { href: "/dashboard/analytics", className: "text-[13.5px] link", children: L("Reports") }) }),
+          /* @__PURE__ */ (0, import_jsx_runtime40.jsx)("div", { className: "px-4 pb-4", children: /* @__PURE__ */ (0, import_jsx_runtime40.jsx)(BarChart, { ariaLabel: L("Visits over time"), data: seriesPoints(series, "visits", tz), color: biz.primaryColour }) })
         ] }),
         /* @__PURE__ */ (0, import_jsx_runtime40.jsxs)(Card, { children: [
-          /* @__PURE__ */ (0, import_jsx_runtime40.jsx)(CardHeader, { title: "Worth knowing", description: "From your own customers." }),
+          /* @__PURE__ */ (0, import_jsx_runtime40.jsx)(CardHeader, { title: L("Worth knowing"), description: L("From your own customers.") }),
           /* @__PURE__ */ (0, import_jsx_runtime40.jsxs)("ul", { className: "divide-y divide-beige px-5 pb-3", children: [
-            insights2.length === 0 && /* @__PURE__ */ (0, import_jsx_runtime40.jsx)("li", { className: "py-3 text-[14px] text-muted-ink", children: "Tips appear here once there is more activity." }),
-            insights2.slice(0, 4).map((i, n) => /* @__PURE__ */ (0, import_jsx_runtime40.jsx)("li", { className: "py-3 text-[14.5px]", children: i.href ? /* @__PURE__ */ (0, import_jsx_runtime40.jsx)("a", { href: i.href, className: "hover:underline", children: i.text }) : i.text }, n))
+            insights2.length === 0 && /* @__PURE__ */ (0, import_jsx_runtime40.jsx)("li", { className: "py-3 text-[14px] text-muted-ink", children: L("Tips appear here once there is more activity.") }),
+            insights2.slice(0, 4).map((i, n) => /* @__PURE__ */ (0, import_jsx_runtime40.jsx)("li", { className: "py-3 text-[14.5px]", children: i.href ? /* @__PURE__ */ (0, import_jsx_runtime40.jsx)("a", { href: i.href, className: "hover:underline", children: L(i.text) }) : L(i.text) }, n))
           ] })
         ] })
       ] }),
       /* @__PURE__ */ (0, import_jsx_runtime40.jsxs)(Card, { className: "mt-4", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime40.jsx)(CardHeader, { title: "What\u2019s happening", action: /* @__PURE__ */ (0, import_jsx_runtime40.jsx)("a", { href: "/dashboard/transactions", className: "text-[13.5px] link", children: "See all" }) }),
+        /* @__PURE__ */ (0, import_jsx_runtime40.jsx)(CardHeader, { title: L("What\u2019s happening"), action: /* @__PURE__ */ (0, import_jsx_runtime40.jsx)("a", { href: "/dashboard/transactions", className: "text-[13.5px] link", children: L("See all") }) }),
         /* @__PURE__ */ (0, import_jsx_runtime40.jsx)("ul", { className: "divide-y divide-beige px-5 pb-2", children: activity.map((a, i) => /* @__PURE__ */ (0, import_jsx_runtime40.jsxs)("li", { className: "flex items-center gap-3 py-3", children: [
           /* @__PURE__ */ (0, import_jsx_runtime40.jsx)("span", { className: cn("h-2 w-2 shrink-0 rounded-full", a.kind === "joined" ? "bg-sage" : a.kind === "redeemed" ? "bg-terracotta" : a.kind === "reward" ? "bg-warning" : a.kind === "reversal" ? "bg-error" : "bg-espresso"), "aria-hidden": "true" }),
           /* @__PURE__ */ (0, import_jsx_runtime40.jsxs)("p", { className: "min-w-0 flex-1 truncate text-[14.5px]", children: [
             a.who && (a.membershipId ? /* @__PURE__ */ (0, import_jsx_runtime40.jsx)("a", { href: `/dashboard/customers/${a.membershipId}`, className: "font-medium hover:underline", children: shortName(a.who) }) : /* @__PURE__ */ (0, import_jsx_runtime40.jsx)("span", { className: "font-medium", children: shortName(a.who) })),
             a.who ? " \u2014 " : "",
-            a.text
+            L(a.text)
           ] }),
           /* @__PURE__ */ (0, import_jsx_runtime40.jsx)("time", { className: "shrink-0 text-[12.5px] text-muted-ink", dateTime: new Date(a.at).toISOString(), children: relative(a.at) })
         ] }, i)) })
@@ -33613,92 +34783,94 @@ function OverviewPage({ biz, range: range2, m, series, activity, insights: insig
 }
 function AnalyticsPage({ biz, range: range2, m, d, series, segments, top, campaigns }) {
   const tz = biz.timezone;
-  const label = range2.key === "custom" ? "in range" : `last ${range2.days} days`;
+  const label = range2.key === "custom" ? L("in range") : L("last {0} days", { 0: range2.days });
   const hasData = m.totalMembers > 0;
   return /* @__PURE__ */ (0, import_jsx_runtime40.jsxs)(DashboardLayout, { biz, active: "analytics", children: [
     /* @__PURE__ */ (0, import_jsx_runtime40.jsx)(
       PageHeader,
       {
-        title: "Reports",
-        description: "Loyalty programme activity from your own records. Hover the \u24D8 icons for each definition.",
+        title: L("Reports"),
+        description: L("Loyalty programme activity from your own records. Hover the \u24D8 icons for each definition."),
         actions: /* @__PURE__ */ (0, import_jsx_runtime40.jsxs)(import_jsx_runtime40.Fragment, { children: [
           /* @__PURE__ */ (0, import_jsx_runtime40.jsx)(RangeFilter, { range: range2, base: "/dashboard/analytics" }),
           /* @__PURE__ */ (0, import_jsx_runtime40.jsxs)("a", { className: "btn btn-secondary btn-sm", href: `/dashboard/analytics/export.csv?range=${range2.key}&from=${range2.from}&to=${range2.to}`, children: [
             /* @__PURE__ */ (0, import_jsx_runtime40.jsx)(LuDownload, { className: "h-4 w-4", "aria-hidden": "true" }),
-            " Export CSV"
+            " ",
+            " ",
+            L("Export CSV")
           ] })
         ] })
       }
     ),
-    !hasData ? /* @__PURE__ */ (0, import_jsx_runtime40.jsx)(Card, { children: /* @__PURE__ */ (0, import_jsx_runtime40.jsx)(EmptyState, { icon: /* @__PURE__ */ (0, import_jsx_runtime40.jsx)(LuQrCode, { className: "h-6 w-6" }), title: "No data yet", body: "Analytics appear once customers join and staff record visits." }) }) : /* @__PURE__ */ (0, import_jsx_runtime40.jsxs)(import_jsx_runtime40.Fragment, { children: [
+    !hasData ? /* @__PURE__ */ (0, import_jsx_runtime40.jsx)(Card, { children: /* @__PURE__ */ (0, import_jsx_runtime40.jsx)(EmptyState, { icon: /* @__PURE__ */ (0, import_jsx_runtime40.jsx)(LuQrCode, { className: "h-6 w-6" }), title: L("No data yet"), body: L("Analytics appear once customers join and staff record visits.") }) }) : /* @__PURE__ */ (0, import_jsx_runtime40.jsxs)(import_jsx_runtime40.Fragment, { children: [
       /* @__PURE__ */ (0, import_jsx_runtime40.jsxs)("div", { className: "grid grid-cols-2 gap-3 lg:grid-cols-4", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime40.jsx)(MetricTile, { label: "Enrolled members", k: "totalMembers", value: num2(m.totalMembers), hint: "today" }),
-        /* @__PURE__ */ (0, import_jsx_runtime40.jsx)(MetricTile, { label: "New members", k: "newMembers", value: num2(m.newMembers), hint: label }),
-        /* @__PURE__ */ (0, import_jsx_runtime40.jsx)(MetricTile, { label: "Active members", k: "activeMembers", value: num2(m.activeMembers), hint: `last ${biz.settings.inactivityDays} days` }),
-        /* @__PURE__ */ (0, import_jsx_runtime40.jsx)(MetricTile, { label: "Verified visits", k: "visits", value: num2(m.visits), hint: `${num2(m.uniqueVisitors)} unique members` }),
-        /* @__PURE__ */ (0, import_jsx_runtime40.jsx)(MetricTile, { label: "Stamps issued", k: "stampsIssued", value: num2(d.stampsIssued), hint: label }),
-        /* @__PURE__ */ (0, import_jsx_runtime40.jsx)(MetricTile, { label: "Points issued", k: "pointsIssued", value: num2(d.pointsIssued), hint: label }),
-        /* @__PURE__ */ (0, import_jsx_runtime40.jsx)(MetricTile, { label: "Rewards unlocked", k: "rewardsIssued", value: num2(d.rewardsIssued), hint: label }),
-        /* @__PURE__ */ (0, import_jsx_runtime40.jsx)(MetricTile, { label: "Rewards redeemed", k: "rewardsRedeemed", value: num2(m.rewardsRedeemed), hint: label }),
-        /* @__PURE__ */ (0, import_jsx_runtime40.jsx)(MetricTile, { label: "Redemption rate", k: "redemptionRate", value: d.redemptionRate === null ? "\u2014" : pct(d.redemptionRate), hint: d.redemptionRate === null ? "no rewards issued yet" : `${d.rewardsIssuedRedeemed} of ${d.rewardsIssued} used` }),
-        /* @__PURE__ */ (0, import_jsx_runtime40.jsx)(MetricTile, { label: "Returning members", k: "returningRate", value: m.returningRate === null ? "\u2014" : pct(m.returningRate), hint: m.returningRate === null ? "needs 5+ visiting members" : `of ${m.returningDenominator} who visited` }),
-        /* @__PURE__ */ (0, import_jsx_runtime40.jsx)(MetricTile, { label: "Visits per visiting member", k: "visits", value: d.avgVisitsPerVisitor === null ? "\u2014" : d.avgVisitsPerVisitor.toFixed(1), hint: label })
+        /* @__PURE__ */ (0, import_jsx_runtime40.jsx)(MetricTile, { label: L("Enrolled members"), k: "totalMembers", value: num2(m.totalMembers), hint: "today" }),
+        /* @__PURE__ */ (0, import_jsx_runtime40.jsx)(MetricTile, { label: L("New members"), k: "newMembers", value: num2(m.newMembers), hint: label }),
+        /* @__PURE__ */ (0, import_jsx_runtime40.jsx)(MetricTile, { label: L("Active members"), k: "activeMembers", value: num2(m.activeMembers), hint: L("last {0} days", { 0: biz.settings.inactivityDays }) }),
+        /* @__PURE__ */ (0, import_jsx_runtime40.jsx)(MetricTile, { label: L("Verified visits"), k: "visits", value: num2(m.visits), hint: L("{0} unique members", { 0: num2(m.uniqueVisitors) }) }),
+        /* @__PURE__ */ (0, import_jsx_runtime40.jsx)(MetricTile, { label: L("Stamps issued"), k: "stampsIssued", value: num2(d.stampsIssued), hint: label }),
+        /* @__PURE__ */ (0, import_jsx_runtime40.jsx)(MetricTile, { label: L("Points issued"), k: "pointsIssued", value: num2(d.pointsIssued), hint: label }),
+        /* @__PURE__ */ (0, import_jsx_runtime40.jsx)(MetricTile, { label: L("Rewards unlocked"), k: "rewardsIssued", value: num2(d.rewardsIssued), hint: label }),
+        /* @__PURE__ */ (0, import_jsx_runtime40.jsx)(MetricTile, { label: L("Rewards redeemed"), k: "rewardsRedeemed", value: num2(m.rewardsRedeemed), hint: label }),
+        /* @__PURE__ */ (0, import_jsx_runtime40.jsx)(MetricTile, { label: L("Redemption rate"), k: "redemptionRate", value: d.redemptionRate === null ? "\u2014" : pct(d.redemptionRate), hint: d.redemptionRate === null ? L("no rewards issued yet") : L("{0} of {1} used", { 0: d.rewardsIssuedRedeemed, 1: d.rewardsIssued }) }),
+        /* @__PURE__ */ (0, import_jsx_runtime40.jsx)(MetricTile, { label: L("Returning members"), k: "returningRate", value: m.returningRate === null ? "\u2014" : pct(m.returningRate), hint: m.returningRate === null ? L("needs 5+ visiting members") : L("of {0} who visited", { 0: m.returningDenominator }) }),
+        /* @__PURE__ */ (0, import_jsx_runtime40.jsx)(MetricTile, { label: L("Visits per visiting member"), k: "visits", value: d.avgVisitsPerVisitor === null ? "\u2014" : d.avgVisitsPerVisitor.toFixed(1), hint: label })
       ] }),
       /* @__PURE__ */ (0, import_jsx_runtime40.jsxs)("div", { className: "mt-5 grid grid-cols-1 gap-4 lg:grid-cols-2", children: [
         /* @__PURE__ */ (0, import_jsx_runtime40.jsxs)(Card, { children: [
-          /* @__PURE__ */ (0, import_jsx_runtime40.jsx)(CardHeader, { title: "Verified visits" }),
-          /* @__PURE__ */ (0, import_jsx_runtime40.jsx)("div", { className: "px-4 pb-4", children: /* @__PURE__ */ (0, import_jsx_runtime40.jsx)(BarChart, { ariaLabel: "Verified visits over time", data: seriesPoints(series, "visits", tz) }) })
+          /* @__PURE__ */ (0, import_jsx_runtime40.jsx)(CardHeader, { title: L("Verified visits") }),
+          /* @__PURE__ */ (0, import_jsx_runtime40.jsx)("div", { className: "px-4 pb-4", children: /* @__PURE__ */ (0, import_jsx_runtime40.jsx)(BarChart, { ariaLabel: L("Verified visits over time"), data: seriesPoints(series, "visits", tz) }) })
         ] }),
         /* @__PURE__ */ (0, import_jsx_runtime40.jsxs)(Card, { children: [
-          /* @__PURE__ */ (0, import_jsx_runtime40.jsx)(CardHeader, { title: "Rewards unlocked vs redeemed" }),
+          /* @__PURE__ */ (0, import_jsx_runtime40.jsx)(CardHeader, { title: L("Rewards unlocked vs redeemed") }),
           /* @__PURE__ */ (0, import_jsx_runtime40.jsxs)("div", { className: "grid gap-2 px-4 pb-4", children: [
-            /* @__PURE__ */ (0, import_jsx_runtime40.jsx)(AreaChart, { ariaLabel: "Rewards unlocked over time", data: seriesPoints(series, "issued", tz), color: "#C18A35", height: 120 }),
-            /* @__PURE__ */ (0, import_jsx_runtime40.jsx)(BarChart, { ariaLabel: "Rewards redeemed over time", data: seriesPoints(series, "redemptions", tz), color: "#B86F52", height: 120 })
+            /* @__PURE__ */ (0, import_jsx_runtime40.jsx)(AreaChart, { ariaLabel: L("Rewards unlocked over time"), data: seriesPoints(series, "issued", tz), color: "#C18A35", height: 120 }),
+            /* @__PURE__ */ (0, import_jsx_runtime40.jsx)(BarChart, { ariaLabel: L("Rewards redeemed over time"), data: seriesPoints(series, "redemptions", tz), color: "#B86F52", height: 120 })
           ] })
         ] })
       ] }),
       /* @__PURE__ */ (0, import_jsx_runtime40.jsxs)(Card, { className: "mt-4", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime40.jsx)(CardHeader, { title: "New customers", description: "People who joined your card, per day" }),
-        /* @__PURE__ */ (0, import_jsx_runtime40.jsx)("div", { className: "px-4 pb-4", children: /* @__PURE__ */ (0, import_jsx_runtime40.jsx)(AreaChart, { ariaLabel: "New customers over time", data: seriesPoints(series, "joins", tz), color: "#87947A", height: 140 }) })
+        /* @__PURE__ */ (0, import_jsx_runtime40.jsx)(CardHeader, { title: L("New customers"), description: L("People who joined your card, per day") }),
+        /* @__PURE__ */ (0, import_jsx_runtime40.jsx)("div", { className: "px-4 pb-4", children: /* @__PURE__ */ (0, import_jsx_runtime40.jsx)(AreaChart, { ariaLabel: L("New customers over time"), data: seriesPoints(series, "joins", tz), color: "#87947A", height: 140 }) })
       ] }),
       /* @__PURE__ */ (0, import_jsx_runtime40.jsxs)("div", { className: "mt-4 grid grid-cols-1 gap-4 lg:grid-cols-2", children: [
         /* @__PURE__ */ (0, import_jsx_runtime40.jsxs)(Card, { children: [
-          /* @__PURE__ */ (0, import_jsx_runtime40.jsx)(CardHeader, { title: "Most redeemed rewards", description: label }),
-          top.length === 0 ? /* @__PURE__ */ (0, import_jsx_runtime40.jsx)("p", { className: "px-5 pb-5 text-[14px] text-muted-ink", children: "No redemptions in this period." }) : /* @__PURE__ */ (0, import_jsx_runtime40.jsx)("ul", { className: "divide-y divide-beige px-5 pb-2", children: top.map((r2) => /* @__PURE__ */ (0, import_jsx_runtime40.jsxs)("li", { className: "flex justify-between py-3 text-[14.5px]", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime40.jsx)(CardHeader, { title: L("Most redeemed rewards"), description: label }),
+          top.length === 0 ? /* @__PURE__ */ (0, import_jsx_runtime40.jsx)("p", { className: "px-5 pb-5 text-[14px] text-muted-ink", children: L("No redemptions in this period.") }) : /* @__PURE__ */ (0, import_jsx_runtime40.jsx)("ul", { className: "divide-y divide-beige px-5 pb-2", children: top.map((r2) => /* @__PURE__ */ (0, import_jsx_runtime40.jsxs)("li", { className: "flex justify-between py-3 text-[14.5px]", children: [
             /* @__PURE__ */ (0, import_jsx_runtime40.jsx)("span", { children: r2.name }),
             /* @__PURE__ */ (0, import_jsx_runtime40.jsx)("span", { className: "font-semibold tnum", children: r2.redeemed })
           ] }, r2.name)) })
         ] }),
         /* @__PURE__ */ (0, import_jsx_runtime40.jsxs)(Card, { children: [
-          /* @__PURE__ */ (0, import_jsx_runtime40.jsx)(CardHeader, { title: "Customer segments", description: "Current counts" }),
+          /* @__PURE__ */ (0, import_jsx_runtime40.jsx)(CardHeader, { title: L("Customer segments"), description: L("Current counts") }),
           segments ? /* @__PURE__ */ (0, import_jsx_runtime40.jsx)("ul", { className: "divide-y divide-beige px-5 pb-2", children: [
-            ["new", "New members"],
-            ["active", "Active"],
-            ["frequent", "Frequent visitors"],
-            ["approaching", "Close to a reward"],
-            ["unused_rewards", "Holding unused rewards"],
-            ["inactive", "Not visited recently"],
-            ["no_visits", "Joined, no visit yet"]
+            ["new", L("New members")],
+            ["active", L("Active")],
+            ["frequent", L("Frequent visitors")],
+            ["approaching", L("Close to a reward")],
+            ["unused_rewards", L("Holding unused rewards")],
+            ["inactive", L("Not visited recently")],
+            ["no_visits", L("Joined, no visit yet")]
           ].map(([k, l]) => /* @__PURE__ */ (0, import_jsx_runtime40.jsxs)("li", { className: "flex justify-between py-2.5 text-[14.5px]", children: [
             /* @__PURE__ */ (0, import_jsx_runtime40.jsx)("a", { href: `/dashboard/customers?segment=${k}`, className: "hover:underline", children: l }),
             /* @__PURE__ */ (0, import_jsx_runtime40.jsx)("span", { className: "font-semibold tnum", children: segments[k] })
-          ] }, k)) }) : /* @__PURE__ */ (0, import_jsx_runtime40.jsx)("p", { className: "px-5 pb-5 text-[14px] text-muted-ink", children: "Customer segmentation is included in the Premium plan." })
+          ] }, k)) }) : /* @__PURE__ */ (0, import_jsx_runtime40.jsx)("p", { className: "px-5 pb-5 text-[14px] text-muted-ink", children: L("Customer segmentation is included in the Premium plan.") })
         ] })
       ] }),
       /* @__PURE__ */ (0, import_jsx_runtime40.jsxs)(Card, { className: "mt-4", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime40.jsx)(CardHeader, { title: "Campaign performance", description: "Only events Perkora records are shown: views inside the card, rewards issued, bonuses and redemptions." }),
-        campaigns.length === 0 ? /* @__PURE__ */ (0, import_jsx_runtime40.jsx)("p", { className: "px-5 pb-5 text-[14px] text-muted-ink", children: "No campaigns yet." }) : /* @__PURE__ */ (0, import_jsx_runtime40.jsx)("div", { className: "overflow-x-auto", children: /* @__PURE__ */ (0, import_jsx_runtime40.jsxs)("table", { className: "table", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime40.jsx)(CardHeader, { title: L("Campaign performance"), description: L("Only events Perkora records are shown: views inside the card, rewards issued, bonuses and redemptions.") }),
+        campaigns.length === 0 ? /* @__PURE__ */ (0, import_jsx_runtime40.jsx)("p", { className: "px-5 pb-5 text-[14px] text-muted-ink", children: L("No campaigns yet.") }) : /* @__PURE__ */ (0, import_jsx_runtime40.jsx)("div", { className: "overflow-x-auto", children: /* @__PURE__ */ (0, import_jsx_runtime40.jsxs)("table", { className: "table", children: [
           /* @__PURE__ */ (0, import_jsx_runtime40.jsx)("thead", { children: /* @__PURE__ */ (0, import_jsx_runtime40.jsxs)("tr", { children: [
-            /* @__PURE__ */ (0, import_jsx_runtime40.jsx)("th", { children: "Campaign" }),
-            /* @__PURE__ */ (0, import_jsx_runtime40.jsx)("th", { children: "Status" }),
-            /* @__PURE__ */ (0, import_jsx_runtime40.jsx)("th", { className: "text-right", children: "Viewed by" }),
-            /* @__PURE__ */ (0, import_jsx_runtime40.jsx)("th", { className: "text-right", children: "Rewards issued" }),
-            /* @__PURE__ */ (0, import_jsx_runtime40.jsx)("th", { className: "text-right", children: "Bonuses" }),
-            /* @__PURE__ */ (0, import_jsx_runtime40.jsx)("th", { className: "text-right", children: "Redeemed" })
+            /* @__PURE__ */ (0, import_jsx_runtime40.jsx)("th", { children: L("Campaign") }),
+            /* @__PURE__ */ (0, import_jsx_runtime40.jsx)("th", { children: L("Status") }),
+            /* @__PURE__ */ (0, import_jsx_runtime40.jsx)("th", { className: "text-right", children: L("Viewed by") }),
+            /* @__PURE__ */ (0, import_jsx_runtime40.jsx)("th", { className: "text-right", children: L("Rewards issued") }),
+            /* @__PURE__ */ (0, import_jsx_runtime40.jsx)("th", { className: "text-right", children: L("Bonuses") }),
+            /* @__PURE__ */ (0, import_jsx_runtime40.jsx)("th", { className: "text-right", children: L("Redeemed") })
           ] }) }),
           /* @__PURE__ */ (0, import_jsx_runtime40.jsx)("tbody", { children: campaigns.map((c) => /* @__PURE__ */ (0, import_jsx_runtime40.jsxs)("tr", { children: [
             /* @__PURE__ */ (0, import_jsx_runtime40.jsx)("td", { children: /* @__PURE__ */ (0, import_jsx_runtime40.jsx)("a", { href: `/dashboard/campaigns/${c.id}`, className: "font-medium hover:underline", children: c.name }) }),
-            /* @__PURE__ */ (0, import_jsx_runtime40.jsx)("td", { className: "capitalize", children: c.status }),
+            /* @__PURE__ */ (0, import_jsx_runtime40.jsx)("td", { className: "capitalize", children: L(c.status) }),
             /* @__PURE__ */ (0, import_jsx_runtime40.jsx)("td", { className: "text-right tnum", children: c.viewers }),
             /* @__PURE__ */ (0, import_jsx_runtime40.jsx)("td", { className: "text-right tnum", children: c.vouchers_issued + c.referrals_qualified }),
             /* @__PURE__ */ (0, import_jsx_runtime40.jsx)("td", { className: "text-right tnum", children: c.bonuses }),
@@ -33706,7 +34878,7 @@ function AnalyticsPage({ biz, range: range2, m, d, series, segments, top, campai
           ] }, c.id)) })
         ] }) })
       ] }),
-      /* @__PURE__ */ (0, import_jsx_runtime40.jsx)("p", { className: "mt-4 text-[13px] text-muted-ink", children: "Perkora does not see your till, so it cannot measure revenue. These figures describe loyalty members only, not every customer who visits your caf\xE9." })
+      /* @__PURE__ */ (0, import_jsx_runtime40.jsx)("p", { className: "mt-4 text-[13px] text-muted-ink", children: L("Perkora does not see your till, so it cannot measure revenue. These figures describe loyalty members only, not every customer who visits your caf\xE9.") })
     ] })
   ] });
 }
@@ -33721,6 +34893,7 @@ var init_Overview = __esm({
     init_analytics();
     init_format();
     init_cn();
+    init_L();
     import_jsx_runtime40 = __toESM(require_jsx_runtime(), 1);
   }
 });
@@ -33739,16 +34912,20 @@ function CustomersPage({ biz, rows, total, page, pageSize, q, segment, sort, seg
     /* @__PURE__ */ (0, import_jsx_runtime41.jsx)(
       PageHeader,
       {
-        title: "Customers",
-        description: `${num2(total)} ${segment === "all" && !q ? "loyalty members" : "matching members"}`,
+        title: L("Customers"),
+        description: segment === "all" && !q ? L("{0} loyalty members", { 0: num2(total) }) : L("{0} matching members", { 0: num2(total) }),
         actions: /* @__PURE__ */ (0, import_jsx_runtime41.jsxs)(import_jsx_runtime41.Fragment, { children: [
           biz.role === "owner" && /* @__PURE__ */ (0, import_jsx_runtime41.jsxs)("a", { className: "btn btn-secondary btn-sm", href: `/dashboard/customers/export.csv?${new URLSearchParams({ q, segment }).toString()}`, children: [
             /* @__PURE__ */ (0, import_jsx_runtime41.jsx)(LuDownload, { className: "h-4 w-4", "aria-hidden": "true" }),
-            " Export CSV"
+            " ",
+            " ",
+            L("Export CSV")
           ] }),
           /* @__PURE__ */ (0, import_jsx_runtime41.jsxs)("a", { className: "btn btn-primary btn-sm", href: "/dashboard/customers/new", children: [
             /* @__PURE__ */ (0, import_jsx_runtime41.jsx)(LuUserPlus, { className: "h-4 w-4", "aria-hidden": "true" }),
-            " Add customer"
+            " ",
+            " ",
+            L("Add customer")
           ] })
         ] })
       }
@@ -33757,36 +34934,36 @@ function CustomersPage({ biz, rows, total, page, pageSize, q, segment, sort, seg
       /* @__PURE__ */ (0, import_jsx_runtime41.jsxs)("form", { method: "get", action: "/dashboard/customers", className: "flex flex-col gap-3 border-b border-beige p-4 sm:flex-row sm:items-center", children: [
         /* @__PURE__ */ (0, import_jsx_runtime41.jsxs)("div", { className: "relative flex-1", children: [
           /* @__PURE__ */ (0, import_jsx_runtime41.jsx)(LuSearch, { className: "pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted", "aria-hidden": "true" }),
-          /* @__PURE__ */ (0, import_jsx_runtime41.jsx)("input", { name: "q", defaultValue: q, placeholder: showContacts ? "Search name, email, phone or member code" : "Search name or member code", className: "input pl-9", "aria-label": "Search customers" })
+          /* @__PURE__ */ (0, import_jsx_runtime41.jsx)("input", { name: "q", defaultValue: q, placeholder: showContacts ? L("Search name, email, phone or member code") : L("Search name or member code"), className: "input pl-9", "aria-label": L("Search customers") })
         ] }),
-        segmentsAllowed ? /* @__PURE__ */ (0, import_jsx_runtime41.jsx)("select", { name: "segment", defaultValue: segment, className: "select sm:w-56", "aria-label": "Segment", children: SEGMENT_OPTIONS.map(([k, l]) => /* @__PURE__ */ (0, import_jsx_runtime41.jsx)("option", { value: k, children: l }, k)) }) : /* @__PURE__ */ (0, import_jsx_runtime41.jsx)("select", { name: "segment", defaultValue: segment, className: "select sm:w-56", "aria-label": "Segment", children: SEGMENT_OPTIONS.filter(([k]) => ["all", "new", "no_visits"].includes(k)).map(([k, l]) => /* @__PURE__ */ (0, import_jsx_runtime41.jsx)("option", { value: k, children: l }, k)) }),
+        segmentsAllowed ? /* @__PURE__ */ (0, import_jsx_runtime41.jsx)("select", { name: "segment", defaultValue: segment, className: "select sm:w-56", "aria-label": L("Segment"), children: SEGMENT_OPTIONS.map(([k, l]) => /* @__PURE__ */ (0, import_jsx_runtime41.jsx)("option", { value: k, children: L(l) }, k)) }) : /* @__PURE__ */ (0, import_jsx_runtime41.jsx)("select", { name: "segment", defaultValue: segment, className: "select sm:w-56", "aria-label": L("Segment"), children: SEGMENT_OPTIONS.filter(([k]) => ["all", "new", "no_visits"].includes(k)).map(([k, l]) => /* @__PURE__ */ (0, import_jsx_runtime41.jsx)("option", { value: k, children: L(l) }, k)) }),
         /* @__PURE__ */ (0, import_jsx_runtime41.jsx)("input", { type: "hidden", name: "sort", value: sort }),
-        /* @__PURE__ */ (0, import_jsx_runtime41.jsx)(Button, { variant: "secondary", size: "sm", children: "Apply" })
+        /* @__PURE__ */ (0, import_jsx_runtime41.jsx)(Button, { variant: "secondary", size: "sm", children: L("Apply") })
       ] }),
-      segment !== "all" && /* @__PURE__ */ (0, import_jsx_runtime41.jsx)("p", { className: "border-b border-beige bg-sand/50 px-4 py-2 text-[13px] text-muted-ink", children: segmentHelp }),
+      segment !== "all" && /* @__PURE__ */ (0, import_jsx_runtime41.jsx)("p", { className: "border-b border-beige bg-sand/50 px-4 py-2 text-[13px] text-muted-ink", children: L(segmentHelp) }),
       rows.length === 0 ? /* @__PURE__ */ (0, import_jsx_runtime41.jsx)(
         EmptyState,
         {
           icon: /* @__PURE__ */ (0, import_jsx_runtime41.jsx)(LuUsers, { className: "h-6 w-6" }),
-          title: q || segment !== "all" ? "No members match" : "No members yet",
-          body: q || segment !== "all" ? "Try a different search or segment." : "Customers appear here when they join with your QR code or you add them."
+          title: q || segment !== "all" ? L("No members match") : L("No members yet"),
+          body: q || segment !== "all" ? L("Try a different search or segment.") : L("Customers appear here when they join with your QR code or you add them.")
         }
       ) : /* @__PURE__ */ (0, import_jsx_runtime41.jsx)("div", { className: "overflow-x-auto", children: /* @__PURE__ */ (0, import_jsx_runtime41.jsxs)("table", { className: "table", children: [
         /* @__PURE__ */ (0, import_jsx_runtime41.jsx)("thead", { children: /* @__PURE__ */ (0, import_jsx_runtime41.jsxs)("tr", { children: [
-          /* @__PURE__ */ (0, import_jsx_runtime41.jsx)("th", { children: sortLink("name", "Customer") }),
-          showContacts && /* @__PURE__ */ (0, import_jsx_runtime41.jsx)("th", { className: "col-wide", children: "Contact" }),
-          /* @__PURE__ */ (0, import_jsx_runtime41.jsx)("th", { className: "col-wide", children: sortLink("joined", "Joined") }),
-          /* @__PURE__ */ (0, import_jsx_runtime41.jsx)("th", { children: "Balance" }),
-          /* @__PURE__ */ (0, import_jsx_runtime41.jsx)("th", { className: "col-wide", children: sortLink("recent", "Last visit") }),
-          /* @__PURE__ */ (0, import_jsx_runtime41.jsx)("th", { className: "text-right", children: sortLink("visits", "Visits") }),
-          /* @__PURE__ */ (0, import_jsx_runtime41.jsx)("th", { className: "col-wide text-right", children: "Rewards" }),
-          /* @__PURE__ */ (0, import_jsx_runtime41.jsx)("th", { className: "col-wide", children: "Status" })
+          /* @__PURE__ */ (0, import_jsx_runtime41.jsx)("th", { children: sortLink("name", L("Customer")) }),
+          showContacts && /* @__PURE__ */ (0, import_jsx_runtime41.jsx)("th", { className: "col-wide", children: L("Contact") }),
+          /* @__PURE__ */ (0, import_jsx_runtime41.jsx)("th", { className: "col-wide", children: sortLink("joined", L("Joined")) }),
+          /* @__PURE__ */ (0, import_jsx_runtime41.jsx)("th", { children: L("Balance") }),
+          /* @__PURE__ */ (0, import_jsx_runtime41.jsx)("th", { className: "col-wide", children: sortLink("recent", L("Last visit")) }),
+          /* @__PURE__ */ (0, import_jsx_runtime41.jsx)("th", { className: "text-right", children: sortLink("visits", L("Visits")) }),
+          /* @__PURE__ */ (0, import_jsx_runtime41.jsx)("th", { className: "col-wide text-right", children: L("Rewards") }),
+          /* @__PURE__ */ (0, import_jsx_runtime41.jsx)("th", { className: "col-wide", children: L("Status") })
         ] }) }),
         /* @__PURE__ */ (0, import_jsx_runtime41.jsx)("tbody", { children: rows.map((r2) => /* @__PURE__ */ (0, import_jsx_runtime41.jsxs)("tr", { children: [
           /* @__PURE__ */ (0, import_jsx_runtime41.jsxs)("td", { children: [
             /* @__PURE__ */ (0, import_jsx_runtime41.jsx)("a", { href: `/dashboard/customers/${r2.id}`, className: "font-medium hover:underline", children: r2.name }),
             /* @__PURE__ */ (0, import_jsx_runtime41.jsx)("div", { className: "text-[12px] text-muted-ink tnum", children: formatMemberCode(r2.member_code) }),
-            /* @__PURE__ */ (0, import_jsx_runtime41.jsx)("div", { className: "text-[12px] text-muted-ink md:hidden", children: r2.last_visit_at ? relative(r2.last_visit_at) : "No visit yet" })
+            /* @__PURE__ */ (0, import_jsx_runtime41.jsx)("div", { className: "text-[12px] text-muted-ink md:hidden", children: r2.last_visit_at ? relative(r2.last_visit_at) : L("No visit yet") })
           ] }),
           showContacts && /* @__PURE__ */ (0, import_jsx_runtime41.jsxs)("td", { className: "col-wide text-[13.5px] text-muted-ink", children: [
             r2.email && /* @__PURE__ */ (0, import_jsx_runtime41.jsx)("div", { className: "max-w-[220px] truncate", children: r2.email }),
@@ -33794,11 +34971,11 @@ function CustomersPage({ biz, rows, total, page, pageSize, q, segment, sort, seg
             !r2.email && !r2.phone && "\u2014"
           ] }),
           /* @__PURE__ */ (0, import_jsx_runtime41.jsx)("td", { className: "col-wide whitespace-nowrap text-muted-ink", children: dateShort(r2.joined_at, tz) }),
-          /* @__PURE__ */ (0, import_jsx_runtime41.jsx)("td", { className: "whitespace-nowrap tnum", children: r2.balances ?? "\u2014" }),
-          /* @__PURE__ */ (0, import_jsx_runtime41.jsx)("td", { className: "col-wide whitespace-nowrap text-muted-ink", children: r2.last_visit_at ? relative(r2.last_visit_at) : "No visit yet" }),
+          /* @__PURE__ */ (0, import_jsx_runtime41.jsx)("td", { className: "whitespace-nowrap tnum", children: r2.balances ? L(r2.balances) : "\u2014" }),
+          /* @__PURE__ */ (0, import_jsx_runtime41.jsx)("td", { className: "col-wide whitespace-nowrap text-muted-ink", children: r2.last_visit_at ? relative(r2.last_visit_at) : L("No visit yet") }),
           /* @__PURE__ */ (0, import_jsx_runtime41.jsx)("td", { className: "text-right tnum", children: r2.visit_count }),
           /* @__PURE__ */ (0, import_jsx_runtime41.jsx)("td", { className: "col-wide text-right", children: r2.rewards > 0 ? /* @__PURE__ */ (0, import_jsx_runtime41.jsx)(Badge, { tone: "accent", children: r2.rewards }) : /* @__PURE__ */ (0, import_jsx_runtime41.jsx)("span", { className: "text-muted", children: "0" }) }),
-          /* @__PURE__ */ (0, import_jsx_runtime41.jsx)("td", { className: "col-wide", children: /* @__PURE__ */ (0, import_jsx_runtime41.jsx)(Badge, { tone: r2.status === "active" ? "success" : "neutral", children: r2.status }) })
+          /* @__PURE__ */ (0, import_jsx_runtime41.jsx)("td", { className: "col-wide", children: /* @__PURE__ */ (0, import_jsx_runtime41.jsx)(Badge, { tone: r2.status === "active" ? "success" : "neutral", children: L(r2.status) }) })
         ] }, r2.id)) })
       ] }) }),
       /* @__PURE__ */ (0, import_jsx_runtime41.jsx)(Pagination, { page, pageSize, total, hrefFor: (p) => qs({ page: p }) })
@@ -33807,15 +34984,15 @@ function CustomersPage({ biz, rows, total, page, pageSize, q, segment, sort, seg
 }
 function CustomerNewPage({ biz, values = {}, errors = {} }) {
   return /* @__PURE__ */ (0, import_jsx_runtime41.jsxs)(DashboardLayout, { biz, active: "customers", children: [
-    /* @__PURE__ */ (0, import_jsx_runtime41.jsx)(PageHeader, { title: "Add customer", back: { href: "/dashboard/customers", label: "Customers" }, description: "Register a customer at the counter. They can attach this membership to their own account later with a claim link." }),
+    /* @__PURE__ */ (0, import_jsx_runtime41.jsx)(PageHeader, { title: L("Add customer"), back: { href: "/dashboard/customers", label: L("Customers") }, description: L("Register a customer at the counter. They can attach this membership to their own account later with a claim link.") }),
     /* @__PURE__ */ (0, import_jsx_runtime41.jsx)(Card, { className: "max-w-2xl p-6", children: /* @__PURE__ */ (0, import_jsx_runtime41.jsxs)(Form, { action: "/dashboard/customers/new", className: "grid gap-5", noValidate: true, children: [
-      /* @__PURE__ */ (0, import_jsx_runtime41.jsx)(Field, { label: "Name", name: "name", error: errors.name, children: /* @__PURE__ */ (0, import_jsx_runtime41.jsx)(Input, { name: "name", required: true, maxLength: 120, defaultValue: values.name, error: errors.name }) }),
+      /* @__PURE__ */ (0, import_jsx_runtime41.jsx)(Field, { label: L("Name"), name: "name", error: errors.name, children: /* @__PURE__ */ (0, import_jsx_runtime41.jsx)(Input, { name: "name", required: true, maxLength: 120, defaultValue: values.name, error: errors.name }) }),
       /* @__PURE__ */ (0, import_jsx_runtime41.jsxs)("div", { className: "grid grid-cols-1 gap-5 sm:grid-cols-2", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime41.jsx)(Field, { label: "Email", name: "email", optional: true, error: errors.email, children: /* @__PURE__ */ (0, import_jsx_runtime41.jsx)(Input, { name: "email", type: "email", maxLength: 254, defaultValue: values.email, error: errors.email }) }),
-        /* @__PURE__ */ (0, import_jsx_runtime41.jsx)(Field, { label: "Phone", name: "phone", optional: true, error: errors.phone, children: /* @__PURE__ */ (0, import_jsx_runtime41.jsx)(Input, { name: "phone", type: "tel", maxLength: 40, defaultValue: values.phone, error: errors.phone }) })
+        /* @__PURE__ */ (0, import_jsx_runtime41.jsx)(Field, { label: L("Email"), name: "email", optional: true, error: errors.email, children: /* @__PURE__ */ (0, import_jsx_runtime41.jsx)(Input, { name: "email", type: "email", maxLength: 254, defaultValue: values.email, error: errors.email }) }),
+        /* @__PURE__ */ (0, import_jsx_runtime41.jsx)(Field, { label: L("Phone"), name: "phone", optional: true, error: errors.phone, children: /* @__PURE__ */ (0, import_jsx_runtime41.jsx)(Input, { name: "phone", type: "tel", maxLength: 40, defaultValue: values.phone, error: errors.phone }) })
       ] }),
-      /* @__PURE__ */ (0, import_jsx_runtime41.jsx)(Checkbox, { name: "marketing", value: "1", defaultChecked: values.marketing === "1", label: "The customer agreed to receive offers from us", hint: "Only tick this if the customer said yes. It is optional and does not affect their stamps or rewards." }),
-      /* @__PURE__ */ (0, import_jsx_runtime41.jsx)("div", { children: /* @__PURE__ */ (0, import_jsx_runtime41.jsx)(Button, { children: "Add customer" }) })
+      /* @__PURE__ */ (0, import_jsx_runtime41.jsx)(Checkbox, { name: "marketing", value: "1", defaultChecked: values.marketing === "1", label: L("The customer agreed to receive offers from us"), hint: L("Only tick this if the customer said yes. It is optional and does not affect their stamps or rewards.") }),
+      /* @__PURE__ */ (0, import_jsx_runtime41.jsx)("div", { children: /* @__PURE__ */ (0, import_jsx_runtime41.jsx)(Button, { children: L("Add customer") }) })
     ] }) })
   ] });
 }
@@ -33829,9 +35006,9 @@ function CustomerDetailPage({ biz, view, visits, referral, campaigns, claimLink,
       PageHeader,
       {
         title: view.customer.name,
-        back: { href: "/dashboard/customers", label: "Customers" },
-        description: `Member ${formatMemberCode(m.memberCode)} \xB7 joined ${dateShort(m.joinedAt, tz)} \xB7 ${m.visitCount} verified visit${m.visitCount === 1 ? "" : "s"}`,
-        actions: /* @__PURE__ */ (0, import_jsx_runtime41.jsx)("a", { href: `/terminal?m=${m.id}`, className: "btn btn-primary btn-sm", children: "Open in terminal" })
+        back: { href: "/dashboard/customers", label: L("Customers") },
+        description: L("Member {0} \xB7 joined {1} \xB7 {2} verified visit{3}", { 0: formatMemberCode(m.memberCode), 1: dateShort(m.joinedAt, tz), 2: m.visitCount, 3: m.visitCount === 1 ? "" : "s" }),
+        actions: /* @__PURE__ */ (0, import_jsx_runtime41.jsx)("a", { href: `/terminal?m=${m.id}`, className: "btn btn-primary btn-sm", children: L("Open in terminal") })
       }
     ),
     /* @__PURE__ */ (0, import_jsx_runtime41.jsxs)("div", { className: "grid grid-cols-1 gap-4 xl:grid-cols-[1fr_380px]", children: [
@@ -33840,47 +35017,40 @@ function CustomerDetailPage({ biz, view, visits, referral, campaigns, claimLink,
           /* @__PURE__ */ (0, import_jsx_runtime41.jsx)("p", { className: "text-[13px] text-muted-ink", children: p.name }),
           /* @__PURE__ */ (0, import_jsx_runtime41.jsxs)("p", { className: "mt-1 font-display text-[30px] font-semibold tnum", children: [
             num2(p.balance),
-            /* @__PURE__ */ (0, import_jsx_runtime41.jsx)("span", { className: "ml-1 text-[15px] font-normal text-muted-ink", children: p.type === "stamps" ? `/ ${p.config?.stampsRequired} stamps` : "points" })
+            /* @__PURE__ */ (0, import_jsx_runtime41.jsx)("span", { className: "ml-1 text-[15px] font-normal text-muted-ink", children: p.type === "stamps" ? L("/ {0} stamps", { 0: p.config?.stampsRequired }) : L("points") })
           ] }),
-          /* @__PURE__ */ (0, import_jsx_runtime41.jsxs)("p", { className: "text-[12.5px] text-muted-ink", children: [
-            "Earned ",
-            num2(p.lifetimeEarned),
-            " \xB7 used ",
-            num2(p.lifetimeSpent)
-          ] })
+          /* @__PURE__ */ (0, import_jsx_runtime41.jsx)("p", { className: "text-[12.5px] text-muted-ink", children: L("Earned {0} \xB7 used {1}", { 0: num2(p.lifetimeEarned), 1: num2(p.lifetimeSpent) }) })
         ] }, p.id)) }),
         /* @__PURE__ */ (0, import_jsx_runtime41.jsxs)(Card, { children: [
-          /* @__PURE__ */ (0, import_jsx_runtime41.jsx)(CardHeader, { title: "Rewards", description: `${available.length} ready to use` }),
-          view.vouchers.length === 0 ? /* @__PURE__ */ (0, import_jsx_runtime41.jsx)("p", { className: "px-5 pb-5 text-[14px] text-muted-ink", children: "No rewards earned yet." }) : /* @__PURE__ */ (0, import_jsx_runtime41.jsx)("ul", { className: "divide-y divide-beige px-5 pb-2", children: view.vouchers.map((v) => /* @__PURE__ */ (0, import_jsx_runtime41.jsxs)("li", { className: "flex flex-wrap items-center gap-3 py-3", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime41.jsx)(CardHeader, { title: L("Rewards"), description: L("{0} ready to use", { 0: available.length }) }),
+          view.vouchers.length === 0 ? /* @__PURE__ */ (0, import_jsx_runtime41.jsx)("p", { className: "px-5 pb-5 text-[14px] text-muted-ink", children: L("No rewards earned yet.") }) : /* @__PURE__ */ (0, import_jsx_runtime41.jsx)("ul", { className: "divide-y divide-beige px-5 pb-2", children: view.vouchers.map((v) => /* @__PURE__ */ (0, import_jsx_runtime41.jsxs)("li", { className: "flex flex-wrap items-center gap-3 py-3", children: [
             /* @__PURE__ */ (0, import_jsx_runtime41.jsx)(LuGift, { className: cn("h-5 w-5", v.status === "available" ? "text-terracotta-ink" : "text-muted"), "aria-hidden": "true" }),
             /* @__PURE__ */ (0, import_jsx_runtime41.jsxs)("div", { className: "min-w-0 flex-1", children: [
               /* @__PURE__ */ (0, import_jsx_runtime41.jsx)("p", { className: "text-[14.5px] font-medium", children: v.name }),
               /* @__PURE__ */ (0, import_jsx_runtime41.jsxs)("p", { className: "text-[12.5px] text-muted-ink", children: [
-                v.source.replace("_", " "),
-                " \xB7 issued ",
-                dateShort(v.issuedAt, tz),
+                L("{0} \xB7 issued {1}", { 0: v.source.replace("_", " "), 1: dateShort(v.issuedAt, tz) }),
                 v.expiresAt && ` \xB7 ${v.status === "expired" ? "expired" : "expires"} ${dateShort(v.expiresAt, tz)}`,
-                v.redeemedAt && ` \xB7 redeemed ${dateShort(v.redeemedAt, tz)}`
+                v.redeemedAt && L(" \xB7 redeemed {0}", { 0: dateShort(v.redeemedAt, tz) })
               ] })
             ] }),
             /* @__PURE__ */ (0, import_jsx_runtime41.jsx)(Badge, { tone: v.status === "available" ? "accent" : v.status === "redeemed" ? "success" : "neutral", children: v.status }),
             v.status === "available" && canAdjust && /* @__PURE__ */ (0, import_jsx_runtime41.jsxs)(Form, { action: `/dashboard/customers/${m.id}/void`, className: "flex items-center gap-2", children: [
               /* @__PURE__ */ (0, import_jsx_runtime41.jsx)("input", { type: "hidden", name: "voucher_id", value: v.id }),
               /* @__PURE__ */ (0, import_jsx_runtime41.jsx)("input", { type: "hidden", name: "idempotency_key", value: `void-${v.id}` }),
-              /* @__PURE__ */ (0, import_jsx_runtime41.jsx)("input", { name: "reason", className: "input h-9 min-h-0 w-40 text-[13px]", placeholder: "Reason", required: true, minLength: 3, "aria-label": "Reason for cancelling" }),
-              /* @__PURE__ */ (0, import_jsx_runtime41.jsx)(Button, { variant: "danger-ghost", size: "sm", children: "Cancel reward" })
+              /* @__PURE__ */ (0, import_jsx_runtime41.jsx)("input", { name: "reason", className: "input h-9 min-h-0 w-40 text-[13px]", placeholder: L("Reason"), required: true, minLength: 3, "aria-label": L("Reason for cancelling") }),
+              /* @__PURE__ */ (0, import_jsx_runtime41.jsx)(Button, { variant: "danger-ghost", size: "sm", children: L("Cancel reward") })
             ] })
           ] }, v.id)) })
         ] }),
         /* @__PURE__ */ (0, import_jsx_runtime41.jsxs)(Card, { children: [
-          /* @__PURE__ */ (0, import_jsx_runtime41.jsx)(CardHeader, { title: "Recent transactions", action: /* @__PURE__ */ (0, import_jsx_runtime41.jsx)("a", { className: "text-[13.5px] link", href: `/dashboard/transactions?member=${m.id}`, children: "All" }) }),
+          /* @__PURE__ */ (0, import_jsx_runtime41.jsx)(CardHeader, { title: L("Recent transactions"), action: /* @__PURE__ */ (0, import_jsx_runtime41.jsx)("a", { className: "text-[13.5px] link", href: `/dashboard/transactions?member=${m.id}`, children: L("All") }) }),
           /* @__PURE__ */ (0, import_jsx_runtime41.jsxs)("ul", { className: "divide-y divide-beige px-5 pb-2", children: [
-            view.activity.length === 0 && /* @__PURE__ */ (0, import_jsx_runtime41.jsx)("li", { className: "py-3 text-[14px] text-muted-ink", children: "No transactions yet." }),
+            view.activity.length === 0 && /* @__PURE__ */ (0, import_jsx_runtime41.jsx)("li", { className: "py-3 text-[14px] text-muted-ink", children: L("No transactions yet.") }),
             view.activity.map((a) => /* @__PURE__ */ (0, import_jsx_runtime41.jsxs)("li", { className: "flex items-center gap-3 py-2.5", children: [
               /* @__PURE__ */ (0, import_jsx_runtime41.jsxs)("div", { className: "min-w-0 flex-1", children: [
-                /* @__PURE__ */ (0, import_jsx_runtime41.jsx)("p", { className: "truncate text-[14px]", children: a.description }),
+                /* @__PURE__ */ (0, import_jsx_runtime41.jsx)("p", { className: "truncate text-[14px]", children: L(a.description) }),
                 /* @__PURE__ */ (0, import_jsx_runtime41.jsxs)("p", { className: "text-[12px] text-muted-ink", children: [
-                  a.programmeName ?? "Reward",
+                  a.programmeName ?? L("Reward"),
                   " \xB7 ",
                   dateTime(a.createdAt, tz)
                 ] })
@@ -33892,79 +35062,75 @@ function CustomerDetailPage({ biz, view, visits, referral, campaigns, claimLink,
       ] }),
       /* @__PURE__ */ (0, import_jsx_runtime41.jsxs)("div", { className: "space-y-4", children: [
         /* @__PURE__ */ (0, import_jsx_runtime41.jsxs)(Card, { className: "p-5", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime41.jsx)("h2", { className: "text-[16px] font-semibold", children: "Details" }),
+          /* @__PURE__ */ (0, import_jsx_runtime41.jsx)("h2", { className: "text-[16px] font-semibold", children: L("Details") }),
           /* @__PURE__ */ (0, import_jsx_runtime41.jsxs)("dl", { className: "mt-3 space-y-2 text-[14px]", children: [
             /* @__PURE__ */ (0, import_jsx_runtime41.jsxs)("div", { className: "flex justify-between gap-3", children: [
-              /* @__PURE__ */ (0, import_jsx_runtime41.jsx)("dt", { className: "text-muted-ink", children: "Status" }),
+              /* @__PURE__ */ (0, import_jsx_runtime41.jsx)("dt", { className: "text-muted-ink", children: L("Status") }),
               /* @__PURE__ */ (0, import_jsx_runtime41.jsx)("dd", { children: /* @__PURE__ */ (0, import_jsx_runtime41.jsx)(Badge, { tone: m.status === "active" ? "success" : "neutral", children: m.status }) })
             ] }),
             can(biz, "view_customers") && /* @__PURE__ */ (0, import_jsx_runtime41.jsxs)(import_jsx_runtime41.Fragment, { children: [
               /* @__PURE__ */ (0, import_jsx_runtime41.jsxs)("div", { className: "flex justify-between gap-3", children: [
-                /* @__PURE__ */ (0, import_jsx_runtime41.jsx)("dt", { className: "text-muted-ink", children: "Email" }),
+                /* @__PURE__ */ (0, import_jsx_runtime41.jsx)("dt", { className: "text-muted-ink", children: L("Email") }),
                 /* @__PURE__ */ (0, import_jsx_runtime41.jsx)("dd", { className: "truncate", children: view.customer.email ?? "\u2014" })
               ] }),
               /* @__PURE__ */ (0, import_jsx_runtime41.jsxs)("div", { className: "flex justify-between gap-3", children: [
-                /* @__PURE__ */ (0, import_jsx_runtime41.jsx)("dt", { className: "text-muted-ink", children: "Phone" }),
+                /* @__PURE__ */ (0, import_jsx_runtime41.jsx)("dt", { className: "text-muted-ink", children: L("Phone") }),
                 /* @__PURE__ */ (0, import_jsx_runtime41.jsx)("dd", { children: view.customer.phone ?? "\u2014" })
               ] })
             ] }),
             /* @__PURE__ */ (0, import_jsx_runtime41.jsxs)("div", { className: "flex justify-between gap-3", children: [
-              /* @__PURE__ */ (0, import_jsx_runtime41.jsx)("dt", { className: "text-muted-ink", children: "Marketing" }),
-              /* @__PURE__ */ (0, import_jsx_runtime41.jsx)("dd", { children: m.marketingConsent ? "Opted in" : "Not opted in" })
+              /* @__PURE__ */ (0, import_jsx_runtime41.jsx)("dt", { className: "text-muted-ink", children: L("Marketing") }),
+              /* @__PURE__ */ (0, import_jsx_runtime41.jsx)("dd", { children: m.marketingConsent ? L("Opted in") : L("Not opted in") })
             ] }),
             /* @__PURE__ */ (0, import_jsx_runtime41.jsxs)("div", { className: "flex justify-between gap-3", children: [
-              /* @__PURE__ */ (0, import_jsx_runtime41.jsx)("dt", { className: "text-muted-ink", children: "Account" }),
-              /* @__PURE__ */ (0, import_jsx_runtime41.jsx)("dd", { children: hasAccount ? "Self-service account" : "Added at the counter" })
+              /* @__PURE__ */ (0, import_jsx_runtime41.jsx)("dt", { className: "text-muted-ink", children: L("Account") }),
+              /* @__PURE__ */ (0, import_jsx_runtime41.jsx)("dd", { children: hasAccount ? L("Self-service account") : L("Added at the counter") })
             ] }),
             /* @__PURE__ */ (0, import_jsx_runtime41.jsxs)("div", { className: "flex justify-between gap-3", children: [
-              /* @__PURE__ */ (0, import_jsx_runtime41.jsx)("dt", { className: "text-muted-ink", children: "Last visit" }),
-              /* @__PURE__ */ (0, import_jsx_runtime41.jsx)("dd", { children: m.lastVisitAt ? relative(m.lastVisitAt) : "No visit yet" })
+              /* @__PURE__ */ (0, import_jsx_runtime41.jsx)("dt", { className: "text-muted-ink", children: L("Last visit") }),
+              /* @__PURE__ */ (0, import_jsx_runtime41.jsx)("dd", { children: m.lastVisitAt ? relative(m.lastVisitAt) : L("No visit yet") })
             ] }),
             /* @__PURE__ */ (0, import_jsx_runtime41.jsxs)("div", { className: "flex justify-between gap-3", children: [
-              /* @__PURE__ */ (0, import_jsx_runtime41.jsx)("dt", { className: "text-muted-ink", children: "Referred by" }),
+              /* @__PURE__ */ (0, import_jsx_runtime41.jsx)("dt", { className: "text-muted-ink", children: L("Referred by") }),
               /* @__PURE__ */ (0, import_jsx_runtime41.jsx)("dd", { children: referral.referredBy ?? "\u2014" })
             ] }),
             /* @__PURE__ */ (0, import_jsx_runtime41.jsxs)("div", { className: "flex justify-between gap-3", children: [
-              /* @__PURE__ */ (0, import_jsx_runtime41.jsx)("dt", { className: "text-muted-ink", children: "Referrals" }),
-              /* @__PURE__ */ (0, import_jsx_runtime41.jsxs)("dd", { className: "tnum", children: [
-                referral.qualified,
-                " qualified / ",
-                referral.referred
-              ] })
+              /* @__PURE__ */ (0, import_jsx_runtime41.jsx)("dt", { className: "text-muted-ink", children: L("Referrals") }),
+              /* @__PURE__ */ (0, import_jsx_runtime41.jsx)("dd", { className: "tnum", children: L("{0} qualified / {1}", { 0: referral.qualified, 1: referral.referred }) })
             ] })
           ] })
         ] }),
         !hasAccount && /* @__PURE__ */ (0, import_jsx_runtime41.jsxs)(Card, { className: "p-5", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime41.jsx)("h2", { className: "text-[16px] font-semibold", children: "Claim link" }),
-          /* @__PURE__ */ (0, import_jsx_runtime41.jsx)("p", { className: "mt-1 text-[13.5px] text-muted-ink", children: "Let the customer attach this membership to their own Perkora account so they can see their card on their phone. Each link works once and expires after 7 days." }),
-          claimLink ? /* @__PURE__ */ (0, import_jsx_runtime41.jsx)(Island, { name: "CopyField", props: { value: claimLink, copyLabel: "Copy", copiedLabel: "Copied" } }) : /* @__PURE__ */ (0, import_jsx_runtime41.jsx)(Form, { action: `/dashboard/customers/${m.id}/claim`, className: "mt-3", children: /* @__PURE__ */ (0, import_jsx_runtime41.jsx)(Button, { variant: "secondary", size: "sm", children: "Create claim link" }) })
+          /* @__PURE__ */ (0, import_jsx_runtime41.jsx)("h2", { className: "text-[16px] font-semibold", children: L("Claim link") }),
+          /* @__PURE__ */ (0, import_jsx_runtime41.jsx)("p", { className: "mt-1 text-[13.5px] text-muted-ink", children: L("Let the customer attach this membership to their own Perkora account so they can see their card on their phone. Each link works once and expires after 7 days.") }),
+          claimLink ? /* @__PURE__ */ (0, import_jsx_runtime41.jsx)(Island, { name: "CopyField", props: { value: claimLink, copyLabel: L("Copy"), copiedLabel: L("Copied") } }) : /* @__PURE__ */ (0, import_jsx_runtime41.jsx)(Form, { action: `/dashboard/customers/${m.id}/claim`, className: "mt-3", children: /* @__PURE__ */ (0, import_jsx_runtime41.jsx)(Button, { variant: "secondary", size: "sm", children: L("Create claim link") }) })
         ] }),
         canAdjust && view.programmes.length > 0 && /* @__PURE__ */ (0, import_jsx_runtime41.jsxs)(Card, { className: "p-5", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime41.jsx)("h2", { className: "text-[16px] font-semibold", children: "Correct balance" }),
-          /* @__PURE__ */ (0, import_jsx_runtime41.jsx)("p", { className: "mt-1 text-[13.5px] text-muted-ink", children: "For mistakes or moving a paper card across. The change is recorded with your name and reason; nothing is deleted." }),
+          /* @__PURE__ */ (0, import_jsx_runtime41.jsx)("h2", { className: "text-[16px] font-semibold", children: L("Correct balance") }),
+          /* @__PURE__ */ (0, import_jsx_runtime41.jsx)("p", { className: "mt-1 text-[13.5px] text-muted-ink", children: L("For mistakes or moving a paper card across. The change is recorded with your name and reason; nothing is deleted.") }),
           /* @__PURE__ */ (0, import_jsx_runtime41.jsxs)(Form, { action: `/dashboard/customers/${m.id}/adjust`, className: "mt-4 grid gap-3", children: [
             /* @__PURE__ */ (0, import_jsx_runtime41.jsx)("input", { type: "hidden", name: "idempotency_key", value: `adj-${m.id}-${Date.now()}` }),
-            /* @__PURE__ */ (0, import_jsx_runtime41.jsx)(Field, { label: "Programme", name: "programme_id", children: /* @__PURE__ */ (0, import_jsx_runtime41.jsx)(Select, { name: "programme_id", children: view.programmes.map((p) => /* @__PURE__ */ (0, import_jsx_runtime41.jsxs)("option", { value: p.id, children: [
+            /* @__PURE__ */ (0, import_jsx_runtime41.jsx)(Field, { label: L("Programme"), name: "programme_id", children: /* @__PURE__ */ (0, import_jsx_runtime41.jsx)(Select, { name: "programme_id", children: view.programmes.map((p) => /* @__PURE__ */ (0, import_jsx_runtime41.jsxs)("option", { value: p.id, children: [
               p.name,
               " (",
               p.type,
               ")"
             ] }, p.id)) }) }),
-            /* @__PURE__ */ (0, import_jsx_runtime41.jsx)(Field, { label: "Change", name: "delta", hint: "Use a minus sign to remove, e.g. -2", children: /* @__PURE__ */ (0, import_jsx_runtime41.jsx)(Input, { name: "delta", type: "number", step: "1", required: true }) }),
-            /* @__PURE__ */ (0, import_jsx_runtime41.jsx)(Field, { label: "Reason", name: "reason", children: /* @__PURE__ */ (0, import_jsx_runtime41.jsx)(Textarea, { name: "reason", rows: 2, required: true, minLength: 3, maxLength: 200, className: "min-h-[64px]" }) }),
-            /* @__PURE__ */ (0, import_jsx_runtime41.jsx)("div", { children: /* @__PURE__ */ (0, import_jsx_runtime41.jsx)(Button, { variant: "secondary", size: "sm", children: "Save correction" }) })
+            /* @__PURE__ */ (0, import_jsx_runtime41.jsx)(Field, { label: L("Change"), name: "delta", hint: L("Use a minus sign to remove, e.g. -2"), children: /* @__PURE__ */ (0, import_jsx_runtime41.jsx)(Input, { name: "delta", type: "number", step: "1", required: true }) }),
+            /* @__PURE__ */ (0, import_jsx_runtime41.jsx)(Field, { label: L("Reason"), name: "reason", children: /* @__PURE__ */ (0, import_jsx_runtime41.jsx)(Textarea, { name: "reason", rows: 2, required: true, minLength: 3, maxLength: 200, className: "min-h-[64px]" }) }),
+            /* @__PURE__ */ (0, import_jsx_runtime41.jsx)("div", { children: /* @__PURE__ */ (0, import_jsx_runtime41.jsx)(Button, { variant: "secondary", size: "sm", children: L("Save correction") }) })
           ] })
         ] }),
         /* @__PURE__ */ (0, import_jsx_runtime41.jsxs)(Card, { className: "p-5", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime41.jsx)("h2", { className: "text-[16px] font-semibold", children: "Visit history" }),
-          visits.length === 0 ? /* @__PURE__ */ (0, import_jsx_runtime41.jsx)("p", { className: "mt-2 text-[14px] text-muted-ink", children: "No verified visits yet." }) : /* @__PURE__ */ (0, import_jsx_runtime41.jsx)("ul", { className: "mt-2 divide-y divide-beige", children: visits.map((v, i) => /* @__PURE__ */ (0, import_jsx_runtime41.jsxs)("li", { className: "flex justify-between gap-3 py-2 text-[13.5px]", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime41.jsx)("h2", { className: "text-[16px] font-semibold", children: L("Visit history") }),
+          visits.length === 0 ? /* @__PURE__ */ (0, import_jsx_runtime41.jsx)("p", { className: "mt-2 text-[14px] text-muted-ink", children: L("No verified visits yet.") }) : /* @__PURE__ */ (0, import_jsx_runtime41.jsx)("ul", { className: "mt-2 divide-y divide-beige", children: visits.map((v, i) => /* @__PURE__ */ (0, import_jsx_runtime41.jsxs)("li", { className: "flex justify-between gap-3 py-2 text-[13.5px]", children: [
             /* @__PURE__ */ (0, import_jsx_runtime41.jsx)("span", { children: dateTime(v.occurred_at, tz) }),
             /* @__PURE__ */ (0, import_jsx_runtime41.jsx)("span", { className: "text-muted-ink", children: v.staff ?? v.source })
           ] }, i)) })
         ] }),
         /* @__PURE__ */ (0, import_jsx_runtime41.jsxs)(Card, { className: "p-5", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime41.jsx)("h2", { className: "text-[16px] font-semibold", children: "Campaign participation" }),
-          campaigns.length === 0 ? /* @__PURE__ */ (0, import_jsx_runtime41.jsx)("p", { className: "mt-2 text-[14px] text-muted-ink", children: "No recorded campaign activity." }) : /* @__PURE__ */ (0, import_jsx_runtime41.jsx)("ul", { className: "mt-2 divide-y divide-beige", children: campaigns.map((c, i) => /* @__PURE__ */ (0, import_jsx_runtime41.jsxs)("li", { className: "flex justify-between gap-3 py-2 text-[13.5px]", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime41.jsx)("h2", { className: "text-[16px] font-semibold", children: L("Campaign participation") }),
+          campaigns.length === 0 ? /* @__PURE__ */ (0, import_jsx_runtime41.jsx)("p", { className: "mt-2 text-[14px] text-muted-ink", children: L("No recorded campaign activity.") }) : /* @__PURE__ */ (0, import_jsx_runtime41.jsx)("ul", { className: "mt-2 divide-y divide-beige", children: campaigns.map((c, i) => /* @__PURE__ */ (0, import_jsx_runtime41.jsxs)("li", { className: "flex justify-between gap-3 py-2 text-[13.5px]", children: [
             /* @__PURE__ */ (0, import_jsx_runtime41.jsx)("span", { className: "truncate", children: c.name }),
             /* @__PURE__ */ (0, import_jsx_runtime41.jsxs)("span", { className: "shrink-0 text-muted-ink", children: [
               c.event_type.replace("_", " "),
@@ -33975,7 +35141,7 @@ function CustomerDetailPage({ biz, view, visits, referral, campaigns, claimLink,
         ] })
       ] })
     ] }),
-    csrfOk === false && /* @__PURE__ */ (0, import_jsx_runtime41.jsx)(Alert, { tone: "error", children: "Session expired." })
+    csrfOk === false && /* @__PURE__ */ (0, import_jsx_runtime41.jsx)(Alert, { tone: "error", children: L("Session expired.") })
   ] });
 }
 var import_jsx_runtime41, SEGMENT_OPTIONS;
@@ -33989,6 +35155,7 @@ var init_Customers = __esm({
     init_guards();
     init_format();
     init_cn();
+    init_L();
     import_jsx_runtime41 = __toESM(require_jsx_runtime(), 1);
     SEGMENT_OPTIONS = [
       ["all", "All members"],
@@ -34016,36 +35183,38 @@ function TransactionsPage({ biz, rows, total, page, pageSize, filters, memberNam
     /* @__PURE__ */ (0, import_jsx_runtime42.jsx)(
       PageHeader,
       {
-        title: "Transactions",
-        description: memberName ? `History for ${memberName}` : "Every change to a loyalty balance, newest first. Corrections are added as new rows; nothing is deleted.",
+        title: L("Transactions"),
+        description: memberName ? L("History for {0}", { 0: memberName }) : L("Every change to a loyalty balance, newest first. Corrections are added as new rows; nothing is deleted."),
         actions: can(biz, "view_reports") ? /* @__PURE__ */ (0, import_jsx_runtime42.jsxs)("a", { className: "btn btn-secondary btn-sm", href: `/dashboard/transactions/export.csv?${new URLSearchParams(filters).toString()}`, children: [
           /* @__PURE__ */ (0, import_jsx_runtime42.jsx)(LuDownload, { className: "h-4 w-4", "aria-hidden": "true" }),
-          " Export CSV"
+          " ",
+          " ",
+          L("Export CSV")
         ] }) : void 0
       }
     ),
     /* @__PURE__ */ (0, import_jsx_runtime42.jsxs)(Card, { children: [
       /* @__PURE__ */ (0, import_jsx_runtime42.jsxs)("form", { method: "get", className: "grid grid-cols-1 gap-3 border-b border-beige p-4 sm:grid-cols-2 lg:grid-cols-[1fr_1fr_1fr_1fr_auto]", children: [
         filters.member && /* @__PURE__ */ (0, import_jsx_runtime42.jsx)("input", { type: "hidden", name: "member", value: filters.member }),
-        /* @__PURE__ */ (0, import_jsx_runtime42.jsxs)("select", { name: "type", defaultValue: filters.type, className: "select", "aria-label": "Type", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime42.jsx)("option", { value: "", children: "All types" }),
-          Object.entries(TYPE_LABEL).map(([k, l]) => /* @__PURE__ */ (0, import_jsx_runtime42.jsx)("option", { value: k, children: l }, k))
+        /* @__PURE__ */ (0, import_jsx_runtime42.jsxs)("select", { name: "type", defaultValue: filters.type, className: "select", "aria-label": L("Type"), children: [
+          /* @__PURE__ */ (0, import_jsx_runtime42.jsx)("option", { value: "", children: L("All types") }),
+          Object.entries(TYPE_LABEL).map(([k, l]) => /* @__PURE__ */ (0, import_jsx_runtime42.jsx)("option", { value: k, children: L(l) }, k))
         ] }),
-        /* @__PURE__ */ (0, import_jsx_runtime42.jsx)("input", { name: "ref", defaultValue: filters.ref, className: "input", placeholder: "Receipt number", "aria-label": "Receipt number" }),
-        /* @__PURE__ */ (0, import_jsx_runtime42.jsx)("input", { type: "date", name: "from", defaultValue: filters.from, className: "input", "aria-label": "From" }),
-        /* @__PURE__ */ (0, import_jsx_runtime42.jsx)("input", { type: "date", name: "to", defaultValue: filters.to, className: "input", "aria-label": "To" }),
-        /* @__PURE__ */ (0, import_jsx_runtime42.jsx)(Button, { variant: "secondary", size: "sm", className: "self-center", children: "Filter" })
+        /* @__PURE__ */ (0, import_jsx_runtime42.jsx)("input", { name: "ref", defaultValue: filters.ref, className: "input", placeholder: L("Receipt number"), "aria-label": L("Receipt number") }),
+        /* @__PURE__ */ (0, import_jsx_runtime42.jsx)("input", { type: "date", name: "from", defaultValue: filters.from, className: "input", "aria-label": L("From") }),
+        /* @__PURE__ */ (0, import_jsx_runtime42.jsx)("input", { type: "date", name: "to", defaultValue: filters.to, className: "input", "aria-label": L("To") }),
+        /* @__PURE__ */ (0, import_jsx_runtime42.jsx)(Button, { variant: "secondary", size: "sm", className: "self-center", children: L("Filter") })
       ] }),
-      rows.length === 0 ? /* @__PURE__ */ (0, import_jsx_runtime42.jsx)(EmptyState, { icon: /* @__PURE__ */ (0, import_jsx_runtime42.jsx)(LuReceiptText, { className: "h-6 w-6" }), title: "No transactions", body: "Stamps, points and redemptions recorded at the counter appear here." }) : /* @__PURE__ */ (0, import_jsx_runtime42.jsx)("div", { className: "relative overflow-x-auto", children: /* @__PURE__ */ (0, import_jsx_runtime42.jsxs)("table", { className: "table", children: [
+      rows.length === 0 ? /* @__PURE__ */ (0, import_jsx_runtime42.jsx)(EmptyState, { icon: /* @__PURE__ */ (0, import_jsx_runtime42.jsx)(LuReceiptText, { className: "h-6 w-6" }), title: L("No transactions"), body: L("Stamps, points and redemptions recorded at the counter appear here.") }) : /* @__PURE__ */ (0, import_jsx_runtime42.jsx)("div", { className: "relative overflow-x-auto", children: /* @__PURE__ */ (0, import_jsx_runtime42.jsxs)("table", { className: "table", children: [
         /* @__PURE__ */ (0, import_jsx_runtime42.jsx)("thead", { children: /* @__PURE__ */ (0, import_jsx_runtime42.jsxs)("tr", { children: [
-          /* @__PURE__ */ (0, import_jsx_runtime42.jsx)("th", { className: "col-wide", children: "When" }),
-          /* @__PURE__ */ (0, import_jsx_runtime42.jsx)("th", { children: "Member" }),
-          /* @__PURE__ */ (0, import_jsx_runtime42.jsx)("th", { className: "col-wide", children: "Type" }),
-          /* @__PURE__ */ (0, import_jsx_runtime42.jsx)("th", { children: "Details" }),
-          /* @__PURE__ */ (0, import_jsx_runtime42.jsx)("th", { className: "text-right", children: "Change" }),
-          /* @__PURE__ */ (0, import_jsx_runtime42.jsx)("th", { className: "col-wide text-right", children: "Balance" }),
-          /* @__PURE__ */ (0, import_jsx_runtime42.jsx)("th", { className: "col-wide", children: "By" }),
-          canFix && /* @__PURE__ */ (0, import_jsx_runtime42.jsx)("th", { className: "sr-only", children: "Actions" })
+          /* @__PURE__ */ (0, import_jsx_runtime42.jsx)("th", { className: "col-wide", children: L("When") }),
+          /* @__PURE__ */ (0, import_jsx_runtime42.jsx)("th", { children: L("Member") }),
+          /* @__PURE__ */ (0, import_jsx_runtime42.jsx)("th", { className: "col-wide", children: L("Type") }),
+          /* @__PURE__ */ (0, import_jsx_runtime42.jsx)("th", { children: L("Details") }),
+          /* @__PURE__ */ (0, import_jsx_runtime42.jsx)("th", { className: "text-right", children: L("Change") }),
+          /* @__PURE__ */ (0, import_jsx_runtime42.jsx)("th", { className: "col-wide text-right", children: L("Balance") }),
+          /* @__PURE__ */ (0, import_jsx_runtime42.jsx)("th", { className: "col-wide", children: L("By") }),
+          canFix && /* @__PURE__ */ (0, import_jsx_runtime42.jsx)("th", { className: "sr-only", children: L("Actions") })
         ] }) }),
         /* @__PURE__ */ (0, import_jsx_runtime42.jsx)("tbody", { children: rows.map((r2) => {
           const delta = r2.stamps_delta || r2.points_delta;
@@ -34056,39 +35225,41 @@ function TransactionsPage({ biz, rows, total, page, pageSize, filters, memberNam
               /* @__PURE__ */ (0, import_jsx_runtime42.jsx)("div", { className: "text-[12px] text-muted-ink md:hidden", children: dateTime(r2.created_at, tz) })
             ] }),
             /* @__PURE__ */ (0, import_jsx_runtime42.jsxs)("td", { className: "col-wide", children: [
-              /* @__PURE__ */ (0, import_jsx_runtime42.jsx)(Badge, { tone: r2.transaction_type === "reversal" || r2.transaction_type === "voucher_void" ? "error" : r2.transaction_type === "redeem" ? "accent" : r2.transaction_type === "earn" ? "neutral" : "sage", children: TYPE_LABEL[r2.transaction_type] ?? r2.transaction_type }),
-              r2.reversed && /* @__PURE__ */ (0, import_jsx_runtime42.jsx)("span", { className: "ml-1.5 text-[12px] text-error", children: "reversed" }),
-              r2.redemption_status === "reversed" && r2.transaction_type === "redeem" && /* @__PURE__ */ (0, import_jsx_runtime42.jsx)("span", { className: "ml-1.5 text-[12px] text-error", children: "reversed" })
+              /* @__PURE__ */ (0, import_jsx_runtime42.jsx)(Badge, { tone: r2.transaction_type === "reversal" || r2.transaction_type === "voucher_void" ? "error" : r2.transaction_type === "redeem" ? "accent" : r2.transaction_type === "earn" ? "neutral" : "sage", children: TYPE_LABEL[r2.transaction_type] ? L(TYPE_LABEL[r2.transaction_type]) : r2.transaction_type }),
+              r2.reversed && /* @__PURE__ */ (0, import_jsx_runtime42.jsx)("span", { className: "ml-1.5 text-[12px] text-error", children: L("reversed") }),
+              r2.redemption_status === "reversed" && r2.transaction_type === "redeem" && /* @__PURE__ */ (0, import_jsx_runtime42.jsx)("span", { className: "ml-1.5 text-[12px] text-error", children: L("reversed") })
             ] }),
             /* @__PURE__ */ (0, import_jsx_runtime42.jsxs)("td", { className: "min-w-[150px] md:min-w-[220px]", children: [
-              /* @__PURE__ */ (0, import_jsx_runtime42.jsx)("div", { className: "text-[13.5px]", children: r2.description }),
+              /* @__PURE__ */ (0, import_jsx_runtime42.jsx)("div", { className: "text-[13.5px]", children: L(r2.description) }),
               /* @__PURE__ */ (0, import_jsx_runtime42.jsx)("div", { className: "text-[12px] text-muted-ink", children: [r2.programme_name, r2.reference_id && `Receipt ${r2.reference_id}`, r2.purchase_amount_minor !== null && r2.currency && money(r2.purchase_amount_minor, r2.currency), r2.source === "seed" && "demo data"].filter(Boolean).join(" \xB7 ") })
             ] }),
             /* @__PURE__ */ (0, import_jsx_runtime42.jsx)("td", { className: cn("text-right font-semibold tnum", delta > 0 ? "text-success" : delta < 0 ? "text-terracotta-ink" : "text-muted"), children: delta === 0 ? "\u2014" : delta > 0 ? `+${delta}` : delta }),
             /* @__PURE__ */ (0, import_jsx_runtime42.jsx)("td", { className: "col-wide text-right tnum text-muted-ink", children: r2.balance_after ?? "\u2014" }),
-            /* @__PURE__ */ (0, import_jsx_runtime42.jsx)("td", { className: "col-wide whitespace-nowrap text-[13px] text-muted-ink", children: r2.actor_name ?? (r2.source === "campaign" || r2.source === "system" ? "Automatic" : "\u2014") }),
+            /* @__PURE__ */ (0, import_jsx_runtime42.jsx)("td", { className: "col-wide whitespace-nowrap text-[13px] text-muted-ink", children: r2.actor_name ?? (r2.source === "campaign" || r2.source === "system" ? L("Automatic") : "\u2014") }),
             canFix && /* @__PURE__ */ (0, import_jsx_runtime42.jsxs)("td", { className: "whitespace-nowrap", children: [
               REVERSIBLE2.includes(r2.transaction_type) && !r2.reversed && /* @__PURE__ */ (0, import_jsx_runtime42.jsxs)("details", { className: "relative", children: [
-                /* @__PURE__ */ (0, import_jsx_runtime42.jsx)("summary", { className: "btn btn-ghost btn-sm list-none text-[13px]", children: "Reverse\u2026" }),
+                /* @__PURE__ */ (0, import_jsx_runtime42.jsx)("summary", { className: "btn btn-ghost btn-sm list-none text-[13px]", children: L("Reverse\u2026") }),
                 /* @__PURE__ */ (0, import_jsx_runtime42.jsxs)(Form, { action: `/dashboard/transactions/${r2.id}/reverse`, className: "absolute right-0 z-20 mt-1 w-72 rounded-[12px] border border-beige bg-paper p-3 shadow-xl", children: [
                   /* @__PURE__ */ (0, import_jsx_runtime42.jsx)("input", { type: "hidden", name: "idempotency_key", value: `rev-${r2.id}` }),
-                  /* @__PURE__ */ (0, import_jsx_runtime42.jsx)("label", { className: "label text-[13px]", htmlFor: `reason-${r2.id}`, children: "Reason" }),
-                  /* @__PURE__ */ (0, import_jsx_runtime42.jsx)("input", { id: `reason-${r2.id}`, name: "reason", className: "input", required: true, minLength: 3, maxLength: 200, placeholder: "e.g. order refunded" }),
+                  /* @__PURE__ */ (0, import_jsx_runtime42.jsx)("label", { className: "label text-[13px]", htmlFor: `reason-${r2.id}`, children: L("Reason") }),
+                  /* @__PURE__ */ (0, import_jsx_runtime42.jsx)("input", { id: `reason-${r2.id}`, name: "reason", className: "input", required: true, minLength: 3, maxLength: 200, placeholder: L("e.g. order refunded") }),
                   r2.transaction_type === "earn" && /* @__PURE__ */ (0, import_jsx_runtime42.jsxs)("label", { className: "mt-2 flex items-center gap-2 text-[13px]", children: [
                     /* @__PURE__ */ (0, import_jsx_runtime42.jsx)("input", { type: "checkbox", name: "whole", value: "1", className: "checkbox", defaultChecked: true }),
-                    " Include bonuses from the same purchase"
+                    " ",
+                    " ",
+                    L("Include bonuses from the same purchase")
                   ] }),
-                  /* @__PURE__ */ (0, import_jsx_runtime42.jsx)(Button, { variant: "danger", size: "sm", className: "mt-3 w-full", children: "Reverse" })
+                  /* @__PURE__ */ (0, import_jsx_runtime42.jsx)(Button, { variant: "danger", size: "sm", className: "mt-3 w-full", children: L("Reverse") })
                 ] })
               ] }),
               r2.transaction_type === "redeem" && r2.redemption_id && r2.redemption_status === "completed" && /* @__PURE__ */ (0, import_jsx_runtime42.jsxs)("details", { className: "relative", children: [
-                /* @__PURE__ */ (0, import_jsx_runtime42.jsx)("summary", { className: "btn btn-ghost btn-sm list-none text-[13px]", children: "Undo\u2026" }),
+                /* @__PURE__ */ (0, import_jsx_runtime42.jsx)("summary", { className: "btn btn-ghost btn-sm list-none text-[13px]", children: L("Undo\u2026") }),
                 /* @__PURE__ */ (0, import_jsx_runtime42.jsxs)(Form, { action: `/dashboard/redemptions/${r2.redemption_id}/reverse`, className: "absolute right-0 z-20 mt-1 w-72 rounded-[12px] border border-beige bg-paper p-3 shadow-xl", children: [
                   /* @__PURE__ */ (0, import_jsx_runtime42.jsx)("input", { type: "hidden", name: "idempotency_key", value: `revred-${r2.redemption_id}` }),
-                  /* @__PURE__ */ (0, import_jsx_runtime42.jsx)("label", { className: "label text-[13px]", htmlFor: `reason-${r2.id}`, children: "Reason" }),
-                  /* @__PURE__ */ (0, import_jsx_runtime42.jsx)("input", { id: `reason-${r2.id}`, name: "reason", className: "input", required: true, minLength: 3, maxLength: 200, placeholder: "e.g. redeemed by mistake" }),
-                  /* @__PURE__ */ (0, import_jsx_runtime42.jsx)("p", { className: "mt-2 text-[12.5px] text-muted-ink", children: "The reward (or points) go back to the member." }),
-                  /* @__PURE__ */ (0, import_jsx_runtime42.jsx)(Button, { variant: "danger", size: "sm", className: "mt-3 w-full", children: "Undo redemption" })
+                  /* @__PURE__ */ (0, import_jsx_runtime42.jsx)("label", { className: "label text-[13px]", htmlFor: `reason-${r2.id}`, children: L("Reason") }),
+                  /* @__PURE__ */ (0, import_jsx_runtime42.jsx)("input", { id: `reason-${r2.id}`, name: "reason", className: "input", required: true, minLength: 3, maxLength: 200, placeholder: L("e.g. redeemed by mistake") }),
+                  /* @__PURE__ */ (0, import_jsx_runtime42.jsx)("p", { className: "mt-2 text-[12.5px] text-muted-ink", children: L("The reward (or points) go back to the member.") }),
+                  /* @__PURE__ */ (0, import_jsx_runtime42.jsx)(Button, { variant: "danger", size: "sm", className: "mt-3 w-full", children: L("Undo redemption") })
                 ] })
               ] })
             ] })
@@ -34109,6 +35280,7 @@ var init_Transactions = __esm({
     init_guards();
     init_format();
     init_cn();
+    init_L();
     import_jsx_runtime42 = __toESM(require_jsx_runtime(), 1);
     TYPE_LABEL = {
       earn: "Purchase",
@@ -34268,7 +35440,7 @@ function dashboardCoreRoutes(r2) {
       const page = Math.max(1, Math.min(1e3, Number(ctx.query.get("page")) || 1));
       const showContacts = can(biz, "view_customers");
       const { total, rows } = await customerQuery(biz, q, segment, sort, PAGE, (page - 1) * PAGE, showContacts);
-      const help = isSegment(segment) ? `${SEGMENT_LABELS[segment].label}: ${SEGMENT_LABELS[segment].describe(biz.settings)}` : "";
+      const help = isSegment(segment) ? `${ownerText(ctx.locale, SEGMENT_LABELS[segment].label)}: ${ownerText(ctx.locale, SEGMENT_LABELS[segment].describe(biz.settings))}` : "";
       return render(ctx, /* @__PURE__ */ (0, import_jsx_runtime43.jsx)(CustomersPage, { biz, rows, total, page, pageSize: PAGE, q, segment, sort, segmentsAllowed, segmentHelp: help, showContacts }), {
         title: "Customers",
         noindex: true
@@ -34527,6 +35699,7 @@ var init_dashboard_core = __esm({
     "use strict";
     init_core();
     init_render();
+    init_owner();
     init_db();
     init_config();
     init_guards();
@@ -34568,29 +35741,29 @@ function LookFields({ values, errors = {}, primary, secondary, bannerUrl, showRe
   const icon = values.stamp_icon || "bean";
   return /* @__PURE__ */ (0, import_jsx_runtime44.jsxs)(import_jsx_runtime44.Fragment, { children: [
     /* @__PURE__ */ (0, import_jsx_runtime44.jsxs)("fieldset", { children: [
-      /* @__PURE__ */ (0, import_jsx_runtime44.jsx)("legend", { className: "label", children: "Page layout" }),
+      /* @__PURE__ */ (0, import_jsx_runtime44.jsx)("legend", { className: "label", children: L("Page layout") }),
       /* @__PURE__ */ (0, import_jsx_runtime44.jsx)("div", { className: "grid grid-cols-1 gap-2.5 sm:grid-cols-3", children: LAYOUTS.map((l) => /* @__PURE__ */ (0, import_jsx_runtime44.jsxs)("label", { className: "cursor-pointer", children: [
         /* @__PURE__ */ (0, import_jsx_runtime44.jsx)("input", { type: "radio", name: "page_layout", value: l.key, defaultChecked: layout === l.key, className: "peer sr-only" }),
         /* @__PURE__ */ (0, import_jsx_runtime44.jsxs)("span", { className: "block rounded-[14px] border-2 border-beige p-2.5 peer-checked:border-espresso peer-focus-visible:ring-2 peer-focus-visible:ring-terracotta", children: [
           /* @__PURE__ */ (0, import_jsx_runtime44.jsx)(LayoutThumb, { k: l.key, primary, secondary }),
-          /* @__PURE__ */ (0, import_jsx_runtime44.jsx)("span", { className: "mt-2 block text-[14px] font-semibold", children: l.title }),
-          /* @__PURE__ */ (0, import_jsx_runtime44.jsx)("span", { className: "block text-[12.5px] text-muted-ink", children: l.body })
+          /* @__PURE__ */ (0, import_jsx_runtime44.jsx)("span", { className: "mt-2 block text-[14px] font-semibold", children: L(l.title) }),
+          /* @__PURE__ */ (0, import_jsx_runtime44.jsx)("span", { className: "block text-[12.5px] text-muted-ink", children: L(l.body) })
         ] })
       ] }, l.key)) })
     ] }),
-    /* @__PURE__ */ (0, import_jsx_runtime44.jsx)(Field, { label: "Banner photo", name: "banner", optional: true, hint: "Used by the Photo banner layout. A wide photo of your caf\xE9, counter or coffee works best.", error: errors.banner, children: /* @__PURE__ */ (0, import_jsx_runtime44.jsx)(Island, { name: "ImagePicker", props: { name: "banner", label: "Banner photo", current: bannerUrl, maxSide: 1600, shape: "wide", hint: "JPEG, PNG or WebP. Large photos are resized automatically." } }) }),
-    showRemoveBanner && bannerUrl && /* @__PURE__ */ (0, import_jsx_runtime44.jsx)(Checkbox, { name: "remove_banner", value: "1", label: "Remove the current banner" }),
+    /* @__PURE__ */ (0, import_jsx_runtime44.jsx)(Field, { label: L("Banner photo"), name: "banner", optional: true, hint: L("Used by the Photo banner layout. A wide photo of your caf\xE9, counter or coffee works best."), error: errors.banner, children: /* @__PURE__ */ (0, import_jsx_runtime44.jsx)(Island, { name: "ImagePicker", props: { name: "banner", label: L("Banner photo"), current: bannerUrl, maxSide: 1600, shape: "wide", hint: L("JPEG, PNG or WebP. Large photos are resized automatically.") } }) }),
+    showRemoveBanner && bannerUrl && /* @__PURE__ */ (0, import_jsx_runtime44.jsx)(Checkbox, { name: "remove_banner", value: "1", label: L("Remove the current banner") }),
     /* @__PURE__ */ (0, import_jsx_runtime44.jsxs)("fieldset", { children: [
-      /* @__PURE__ */ (0, import_jsx_runtime44.jsx)("legend", { className: "label", children: "Stamp design" }),
-      /* @__PURE__ */ (0, import_jsx_runtime44.jsx)("div", { className: "flex flex-wrap gap-2", children: ICONS3.map((i) => /* @__PURE__ */ (0, import_jsx_runtime44.jsxs)("label", { className: "cursor-pointer", title: i.label, children: [
+      /* @__PURE__ */ (0, import_jsx_runtime44.jsx)("legend", { className: "label", children: L("Stamp design") }),
+      /* @__PURE__ */ (0, import_jsx_runtime44.jsx)("div", { className: "flex flex-wrap gap-2", children: ICONS3.map((i) => /* @__PURE__ */ (0, import_jsx_runtime44.jsxs)("label", { className: "cursor-pointer", title: L(i.label), children: [
         /* @__PURE__ */ (0, import_jsx_runtime44.jsx)("input", { type: "radio", name: "stamp_icon", value: i.key, defaultChecked: icon === i.key, className: "peer sr-only" }),
         /* @__PURE__ */ (0, import_jsx_runtime44.jsxs)("span", { className: cn("flex flex-col items-center gap-1 rounded-[12px] border-2 border-beige px-2.5 py-2 peer-checked:border-espresso peer-focus-visible:ring-2 peer-focus-visible:ring-terracotta"), children: [
           /* @__PURE__ */ (0, import_jsx_runtime44.jsx)(StampMark, { index: 0, color: secondary, icon: i.key, size: 34 }),
-          /* @__PURE__ */ (0, import_jsx_runtime44.jsx)("span", { className: "text-[12px] text-muted-ink", children: i.label })
+          /* @__PURE__ */ (0, import_jsx_runtime44.jsx)("span", { className: "text-[12px] text-muted-ink", children: L(i.label) })
         ] })
       ] }, i.key)) })
     ] }),
-    /* @__PURE__ */ (0, import_jsx_runtime44.jsx)(Field, { label: "Welcome message", name: "tagline", optional: true, hint: "A short line under your name, e.g. \u201CFresh coffee by the harbour since 2019\u201D.", error: errors.tagline, children: /* @__PURE__ */ (0, import_jsx_runtime44.jsx)(Input, { name: "tagline", maxLength: 140, defaultValue: values.tagline, error: errors.tagline }) })
+    /* @__PURE__ */ (0, import_jsx_runtime44.jsx)(Field, { label: L("Welcome message"), name: "tagline", optional: true, hint: L("A short line under your name, e.g. \u201CFresh coffee by the harbour since 2019\u201D."), error: errors.tagline, children: /* @__PURE__ */ (0, import_jsx_runtime44.jsx)(Input, { name: "tagline", maxLength: 140, defaultValue: values.tagline, error: errors.tagline }) })
   ] });
 }
 var import_jsx_runtime44, LAYOUTS, ICONS3;
@@ -34601,6 +35774,7 @@ var init_branding_fields = __esm({
     init_ui();
     init_Island();
     init_cn();
+    init_L();
     import_jsx_runtime44 = __toESM(require_jsx_runtime(), 1);
     LAYOUTS = [
       { key: "classic", title: "Classic", body: "Your colour across the top" },
@@ -34622,19 +35796,19 @@ var init_branding_fields = __esm({
 function TeamPage({ biz, members, invitations, seatsUsed: seatsUsed2, inviteLink, errors = {}, values = {} }) {
   const seats = biz.plan.features.limits.staffSeats;
   return /* @__PURE__ */ (0, import_jsx_runtime45.jsxs)(DashboardLayout, { biz, active: "team", children: [
-    /* @__PURE__ */ (0, import_jsx_runtime45.jsx)(PageHeader, { title: "Team", description: `Staff accounts for the counter terminal. ${seatsUsed2} of ${seats} staff seats used on the ${biz.plan.name} plan.` }),
-    inviteLink && /* @__PURE__ */ (0, import_jsx_runtime45.jsxs)(Alert, { tone: "success", title: "Invitation created", className: "mb-5", children: [
-      "Perkora doesn\u2019t send email yet, so share this one-time link with your staff member directly. It expires in 7 days.",
-      /* @__PURE__ */ (0, import_jsx_runtime45.jsx)(Island, { name: "CopyField", props: { value: inviteLink, copyLabel: "Copy link", copiedLabel: "Copied" } })
+    /* @__PURE__ */ (0, import_jsx_runtime45.jsx)(PageHeader, { title: L("Team"), description: L("Staff accounts for the counter terminal. {0} of {1} staff seats used on the {2} plan.", { 0: seatsUsed2, 1: seats, 2: biz.plan.name }) }),
+    inviteLink && /* @__PURE__ */ (0, import_jsx_runtime45.jsxs)(Alert, { tone: "success", title: L("Invitation created"), className: "mb-5", children: [
+      L("Perkora doesn\u2019t send email yet, so share this one-time link with your staff member directly. It expires in 7 days."),
+      /* @__PURE__ */ (0, import_jsx_runtime45.jsx)(Island, { name: "CopyField", props: { value: inviteLink, copyLabel: L("Copy link"), copiedLabel: L("Copied") } })
     ] }),
     /* @__PURE__ */ (0, import_jsx_runtime45.jsxs)("div", { className: "grid grid-cols-1 gap-4 2xl:grid-cols-[minmax(0,1fr)_380px]", children: [
       /* @__PURE__ */ (0, import_jsx_runtime45.jsxs)(Card, { children: [
         /* @__PURE__ */ (0, import_jsx_runtime45.jsx)("div", { className: "overflow-x-auto", children: /* @__PURE__ */ (0, import_jsx_runtime45.jsxs)("table", { className: "table", children: [
           /* @__PURE__ */ (0, import_jsx_runtime45.jsx)("thead", { children: /* @__PURE__ */ (0, import_jsx_runtime45.jsxs)("tr", { children: [
-            /* @__PURE__ */ (0, import_jsx_runtime45.jsx)("th", { children: "Person" }),
-            /* @__PURE__ */ (0, import_jsx_runtime45.jsx)("th", { children: "Role" }),
-            /* @__PURE__ */ (0, import_jsx_runtime45.jsx)("th", { children: "Permissions" }),
-            /* @__PURE__ */ (0, import_jsx_runtime45.jsx)("th", { className: "col-wide", children: "Last sign-in" }),
+            /* @__PURE__ */ (0, import_jsx_runtime45.jsx)("th", { children: L("Person") }),
+            /* @__PURE__ */ (0, import_jsx_runtime45.jsx)("th", { children: L("Role") }),
+            /* @__PURE__ */ (0, import_jsx_runtime45.jsx)("th", { children: L("Permissions") }),
+            /* @__PURE__ */ (0, import_jsx_runtime45.jsx)("th", { className: "col-wide", children: L("Last sign-in") }),
             /* @__PURE__ */ (0, import_jsx_runtime45.jsx)("th", {})
           ] }) }),
           /* @__PURE__ */ (0, import_jsx_runtime45.jsx)("tbody", { children: members.map((m) => /* @__PURE__ */ (0, import_jsx_runtime45.jsxs)("tr", { className: m.status !== "active" ? "opacity-60" : "", children: [
@@ -34643,55 +35817,48 @@ function TeamPage({ biz, members, invitations, seatsUsed: seatsUsed2, inviteLink
               /* @__PURE__ */ (0, import_jsx_runtime45.jsx)("div", { className: "text-[12.5px] text-muted-ink", children: m.email })
             ] }),
             /* @__PURE__ */ (0, import_jsx_runtime45.jsxs)("td", { children: [
-              /* @__PURE__ */ (0, import_jsx_runtime45.jsx)(Badge, { tone: m.role === "owner" ? "accent" : "neutral", children: m.role }),
-              m.status !== "active" && /* @__PURE__ */ (0, import_jsx_runtime45.jsx)(Badge, { tone: "error", className: "ml-1", children: "deactivated" })
+              /* @__PURE__ */ (0, import_jsx_runtime45.jsx)(Badge, { tone: m.role === "owner" ? "accent" : "neutral", children: L(m.role) }),
+              m.status !== "active" && /* @__PURE__ */ (0, import_jsx_runtime45.jsx)(Badge, { tone: "error", className: "ml-1", children: L("deactivated") })
             ] }),
-            /* @__PURE__ */ (0, import_jsx_runtime45.jsx)("td", { className: "min-w-[200px]", children: m.role === "owner" ? /* @__PURE__ */ (0, import_jsx_runtime45.jsx)("span", { className: "text-[13px] text-muted-ink", children: "Everything" }) : /* @__PURE__ */ (0, import_jsx_runtime45.jsxs)(Form, { action: `/dashboard/team/${m.id}/permissions`, className: "space-y-1", children: [
-              /* @__PURE__ */ (0, import_jsx_runtime45.jsx)("span", { className: "block text-[12.5px] text-muted-ink", children: "Always: counter terminal" }),
-              STAFF_PERMISSIONS.map((p) => /* @__PURE__ */ (0, import_jsx_runtime45.jsxs)("label", { className: "flex items-center gap-2 text-[13px]", title: p.help, children: [
+            /* @__PURE__ */ (0, import_jsx_runtime45.jsx)("td", { className: "min-w-[200px]", children: m.role === "owner" ? /* @__PURE__ */ (0, import_jsx_runtime45.jsx)("span", { className: "text-[13px] text-muted-ink", children: L("Everything") }) : /* @__PURE__ */ (0, import_jsx_runtime45.jsxs)(Form, { action: `/dashboard/team/${m.id}/permissions`, className: "space-y-1", children: [
+              /* @__PURE__ */ (0, import_jsx_runtime45.jsx)("span", { className: "block text-[12.5px] text-muted-ink", children: L("Always: counter terminal") }),
+              STAFF_PERMISSIONS.map((p) => /* @__PURE__ */ (0, import_jsx_runtime45.jsxs)("label", { className: "flex items-center gap-2 text-[13px]", title: L(p.help), children: [
                 /* @__PURE__ */ (0, import_jsx_runtime45.jsx)("input", { type: "checkbox", name: "perm", value: p.key, defaultChecked: Boolean(m.permissions[p.key]), className: "checkbox h-4 w-4", disabled: m.status !== "active" }),
-                p.label
+                L(p.label)
               ] }, p.key)),
-              m.status === "active" && /* @__PURE__ */ (0, import_jsx_runtime45.jsx)("button", { className: "btn btn-ghost btn-sm -ml-2 text-[13px]", type: "submit", children: "Save permissions" })
+              m.status === "active" && /* @__PURE__ */ (0, import_jsx_runtime45.jsx)("button", { className: "btn btn-ghost btn-sm -ml-2 text-[13px]", type: "submit", children: L("Save permissions") })
             ] }) }),
-            /* @__PURE__ */ (0, import_jsx_runtime45.jsx)("td", { className: "col-wide whitespace-nowrap text-[13px] text-muted-ink", children: m.last_sign_in_at ? relative(m.last_sign_in_at) : "Never" }),
+            /* @__PURE__ */ (0, import_jsx_runtime45.jsx)("td", { className: "col-wide whitespace-nowrap text-[13px] text-muted-ink", children: m.last_sign_in_at ? relative(m.last_sign_in_at) : L("Never") }),
             /* @__PURE__ */ (0, import_jsx_runtime45.jsx)("td", { children: m.role !== "owner" && /* @__PURE__ */ (0, import_jsx_runtime45.jsxs)(Form, { action: `/dashboard/team/${m.id}/status`, children: [
               /* @__PURE__ */ (0, import_jsx_runtime45.jsx)("input", { type: "hidden", name: "status", value: m.status === "active" ? "deactivated" : "active" }),
-              /* @__PURE__ */ (0, import_jsx_runtime45.jsx)(Button, { variant: m.status === "active" ? "danger-ghost" : "secondary", size: "sm", children: m.status === "active" ? "Deactivate" : "Reactivate" })
+              /* @__PURE__ */ (0, import_jsx_runtime45.jsx)(Button, { variant: m.status === "active" ? "danger-ghost" : "secondary", size: "sm", children: m.status === "active" ? L("Deactivate") : L("Reactivate") })
             ] }) })
           ] }, m.id)) })
         ] }) }),
         invitations.length > 0 && /* @__PURE__ */ (0, import_jsx_runtime45.jsxs)("div", { className: "border-t border-beige px-5 py-4", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime45.jsx)("h3", { className: "text-[14px] font-semibold", children: "Pending invitations" }),
+          /* @__PURE__ */ (0, import_jsx_runtime45.jsx)("h3", { className: "text-[14px] font-semibold", children: L("Pending invitations") }),
           /* @__PURE__ */ (0, import_jsx_runtime45.jsx)("ul", { className: "mt-2 divide-y divide-beige", children: invitations.map((i) => /* @__PURE__ */ (0, import_jsx_runtime45.jsxs)("li", { className: "flex items-center justify-between gap-3 py-2 text-[13.5px]", children: [
             /* @__PURE__ */ (0, import_jsx_runtime45.jsxs)("span", { children: [
               i.name ? `${i.name} \xB7 ` : "",
               i.email,
               " ",
-              /* @__PURE__ */ (0, import_jsx_runtime45.jsxs)("span", { className: "text-muted-ink", children: [
-                "\xB7 expires ",
-                relative(i.expires_at)
-              ] })
+              /* @__PURE__ */ (0, import_jsx_runtime45.jsx)("span", { className: "text-muted-ink", children: L("\xB7 expires {0}", { 0: relative(i.expires_at) }) })
             ] }),
-            /* @__PURE__ */ (0, import_jsx_runtime45.jsx)(Form, { action: `/dashboard/team/invitations/${i.id}/revoke`, children: /* @__PURE__ */ (0, import_jsx_runtime45.jsx)(Button, { variant: "ghost", size: "sm", children: "Revoke" }) })
+            /* @__PURE__ */ (0, import_jsx_runtime45.jsx)(Form, { action: `/dashboard/team/invitations/${i.id}/revoke`, children: /* @__PURE__ */ (0, import_jsx_runtime45.jsx)(Button, { variant: "ghost", size: "sm", children: L("Revoke") }) })
           ] }, i.id)) })
         ] })
       ] }),
       /* @__PURE__ */ (0, import_jsx_runtime45.jsxs)(Card, { className: "p-5", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime45.jsx)("h2", { className: "text-[16px] font-semibold", children: "Invite staff" }),
-        /* @__PURE__ */ (0, import_jsx_runtime45.jsx)("p", { className: "mt-1 text-[13.5px] text-muted-ink", children: "Staff can always use the counter terminal. Give extra access only if they need it. Staff can never change your plan or ownership." }),
-        seatsUsed2 >= seats ? /* @__PURE__ */ (0, import_jsx_runtime45.jsxs)(Alert, { tone: "warning", className: "mt-4", children: [
-          "All ",
-          seats,
-          " staff seats are in use. Deactivate someone or change plan to invite more."
-        ] }) : /* @__PURE__ */ (0, import_jsx_runtime45.jsxs)(Form, { action: "/dashboard/team/invite", className: "mt-4 grid gap-4", noValidate: true, children: [
-          /* @__PURE__ */ (0, import_jsx_runtime45.jsx)(Field, { label: "Name", name: "name", optional: true, children: /* @__PURE__ */ (0, import_jsx_runtime45.jsx)(Input, { name: "name", maxLength: 120, defaultValue: values.name }) }),
-          /* @__PURE__ */ (0, import_jsx_runtime45.jsx)(Field, { label: "Email", name: "email", error: errors.email, hint: "They must sign up or sign in with this email to accept.", children: /* @__PURE__ */ (0, import_jsx_runtime45.jsx)(Input, { name: "email", type: "email", required: true, defaultValue: values.email, error: errors.email }) }),
+        /* @__PURE__ */ (0, import_jsx_runtime45.jsx)("h2", { className: "text-[16px] font-semibold", children: L("Invite staff") }),
+        /* @__PURE__ */ (0, import_jsx_runtime45.jsx)("p", { className: "mt-1 text-[13.5px] text-muted-ink", children: L("Staff can always use the counter terminal. Give extra access only if they need it. Staff can never change your plan or ownership.") }),
+        seatsUsed2 >= seats ? /* @__PURE__ */ (0, import_jsx_runtime45.jsx)(Alert, { tone: "warning", className: "mt-4", children: L("All {0} staff seats are in use. Deactivate someone or change plan to invite more.", { 0: seats }) }) : /* @__PURE__ */ (0, import_jsx_runtime45.jsxs)(Form, { action: "/dashboard/team/invite", className: "mt-4 grid gap-4", noValidate: true, children: [
+          /* @__PURE__ */ (0, import_jsx_runtime45.jsx)(Field, { label: L("Name"), name: "name", optional: true, children: /* @__PURE__ */ (0, import_jsx_runtime45.jsx)(Input, { name: "name", maxLength: 120, defaultValue: values.name }) }),
+          /* @__PURE__ */ (0, import_jsx_runtime45.jsx)(Field, { label: L("Email"), name: "email", error: errors.email, hint: L("They must sign up or sign in with this email to accept."), children: /* @__PURE__ */ (0, import_jsx_runtime45.jsx)(Input, { name: "email", type: "email", required: true, defaultValue: values.email, error: errors.email }) }),
           /* @__PURE__ */ (0, import_jsx_runtime45.jsxs)("fieldset", { children: [
-            /* @__PURE__ */ (0, import_jsx_runtime45.jsx)("legend", { className: "label", children: "Extra access" }),
-            /* @__PURE__ */ (0, import_jsx_runtime45.jsx)("div", { className: "space-y-2", children: STAFF_PERMISSIONS.map((p) => /* @__PURE__ */ (0, import_jsx_runtime45.jsx)(Checkbox, { name: "perm", value: p.key, label: p.label, hint: p.help }, p.key)) })
+            /* @__PURE__ */ (0, import_jsx_runtime45.jsx)("legend", { className: "label", children: L("Extra access") }),
+            /* @__PURE__ */ (0, import_jsx_runtime45.jsx)("div", { className: "space-y-2", children: STAFF_PERMISSIONS.map((p) => /* @__PURE__ */ (0, import_jsx_runtime45.jsx)(Checkbox, { name: "perm", value: p.key, label: L(p.label), hint: L(p.help) }, p.key)) })
           ] }),
-          /* @__PURE__ */ (0, import_jsx_runtime45.jsx)("div", { children: /* @__PURE__ */ (0, import_jsx_runtime45.jsx)(Button, { children: "Create invitation link" }) })
+          /* @__PURE__ */ (0, import_jsx_runtime45.jsx)("div", { children: /* @__PURE__ */ (0, import_jsx_runtime45.jsx)(Button, { children: L("Create invitation link") }) })
         ] })
       ] })
     ] })
@@ -34703,39 +35870,39 @@ function SettingsTabs({ current: current2 }) {
     {
       current: current2,
       items: [
-        { key: "profile", href: "/dashboard/settings", label: "Business profile" },
-        { key: "branding", href: "/dashboard/settings/branding", label: "Branding" },
-        { key: "loyalty", href: "/dashboard/settings/loyalty", label: "Loyalty settings" },
-        { key: "notifications", href: "/dashboard/settings/notifications", label: "Notifications" },
-        { key: "qr", href: "/dashboard/settings/qr", label: "QR code" }
+        { key: "profile", href: "/dashboard/settings", label: L("Business profile") },
+        { key: "branding", href: "/dashboard/settings/branding", label: L("Branding") },
+        { key: "loyalty", href: "/dashboard/settings/loyalty", label: L("Loyalty settings") },
+        { key: "notifications", href: "/dashboard/settings/notifications", label: L("Notifications") },
+        { key: "qr", href: "/dashboard/settings/qr", label: L("QR code") }
       ]
     }
   );
 }
 function SettingsProfilePage({ biz, values, errors = {}, publicUrl }) {
   return /* @__PURE__ */ (0, import_jsx_runtime45.jsxs)(DashboardLayout, { biz, active: "settings", children: [
-    /* @__PURE__ */ (0, import_jsx_runtime45.jsx)(PageHeader, { title: "Caf\xE9 Settings" }),
+    /* @__PURE__ */ (0, import_jsx_runtime45.jsx)(PageHeader, { title: L("Caf\xE9 Settings") }),
     /* @__PURE__ */ (0, import_jsx_runtime45.jsx)(SettingsTabs, { current: "profile" }),
     /* @__PURE__ */ (0, import_jsx_runtime45.jsx)(Card, { className: "max-w-3xl p-6", children: /* @__PURE__ */ (0, import_jsx_runtime45.jsxs)(Form, { action: "/dashboard/settings", className: "grid gap-5", noValidate: true, children: [
-      /* @__PURE__ */ (0, import_jsx_runtime45.jsx)(Field, { label: "Caf\xE9 name", name: "name", error: errors.name, children: /* @__PURE__ */ (0, import_jsx_runtime45.jsx)(Input, { name: "name", required: true, maxLength: 120, defaultValue: values.name, error: errors.name }) }),
-      /* @__PURE__ */ (0, import_jsx_runtime45.jsx)(Field, { label: "Short description", name: "description", optional: true, hint: "Shown on your public loyalty page.", children: /* @__PURE__ */ (0, import_jsx_runtime45.jsx)(Textarea, { name: "description", rows: 2, maxLength: 300, defaultValue: values.description }) }),
+      /* @__PURE__ */ (0, import_jsx_runtime45.jsx)(Field, { label: L("Caf\xE9 name"), name: "name", error: errors.name, children: /* @__PURE__ */ (0, import_jsx_runtime45.jsx)(Input, { name: "name", required: true, maxLength: 120, defaultValue: values.name, error: errors.name }) }),
+      /* @__PURE__ */ (0, import_jsx_runtime45.jsx)(Field, { label: L("Short description"), name: "description", optional: true, hint: L("Shown on your public loyalty page."), children: /* @__PURE__ */ (0, import_jsx_runtime45.jsx)(Textarea, { name: "description", rows: 2, maxLength: 300, defaultValue: values.description }) }),
       /* @__PURE__ */ (0, import_jsx_runtime45.jsxs)("div", { className: "grid grid-cols-1 gap-5 sm:grid-cols-2", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime45.jsx)(Field, { label: "City", name: "city", optional: true, children: /* @__PURE__ */ (0, import_jsx_runtime45.jsx)(Input, { name: "city", maxLength: 80, defaultValue: values.city }) }),
-        /* @__PURE__ */ (0, import_jsx_runtime45.jsx)(Field, { label: "Address", name: "address", optional: true, children: /* @__PURE__ */ (0, import_jsx_runtime45.jsx)(Input, { name: "address", maxLength: 200, defaultValue: values.address }) }),
-        /* @__PURE__ */ (0, import_jsx_runtime45.jsx)(Field, { label: "Business email", name: "business_email", optional: true, error: errors.business_email, children: /* @__PURE__ */ (0, import_jsx_runtime45.jsx)(Input, { name: "business_email", type: "email", maxLength: 254, defaultValue: values.business_email, error: errors.business_email }) }),
-        /* @__PURE__ */ (0, import_jsx_runtime45.jsx)(Field, { label: "Phone", name: "phone", optional: true, error: errors.phone, children: /* @__PURE__ */ (0, import_jsx_runtime45.jsx)(Input, { name: "phone", type: "tel", maxLength: 40, defaultValue: values.phone, error: errors.phone }) }),
-        /* @__PURE__ */ (0, import_jsx_runtime45.jsx)(Field, { label: "Website", name: "website", optional: true, error: errors.website, children: /* @__PURE__ */ (0, import_jsx_runtime45.jsx)(Input, { name: "website", type: "url", maxLength: 200, defaultValue: values.website, placeholder: "https://", error: errors.website }) }),
-        /* @__PURE__ */ (0, import_jsx_runtime45.jsx)(Field, { label: "Timezone", name: "timezone", hint: "Used for visit days, streaks, campaign dates and reports.", children: /* @__PURE__ */ (0, import_jsx_runtime45.jsx)(Select, { name: "timezone", defaultValue: values.timezone, children: [.../* @__PURE__ */ new Set([values.timezone, ...TIMEZONES])].map((tz) => /* @__PURE__ */ (0, import_jsx_runtime45.jsx)("option", { value: tz, children: tz === "Asia/Famagusta" ? "Asia/Famagusta (Northern Cyprus)" : tz }, tz)) }) }),
-        /* @__PURE__ */ (0, import_jsx_runtime45.jsx)(Field, { label: "Currency", name: "default_currency", hint: "Points are calculated in this currency. Perkora never converts currencies.", error: errors.default_currency, children: /* @__PURE__ */ (0, import_jsx_runtime45.jsxs)(Select, { name: "default_currency", defaultValue: values.default_currency, children: [
-          /* @__PURE__ */ (0, import_jsx_runtime45.jsx)("option", { value: "EUR", children: "Euro (EUR)" }),
-          /* @__PURE__ */ (0, import_jsx_runtime45.jsx)("option", { value: "TRY", children: "Turkish lira (TRY)" })
+        /* @__PURE__ */ (0, import_jsx_runtime45.jsx)(Field, { label: L("City"), name: "city", optional: true, children: /* @__PURE__ */ (0, import_jsx_runtime45.jsx)(Input, { name: "city", maxLength: 80, defaultValue: values.city }) }),
+        /* @__PURE__ */ (0, import_jsx_runtime45.jsx)(Field, { label: L("Address"), name: "address", optional: true, children: /* @__PURE__ */ (0, import_jsx_runtime45.jsx)(Input, { name: "address", maxLength: 200, defaultValue: values.address }) }),
+        /* @__PURE__ */ (0, import_jsx_runtime45.jsx)(Field, { label: L("Business email"), name: "business_email", optional: true, error: errors.business_email, children: /* @__PURE__ */ (0, import_jsx_runtime45.jsx)(Input, { name: "business_email", type: "email", maxLength: 254, defaultValue: values.business_email, error: errors.business_email }) }),
+        /* @__PURE__ */ (0, import_jsx_runtime45.jsx)(Field, { label: L("Phone"), name: "phone", optional: true, error: errors.phone, children: /* @__PURE__ */ (0, import_jsx_runtime45.jsx)(Input, { name: "phone", type: "tel", maxLength: 40, defaultValue: values.phone, error: errors.phone }) }),
+        /* @__PURE__ */ (0, import_jsx_runtime45.jsx)(Field, { label: L("Website"), name: "website", optional: true, error: errors.website, children: /* @__PURE__ */ (0, import_jsx_runtime45.jsx)(Input, { name: "website", type: "url", maxLength: 200, defaultValue: values.website, placeholder: "https://", error: errors.website }) }),
+        /* @__PURE__ */ (0, import_jsx_runtime45.jsx)(Field, { label: L("Timezone"), name: "timezone", hint: L("Used for visit days, streaks, campaign dates and reports."), children: /* @__PURE__ */ (0, import_jsx_runtime45.jsx)(Select, { name: "timezone", defaultValue: values.timezone, children: [.../* @__PURE__ */ new Set([values.timezone, ...TIMEZONES])].map((tz) => /* @__PURE__ */ (0, import_jsx_runtime45.jsx)("option", { value: tz, children: tz === "Asia/Famagusta" ? L("Asia/Famagusta (Northern Cyprus)") : tz }, tz)) }) }),
+        /* @__PURE__ */ (0, import_jsx_runtime45.jsx)(Field, { label: L("Currency"), name: "default_currency", hint: L("Points are calculated in this currency. Perkora never converts currencies."), error: errors.default_currency, children: /* @__PURE__ */ (0, import_jsx_runtime45.jsxs)(Select, { name: "default_currency", defaultValue: values.default_currency, children: [
+          /* @__PURE__ */ (0, import_jsx_runtime45.jsx)("option", { value: "EUR", children: L("Euro (EUR)") }),
+          /* @__PURE__ */ (0, import_jsx_runtime45.jsx)("option", { value: "TRY", children: L("Turkish lira (TRY)") })
         ] }) })
       ] }),
       /* @__PURE__ */ (0, import_jsx_runtime45.jsxs)("div", { children: [
-        /* @__PURE__ */ (0, import_jsx_runtime45.jsx)("p", { className: "label", children: "Public loyalty page" }),
+        /* @__PURE__ */ (0, import_jsx_runtime45.jsx)("p", { className: "label", children: L("Public loyalty page") }),
         /* @__PURE__ */ (0, import_jsx_runtime45.jsx)("p", { className: "text-[14.5px]", children: /* @__PURE__ */ (0, import_jsx_runtime45.jsx)("a", { className: "link", href: publicUrl, target: "_blank", rel: "noopener", children: publicUrl }) })
       ] }),
-      /* @__PURE__ */ (0, import_jsx_runtime45.jsx)("div", { children: /* @__PURE__ */ (0, import_jsx_runtime45.jsx)(Button, { children: "Save changes" }) })
+      /* @__PURE__ */ (0, import_jsx_runtime45.jsx)("div", { children: /* @__PURE__ */ (0, import_jsx_runtime45.jsx)(Button, { children: L("Save changes") }) })
     ] }) })
   ] });
 }
@@ -34744,19 +35911,19 @@ function SettingsBrandingPage({ biz, errors = {} }) {
   const banner = biz.bannerUploadId ? `/media/${biz.bannerUploadId}` : null;
   const s = biz.settings;
   return /* @__PURE__ */ (0, import_jsx_runtime45.jsxs)(DashboardLayout, { biz, active: "settings", children: [
-    /* @__PURE__ */ (0, import_jsx_runtime45.jsx)(PageHeader, { title: "Caf\xE9 Settings", description: "Choose how your caf\xE9 looks to customers on its join page and loyalty card." }),
+    /* @__PURE__ */ (0, import_jsx_runtime45.jsx)(PageHeader, { title: L("Caf\xE9 Settings"), description: L("Choose how your caf\xE9 looks to customers on its join page and loyalty card.") }),
     /* @__PURE__ */ (0, import_jsx_runtime45.jsx)(SettingsTabs, { current: "branding" }),
     /* @__PURE__ */ (0, import_jsx_runtime45.jsxs)("div", { className: "grid max-w-6xl grid-cols-1 gap-5 lg:grid-cols-[minmax(0,1fr)_380px]", children: [
       /* @__PURE__ */ (0, import_jsx_runtime45.jsx)(Card, { className: "p-6", children: /* @__PURE__ */ (0, import_jsx_runtime45.jsxs)(Form, { action: "/dashboard/settings/branding", multipart: true, className: "grid gap-6", id: "branding-form", children: [
         errors.form && /* @__PURE__ */ (0, import_jsx_runtime45.jsx)(Alert, { tone: "error", children: errors.form }),
-        /* @__PURE__ */ (0, import_jsx_runtime45.jsx)(Field, { label: "Logo", name: "logo", optional: true, hint: "Square images look best.", error: errors.logo, children: /* @__PURE__ */ (0, import_jsx_runtime45.jsx)(Island, { name: "ImagePicker", props: { name: "logo", label: "Logo", current: logo, maxSide: 600, shape: "square", hint: "PNG, JPEG or WebP. Large images are resized automatically." } }) }),
-        logo && /* @__PURE__ */ (0, import_jsx_runtime45.jsx)(Checkbox, { name: "remove_logo", value: "1", label: "Remove the current logo" }),
+        /* @__PURE__ */ (0, import_jsx_runtime45.jsx)(Field, { label: L("Logo"), name: "logo", optional: true, hint: L("Square images look best."), error: errors.logo, children: /* @__PURE__ */ (0, import_jsx_runtime45.jsx)(Island, { name: "ImagePicker", props: { name: "logo", label: L("Logo"), current: logo, maxSide: 600, shape: "square", hint: L("PNG, JPEG or WebP. Large images are resized automatically.") } }) }),
+        logo && /* @__PURE__ */ (0, import_jsx_runtime45.jsx)(Checkbox, { name: "remove_logo", value: "1", label: L("Remove the current logo") }),
         /* @__PURE__ */ (0, import_jsx_runtime45.jsxs)("div", { className: "grid grid-cols-1 gap-5 sm:grid-cols-2", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime45.jsx)(Field, { label: "Main colour", name: "primary_colour", hint: "Header and buttons.", error: errors.primary_colour, children: /* @__PURE__ */ (0, import_jsx_runtime45.jsxs)("div", { className: "flex items-center gap-3", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime45.jsx)(Field, { label: L("Main colour"), name: "primary_colour", hint: L("Header and buttons."), error: errors.primary_colour, children: /* @__PURE__ */ (0, import_jsx_runtime45.jsxs)("div", { className: "flex items-center gap-3", children: [
             /* @__PURE__ */ (0, import_jsx_runtime45.jsx)("input", { type: "color", id: "primary_colour", name: "primary_colour", defaultValue: biz.primaryColour, className: "h-11 w-14 cursor-pointer rounded-[10px] border border-beige-strong bg-paper p-1" }),
             /* @__PURE__ */ (0, import_jsx_runtime45.jsx)("span", { className: "text-[14px] tnum text-muted-ink", children: biz.primaryColour })
           ] }) }),
-          /* @__PURE__ */ (0, import_jsx_runtime45.jsx)(Field, { label: "Stamp colour", name: "secondary_colour", hint: "Stamps, logo background and accents.", error: errors.secondary_colour, children: /* @__PURE__ */ (0, import_jsx_runtime45.jsxs)("div", { className: "flex items-center gap-3", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime45.jsx)(Field, { label: L("Stamp colour"), name: "secondary_colour", hint: L("Stamps, logo background and accents."), error: errors.secondary_colour, children: /* @__PURE__ */ (0, import_jsx_runtime45.jsxs)("div", { className: "flex items-center gap-3", children: [
             /* @__PURE__ */ (0, import_jsx_runtime45.jsx)("input", { type: "color", id: "secondary_colour", name: "secondary_colour", defaultValue: biz.secondaryColour, className: "h-11 w-14 cursor-pointer rounded-[10px] border border-beige-strong bg-paper p-1" }),
             /* @__PURE__ */ (0, import_jsx_runtime45.jsx)("span", { className: "text-[14px] tnum text-muted-ink", children: biz.secondaryColour })
           ] }) })
@@ -34778,15 +35945,15 @@ function SettingsBrandingPage({ biz, errors = {} }) {
             name: "list_in_directory",
             value: "1",
             defaultChecked: biz.listInDirectory,
-            label: "Show my caf\xE9 in the Perkora caf\xE9 list",
-            hint: "Customers can find you at Find a caf\xE9 and join without scanning your QR code."
+            label: L("Show my caf\xE9 in the Perkora caf\xE9 list"),
+            hint: L("Customers can find you at Find a caf\xE9 and join without scanning your QR code.")
           }
         ),
         /* @__PURE__ */ (0, import_jsx_runtime45.jsx)("input", { type: "hidden", name: "directory_seen", value: "1" }),
-        /* @__PURE__ */ (0, import_jsx_runtime45.jsx)("div", { children: /* @__PURE__ */ (0, import_jsx_runtime45.jsx)(Button, { children: "Save look" }) })
+        /* @__PURE__ */ (0, import_jsx_runtime45.jsx)("div", { children: /* @__PURE__ */ (0, import_jsx_runtime45.jsx)(Button, { children: L("Save look") }) })
       ] }) }),
       /* @__PURE__ */ (0, import_jsx_runtime45.jsxs)("div", { className: "lg:sticky lg:top-6 lg:self-start", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime45.jsx)("p", { className: "mb-2 text-[13px] font-medium text-muted-ink", children: "Live preview of a customer\u2019s card" }),
+        /* @__PURE__ */ (0, import_jsx_runtime45.jsx)("p", { className: "mb-2 text-[13px] font-medium text-muted-ink", children: L("Live preview of a customer\u2019s card") }),
         /* @__PURE__ */ (0, import_jsx_runtime45.jsx)(
           Island,
           {
@@ -34795,12 +35962,12 @@ function SettingsBrandingPage({ biz, errors = {} }) {
               formId: "branding-form",
               initial: { name: biz.name, logoUrl: logo, bannerUrl: banner, primaryColour: biz.primaryColour, secondaryColour: biz.secondaryColour, layout: s.pageLayout, tagline: s.tagline },
               stampIcon: s.stampIcon,
-              subtitle: "Loyalty by Perkora",
-              label: "Preview of the customer card"
+              subtitle: L("Loyalty by Perkora"),
+              label: L("Preview of the customer card")
             }
           }
         ),
-        /* @__PURE__ */ (0, import_jsx_runtime45.jsx)("a", { href: `/c/${biz.slug}`, target: "_blank", rel: "noopener", className: "btn btn-secondary mt-3 w-full", children: "Open your join page" })
+        /* @__PURE__ */ (0, import_jsx_runtime45.jsx)("a", { href: `/c/${biz.slug}`, target: "_blank", rel: "noopener", className: "btn btn-secondary mt-3 w-full", children: L("Open your join page") })
       ] })
     ] })
   ] });
@@ -34808,70 +35975,57 @@ function SettingsBrandingPage({ biz, errors = {} }) {
 function SettingsLoyaltyPage({ biz, errors = {} }) {
   const s = biz.settings;
   return /* @__PURE__ */ (0, import_jsx_runtime45.jsxs)(DashboardLayout, { biz, active: "settings", children: [
-    /* @__PURE__ */ (0, import_jsx_runtime45.jsx)(PageHeader, { title: "Caf\xE9 Settings" }),
+    /* @__PURE__ */ (0, import_jsx_runtime45.jsx)(PageHeader, { title: L("Caf\xE9 Settings") }),
     /* @__PURE__ */ (0, import_jsx_runtime45.jsx)(SettingsTabs, { current: "loyalty" }),
     /* @__PURE__ */ (0, import_jsx_runtime45.jsxs)("div", { className: "max-w-3xl space-y-4", children: [
-      /* @__PURE__ */ (0, import_jsx_runtime45.jsxs)(Alert, { tone: "info", children: [
-        "Programme type, earning rules, reward costs and expiry are set per programme under",
-        " ",
-        /* @__PURE__ */ (0, import_jsx_runtime45.jsx)("a", { href: "/dashboard/programmes", className: "link", children: "Loyalty Programmes" }),
-        " ",
-        "and",
-        " ",
-        /* @__PURE__ */ (0, import_jsx_runtime45.jsx)("a", { href: "/dashboard/rewards", className: "link", children: "Rewards" }),
-        "."
-      ] }),
+      /* @__PURE__ */ (0, import_jsx_runtime45.jsx)(Alert, { tone: "info", children: L("Programme type, earning rules, reward costs and expiry are set per programme under {0} and {1}.", {
+        0: /* @__PURE__ */ (0, import_jsx_runtime45.jsx)("a", { href: "/dashboard/programmes", className: "link", children: L("Loyalty Programmes") }),
+        1: /* @__PURE__ */ (0, import_jsx_runtime45.jsx)("a", { href: "/dashboard/rewards", className: "link", children: L("Rewards") })
+      }) }),
       /* @__PURE__ */ (0, import_jsx_runtime45.jsx)(Card, { className: "p-6", children: /* @__PURE__ */ (0, import_jsx_runtime45.jsxs)(Form, { action: "/dashboard/settings/loyalty", className: "grid gap-5", noValidate: true, children: [
         /* @__PURE__ */ (0, import_jsx_runtime45.jsxs)("div", { className: "grid grid-cols-1 gap-5 sm:grid-cols-2", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime45.jsx)(Field, { label: "Inactive after (days)", name: "inactivityDays", hint: SEGMENT_LABELS.inactive.describe(s), error: errors.inactivityDays, children: /* @__PURE__ */ (0, import_jsx_runtime45.jsx)(Input, { name: "inactivityDays", type: "number", min: 7, max: 365, defaultValue: String(s.inactivityDays), error: errors.inactivityDays }) }),
-          /* @__PURE__ */ (0, import_jsx_runtime45.jsx)(Field, { label: "\u201CNew member\u201D for (days)", name: "newMemberDays", error: errors.newMemberDays, children: /* @__PURE__ */ (0, import_jsx_runtime45.jsx)(Input, { name: "newMemberDays", type: "number", min: 7, max: 120, defaultValue: String(s.newMemberDays) }) }),
-          /* @__PURE__ */ (0, import_jsx_runtime45.jsx)(Field, { label: "Frequent visitor: visits in 30 days", name: "frequentVisits", error: errors.frequentVisits, children: /* @__PURE__ */ (0, import_jsx_runtime45.jsx)(Input, { name: "frequentVisits", type: "number", min: 2, max: 60, defaultValue: String(s.frequentVisits) }) }),
-          /* @__PURE__ */ (0, import_jsx_runtime45.jsx)(Field, { label: "\u201CClose to a reward\u201D: stamps to go", name: "approachingStamps", error: errors.approachingStamps, children: /* @__PURE__ */ (0, import_jsx_runtime45.jsx)(Input, { name: "approachingStamps", type: "number", min: 1, max: 10, defaultValue: String(s.approachingStamps) }) }),
-          /* @__PURE__ */ (0, import_jsx_runtime45.jsx)(Field, { label: "One visit lasts (minutes)", name: "visitWindowMinutes", hint: "Several awards within this window count as one verified visit.", error: errors.visitWindowMinutes, children: /* @__PURE__ */ (0, import_jsx_runtime45.jsx)(Input, { name: "visitWindowMinutes", type: "number", min: 15, max: 720, defaultValue: String(s.visitWindowMinutes) }) }),
-          /* @__PURE__ */ (0, import_jsx_runtime45.jsx)(Field, { label: "Repeat-award check (seconds)", name: "duplicateGuardSeconds", hint: "Staff confirm when the same member earns again this quickly. 0 turns it off.", error: errors.duplicateGuardSeconds, children: /* @__PURE__ */ (0, import_jsx_runtime45.jsx)(Input, { name: "duplicateGuardSeconds", type: "number", min: 0, max: 3600, defaultValue: String(s.duplicateGuardSeconds) }) })
+          /* @__PURE__ */ (0, import_jsx_runtime45.jsx)(Field, { label: L("Inactive after (days)"), name: "inactivityDays", hint: L(SEGMENT_LABELS.inactive.describe(s)), error: errors.inactivityDays, children: /* @__PURE__ */ (0, import_jsx_runtime45.jsx)(Input, { name: "inactivityDays", type: "number", min: 7, max: 365, defaultValue: String(s.inactivityDays), error: errors.inactivityDays }) }),
+          /* @__PURE__ */ (0, import_jsx_runtime45.jsx)(Field, { label: L("\u201CNew member\u201D for (days)"), name: "newMemberDays", error: errors.newMemberDays, children: /* @__PURE__ */ (0, import_jsx_runtime45.jsx)(Input, { name: "newMemberDays", type: "number", min: 7, max: 120, defaultValue: String(s.newMemberDays) }) }),
+          /* @__PURE__ */ (0, import_jsx_runtime45.jsx)(Field, { label: L("Frequent visitor: visits in 30 days"), name: "frequentVisits", error: errors.frequentVisits, children: /* @__PURE__ */ (0, import_jsx_runtime45.jsx)(Input, { name: "frequentVisits", type: "number", min: 2, max: 60, defaultValue: String(s.frequentVisits) }) }),
+          /* @__PURE__ */ (0, import_jsx_runtime45.jsx)(Field, { label: L("\u201CClose to a reward\u201D: stamps to go"), name: "approachingStamps", error: errors.approachingStamps, children: /* @__PURE__ */ (0, import_jsx_runtime45.jsx)(Input, { name: "approachingStamps", type: "number", min: 1, max: 10, defaultValue: String(s.approachingStamps) }) }),
+          /* @__PURE__ */ (0, import_jsx_runtime45.jsx)(Field, { label: L("One visit lasts (minutes)"), name: "visitWindowMinutes", hint: L("Several awards within this window count as one verified visit."), error: errors.visitWindowMinutes, children: /* @__PURE__ */ (0, import_jsx_runtime45.jsx)(Input, { name: "visitWindowMinutes", type: "number", min: 15, max: 720, defaultValue: String(s.visitWindowMinutes) }) }),
+          /* @__PURE__ */ (0, import_jsx_runtime45.jsx)(Field, { label: L("Repeat-award check (seconds)"), name: "duplicateGuardSeconds", hint: L("Staff confirm when the same member earns again this quickly. 0 turns it off."), error: errors.duplicateGuardSeconds, children: /* @__PURE__ */ (0, import_jsx_runtime45.jsx)(Input, { name: "duplicateGuardSeconds", type: "number", min: 0, max: 3600, defaultValue: String(s.duplicateGuardSeconds) }) })
         ] }),
-        /* @__PURE__ */ (0, import_jsx_runtime45.jsx)(Field, { label: "When a purchase is refunded", name: "refundPolicy", children: /* @__PURE__ */ (0, import_jsx_runtime45.jsxs)(Select, { name: "refundPolicy", defaultValue: s.refundPolicy, children: [
-          /* @__PURE__ */ (0, import_jsx_runtime45.jsx)("option", { value: "reverse", children: "Reverse the stamps or points it earned (from Transactions)" }),
-          /* @__PURE__ */ (0, import_jsx_runtime45.jsx)("option", { value: "keep", children: "Let the customer keep them" })
+        /* @__PURE__ */ (0, import_jsx_runtime45.jsx)(Field, { label: L("When a purchase is refunded"), name: "refundPolicy", children: /* @__PURE__ */ (0, import_jsx_runtime45.jsxs)(Select, { name: "refundPolicy", defaultValue: s.refundPolicy, children: [
+          /* @__PURE__ */ (0, import_jsx_runtime45.jsx)("option", { value: "reverse", children: L("Reverse the stamps or points it earned (from Transactions)") }),
+          /* @__PURE__ */ (0, import_jsx_runtime45.jsx)("option", { value: "keep", children: L("Let the customer keep them") })
         ] }) }),
-        /* @__PURE__ */ (0, import_jsx_runtime45.jsx)(Field, { label: "Notes for staff", name: "staffInstructions", optional: true, hint: "Shown on the counter terminal.", children: /* @__PURE__ */ (0, import_jsx_runtime45.jsx)(Textarea, { name: "staffInstructions", rows: 3, maxLength: 1e3, defaultValue: s.staffInstructions, placeholder: "One stamp per hot or iced coffee. Ask for the receipt number on orders over \u20AC20." }) }),
-        /* @__PURE__ */ (0, import_jsx_runtime45.jsx)("div", { children: /* @__PURE__ */ (0, import_jsx_runtime45.jsx)(Button, { children: "Save settings" }) })
+        /* @__PURE__ */ (0, import_jsx_runtime45.jsx)(Field, { label: L("Notes for staff"), name: "staffInstructions", optional: true, hint: L("Shown on the counter terminal."), children: /* @__PURE__ */ (0, import_jsx_runtime45.jsx)(Textarea, { name: "staffInstructions", rows: 3, maxLength: 1e3, defaultValue: s.staffInstructions, placeholder: L("One stamp per hot or iced coffee. Ask for the receipt number on orders over \u20AC20.") }) }),
+        /* @__PURE__ */ (0, import_jsx_runtime45.jsx)("div", { children: /* @__PURE__ */ (0, import_jsx_runtime45.jsx)(Button, { children: L("Save settings") }) })
       ] }) })
     ] })
   ] });
 }
 function SettingsNotificationsPage({ biz, consent }) {
   return /* @__PURE__ */ (0, import_jsx_runtime45.jsxs)(DashboardLayout, { biz, active: "settings", children: [
-    /* @__PURE__ */ (0, import_jsx_runtime45.jsx)(PageHeader, { title: "Caf\xE9 Settings" }),
+    /* @__PURE__ */ (0, import_jsx_runtime45.jsx)(PageHeader, { title: L("Caf\xE9 Settings") }),
     /* @__PURE__ */ (0, import_jsx_runtime45.jsx)(SettingsTabs, { current: "notifications" }),
     /* @__PURE__ */ (0, import_jsx_runtime45.jsxs)("div", { className: "max-w-3xl space-y-4", children: [
       /* @__PURE__ */ (0, import_jsx_runtime45.jsxs)(Card, { className: "p-6", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime45.jsx)("h2", { className: "text-[16px] font-semibold", children: "Customer communication" }),
-        /* @__PURE__ */ (0, import_jsx_runtime45.jsxs)("p", { className: "mt-1 text-[14px] text-muted-ink", children: [
-          consent.opted,
-          " of ",
-          consent.total,
-          " members have agreed to receive offers from ",
-          biz.name,
-          ". Customers manage this themselves in their account; joining never depends on it."
-        ] }),
+        /* @__PURE__ */ (0, import_jsx_runtime45.jsx)("h2", { className: "text-[16px] font-semibold", children: L("Customer communication") }),
+        /* @__PURE__ */ (0, import_jsx_runtime45.jsx)("p", { className: "mt-1 text-[14px] text-muted-ink", children: L("{0} of {1} members have agreed to receive offers from {2}. Customers manage this themselves in their account; joining never depends on it.", { 0: consent.opted, 1: consent.total, 2: biz.name }) }),
         /* @__PURE__ */ (0, import_jsx_runtime45.jsxs)("div", { className: "mt-4 rounded-[12px] border border-beige bg-cream p-4", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime45.jsx)("p", { className: "text-[14.5px] font-medium", children: "Email and SMS delivery: not configured" }),
-          /* @__PURE__ */ (0, import_jsx_runtime45.jsx)("p", { className: "mt-1 text-[13.5px] text-muted-ink", children: "Perkora shows offers inside customers\u2019 cards. It does not send email or SMS yet, so automated win-back messages are unavailable. Campaign pages give you a contact list of members who opted in." })
+          /* @__PURE__ */ (0, import_jsx_runtime45.jsx)("p", { className: "text-[14.5px] font-medium", children: L("Email and SMS delivery: not configured") }),
+          /* @__PURE__ */ (0, import_jsx_runtime45.jsx)("p", { className: "mt-1 text-[13.5px] text-muted-ink", children: L("Perkora shows offers inside customers\u2019 cards. It does not send email or SMS yet, so automated win-back messages are unavailable. Campaign pages give you a contact list of members who opted in.") })
         ] })
       ] }),
       /* @__PURE__ */ (0, import_jsx_runtime45.jsx)(Card, { className: "p-6", children: /* @__PURE__ */ (0, import_jsx_runtime45.jsxs)(Form, { action: "/dashboard/settings/notifications", className: "grid gap-4", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime45.jsx)("h2", { className: "text-[16px] font-semibold", children: "Display and alerts" }),
-        /* @__PURE__ */ (0, import_jsx_runtime45.jsx)(Checkbox, { name: "showOffersPublicly", value: "1", defaultChecked: biz.settings.showOffersPublicly, label: "Show offers open to everyone on the public join page" }),
-        /* @__PURE__ */ (0, import_jsx_runtime45.jsx)(Checkbox, { name: "operationalAlerts", value: "1", defaultChecked: biz.settings.operationalAlerts, label: "Show operational alerts on the dashboard", hint: "For example, a reward that can\u2019t be issued because it is inactive." }),
-        /* @__PURE__ */ (0, import_jsx_runtime45.jsx)("div", { children: /* @__PURE__ */ (0, import_jsx_runtime45.jsx)(Button, { children: "Save" }) })
+        /* @__PURE__ */ (0, import_jsx_runtime45.jsx)("h2", { className: "text-[16px] font-semibold", children: L("Display and alerts") }),
+        /* @__PURE__ */ (0, import_jsx_runtime45.jsx)(Checkbox, { name: "showOffersPublicly", value: "1", defaultChecked: biz.settings.showOffersPublicly, label: L("Show offers open to everyone on the public join page") }),
+        /* @__PURE__ */ (0, import_jsx_runtime45.jsx)(Checkbox, { name: "operationalAlerts", value: "1", defaultChecked: biz.settings.operationalAlerts, label: L("Show operational alerts on the dashboard"), hint: L("For example, a reward that can\u2019t be issued because it is inactive.") }),
+        /* @__PURE__ */ (0, import_jsx_runtime45.jsx)("div", { children: /* @__PURE__ */ (0, import_jsx_runtime45.jsx)(Button, { children: L("Save") }) })
       ] }) })
     ] })
   ] });
 }
 function SettingsQrPage({ biz, svg, url }) {
   return /* @__PURE__ */ (0, import_jsx_runtime45.jsxs)(DashboardLayout, { biz, active: "settings", children: [
-    /* @__PURE__ */ (0, import_jsx_runtime45.jsx)(PageHeader, { title: "Caf\xE9 Settings" }),
+    /* @__PURE__ */ (0, import_jsx_runtime45.jsx)(PageHeader, { title: L("Caf\xE9 Settings") }),
     /* @__PURE__ */ (0, import_jsx_runtime45.jsx)(SettingsTabs, { current: "qr" }),
     /* @__PURE__ */ (0, import_jsx_runtime45.jsxs)("div", { className: "grid grid-cols-1 max-w-4xl gap-5 md:grid-cols-[300px_1fr]", children: [
       /* @__PURE__ */ (0, import_jsx_runtime45.jsxs)(Card, { className: "p-5", children: [
@@ -34879,19 +36033,23 @@ function SettingsQrPage({ biz, svg, url }) {
         /* @__PURE__ */ (0, import_jsx_runtime45.jsx)("p", { className: "mt-3 break-all text-center text-[12.5px] text-muted-ink", children: url })
       ] }),
       /* @__PURE__ */ (0, import_jsx_runtime45.jsxs)(Card, { className: "p-6", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime45.jsx)("h2", { className: "text-[17px] font-semibold", children: "Your enrolment QR code" }),
-        /* @__PURE__ */ (0, import_jsx_runtime45.jsx)("p", { className: "mt-1 text-[14.5px] text-muted-ink", children: "Customers scan this to open your loyalty page and join. Place it by the till, on tables or on receipts." }),
+        /* @__PURE__ */ (0, import_jsx_runtime45.jsx)("h2", { className: "text-[17px] font-semibold", children: L("Your enrolment QR code") }),
+        /* @__PURE__ */ (0, import_jsx_runtime45.jsx)("p", { className: "mt-1 text-[14.5px] text-muted-ink", children: L("Customers scan this to open your loyalty page and join. Place it by the till, on tables or on receipts.") }),
         /* @__PURE__ */ (0, import_jsx_runtime45.jsxs)("div", { className: "mt-5 flex flex-wrap gap-3", children: [
           /* @__PURE__ */ (0, import_jsx_runtime45.jsxs)("a", { href: `/c/${biz.slug}/qr.svg?download=1`, className: "btn btn-primary", children: [
             /* @__PURE__ */ (0, import_jsx_runtime45.jsx)(LuDownload, { className: "h-4 w-4", "aria-hidden": "true" }),
-            " Download SVG"
+            " ",
+            " ",
+            L("Download SVG")
           ] }),
           /* @__PURE__ */ (0, import_jsx_runtime45.jsxs)("a", { href: "/dashboard/settings/qr/poster", target: "_blank", className: "btn btn-secondary", children: [
             /* @__PURE__ */ (0, import_jsx_runtime45.jsx)(LuPrinter, { className: "h-4 w-4", "aria-hidden": "true" }),
-            " Print-ready poster"
+            " ",
+            " ",
+            L("Print-ready poster")
           ] })
         ] }),
-        /* @__PURE__ */ (0, import_jsx_runtime45.jsx)("p", { className: "mt-4 text-[13px] text-muted-ink", children: "SVG files scale to any size without losing quality, so they print sharply on stickers and table cards." })
+        /* @__PURE__ */ (0, import_jsx_runtime45.jsx)("p", { className: "mt-4 text-[13px] text-muted-ink", children: L("SVG files scale to any size without losing quality, so they print sharply on stickers and table cards.") })
       ] })
     ] })
   ] });
@@ -34900,78 +36058,75 @@ function QrPosterPage({ biz, svg, rule }) {
   return /* @__PURE__ */ (0, import_jsx_runtime45.jsxs)("div", { className: "mx-auto flex min-h-screen max-w-[720px] flex-col items-center justify-center bg-white px-10 py-12 text-center print:min-h-0", children: [
     /* @__PURE__ */ (0, import_jsx_runtime45.jsx)(CafeMark, { name: biz.name, logoUrl: biz.logoUploadId ? `/media/${biz.logoUploadId}` : null, colour: biz.primaryColour, size: 72 }),
     /* @__PURE__ */ (0, import_jsx_runtime45.jsx)("h1", { className: "mt-5 text-[40px] font-semibold leading-tight", children: biz.name }),
-    /* @__PURE__ */ (0, import_jsx_runtime45.jsx)("p", { className: "mt-2 text-[22px] text-muted-ink", children: "Join our loyalty programme \xB7 Sadakat program\u0131m\u0131za kat\u0131l\u0131n" }),
+    /* @__PURE__ */ (0, import_jsx_runtime45.jsx)("p", { className: "mt-2 text-[22px] text-muted-ink", children: L("Join our loyalty programme \xB7 Sadakat program\u0131m\u0131za kat\u0131l\u0131n") }),
     /* @__PURE__ */ (0, import_jsx_runtime45.jsx)("div", { className: "mt-8 w-[360px] max-w-full [&>svg]:h-auto [&>svg]:w-full", dangerouslySetInnerHTML: { __html: svg } }),
-    /* @__PURE__ */ (0, import_jsx_runtime45.jsx)("p", { className: "mt-6 text-[24px] font-semibold", children: "Scan to join \xB7 Kat\u0131lmak i\xE7in okutun" }),
+    /* @__PURE__ */ (0, import_jsx_runtime45.jsx)("p", { className: "mt-6 text-[24px] font-semibold", children: L("Scan to join \xB7 Kat\u0131lmak i\xE7in okutun") }),
     rule && /* @__PURE__ */ (0, import_jsx_runtime45.jsx)("p", { className: "mt-2 max-w-md text-[18px] text-muted-ink", children: rule }),
-    /* @__PURE__ */ (0, import_jsx_runtime45.jsx)("p", { className: "mt-3 text-[15px] text-muted-ink", children: "No app needed \xB7 Uygulama gerekmez" }),
+    /* @__PURE__ */ (0, import_jsx_runtime45.jsx)("p", { className: "mt-3 text-[15px] text-muted-ink", children: L("No app needed \xB7 Uygulama gerekmez") }),
     /* @__PURE__ */ (0, import_jsx_runtime45.jsx)("div", { className: "mt-10 opacity-70", children: /* @__PURE__ */ (0, import_jsx_runtime45.jsx)(Logo, { href: null }) }),
-    /* @__PURE__ */ (0, import_jsx_runtime45.jsx)("div", { className: "mt-8 print:hidden", children: /* @__PURE__ */ (0, import_jsx_runtime45.jsx)(Island, { name: "PrintButton", props: { label: "Print" } }) })
+    /* @__PURE__ */ (0, import_jsx_runtime45.jsx)("div", { className: "mt-8 print:hidden", children: /* @__PURE__ */ (0, import_jsx_runtime45.jsx)(Island, { name: "PrintButton", props: { label: L("Print") } }) })
   ] });
 }
 function SubscriptionPage({ biz, plans, sub, usage }) {
   const f = biz.plan.features;
   const statusText = {
-    demo: "Demo account \u2014 no billing",
-    trialing: "Free trial",
-    pending_activation: "Waiting for activation by Perkora",
-    active: "Active",
-    past_due: "Payment overdue",
-    cancelled: "Cancelled"
+    demo: L("Demo account \u2014 no billing"),
+    trialing: L("Free trial"),
+    pending_activation: L("Waiting for activation by Perkora"),
+    active: L("Active"),
+    past_due: L("Payment overdue"),
+    cancelled: L("Cancelled")
   };
   const featureRows = [
-    ["stamps", "Digital stamp card"],
-    ["points", "Points-based loyalty"],
-    ["challenges", "Visit streaks"],
-    ["campaigns", "Campaign management and offers"],
-    ["referrals", "Referrals"],
-    ["segments", "Customer segmentation"],
-    ["inactiveReport", "Inactive-customer reporting"],
-    ["flexibleCampaignRules", "Time-of-day campaign rules"],
-    ["advancedInsights", "Advanced insights"],
-    ["csvExport", "CSV export"],
-    ["prioritySupport", "Priority support"]
+    ["stamps", L("Digital stamp card")],
+    ["points", L("Points-based loyalty")],
+    ["challenges", L("Visit streaks")],
+    ["campaigns", L("Campaign management and offers")],
+    ["referrals", L("Referrals")],
+    ["segments", L("Customer segmentation")],
+    ["inactiveReport", L("Inactive-customer reporting")],
+    ["flexibleCampaignRules", L("Time-of-day campaign rules")],
+    ["advancedInsights", L("Advanced insights")],
+    ["csvExport", L("CSV export")],
+    ["prioritySupport", L("Priority support")]
   ];
   return /* @__PURE__ */ (0, import_jsx_runtime45.jsxs)(DashboardLayout, { biz, active: "subscription", children: [
-    /* @__PURE__ */ (0, import_jsx_runtime45.jsx)(PageHeader, { title: "Subscription" }),
+    /* @__PURE__ */ (0, import_jsx_runtime45.jsx)(PageHeader, { title: L("Subscription") }),
     /* @__PURE__ */ (0, import_jsx_runtime45.jsxs)("div", { className: "grid grid-cols-1 gap-4 lg:grid-cols-[1fr_1fr]", children: [
       /* @__PURE__ */ (0, import_jsx_runtime45.jsxs)(Card, { className: "p-6", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime45.jsx)("p", { className: "text-[13px] text-muted-ink", children: "Current plan" }),
+        /* @__PURE__ */ (0, import_jsx_runtime45.jsx)("p", { className: "text-[13px] text-muted-ink", children: L("Current plan") }),
         /* @__PURE__ */ (0, import_jsx_runtime45.jsx)("p", { className: "mt-1 font-display text-[30px] font-semibold", children: biz.plan.name }),
         /* @__PURE__ */ (0, import_jsx_runtime45.jsxs)("dl", { className: "mt-4 space-y-2 text-[14.5px]", children: [
           /* @__PURE__ */ (0, import_jsx_runtime45.jsxs)("div", { className: "flex justify-between gap-3", children: [
-            /* @__PURE__ */ (0, import_jsx_runtime45.jsx)("dt", { className: "text-muted-ink", children: "Subscription status" }),
+            /* @__PURE__ */ (0, import_jsx_runtime45.jsx)("dt", { className: "text-muted-ink", children: L("Subscription status") }),
             /* @__PURE__ */ (0, import_jsx_runtime45.jsx)("dd", { children: /* @__PURE__ */ (0, import_jsx_runtime45.jsx)(Badge, { tone: sub?.status === "active" ? "success" : sub?.status === "past_due" ? "error" : "warning", children: statusText[sub?.status] ?? sub?.status }) })
           ] }),
           /* @__PURE__ */ (0, import_jsx_runtime45.jsxs)("div", { className: "flex justify-between gap-3", children: [
-            /* @__PURE__ */ (0, import_jsx_runtime45.jsx)("dt", { className: "text-muted-ink", children: "Payment" }),
-            /* @__PURE__ */ (0, import_jsx_runtime45.jsx)("dd", { children: sub?.payment_status === "paid" ? "Paid" : sub?.payment_status === "failed" ? "Failed" : "No payment taken (billing not configured)" })
+            /* @__PURE__ */ (0, import_jsx_runtime45.jsx)("dt", { className: "text-muted-ink", children: L("Payment") }),
+            /* @__PURE__ */ (0, import_jsx_runtime45.jsx)("dd", { children: sub?.payment_status === "paid" ? L("Paid") : sub?.payment_status === "failed" ? L("Failed") : L("No payment taken (billing not configured)") })
           ] }),
           sub?.trial_ends_at && /* @__PURE__ */ (0, import_jsx_runtime45.jsxs)("div", { className: "flex justify-between gap-3", children: [
-            /* @__PURE__ */ (0, import_jsx_runtime45.jsx)("dt", { className: "text-muted-ink", children: "Trial ends" }),
+            /* @__PURE__ */ (0, import_jsx_runtime45.jsx)("dt", { className: "text-muted-ink", children: L("Trial ends") }),
             /* @__PURE__ */ (0, import_jsx_runtime45.jsx)("dd", { children: dateShort(sub.trial_ends_at, biz.timezone) })
           ] }),
           sub?.requested_plan_id && /* @__PURE__ */ (0, import_jsx_runtime45.jsxs)("div", { className: "flex justify-between gap-3", children: [
-            /* @__PURE__ */ (0, import_jsx_runtime45.jsx)("dt", { className: "text-muted-ink", children: "Requested change" }),
-            /* @__PURE__ */ (0, import_jsx_runtime45.jsxs)("dd", { className: "capitalize", children: [
-              sub.requested_plan_id,
-              " (awaiting confirmation)"
-            ] })
+            /* @__PURE__ */ (0, import_jsx_runtime45.jsx)("dt", { className: "text-muted-ink", children: L("Requested change") }),
+            /* @__PURE__ */ (0, import_jsx_runtime45.jsx)("dd", { className: "capitalize", children: L("{0} (awaiting confirmation)", { 0: sub.requested_plan_id }) })
           ] })
         ] }),
         /* @__PURE__ */ (0, import_jsx_runtime45.jsxs)("p", { className: "mt-5 text-[13.5px] text-muted-ink", children: [
-          "Online payment isn\u2019t set up yet. During the pilot, our team arranges billing with you directly and activates your plan. Nothing is charged automatically.",
+          L("Online payment isn\u2019t set up yet. During the pilot, our team arranges billing with you directly and activates your plan. Nothing is charged automatically."),
           " ",
-          /* @__PURE__ */ (0, import_jsx_runtime45.jsx)("a", { href: "/contact", className: "link", children: "Contact us" })
+          /* @__PURE__ */ (0, import_jsx_runtime45.jsx)("a", { href: "/contact", className: "link", children: L("Contact us") })
         ] })
       ] }),
       /* @__PURE__ */ (0, import_jsx_runtime45.jsxs)(Card, { className: "p-6", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime45.jsx)("h2", { className: "text-[16px] font-semibold", children: "Usage" }),
+        /* @__PURE__ */ (0, import_jsx_runtime45.jsx)("h2", { className: "text-[16px] font-semibold", children: L("Usage") }),
         /* @__PURE__ */ (0, import_jsx_runtime45.jsx)("dl", { className: "mt-3 space-y-3 text-[14.5px]", children: [
-          ["Loyalty programmes", usage.programmes, f.limits.programmes],
-          ["Staff seats", usage.staff, f.limits.staffSeats],
-          ["Running campaigns", usage.campaigns, f.limits.activeCampaigns],
-          ["Caf\xE9 locations", 1, f.limits.locations]
+          [L("Loyalty programmes"), usage.programmes, f.limits.programmes],
+          [L("Staff seats"), usage.staff, f.limits.staffSeats],
+          [L("Running campaigns"), usage.campaigns, f.limits.activeCampaigns],
+          [L("Caf\xE9 locations"), 1, f.limits.locations]
         ].map(([l, used, max]) => /* @__PURE__ */ (0, import_jsx_runtime45.jsxs)("div", { children: [
           /* @__PURE__ */ (0, import_jsx_runtime45.jsxs)("div", { className: "flex justify-between", children: [
             /* @__PURE__ */ (0, import_jsx_runtime45.jsx)("dt", { children: l }),
@@ -34983,74 +36138,75 @@ function SubscriptionPage({ biz, plans, sub, usage }) {
           ] }),
           /* @__PURE__ */ (0, import_jsx_runtime45.jsx)("div", { className: "mt-1 h-1.5 rounded-full bg-beige", children: /* @__PURE__ */ (0, import_jsx_runtime45.jsx)("div", { className: "h-full rounded-full bg-sage", style: { width: `${max ? Math.min(100, used / max * 100) : 0}%` } }) })
         ] }, l)) }),
-        /* @__PURE__ */ (0, import_jsx_runtime45.jsx)("h3", { className: "mt-6 text-[14px] font-semibold", children: "Included features" }),
+        /* @__PURE__ */ (0, import_jsx_runtime45.jsx)("h3", { className: "mt-6 text-[14px] font-semibold", children: L("Included features") }),
         /* @__PURE__ */ (0, import_jsx_runtime45.jsx)("ul", { className: "mt-2 grid grid-cols-1 gap-1.5 text-[13.5px] sm:grid-cols-2", children: featureRows.map(([k, l]) => /* @__PURE__ */ (0, import_jsx_runtime45.jsxs)("li", { className: "flex items-center gap-2", children: [
-          f.features[k] ? /* @__PURE__ */ (0, import_jsx_runtime45.jsx)(LuCheck, { className: "h-4 w-4 text-success", "aria-label": "Included" }) : /* @__PURE__ */ (0, import_jsx_runtime45.jsx)(LuX, { className: "h-4 w-4 text-muted", "aria-label": "Not included" }),
+          f.features[k] ? /* @__PURE__ */ (0, import_jsx_runtime45.jsx)(LuCheck, { className: "h-4 w-4 text-success", "aria-label": L("Included") }) : /* @__PURE__ */ (0, import_jsx_runtime45.jsx)(LuX, { className: "h-4 w-4 text-muted", "aria-label": L("Not included") }),
           /* @__PURE__ */ (0, import_jsx_runtime45.jsx)("span", { className: f.features[k] ? "" : "text-muted-ink", children: l })
         ] }, k)) })
       ] })
     ] }),
-    /* @__PURE__ */ (0, import_jsx_runtime45.jsx)("h2", { className: "mb-3 mt-8 text-[18px] font-semibold", children: "Change plan" }),
+    /* @__PURE__ */ (0, import_jsx_runtime45.jsx)("h2", { className: "mb-3 mt-8 text-[18px] font-semibold", children: L("Change plan") }),
     /* @__PURE__ */ (0, import_jsx_runtime45.jsx)("div", { className: "grid grid-cols-1 gap-4 md:grid-cols-3", children: plans.map((p) => /* @__PURE__ */ (0, import_jsx_runtime45.jsxs)(Card, { className: `p-5 ${p.id === biz.plan.id ? "border-espresso" : ""}`, children: [
       /* @__PURE__ */ (0, import_jsx_runtime45.jsxs)("div", { className: "flex items-center justify-between", children: [
         /* @__PURE__ */ (0, import_jsx_runtime45.jsx)("h3", { className: "text-[17px] font-semibold", children: p.name }),
-        p.recommended && /* @__PURE__ */ (0, import_jsx_runtime45.jsx)(Badge, { tone: "accent", children: "Recommended" })
+        p.recommended && /* @__PURE__ */ (0, import_jsx_runtime45.jsx)(Badge, { tone: "accent", children: L("Recommended") })
       ] }),
       /* @__PURE__ */ (0, import_jsx_runtime45.jsxs)("p", { className: "mt-1 font-display text-[26px] font-semibold tnum", children: [
         moneyWhole(p.monthlyPriceMinor, p.currency),
-        /* @__PURE__ */ (0, import_jsx_runtime45.jsx)("span", { className: "text-[14px] font-normal text-muted-ink", children: "/month" })
+        /* @__PURE__ */ (0, import_jsx_runtime45.jsx)("span", { className: "text-[14px] font-normal text-muted-ink", children: L("/month") })
       ] }),
-      /* @__PURE__ */ (0, import_jsx_runtime45.jsx)("p", { className: "mt-1 text-[13.5px] text-muted-ink", children: p.description }),
-      /* @__PURE__ */ (0, import_jsx_runtime45.jsx)("div", { className: "mt-4", children: p.id === biz.plan.id ? /* @__PURE__ */ (0, import_jsx_runtime45.jsx)("span", { className: "btn btn-secondary btn-sm w-full", "aria-disabled": "true", children: "Current plan" }) : biz.isDemo ? /* @__PURE__ */ (0, import_jsx_runtime45.jsx)("span", { className: "btn btn-secondary btn-sm w-full", "aria-disabled": "true", children: "Not available in the demo" }) : /* @__PURE__ */ (0, import_jsx_runtime45.jsxs)(Form, { action: "/dashboard/subscription", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime45.jsx)("p", { className: "mt-1 text-[13.5px] text-muted-ink", children: p.description ? L(p.description) : null }),
+      /* @__PURE__ */ (0, import_jsx_runtime45.jsx)("div", { className: "mt-4", children: p.id === biz.plan.id ? /* @__PURE__ */ (0, import_jsx_runtime45.jsx)("span", { className: "btn btn-secondary btn-sm w-full", "aria-disabled": "true", children: L("Current plan") }) : biz.isDemo ? /* @__PURE__ */ (0, import_jsx_runtime45.jsx)("span", { className: "btn btn-secondary btn-sm w-full", "aria-disabled": "true", children: L("Not available in the demo") }) : /* @__PURE__ */ (0, import_jsx_runtime45.jsxs)(Form, { action: "/dashboard/subscription", children: [
         /* @__PURE__ */ (0, import_jsx_runtime45.jsx)("input", { type: "hidden", name: "plan_id", value: p.id }),
-        /* @__PURE__ */ (0, import_jsx_runtime45.jsx)(Button, { variant: "secondary", size: "sm", className: "w-full", children: sub?.status === "trialing" ? `Switch to ${p.name}` : `Request ${p.name}` })
+        /* @__PURE__ */ (0, import_jsx_runtime45.jsx)(Button, { variant: "secondary", size: "sm", className: "w-full", children: sub?.status === "trialing" ? L("Switch to {0}", { 0: p.name }) : L("Request {0}", { 0: p.name }) })
       ] }) })
     ] }, p.id)) }),
-    /* @__PURE__ */ (0, import_jsx_runtime45.jsx)("p", { className: "mt-4 text-[13px] text-muted-ink", children: "Prices are introductory proposals and may change. Taxes, payment processing fees and messaging charges may be additional." })
+    /* @__PURE__ */ (0, import_jsx_runtime45.jsx)("p", { className: "mt-4 text-[13px] text-muted-ink", children: L("Prices are introductory proposals and may change. Taxes, payment processing fees and messaging charges may be additional.") })
   ] });
 }
 function HelpPage({ biz }) {
   const s = biz.settings;
   return /* @__PURE__ */ (0, import_jsx_runtime45.jsxs)(DashboardLayout, { biz, active: "help", children: [
-    /* @__PURE__ */ (0, import_jsx_runtime45.jsx)(PageHeader, { title: "Help", description: "How to run your programme day to day." }),
+    /* @__PURE__ */ (0, import_jsx_runtime45.jsx)(PageHeader, { title: L("Help"), description: L("How to run your programme day to day.") }),
     /* @__PURE__ */ (0, import_jsx_runtime45.jsxs)("div", { className: "grid grid-cols-1 gap-4 lg:grid-cols-2", children: [
       /* @__PURE__ */ (0, import_jsx_runtime45.jsxs)(Card, { className: "p-6", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime45.jsx)("h2", { className: "text-[17px] font-semibold", children: "At the counter" }),
+        /* @__PURE__ */ (0, import_jsx_runtime45.jsx)("h2", { className: "text-[17px] font-semibold", children: L("At the counter") }),
         /* @__PURE__ */ (0, import_jsx_runtime45.jsxs)("ol", { className: "mt-3 list-decimal space-y-2 pl-5 text-[14.5px]", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime45.jsx)("li", { children: "Open the Counter terminal on the till device and stay signed in." }),
-          /* @__PURE__ */ (0, import_jsx_runtime45.jsx)("li", { children: "Ask the customer to open their card and tap \u201CShow at the counter\u201D." }),
-          /* @__PURE__ */ (0, import_jsx_runtime45.jsx)("li", { children: "Tap \u201CScan customer QR\u201D, or type the 8-character member code under the code." }),
-          /* @__PURE__ */ (0, import_jsx_runtime45.jsx)("li", { children: "Check the name, choose Add stamp or Add points, and review the change." }),
-          /* @__PURE__ */ (0, import_jsx_runtime45.jsx)("li", { children: "Tap Confirm. The customer\u2019s card updates on their phone within a few seconds." }),
-          /* @__PURE__ */ (0, import_jsx_runtime45.jsx)("li", { children: "To use a reward, tap Redeem next to it and confirm. Give the customer the item." })
+          /* @__PURE__ */ (0, import_jsx_runtime45.jsx)("li", { children: L("Open the Counter terminal on the till device and stay signed in.") }),
+          /* @__PURE__ */ (0, import_jsx_runtime45.jsx)("li", { children: L("Ask the customer to open their card and tap \u201CShow at the counter\u201D.") }),
+          /* @__PURE__ */ (0, import_jsx_runtime45.jsx)("li", { children: L("Tap \u201CScan customer QR\u201D, or type the 8-character member code under the code.") }),
+          /* @__PURE__ */ (0, import_jsx_runtime45.jsx)("li", { children: L("With Quick stamp on (the switch under the scan button), one stamp is added straight away and a green \u2713 shows the customer\u2019s name. Bought two? Tap Add one more.") }),
+          /* @__PURE__ */ (0, import_jsx_runtime45.jsx)("li", { children: L("For points, several stamps or a receipt number, open their card and use More options. The customer\u2019s card updates on their phone within a few seconds.") }),
+          /* @__PURE__ */ (0, import_jsx_runtime45.jsx)("li", { children: L("To use a reward, tap Redeem next to it and confirm. Give the customer the item.") })
         ] }),
-        /* @__PURE__ */ (0, import_jsx_runtime45.jsx)("p", { className: "mt-3 text-[13.5px] text-muted-ink", children: "Tip: on phones and tablets you can also scan the customer\u2019s code with the normal camera app. The link opens the terminal on that customer, as long as the device is signed in." })
+        /* @__PURE__ */ (0, import_jsx_runtime45.jsx)("p", { className: "mt-3 text-[13.5px] text-muted-ink", children: L("Tip: on phones and tablets you can also scan the customer\u2019s code with the normal camera app. The link opens the terminal on that customer, as long as the device is signed in.") })
       ] }),
       /* @__PURE__ */ (0, import_jsx_runtime45.jsxs)(Card, { className: "p-6", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime45.jsx)("h2", { className: "text-[17px] font-semibold", children: "Fixing mistakes" }),
+        /* @__PURE__ */ (0, import_jsx_runtime45.jsx)("h2", { className: "text-[17px] font-semibold", children: L("Fixing mistakes") }),
         /* @__PURE__ */ (0, import_jsx_runtime45.jsxs)("ul", { className: "mt-3 list-disc space-y-2 pl-5 text-[14.5px]", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime45.jsx)("li", { children: "Added a stamp to the wrong person? Open Transactions and choose Reverse on that row." }),
-          /* @__PURE__ */ (0, import_jsx_runtime45.jsx)("li", { children: "Redeemed by mistake? Choose Undo on the redemption row; the reward goes back on the card." }),
-          /* @__PURE__ */ (0, import_jsx_runtime45.jsx)("li", { children: "Moving a paper card across? Open the customer and use Correct balance with a reason." }),
-          /* @__PURE__ */ (0, import_jsx_runtime45.jsx)("li", { children: "Every correction is added as a new, signed record. Nothing is ever deleted." })
+          /* @__PURE__ */ (0, import_jsx_runtime45.jsx)("li", { children: L("Added a stamp to the wrong person? Tap Undo on the green screen straight away. Later, open Visits & stamps and choose Reverse on that row.") }),
+          /* @__PURE__ */ (0, import_jsx_runtime45.jsx)("li", { children: L("Redeemed by mistake? Choose Undo on the redemption row; the reward goes back on the card.") }),
+          /* @__PURE__ */ (0, import_jsx_runtime45.jsx)("li", { children: L("Moving a paper card across? Open the customer and use Correct balance with a reason.") }),
+          /* @__PURE__ */ (0, import_jsx_runtime45.jsx)("li", { children: L("Every correction is added as a new, signed record. Nothing is ever deleted.") })
         ] })
       ] }),
       /* @__PURE__ */ (0, import_jsx_runtime45.jsxs)(Card, { className: "p-6", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime45.jsx)("h2", { className: "text-[17px] font-semibold", children: "How numbers are calculated" }),
+        /* @__PURE__ */ (0, import_jsx_runtime45.jsx)("h2", { className: "text-[17px] font-semibold", children: L("How numbers are calculated") }),
         /* @__PURE__ */ (0, import_jsx_runtime45.jsx)("dl", { className: "mt-3 space-y-3 text-[14px]", children: Object.entries(METRIC_DEFINITIONS).map(([k, v]) => /* @__PURE__ */ (0, import_jsx_runtime45.jsxs)("div", { children: [
-          /* @__PURE__ */ (0, import_jsx_runtime45.jsx)("dt", { className: "font-medium capitalize", children: k.replace(/([A-Z])/g, " $1").toLowerCase() }),
-          /* @__PURE__ */ (0, import_jsx_runtime45.jsx)("dd", { className: "text-muted-ink", children: v })
+          /* @__PURE__ */ (0, import_jsx_runtime45.jsx)("dt", { className: "font-medium capitalize", children: L(k.replace(/([A-Z])/g, " $1").toLowerCase()) }),
+          /* @__PURE__ */ (0, import_jsx_runtime45.jsx)("dd", { className: "text-muted-ink", children: L(v) })
         ] }, k)) })
       ] }),
       /* @__PURE__ */ (0, import_jsx_runtime45.jsxs)(Card, { className: "p-6", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime45.jsx)("h2", { className: "text-[17px] font-semibold", children: "Customer groups" }),
+        /* @__PURE__ */ (0, import_jsx_runtime45.jsx)("h2", { className: "text-[17px] font-semibold", children: L("Customer groups") }),
         /* @__PURE__ */ (0, import_jsx_runtime45.jsx)("dl", { className: "mt-3 space-y-3 text-[14px]", children: Object.entries(SEGMENT_LABELS).map(([k, v]) => /* @__PURE__ */ (0, import_jsx_runtime45.jsxs)("div", { children: [
-          /* @__PURE__ */ (0, import_jsx_runtime45.jsx)("dt", { className: "font-medium", children: v.label }),
-          /* @__PURE__ */ (0, import_jsx_runtime45.jsx)("dd", { className: "text-muted-ink", children: v.describe(s) })
+          /* @__PURE__ */ (0, import_jsx_runtime45.jsx)("dt", { className: "font-medium", children: L(v.label) }),
+          /* @__PURE__ */ (0, import_jsx_runtime45.jsx)("dd", { className: "text-muted-ink", children: L(v.describe(s)) })
         ] }, k)) }),
         /* @__PURE__ */ (0, import_jsx_runtime45.jsxs)("p", { className: "mt-4 text-[13.5px] text-muted-ink", children: [
-          "Need help? ",
-          /* @__PURE__ */ (0, import_jsx_runtime45.jsx)("a", { href: "/contact", className: "link", children: "Contact the Perkora team" }),
+          L("Need help?"),
+          " ",
+          /* @__PURE__ */ (0, import_jsx_runtime45.jsx)("a", { href: "/contact", className: "link", children: L("Contact the Perkora team") }),
           "."
         ] })
       ] })
@@ -35061,31 +36217,19 @@ function InvitePage({ state, cafeName, email, error, path: path5 = "/" }) {
   return /* @__PURE__ */ (0, import_jsx_runtime45.jsx)("div", { className: "flex min-h-screen items-center justify-center px-4", children: /* @__PURE__ */ (0, import_jsx_runtime45.jsxs)(Card, { className: "w-full max-w-md p-7 text-center", children: [
     /* @__PURE__ */ (0, import_jsx_runtime45.jsx)(Logo, {}),
     state === "invalid" ? /* @__PURE__ */ (0, import_jsx_runtime45.jsxs)(import_jsx_runtime45.Fragment, { children: [
-      /* @__PURE__ */ (0, import_jsx_runtime45.jsx)("h1", { className: "mt-6 text-[22px] font-semibold", children: "This invitation isn\u2019t valid" }),
-      /* @__PURE__ */ (0, import_jsx_runtime45.jsx)("p", { className: "mt-2 text-muted-ink", children: "It may have expired, been revoked or already been used. Ask the caf\xE9 owner for a new link." })
+      /* @__PURE__ */ (0, import_jsx_runtime45.jsx)("h1", { className: "mt-6 text-[22px] font-semibold", children: L("This invitation isn\u2019t valid") }),
+      /* @__PURE__ */ (0, import_jsx_runtime45.jsx)("p", { className: "mt-2 text-muted-ink", children: L("It may have expired, been revoked or already been used. Ask the caf\xE9 owner for a new link.") })
     ] }) : /* @__PURE__ */ (0, import_jsx_runtime45.jsxs)(import_jsx_runtime45.Fragment, { children: [
-      /* @__PURE__ */ (0, import_jsx_runtime45.jsxs)("h1", { className: "mt-6 text-[22px] font-semibold", children: [
-        "Join ",
-        cafeName,
-        " on Perkora"
-      ] }),
-      /* @__PURE__ */ (0, import_jsx_runtime45.jsxs)("p", { className: "mt-2 text-muted-ink", children: [
-        "You\u2019ve been invited as staff to use the counter terminal. The invitation is for ",
-        email,
-        "."
-      ] }),
+      /* @__PURE__ */ (0, import_jsx_runtime45.jsx)("h1", { className: "mt-6 text-[22px] font-semibold", children: L("Join {0} on Perkora", { 0: cafeName }) }),
+      /* @__PURE__ */ (0, import_jsx_runtime45.jsx)("p", { className: "mt-2 text-muted-ink", children: L("You\u2019ve been invited as staff to use the counter terminal. The invitation is for {0}.", { 0: email }) }),
       error && /* @__PURE__ */ (0, import_jsx_runtime45.jsx)(Alert, { tone: "error", className: "mt-4 text-left", children: error }),
-      state === "mismatch" && /* @__PURE__ */ (0, import_jsx_runtime45.jsxs)(Alert, { tone: "warning", className: "mt-4 text-left", children: [
-        "You\u2019re signed in with a different email. Sign out and sign in or create an account with ",
-        email,
-        "."
-      ] }),
-      state === "accept" && /* @__PURE__ */ (0, import_jsx_runtime45.jsx)(Form, { action: "", className: "mt-6", children: /* @__PURE__ */ (0, import_jsx_runtime45.jsx)(Button, { size: "lg", className: "w-full", children: "Accept invitation" }) }),
+      state === "mismatch" && /* @__PURE__ */ (0, import_jsx_runtime45.jsx)(Alert, { tone: "warning", className: "mt-4 text-left", children: L("You\u2019re signed in with a different email. Sign out and sign in or create an account with {0}.", { 0: email }) }),
+      state === "accept" && /* @__PURE__ */ (0, import_jsx_runtime45.jsx)(Form, { action: "", className: "mt-6", children: /* @__PURE__ */ (0, import_jsx_runtime45.jsx)(Button, { size: "lg", className: "w-full", children: L("Accept invitation") }) }),
       state === "signin" && /* @__PURE__ */ (0, import_jsx_runtime45.jsxs)("div", { className: "mt-6 grid gap-3", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime45.jsx)("a", { className: "btn btn-primary btn-lg", href: `/sign-up?next=${encodeURIComponent(path5)}`, children: "Create an account" }),
-        /* @__PURE__ */ (0, import_jsx_runtime45.jsx)("a", { className: "btn btn-secondary btn-lg", href: `/sign-in?next=${encodeURIComponent(path5)}`, children: "I already have an account" })
+        /* @__PURE__ */ (0, import_jsx_runtime45.jsx)("a", { className: "btn btn-primary btn-lg", href: `/sign-up?next=${encodeURIComponent(path5)}`, children: L("Create an account") }),
+        /* @__PURE__ */ (0, import_jsx_runtime45.jsx)("a", { className: "btn btn-secondary btn-lg", href: `/sign-in?next=${encodeURIComponent(path5)}`, children: L("I already have an account") })
       ] }),
-      state === "mismatch" && /* @__PURE__ */ (0, import_jsx_runtime45.jsx)(Form, { action: "/sign-out", className: "mt-4", children: /* @__PURE__ */ (0, import_jsx_runtime45.jsx)(Button, { variant: "secondary", children: "Sign out" }) })
+      state === "mismatch" && /* @__PURE__ */ (0, import_jsx_runtime45.jsx)(Form, { action: "/sign-out", className: "mt-4", children: /* @__PURE__ */ (0, import_jsx_runtime45.jsx)(Button, { variant: "secondary", children: L("Sign out") }) })
     ] })
   ] }) });
 }
@@ -35103,6 +36247,7 @@ var init_Admin = __esm({
     init_format();
     init_analytics();
     init_segments();
+    init_L();
     import_jsx_runtime45 = __toESM(require_jsx_runtime(), 1);
     TIMEZONES = ["Asia/Famagusta", "Asia/Nicosia", "Europe/Istanbul", "Europe/Athens", "Europe/London", "Europe/Berlin", "UTC"];
   }
@@ -35504,16 +36649,19 @@ function Shell({ step, children, maxStep }) {
   return /* @__PURE__ */ (0, import_jsx_runtime47.jsxs)("div", { className: "min-h-screen bg-cream", children: [
     /* @__PURE__ */ (0, import_jsx_runtime47.jsx)("header", { className: "border-b border-beige bg-paper", children: /* @__PURE__ */ (0, import_jsx_runtime47.jsxs)("div", { className: "mx-auto flex h-16 max-w-[980px] items-center justify-between px-4", children: [
       /* @__PURE__ */ (0, import_jsx_runtime47.jsx)(Logo, {}),
-      /* @__PURE__ */ (0, import_jsx_runtime47.jsx)("span", { className: "text-[13.5px] text-muted-ink", children: user?.name })
+      /* @__PURE__ */ (0, import_jsx_runtime47.jsxs)("span", { className: "flex items-center gap-3", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime47.jsx)("span", { className: "hidden text-[13.5px] text-muted-ink sm:inline", children: user?.name }),
+        /* @__PURE__ */ (0, import_jsx_runtime47.jsx)(LanguageSwitcher, {})
+      ] })
     ] }) }),
     /* @__PURE__ */ (0, import_jsx_runtime47.jsxs)("div", { className: "mx-auto max-w-[980px] px-4 py-8", children: [
-      /* @__PURE__ */ (0, import_jsx_runtime47.jsx)("ol", { className: "mb-8 grid grid-cols-5 gap-2", "aria-label": "Setup progress", children: STEPS.map((s, i) => {
+      /* @__PURE__ */ (0, import_jsx_runtime47.jsx)("ol", { className: "mb-8 grid grid-cols-5 gap-2", "aria-label": L("Setup progress"), children: STEPS.map((s, i) => {
         const n = i + 1;
         const done = n < step;
         const reachable = n <= maxStep;
         const inner = /* @__PURE__ */ (0, import_jsx_runtime47.jsxs)(import_jsx_runtime47.Fragment, { children: [
           /* @__PURE__ */ (0, import_jsx_runtime47.jsx)("span", { className: cn("flex h-7 w-7 shrink-0 items-center justify-center rounded-full text-[13px] font-semibold", n === step ? "bg-espresso text-cream" : done ? "bg-sage text-white" : "bg-beige text-muted-ink"), children: done ? /* @__PURE__ */ (0, import_jsx_runtime47.jsx)(LuCheck, { className: "h-4 w-4", "aria-hidden": "true" }) : n }),
-          /* @__PURE__ */ (0, import_jsx_runtime47.jsx)("span", { className: cn("hidden text-[13px] md:block", n === step ? "font-semibold text-ink" : "text-muted-ink"), children: s })
+          /* @__PURE__ */ (0, import_jsx_runtime47.jsx)("span", { className: cn("hidden text-[13px] md:block", n === step ? "font-semibold text-ink" : "text-muted-ink"), children: L(s) })
         ] });
         return /* @__PURE__ */ (0, import_jsx_runtime47.jsx)("li", { "aria-current": n === step ? "step" : void 0, children: reachable && n !== step ? /* @__PURE__ */ (0, import_jsx_runtime47.jsx)("a", { href: `/onboarding?step=${n}`, className: "flex items-center gap-2 border-t-2 border-beige-strong pt-3 hover:border-espresso", children: inner }) : /* @__PURE__ */ (0, import_jsx_runtime47.jsx)("div", { className: cn("flex items-center gap-2 border-t-2 pt-3", n === step ? "border-espresso" : "border-beige"), children: inner }) }, s);
       }) }),
@@ -35525,55 +36673,55 @@ function Shell({ step, children, maxStep }) {
 function OnboardingStep1({ values, errors = {}, maxStep }) {
   return /* @__PURE__ */ (0, import_jsx_runtime47.jsx)(Shell, { step: 1, maxStep, children: /* @__PURE__ */ (0, import_jsx_runtime47.jsxs)("div", { className: "grid grid-cols-1 gap-6 lg:grid-cols-[1fr_300px]", children: [
     /* @__PURE__ */ (0, import_jsx_runtime47.jsxs)("div", { className: "panel p-6 sm:p-8", children: [
-      /* @__PURE__ */ (0, import_jsx_runtime47.jsx)("h1", { className: "text-[26px] font-semibold", children: "Tell us about your caf\xE9" }),
-      /* @__PURE__ */ (0, import_jsx_runtime47.jsx)("p", { className: "mt-1 text-muted-ink", children: "Customers see your name, logo and colours on their loyalty card." }),
+      /* @__PURE__ */ (0, import_jsx_runtime47.jsx)("h1", { className: "text-[26px] font-semibold", children: L("Tell us about your caf\xE9") }),
+      /* @__PURE__ */ (0, import_jsx_runtime47.jsx)("p", { className: "mt-1 text-muted-ink", children: L("Customers see your name, logo and colours on their loyalty card.") }),
       /* @__PURE__ */ (0, import_jsx_runtime47.jsxs)(Form, { action: "/onboarding/1", multipart: true, className: "mt-6 grid gap-5", noValidate: true, children: [
         errors.form && /* @__PURE__ */ (0, import_jsx_runtime47.jsx)(Alert, { tone: "error", children: errors.form }),
         /* @__PURE__ */ (0, import_jsx_runtime47.jsx)("input", { type: "hidden", name: "plan", value: values.plan ?? "" }),
         /* @__PURE__ */ (0, import_jsx_runtime47.jsxs)("div", { className: "grid grid-cols-1 gap-5 sm:grid-cols-2", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime47.jsx)(Field, { label: "Caf\xE9 name", name: "name", error: errors.name, children: /* @__PURE__ */ (0, import_jsx_runtime47.jsx)(Input, { name: "name", required: true, maxLength: 120, defaultValue: values.name, error: errors.name, autoFocus: true }) }),
-          /* @__PURE__ */ (0, import_jsx_runtime47.jsx)(Field, { label: "Owner\u2019s name", name: "owner_name", error: errors.owner_name, children: /* @__PURE__ */ (0, import_jsx_runtime47.jsx)(Input, { name: "owner_name", required: true, maxLength: 120, defaultValue: values.owner_name, error: errors.owner_name }) }),
-          /* @__PURE__ */ (0, import_jsx_runtime47.jsx)(Field, { label: "Business email", name: "business_email", error: errors.business_email, children: /* @__PURE__ */ (0, import_jsx_runtime47.jsx)(Input, { name: "business_email", type: "email", required: true, defaultValue: values.business_email, error: errors.business_email }) }),
-          /* @__PURE__ */ (0, import_jsx_runtime47.jsx)(Field, { label: "Phone", name: "phone", optional: true, error: errors.phone, children: /* @__PURE__ */ (0, import_jsx_runtime47.jsx)(Input, { name: "phone", type: "tel", maxLength: 40, defaultValue: values.phone, error: errors.phone }) }),
-          /* @__PURE__ */ (0, import_jsx_runtime47.jsx)(Field, { label: "City", name: "city", error: errors.city, children: /* @__PURE__ */ (0, import_jsx_runtime47.jsx)(Input, { name: "city", required: true, maxLength: 80, defaultValue: values.city ?? "Girne", error: errors.city }) }),
-          /* @__PURE__ */ (0, import_jsx_runtime47.jsx)(Field, { label: "Website", name: "website", optional: true, error: errors.website, children: /* @__PURE__ */ (0, import_jsx_runtime47.jsx)(Input, { name: "website", type: "url", maxLength: 200, defaultValue: values.website, placeholder: "https://", error: errors.website }) })
+          /* @__PURE__ */ (0, import_jsx_runtime47.jsx)(Field, { label: L("Caf\xE9 name"), name: "name", error: errors.name, children: /* @__PURE__ */ (0, import_jsx_runtime47.jsx)(Input, { name: "name", required: true, maxLength: 120, defaultValue: values.name, error: errors.name, autoFocus: true }) }),
+          /* @__PURE__ */ (0, import_jsx_runtime47.jsx)(Field, { label: L("Owner\u2019s name"), name: "owner_name", error: errors.owner_name, children: /* @__PURE__ */ (0, import_jsx_runtime47.jsx)(Input, { name: "owner_name", required: true, maxLength: 120, defaultValue: values.owner_name, error: errors.owner_name }) }),
+          /* @__PURE__ */ (0, import_jsx_runtime47.jsx)(Field, { label: L("Business email"), name: "business_email", error: errors.business_email, children: /* @__PURE__ */ (0, import_jsx_runtime47.jsx)(Input, { name: "business_email", type: "email", required: true, defaultValue: values.business_email, error: errors.business_email }) }),
+          /* @__PURE__ */ (0, import_jsx_runtime47.jsx)(Field, { label: L("Phone"), name: "phone", optional: true, error: errors.phone, children: /* @__PURE__ */ (0, import_jsx_runtime47.jsx)(Input, { name: "phone", type: "tel", maxLength: 40, defaultValue: values.phone, error: errors.phone }) }),
+          /* @__PURE__ */ (0, import_jsx_runtime47.jsx)(Field, { label: L("City"), name: "city", error: errors.city, children: /* @__PURE__ */ (0, import_jsx_runtime47.jsx)(Input, { name: "city", required: true, maxLength: 80, defaultValue: values.city ?? "Girne", error: errors.city }) }),
+          /* @__PURE__ */ (0, import_jsx_runtime47.jsx)(Field, { label: L("Website"), name: "website", optional: true, error: errors.website, children: /* @__PURE__ */ (0, import_jsx_runtime47.jsx)(Input, { name: "website", type: "url", maxLength: 200, defaultValue: values.website, placeholder: "https://", error: errors.website }) })
         ] }),
-        /* @__PURE__ */ (0, import_jsx_runtime47.jsx)(Field, { label: "Address", name: "address", optional: true, children: /* @__PURE__ */ (0, import_jsx_runtime47.jsx)(Input, { name: "address", maxLength: 200, defaultValue: values.address }) }),
+        /* @__PURE__ */ (0, import_jsx_runtime47.jsx)(Field, { label: L("Address"), name: "address", optional: true, children: /* @__PURE__ */ (0, import_jsx_runtime47.jsx)(Input, { name: "address", maxLength: 200, defaultValue: values.address }) }),
         /* @__PURE__ */ (0, import_jsx_runtime47.jsxs)("div", { className: "grid grid-cols-1 gap-5 sm:grid-cols-3", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime47.jsx)(Field, { label: "Logo", name: "logo", optional: true, hint: "PNG, JPEG or WebP, max 1 MB.", error: errors.logo, className: "sm:col-span-1", children: /* @__PURE__ */ (0, import_jsx_runtime47.jsx)("input", { id: "logo", name: "logo", type: "file", accept: "image/png,image/jpeg,image/webp", className: "text-[13.5px]" }) }),
-          /* @__PURE__ */ (0, import_jsx_runtime47.jsx)(Field, { label: "Primary colour", name: "primary_colour", children: /* @__PURE__ */ (0, import_jsx_runtime47.jsx)("input", { id: "primary_colour", type: "color", name: "primary_colour", defaultValue: values.primary_colour ?? "#3B2925", className: "h-11 w-full cursor-pointer rounded-[10px] border border-beige-strong bg-paper p-1" }) }),
-          /* @__PURE__ */ (0, import_jsx_runtime47.jsx)(Field, { label: "Secondary colour", name: "secondary_colour", children: /* @__PURE__ */ (0, import_jsx_runtime47.jsx)("input", { id: "secondary_colour", type: "color", name: "secondary_colour", defaultValue: values.secondary_colour ?? "#B86F52", className: "h-11 w-full cursor-pointer rounded-[10px] border border-beige-strong bg-paper p-1" }) })
+          /* @__PURE__ */ (0, import_jsx_runtime47.jsx)(Field, { label: L("Logo"), name: "logo", optional: true, hint: L("PNG, JPEG or WebP, max 1 MB."), error: errors.logo, className: "sm:col-span-1", children: /* @__PURE__ */ (0, import_jsx_runtime47.jsx)("input", { id: "logo", name: "logo", type: "file", accept: "image/png,image/jpeg,image/webp", className: "text-[13.5px]" }) }),
+          /* @__PURE__ */ (0, import_jsx_runtime47.jsx)(Field, { label: L("Primary colour"), name: "primary_colour", children: /* @__PURE__ */ (0, import_jsx_runtime47.jsx)("input", { id: "primary_colour", type: "color", name: "primary_colour", defaultValue: values.primary_colour ?? "#3B2925", className: "h-11 w-full cursor-pointer rounded-[10px] border border-beige-strong bg-paper p-1" }) }),
+          /* @__PURE__ */ (0, import_jsx_runtime47.jsx)(Field, { label: L("Secondary colour"), name: "secondary_colour", children: /* @__PURE__ */ (0, import_jsx_runtime47.jsx)("input", { id: "secondary_colour", type: "color", name: "secondary_colour", defaultValue: values.secondary_colour ?? "#B86F52", className: "h-11 w-full cursor-pointer rounded-[10px] border border-beige-strong bg-paper p-1" }) })
         ] }),
         /* @__PURE__ */ (0, import_jsx_runtime47.jsxs)("div", { className: "grid grid-cols-1 gap-5 sm:grid-cols-2", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime47.jsx)(Field, { label: "Currency", name: "default_currency", hint: "Points are calculated in this currency.", children: /* @__PURE__ */ (0, import_jsx_runtime47.jsxs)(Select, { name: "default_currency", defaultValue: values.default_currency ?? "EUR", children: [
-            /* @__PURE__ */ (0, import_jsx_runtime47.jsx)("option", { value: "EUR", children: "Euro (EUR)" }),
-            /* @__PURE__ */ (0, import_jsx_runtime47.jsx)("option", { value: "TRY", children: "Turkish lira (TRY)" })
+          /* @__PURE__ */ (0, import_jsx_runtime47.jsx)(Field, { label: L("Currency"), name: "default_currency", hint: L("Points are calculated in this currency."), children: /* @__PURE__ */ (0, import_jsx_runtime47.jsxs)(Select, { name: "default_currency", defaultValue: values.default_currency ?? "EUR", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime47.jsx)("option", { value: "EUR", children: L("Euro (EUR)") }),
+            /* @__PURE__ */ (0, import_jsx_runtime47.jsx)("option", { value: "TRY", children: L("Turkish lira (TRY)") })
           ] }) }),
-          /* @__PURE__ */ (0, import_jsx_runtime47.jsx)(Field, { label: "Timezone", name: "timezone", children: /* @__PURE__ */ (0, import_jsx_runtime47.jsxs)(Select, { name: "timezone", defaultValue: values.timezone ?? "Asia/Famagusta", children: [
-            /* @__PURE__ */ (0, import_jsx_runtime47.jsx)("option", { value: "Asia/Famagusta", children: "Northern Cyprus (Asia/Famagusta)" }),
-            /* @__PURE__ */ (0, import_jsx_runtime47.jsx)("option", { value: "Europe/Istanbul", children: "Turkey (Europe/Istanbul)" }),
-            /* @__PURE__ */ (0, import_jsx_runtime47.jsx)("option", { value: "Asia/Nicosia", children: "Cyprus (Asia/Nicosia)" }),
-            /* @__PURE__ */ (0, import_jsx_runtime47.jsx)("option", { value: "Europe/London", children: "UK (Europe/London)" })
+          /* @__PURE__ */ (0, import_jsx_runtime47.jsx)(Field, { label: L("Timezone"), name: "timezone", children: /* @__PURE__ */ (0, import_jsx_runtime47.jsxs)(Select, { name: "timezone", defaultValue: values.timezone ?? "Asia/Famagusta", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime47.jsx)("option", { value: "Asia/Famagusta", children: L("Northern Cyprus (Asia/Famagusta)") }),
+            /* @__PURE__ */ (0, import_jsx_runtime47.jsx)("option", { value: "Europe/Istanbul", children: L("Turkey (Europe/Istanbul)") }),
+            /* @__PURE__ */ (0, import_jsx_runtime47.jsx)("option", { value: "Asia/Nicosia", children: L("Cyprus (Asia/Nicosia)") }),
+            /* @__PURE__ */ (0, import_jsx_runtime47.jsx)("option", { value: "Europe/London", children: L("UK (Europe/London)") })
           ] }) })
         ] }),
-        /* @__PURE__ */ (0, import_jsx_runtime47.jsx)("div", { children: /* @__PURE__ */ (0, import_jsx_runtime47.jsx)(Button, { size: "lg", children: "Save and continue" }) })
+        /* @__PURE__ */ (0, import_jsx_runtime47.jsx)("div", { children: /* @__PURE__ */ (0, import_jsx_runtime47.jsx)(Button, { size: "lg", children: L("Save and continue") }) })
       ] })
     ] }),
     /* @__PURE__ */ (0, import_jsx_runtime47.jsxs)("aside", { className: "text-[14px] text-muted-ink", children: [
-      /* @__PURE__ */ (0, import_jsx_runtime47.jsx)("p", { className: "font-medium text-ink", children: "What happens next" }),
-      /* @__PURE__ */ (0, import_jsx_runtime47.jsx)("p", { className: "mt-1", children: "Choose how customers earn, set your first reward and download your QR code. Nothing goes live until you activate it in the last step." })
+      /* @__PURE__ */ (0, import_jsx_runtime47.jsx)("p", { className: "font-medium text-ink", children: L("What happens next") }),
+      /* @__PURE__ */ (0, import_jsx_runtime47.jsx)("p", { className: "mt-1", children: L("Choose how customers earn, set your first reward and download your QR code. Nothing goes live until you activate it in the last step.") })
     ] })
   ] }) });
 }
 function OnboardingStep2({ values, pointsAllowed, maxStep }) {
   const opts = [
-    { v: "stamps", title: "Digital stamp card", body: "Recommended to start. \u201CCollect 9 stamps, get a free coffee.\u201D Easy for customers and staff." },
-    { v: "points", title: "Points", body: "Customers earn points per euro or per purchase and spend them on rewards you choose." },
-    { v: "both", title: "Both, side by side", body: "A stamp card for coffee plus points on everything else. Each balance is separate." }
+    { v: "stamps", title: L("Digital stamp card"), body: L("Recommended to start. \u201CCollect 9 stamps, get a free coffee.\u201D Easy for customers and staff.") },
+    { v: "points", title: L("Points"), body: L("Customers earn points per euro or per purchase and spend them on rewards you choose.") },
+    { v: "both", title: L("Both, side by side"), body: L("A stamp card for coffee plus points on everything else. Each balance is separate.") }
   ];
   return /* @__PURE__ */ (0, import_jsx_runtime47.jsx)(Shell, { step: 2, maxStep, children: /* @__PURE__ */ (0, import_jsx_runtime47.jsxs)("div", { className: "panel max-w-3xl p-6 sm:p-8", children: [
-    /* @__PURE__ */ (0, import_jsx_runtime47.jsx)("h1", { className: "text-[26px] font-semibold", children: "How should customers earn?" }),
-    /* @__PURE__ */ (0, import_jsx_runtime47.jsx)("p", { className: "mt-1 text-muted-ink", children: "You can add or change programmes later." }),
+    /* @__PURE__ */ (0, import_jsx_runtime47.jsx)("h1", { className: "text-[26px] font-semibold", children: L("How should customers earn?") }),
+    /* @__PURE__ */ (0, import_jsx_runtime47.jsx)("p", { className: "mt-1 text-muted-ink", children: L("You can add or change programmes later.") }),
     /* @__PURE__ */ (0, import_jsx_runtime47.jsxs)(Form, { action: "/onboarding/2", className: "mt-6 grid gap-3", children: [
       opts.map((o) => {
         const disabled = o.v !== "stamps" && !pointsAllowed;
@@ -35583,67 +36731,67 @@ function OnboardingStep2({ values, pointsAllowed, maxStep }) {
             /* @__PURE__ */ (0, import_jsx_runtime47.jsxs)("span", { className: "block text-[16px] font-semibold", children: [
               o.title,
               " ",
-              o.v === "stamps" && /* @__PURE__ */ (0, import_jsx_runtime47.jsx)("span", { className: "badge badge-sage ml-1", children: "Recommended" })
+              o.v === "stamps" && /* @__PURE__ */ (0, import_jsx_runtime47.jsx)("span", { className: "badge badge-sage ml-1", children: L("Recommended") })
             ] }),
-            /* @__PURE__ */ (0, import_jsx_runtime47.jsx)("span", { className: "block text-[14.5px] text-muted-ink", children: disabled ? "Points are included in the Premium plan." : o.body })
+            /* @__PURE__ */ (0, import_jsx_runtime47.jsx)("span", { className: "block text-[14.5px] text-muted-ink", children: disabled ? L("Points are included in the Premium plan.") : o.body })
           ] })
         ] }, o.v);
       }),
       /* @__PURE__ */ (0, import_jsx_runtime47.jsxs)("div", { className: "mt-3 flex gap-3", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime47.jsx)(Button, { size: "lg", children: "Continue" }),
-        /* @__PURE__ */ (0, import_jsx_runtime47.jsx)("a", { href: "/onboarding?step=1", className: "btn btn-ghost btn-lg", children: "Back" })
+        /* @__PURE__ */ (0, import_jsx_runtime47.jsx)(Button, { size: "lg", children: L("Continue") }),
+        /* @__PURE__ */ (0, import_jsx_runtime47.jsx)("a", { href: "/onboarding?step=1", className: "btn btn-ghost btn-lg", children: L("Back") })
       ] })
     ] })
   ] }) });
 }
 function OnboardingStep3({ values, errors = {}, hasStamps, hasPoints, currency, maxStep }) {
   return /* @__PURE__ */ (0, import_jsx_runtime47.jsx)(Shell, { step: 3, maxStep, children: /* @__PURE__ */ (0, import_jsx_runtime47.jsxs)("div", { className: "panel max-w-3xl p-6 sm:p-8", children: [
-    /* @__PURE__ */ (0, import_jsx_runtime47.jsx)("h1", { className: "text-[26px] font-semibold", children: "Set your first reward" }),
-    /* @__PURE__ */ (0, import_jsx_runtime47.jsx)("p", { className: "mt-1 text-muted-ink", children: "For example: \u201CCollect 9 stamps and receive 1 free regular coffee.\u201D" }),
+    /* @__PURE__ */ (0, import_jsx_runtime47.jsx)("h1", { className: "text-[26px] font-semibold", children: L("Set your first reward") }),
+    /* @__PURE__ */ (0, import_jsx_runtime47.jsx)("p", { className: "mt-1 text-muted-ink", children: L("For example: \u201CCollect 9 stamps and receive 1 free regular coffee.\u201D") }),
     /* @__PURE__ */ (0, import_jsx_runtime47.jsxs)(Form, { action: "/onboarding/3", className: "mt-6 grid gap-5", noValidate: true, children: [
       hasStamps && /* @__PURE__ */ (0, import_jsx_runtime47.jsxs)("fieldset", { className: "grid gap-4 rounded-[14px] border border-beige p-4", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime47.jsx)("legend", { className: "px-1 text-[14px] font-semibold", children: "Stamp card" }),
-        /* @__PURE__ */ (0, import_jsx_runtime47.jsx)(Field, { label: "Qualifying purchase", name: "eligiblePurchase", error: errors.eligiblePurchase, children: /* @__PURE__ */ (0, import_jsx_runtime47.jsx)(Input, { name: "eligiblePurchase", maxLength: 120, defaultValue: values.eligiblePurchase ?? "Any handcrafted coffee drink", error: errors.eligiblePurchase }) }),
+        /* @__PURE__ */ (0, import_jsx_runtime47.jsx)("legend", { className: "px-1 text-[14px] font-semibold", children: L("Stamp card") }),
+        /* @__PURE__ */ (0, import_jsx_runtime47.jsx)(Field, { label: L("Qualifying purchase"), name: "eligiblePurchase", error: errors.eligiblePurchase, children: /* @__PURE__ */ (0, import_jsx_runtime47.jsx)(Input, { name: "eligiblePurchase", maxLength: 120, defaultValue: values.eligiblePurchase ?? L("Any handcrafted coffee drink"), error: errors.eligiblePurchase }) }),
         /* @__PURE__ */ (0, import_jsx_runtime47.jsxs)("div", { className: "grid grid-cols-1 gap-4 sm:grid-cols-3", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime47.jsx)(Field, { label: "Stamps required", name: "stampsRequired", error: errors.stampsRequired, children: /* @__PURE__ */ (0, import_jsx_runtime47.jsx)(Input, { name: "stampsRequired", type: "number", min: 2, max: 30, defaultValue: values.stampsRequired ?? "9", error: errors.stampsRequired }) }),
-          /* @__PURE__ */ (0, import_jsx_runtime47.jsx)(Field, { label: "Reward", name: "rewardName", error: errors.rewardName, className: "sm:col-span-2", children: /* @__PURE__ */ (0, import_jsx_runtime47.jsx)(Input, { name: "rewardName", maxLength: 80, defaultValue: values.rewardName ?? "Free Regular Coffee", error: errors.rewardName }) })
+          /* @__PURE__ */ (0, import_jsx_runtime47.jsx)(Field, { label: L("Stamps required"), name: "stampsRequired", error: errors.stampsRequired, children: /* @__PURE__ */ (0, import_jsx_runtime47.jsx)(Input, { name: "stampsRequired", type: "number", min: 2, max: 30, defaultValue: values.stampsRequired ?? "9", error: errors.stampsRequired }) }),
+          /* @__PURE__ */ (0, import_jsx_runtime47.jsx)(Field, { label: L("Reward"), name: "rewardName", error: errors.rewardName, className: "sm:col-span-2", children: /* @__PURE__ */ (0, import_jsx_runtime47.jsx)(Input, { name: "rewardName", maxLength: 80, defaultValue: values.rewardName ?? L("Free Regular Coffee"), error: errors.rewardName }) })
         ] }),
         /* @__PURE__ */ (0, import_jsx_runtime47.jsxs)("div", { className: "grid grid-cols-1 gap-4 sm:grid-cols-2", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime47.jsx)(Field, { label: "Reward valid for (days)", name: "validityDays", optional: true, hint: "After the card is completed. Empty means no expiry.", error: errors.validityDays, children: /* @__PURE__ */ (0, import_jsx_runtime47.jsx)(Input, { name: "validityDays", type: "number", min: 1, max: 730, defaultValue: values.validityDays ?? "30", error: errors.validityDays }) }),
-          /* @__PURE__ */ (0, import_jsx_runtime47.jsx)(Field, { label: "Restrictions", name: "rewardDescription", optional: true, children: /* @__PURE__ */ (0, import_jsx_runtime47.jsx)(Input, { name: "rewardDescription", maxLength: 200, defaultValue: values.rewardDescription ?? "Any regular-size hot or iced coffee" }) })
+          /* @__PURE__ */ (0, import_jsx_runtime47.jsx)(Field, { label: L("Reward valid for (days)"), name: "validityDays", optional: true, hint: L("After the card is completed. Empty means no expiry."), error: errors.validityDays, children: /* @__PURE__ */ (0, import_jsx_runtime47.jsx)(Input, { name: "validityDays", type: "number", min: 1, max: 730, defaultValue: values.validityDays ?? "30", error: errors.validityDays }) }),
+          /* @__PURE__ */ (0, import_jsx_runtime47.jsx)(Field, { label: L("Restrictions"), name: "rewardDescription", optional: true, children: /* @__PURE__ */ (0, import_jsx_runtime47.jsx)(Input, { name: "rewardDescription", maxLength: 200, defaultValue: values.rewardDescription ?? L("Any regular-size hot or iced coffee") }) })
         ] }),
-        /* @__PURE__ */ (0, import_jsx_runtime47.jsx)(Checkbox, { name: "allowWithOtherPromotions", value: "1", defaultChecked: values.allowWithOtherPromotions === "1", label: "Give a stamp even when the purchase used another promotion" })
+        /* @__PURE__ */ (0, import_jsx_runtime47.jsx)(Checkbox, { name: "allowWithOtherPromotions", value: "1", defaultChecked: values.allowWithOtherPromotions === "1", label: L("Give a stamp even when the purchase used another promotion") })
       ] }),
       hasPoints && /* @__PURE__ */ (0, import_jsx_runtime47.jsxs)("fieldset", { className: "grid gap-4 rounded-[14px] border border-beige p-4", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime47.jsx)("legend", { className: "px-1 text-[14px] font-semibold", children: "Points" }),
+        /* @__PURE__ */ (0, import_jsx_runtime47.jsx)("legend", { className: "px-1 text-[14px] font-semibold", children: L("Points") }),
         /* @__PURE__ */ (0, import_jsx_runtime47.jsxs)("div", { className: "grid grid-cols-1 gap-4 sm:grid-cols-3", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime47.jsx)(Field, { label: `Points per ${currency === "EUR" ? "\u20AC1" : "\u20BA1"}`, name: "pointsPerUnit", error: errors.pointsPerUnit, children: /* @__PURE__ */ (0, import_jsx_runtime47.jsx)(Input, { name: "pointsPerUnit", type: "number", min: 1, max: 100, defaultValue: values.pointsPerUnit ?? "1" }) }),
-          /* @__PURE__ */ (0, import_jsx_runtime47.jsx)(Field, { label: "First points reward", name: "pointsRewardName", error: errors.pointsRewardName, children: /* @__PURE__ */ (0, import_jsx_runtime47.jsx)(Input, { name: "pointsRewardName", maxLength: 80, defaultValue: values.pointsRewardName ?? "Free Coffee Upgrade" }) }),
-          /* @__PURE__ */ (0, import_jsx_runtime47.jsx)(Field, { label: "Costs (points)", name: "pointsRewardCost", error: errors.pointsRewardCost, children: /* @__PURE__ */ (0, import_jsx_runtime47.jsx)(Input, { name: "pointsRewardCost", type: "number", min: 1, max: 1e5, defaultValue: values.pointsRewardCost ?? "40" }) })
+          /* @__PURE__ */ (0, import_jsx_runtime47.jsx)(Field, { label: L("Points per {0}", { 0: currency === "EUR" ? "\u20AC1" : "\u20BA1" }), name: "pointsPerUnit", error: errors.pointsPerUnit, children: /* @__PURE__ */ (0, import_jsx_runtime47.jsx)(Input, { name: "pointsPerUnit", type: "number", min: 1, max: 100, defaultValue: values.pointsPerUnit ?? "1" }) }),
+          /* @__PURE__ */ (0, import_jsx_runtime47.jsx)(Field, { label: L("First points reward"), name: "pointsRewardName", error: errors.pointsRewardName, children: /* @__PURE__ */ (0, import_jsx_runtime47.jsx)(Input, { name: "pointsRewardName", maxLength: 80, defaultValue: values.pointsRewardName ?? L("Free Coffee Upgrade") }) }),
+          /* @__PURE__ */ (0, import_jsx_runtime47.jsx)(Field, { label: L("Costs (points)"), name: "pointsRewardCost", error: errors.pointsRewardCost, children: /* @__PURE__ */ (0, import_jsx_runtime47.jsx)(Input, { name: "pointsRewardCost", type: "number", min: 1, max: 1e5, defaultValue: values.pointsRewardCost ?? "40" }) })
         ] })
       ] }),
       /* @__PURE__ */ (0, import_jsx_runtime47.jsxs)("fieldset", { className: "grid gap-3 rounded-[14px] border border-beige p-4", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime47.jsx)("legend", { className: "px-1 text-[14px] font-semibold", children: "Bring a friend" }),
+        /* @__PURE__ */ (0, import_jsx_runtime47.jsx)("legend", { className: "px-1 text-[14px] font-semibold", children: L("Bring a friend") }),
         /* @__PURE__ */ (0, import_jsx_runtime47.jsx)(
           Checkbox,
           {
             name: "referral_on",
             value: "1",
             defaultChecked: values.referral_on !== "0",
-            label: "Reward customers who bring a friend",
-            hint: "Each customer gets an invite link. When their friend makes a first purchase, both of them get a reward. You can change this later under Referrals."
+            label: L("Reward customers who bring a friend"),
+            hint: L("Each customer gets an invite link. When their friend makes a first purchase, both of them get a reward. You can change this later under Referrals.")
           }
         ),
         /* @__PURE__ */ (0, import_jsx_runtime47.jsx)("input", { type: "hidden", name: "referral_seen", value: "1" }),
         /* @__PURE__ */ (0, import_jsx_runtime47.jsxs)("div", { className: "grid grid-cols-1 gap-3 sm:grid-cols-2", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime47.jsx)(Field, { label: `The inviter gets (${hasStamps ? "stamps" : "points"})`, name: "referral_referrer", children: /* @__PURE__ */ (0, import_jsx_runtime47.jsx)(Input, { name: "referral_referrer", type: "number", min: 1, max: 1e3, defaultValue: values.referral_referrer ?? (hasStamps ? "1" : "20") }) }),
-          /* @__PURE__ */ (0, import_jsx_runtime47.jsx)(Field, { label: `Their friend gets (${hasStamps ? "stamps" : "points"})`, name: "referral_referred", optional: true, hint: "Leave empty for nothing.", children: /* @__PURE__ */ (0, import_jsx_runtime47.jsx)(Input, { name: "referral_referred", type: "number", min: 0, max: 1e3, defaultValue: values.referral_referred ?? (hasStamps ? "1" : "20") }) })
+          /* @__PURE__ */ (0, import_jsx_runtime47.jsx)(Field, { label: L("The inviter gets ({0})", { 0: hasStamps ? L("stamps") : L("points") }), name: "referral_referrer", children: /* @__PURE__ */ (0, import_jsx_runtime47.jsx)(Input, { name: "referral_referrer", type: "number", min: 1, max: 1e3, defaultValue: values.referral_referrer ?? (hasStamps ? "1" : "20") }) }),
+          /* @__PURE__ */ (0, import_jsx_runtime47.jsx)(Field, { label: L("Their friend gets ({0})", { 0: hasStamps ? L("stamps") : L("points") }), name: "referral_referred", optional: true, hint: L("Leave empty for nothing."), children: /* @__PURE__ */ (0, import_jsx_runtime47.jsx)(Input, { name: "referral_referred", type: "number", min: 0, max: 1e3, defaultValue: values.referral_referred ?? (hasStamps ? "1" : "20") }) })
         ] })
       ] }),
-      /* @__PURE__ */ (0, import_jsx_runtime47.jsx)(Field, { label: "Programme terms", name: "terms", optional: true, hint: "Shown on your public loyalty page.", children: /* @__PURE__ */ (0, import_jsx_runtime47.jsx)(Textarea, { name: "terms", rows: 3, maxLength: 2e3, defaultValue: values.terms ?? "One stamp per qualifying drink. Rewards have no cash value and cannot be exchanged." }) }),
+      /* @__PURE__ */ (0, import_jsx_runtime47.jsx)(Field, { label: L("Programme terms"), name: "terms", optional: true, hint: L("Shown on your public loyalty page."), children: /* @__PURE__ */ (0, import_jsx_runtime47.jsx)(Textarea, { name: "terms", rows: 3, maxLength: 2e3, defaultValue: values.terms ?? L("One stamp per qualifying drink. Rewards have no cash value and cannot be exchanged.") }) }),
       /* @__PURE__ */ (0, import_jsx_runtime47.jsxs)("div", { className: "flex gap-3", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime47.jsx)(Button, { size: "lg", children: "Save and continue" }),
-        /* @__PURE__ */ (0, import_jsx_runtime47.jsx)("a", { href: "/onboarding?step=2", className: "btn btn-ghost btn-lg", children: "Back" })
+        /* @__PURE__ */ (0, import_jsx_runtime47.jsx)(Button, { size: "lg", children: L("Save and continue") }),
+        /* @__PURE__ */ (0, import_jsx_runtime47.jsx)("a", { href: "/onboarding?step=2", className: "btn btn-ghost btn-lg", children: L("Back") })
       ] })
     ] })
   ] }) });
@@ -35651,44 +36799,48 @@ function OnboardingStep3({ values, errors = {}, hasStamps, hasPoints, currency, 
 function OnboardingStep4({ svg, url, slug, maxStep, cafe, values, errors = {} }) {
   return /* @__PURE__ */ (0, import_jsx_runtime47.jsx)(Shell, { step: 4, maxStep, children: /* @__PURE__ */ (0, import_jsx_runtime47.jsxs)("div", { className: "grid grid-cols-1 gap-6 lg:grid-cols-[minmax(0,1fr)_340px]", children: [
     /* @__PURE__ */ (0, import_jsx_runtime47.jsxs)("div", { className: "panel p-6 sm:p-8", children: [
-      /* @__PURE__ */ (0, import_jsx_runtime47.jsx)("h1", { className: "text-[26px] font-semibold", children: "Make it yours" }),
-      /* @__PURE__ */ (0, import_jsx_runtime47.jsx)("p", { className: "mt-1 text-muted-ink", children: "Pick how your page and stamp card look to customers. Everything here is optional and can be changed later in Caf\xE9 Settings." }),
+      /* @__PURE__ */ (0, import_jsx_runtime47.jsx)("h1", { className: "text-[26px] font-semibold", children: L("Make it yours") }),
+      /* @__PURE__ */ (0, import_jsx_runtime47.jsx)("p", { className: "mt-1 text-muted-ink", children: L("Pick how your page and stamp card look to customers. Everything here is optional and can be changed later in Caf\xE9 Settings.") }),
       /* @__PURE__ */ (0, import_jsx_runtime47.jsxs)(Form, { action: "/onboarding/4", multipart: true, className: "mt-6 grid gap-6", id: "look-form", noValidate: true, children: [
         errors.form && /* @__PURE__ */ (0, import_jsx_runtime47.jsx)(Alert, { tone: "error", children: errors.form }),
         /* @__PURE__ */ (0, import_jsx_runtime47.jsx)(LookFields, { values, errors, primary: cafe.primaryColour, secondary: cafe.secondaryColour, bannerUrl: cafe.bannerUrl, showRemoveBanner: true }),
         /* @__PURE__ */ (0, import_jsx_runtime47.jsxs)("div", { className: "flex gap-3", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime47.jsx)(Button, { size: "lg", children: "Continue to review" }),
-          /* @__PURE__ */ (0, import_jsx_runtime47.jsx)("a", { href: "/onboarding?step=3", className: "btn btn-ghost btn-lg", children: "Back" })
+          /* @__PURE__ */ (0, import_jsx_runtime47.jsx)(Button, { size: "lg", children: L("Continue to review") }),
+          /* @__PURE__ */ (0, import_jsx_runtime47.jsx)("a", { href: "/onboarding?step=3", className: "btn btn-ghost btn-lg", children: L("Back") })
         ] })
       ] })
     ] }),
     /* @__PURE__ */ (0, import_jsx_runtime47.jsxs)("div", { className: "grid content-start gap-4", children: [
       /* @__PURE__ */ (0, import_jsx_runtime47.jsxs)("div", { children: [
-        /* @__PURE__ */ (0, import_jsx_runtime47.jsx)("p", { className: "mb-2 text-[13px] font-medium text-muted-ink", children: "Live preview" }),
+        /* @__PURE__ */ (0, import_jsx_runtime47.jsx)("p", { className: "mb-2 text-[13px] font-medium text-muted-ink", children: L("Live preview") }),
         /* @__PURE__ */ (0, import_jsx_runtime47.jsx)(
           Island,
           {
             name: "BrandPreview",
-            props: { formId: "look-form", initial: { ...cafe, layout: values.page_layout || "classic", tagline: values.tagline ?? "" }, stampIcon: values.stamp_icon || "bean", subtitle: "Loyalty by Perkora", label: "Preview of the customer card" }
+            props: { formId: "look-form", initial: { ...cafe, layout: values.page_layout || "classic", tagline: values.tagline ?? "" }, stampIcon: values.stamp_icon || "bean", subtitle: L("Loyalty by Perkora"), label: L("Preview of the customer card") }
           }
         )
       ] }),
       /* @__PURE__ */ (0, import_jsx_runtime47.jsxs)("div", { className: "panel p-5", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime47.jsx)("h2", { className: "text-[16px] font-semibold", children: "Your QR code" }),
+        /* @__PURE__ */ (0, import_jsx_runtime47.jsx)("h2", { className: "text-[16px] font-semibold", children: L("Your QR code") }),
         /* @__PURE__ */ (0, import_jsx_runtime47.jsx)("div", { className: "mx-auto mt-3 aspect-square w-40 rounded-[12px] border border-beige bg-white p-1.5 [&>svg]:h-full [&>svg]:w-full", dangerouslySetInnerHTML: { __html: svg } }),
-        /* @__PURE__ */ (0, import_jsx_runtime47.jsx)("p", { className: "mt-3 text-[13px] text-muted-ink", children: "Customers scan it to open your page and join:" }),
+        /* @__PURE__ */ (0, import_jsx_runtime47.jsx)("p", { className: "mt-3 text-[13px] text-muted-ink", children: L("Customers scan it to open your page and join:") }),
         /* @__PURE__ */ (0, import_jsx_runtime47.jsx)("p", { className: "mt-1 break-all text-[13px] font-medium", children: url }),
         /* @__PURE__ */ (0, import_jsx_runtime47.jsxs)("div", { className: "mt-3 grid gap-2", children: [
           /* @__PURE__ */ (0, import_jsx_runtime47.jsxs)("a", { href: `/c/${slug}/qr.svg?download=1`, className: "btn btn-secondary btn-sm", children: [
             /* @__PURE__ */ (0, import_jsx_runtime47.jsx)(LuDownload, { className: "h-4 w-4", "aria-hidden": "true" }),
-            " Download QR code"
+            " ",
+            " ",
+            L("Download QR code")
           ] }),
           /* @__PURE__ */ (0, import_jsx_runtime47.jsxs)("a", { href: "/dashboard/settings/qr/poster", target: "_blank", className: "btn btn-secondary btn-sm", children: [
             /* @__PURE__ */ (0, import_jsx_runtime47.jsx)(LuPrinter, { className: "h-4 w-4", "aria-hidden": "true" }),
-            " Print-ready poster"
+            " ",
+            " ",
+            L("Print-ready poster")
           ] })
         ] }),
-        /* @__PURE__ */ (0, import_jsx_runtime47.jsx)("p", { className: "mt-2 text-[12.5px] text-muted-ink", children: "The page says \u201Cnot available yet\u201D until you activate in the next step." })
+        /* @__PURE__ */ (0, import_jsx_runtime47.jsx)("p", { className: "mt-2 text-[12.5px] text-muted-ink", children: L("The page says \u201Cnot available yet\u201D until you activate in the next step.") })
       ] })
     ] })
   ] }) });
@@ -35696,23 +36848,23 @@ function OnboardingStep4({ svg, url, slug, maxStep, cafe, values, errors = {} })
 function OnboardingStep5({ cafe, programmes, plan, maxStep }) {
   return /* @__PURE__ */ (0, import_jsx_runtime47.jsx)(Shell, { step: 5, maxStep, children: /* @__PURE__ */ (0, import_jsx_runtime47.jsxs)("div", { className: "grid grid-cols-1 gap-6 lg:grid-cols-[1fr_320px]", children: [
     /* @__PURE__ */ (0, import_jsx_runtime47.jsxs)("div", { className: "panel p-6 sm:p-8", children: [
-      /* @__PURE__ */ (0, import_jsx_runtime47.jsx)("h1", { className: "text-[26px] font-semibold", children: "Review and activate" }),
+      /* @__PURE__ */ (0, import_jsx_runtime47.jsx)("h1", { className: "text-[26px] font-semibold", children: L("Review and activate") }),
       /* @__PURE__ */ (0, import_jsx_runtime47.jsx)("dl", { className: "mt-6 divide-y divide-beige", children: [
-        ["Caf\xE9", `${cafe.name}${cafe.city ? `, ${cafe.city}` : ""}`, 1],
-        ["Contact", [cafe.business_email, cafe.phone].filter(Boolean).join(" \xB7 "), 1],
-        ["Currency and timezone", `${cafe.default_currency} \xB7 ${cafe.timezone}`, 1],
+        [L("Caf\xE9"), `${cafe.name}${cafe.city ? `, ${cafe.city}` : ""}`, 1],
+        [L("Contact"), [cafe.business_email, cafe.phone].filter(Boolean).join(" \xB7 "), 1],
+        [L("Currency and timezone"), `${cafe.default_currency} \xB7 ${cafe.timezone}`, 1],
         ...programmes.map((p) => [p.name, p.summary, 3]),
-        ["Plan", `${plan} \u2014 free trial, no payment taken`, 0]
+        [L("Plan"), L("{0} \u2014 free trial, no payment taken", { 0: plan }), 0]
       ].map(([k, v, step]) => /* @__PURE__ */ (0, import_jsx_runtime47.jsxs)("div", { className: "flex flex-col gap-1 py-3 sm:flex-row sm:items-center sm:justify-between", children: [
         /* @__PURE__ */ (0, import_jsx_runtime47.jsx)("dt", { className: "text-[14px] text-muted-ink", children: k }),
         /* @__PURE__ */ (0, import_jsx_runtime47.jsxs)("dd", { className: "flex items-center gap-3 text-[15px]", children: [
           v,
-          step ? /* @__PURE__ */ (0, import_jsx_runtime47.jsx)("a", { href: `/onboarding?step=${step}`, className: "text-[13px] link", children: "Edit" }) : null
+          step ? /* @__PURE__ */ (0, import_jsx_runtime47.jsx)("a", { href: `/onboarding?step=${step}`, className: "text-[13px] link", children: L("Edit") }) : null
         ] })
       ] }, String(k))) }),
       /* @__PURE__ */ (0, import_jsx_runtime47.jsxs)(Form, { action: "/onboarding/5", className: "mt-6 flex flex-wrap items-center gap-3", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime47.jsx)(Button, { size: "lg", children: "Activate loyalty programme" }),
-        /* @__PURE__ */ (0, import_jsx_runtime47.jsx)("a", { href: "/onboarding?step=4", className: "btn btn-ghost btn-lg", children: "Back" })
+        /* @__PURE__ */ (0, import_jsx_runtime47.jsx)(Button, { size: "lg", children: L("Activate loyalty programme") }),
+        /* @__PURE__ */ (0, import_jsx_runtime47.jsx)("a", { href: "/onboarding?step=4", className: "btn btn-ghost btn-lg", children: L("Back") })
       ] })
     ] }),
     /* @__PURE__ */ (0, import_jsx_runtime47.jsx)(CardPreview, { cafe })
@@ -35725,8 +36877,8 @@ function CardPreview({ cafe }) {
       /* @__PURE__ */ (0, import_jsx_runtime47.jsx)("span", { className: "font-display text-[17px] font-semibold", children: cafe.name })
     ] }),
     /* @__PURE__ */ (0, import_jsx_runtime47.jsxs)("div", { className: "p-5", children: [
-      /* @__PURE__ */ (0, import_jsx_runtime47.jsx)(StampGrid, { required: Number(cafe.stamps_required ?? 9), filled: 3, size: 34, color: cafe.secondary_colour, icon: cafe.settings?.stampIcon, ariaLabel: "Preview of the stamp card" }),
-      /* @__PURE__ */ (0, import_jsx_runtime47.jsx)("p", { className: "mt-3 text-[14px] text-muted-ink", children: "Customer card preview" })
+      /* @__PURE__ */ (0, import_jsx_runtime47.jsx)(StampGrid, { required: Number(cafe.stamps_required ?? 9), filled: 3, size: 34, color: cafe.secondary_colour, icon: cafe.settings?.stampIcon, ariaLabel: L("Preview of the stamp card") }),
+      /* @__PURE__ */ (0, import_jsx_runtime47.jsx)("p", { className: "mt-3 text-[14px] text-muted-ink", children: L("Customer card preview") })
     ] })
   ] });
 }
@@ -35734,43 +36886,42 @@ function OnboardingDone({ cafe, url, svg, programmes }) {
   return /* @__PURE__ */ (0, import_jsx_runtime47.jsx)("div", { className: "min-h-screen bg-cream", children: /* @__PURE__ */ (0, import_jsx_runtime47.jsxs)("div", { className: "mx-auto max-w-[880px] px-4 py-12", children: [
     /* @__PURE__ */ (0, import_jsx_runtime47.jsxs)("div", { className: "text-center", children: [
       /* @__PURE__ */ (0, import_jsx_runtime47.jsx)("span", { className: "mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-success text-white animate-stamp-in", children: /* @__PURE__ */ (0, import_jsx_runtime47.jsx)(LuCheck, { className: "h-8 w-8", "aria-hidden": "true" }) }),
-      /* @__PURE__ */ (0, import_jsx_runtime47.jsxs)("h1", { className: "mt-5 text-[32px] font-semibold", children: [
-        cafe.name,
-        " is live on Perkora"
-      ] }),
-      /* @__PURE__ */ (0, import_jsx_runtime47.jsx)("p", { className: "mt-2 text-muted-ink", children: "Customers can join now by scanning your QR code." })
+      /* @__PURE__ */ (0, import_jsx_runtime47.jsx)("h1", { className: "mt-5 text-[32px] font-semibold", children: L("{0} is live on Perkora", { 0: cafe.name }) }),
+      /* @__PURE__ */ (0, import_jsx_runtime47.jsx)("p", { className: "mt-2 text-muted-ink", children: L("Customers can join now by scanning your QR code.") })
     ] }),
     /* @__PURE__ */ (0, import_jsx_runtime47.jsxs)("div", { className: "mt-10 grid grid-cols-1 gap-5 md:grid-cols-[280px_1fr]", children: [
       /* @__PURE__ */ (0, import_jsx_runtime47.jsxs)("div", { className: "panel p-4", children: [
         /* @__PURE__ */ (0, import_jsx_runtime47.jsx)("div", { className: "aspect-square w-full [&>svg]:h-full [&>svg]:w-full", dangerouslySetInnerHTML: { __html: svg } }),
         /* @__PURE__ */ (0, import_jsx_runtime47.jsxs)("a", { href: `/c/${cafe.slug}/qr.svg?download=1`, className: "btn btn-secondary btn-sm mt-3 w-full", children: [
           /* @__PURE__ */ (0, import_jsx_runtime47.jsx)(LuDownload, { className: "h-4 w-4", "aria-hidden": "true" }),
-          " Download QR code"
+          " ",
+          " ",
+          L("Download QR code")
         ] })
       ] }),
       /* @__PURE__ */ (0, import_jsx_runtime47.jsxs)("div", { className: "panel p-6", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime47.jsx)("h2", { className: "text-[18px] font-semibold", children: "Your programme" }),
+        /* @__PURE__ */ (0, import_jsx_runtime47.jsx)("h2", { className: "text-[18px] font-semibold", children: L("Your programme") }),
         /* @__PURE__ */ (0, import_jsx_runtime47.jsx)("ul", { className: "mt-2 space-y-1 text-[15px]", children: programmes.map((p) => /* @__PURE__ */ (0, import_jsx_runtime47.jsxs)("li", { children: [
           /* @__PURE__ */ (0, import_jsx_runtime47.jsxs)("span", { className: "font-medium", children: [
             p.name,
             ":"
           ] }),
           " ",
-          p.summary
+          L(p.summary)
         ] }, p.name)) }),
-        /* @__PURE__ */ (0, import_jsx_runtime47.jsx)("h2", { className: "mt-5 text-[18px] font-semibold", children: "Enrolment link" }),
-        /* @__PURE__ */ (0, import_jsx_runtime47.jsx)(Island, { name: "CopyField", props: { value: url, copyLabel: "Copy", copiedLabel: "Copied" } }),
-        /* @__PURE__ */ (0, import_jsx_runtime47.jsx)("h2", { className: "mt-5 text-[18px] font-semibold", children: "Instructions for staff" }),
+        /* @__PURE__ */ (0, import_jsx_runtime47.jsx)("h2", { className: "mt-5 text-[18px] font-semibold", children: L("Enrolment link") }),
+        /* @__PURE__ */ (0, import_jsx_runtime47.jsx)(Island, { name: "CopyField", props: { value: url, copyLabel: L("Copy"), copiedLabel: L("Copied") } }),
+        /* @__PURE__ */ (0, import_jsx_runtime47.jsx)("h2", { className: "mt-5 text-[18px] font-semibold", children: L("Instructions for staff") }),
         /* @__PURE__ */ (0, import_jsx_runtime47.jsxs)("ol", { className: "mt-2 list-decimal space-y-1 pl-5 text-[14.5px] text-muted-ink", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime47.jsx)("li", { children: "Open perkora on the till device and sign in, then open the Counter terminal." }),
-          /* @__PURE__ */ (0, import_jsx_runtime47.jsx)("li", { children: "Scan the customer\u2019s card or type their member code." }),
-          /* @__PURE__ */ (0, import_jsx_runtime47.jsx)("li", { children: "Tap Add stamp, check the change, and confirm." }),
-          /* @__PURE__ */ (0, import_jsx_runtime47.jsx)("li", { children: "When a reward is ready, tap Redeem and confirm before handing it over." })
+          /* @__PURE__ */ (0, import_jsx_runtime47.jsx)("li", { children: L("Open perkora on the till device and sign in, then open the Counter terminal.") }),
+          /* @__PURE__ */ (0, import_jsx_runtime47.jsx)("li", { children: L("Scan the customer\u2019s card or type their member code. With Quick stamp on, one stamp is added straight away.") }),
+          /* @__PURE__ */ (0, import_jsx_runtime47.jsx)("li", { children: L("Wrong person or tapped twice? Tap Undo on the green screen.") }),
+          /* @__PURE__ */ (0, import_jsx_runtime47.jsx)("li", { children: L("When a reward is ready, tap Redeem and confirm before handing it over.") })
         ] }),
-        /* @__PURE__ */ (0, import_jsx_runtime47.jsx)("p", { className: "mt-2 text-[13.5px] text-muted-ink", children: "Invite staff accounts under Team." }),
+        /* @__PURE__ */ (0, import_jsx_runtime47.jsx)("p", { className: "mt-2 text-[13.5px] text-muted-ink", children: L("Invite staff accounts under Team.") }),
         /* @__PURE__ */ (0, import_jsx_runtime47.jsxs)("div", { className: "mt-6 flex flex-wrap gap-3", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime47.jsx)("a", { href: "/dashboard", className: "btn btn-primary btn-lg", children: "Open the dashboard" }),
-          /* @__PURE__ */ (0, import_jsx_runtime47.jsx)("a", { href: url, className: "btn btn-secondary btn-lg", target: "_blank", children: "View your loyalty page" })
+          /* @__PURE__ */ (0, import_jsx_runtime47.jsx)("a", { href: "/dashboard", className: "btn btn-primary btn-lg", children: L("Open the dashboard") }),
+          /* @__PURE__ */ (0, import_jsx_runtime47.jsx)("a", { href: url, className: "btn btn-secondary btn-lg", target: "_blank", children: L("View your loyalty page") })
         ] })
       ] })
     ] })
@@ -35787,6 +36938,7 @@ var init_Onboarding = __esm({
     init_Island();
     init_branding_fields();
     init_cn();
+    init_L();
     import_jsx_runtime47 = __toESM(require_jsx_runtime(), 1);
     STEPS = ["Business information", "Loyalty programme", "Rewards", "Look & QR code", "Review"];
   }
@@ -35813,12 +36965,13 @@ async function ownerBusiness(ctx) {
   if (biz.role !== "owner") throw new DomainError("forbidden", "Only the caf\xE9 owner can set up the programme.", 403);
   return biz;
 }
-function summarise(p, rewardName, rewardCost, currency) {
-  if (p.programme_type === "stamps") return `Collect ${p.config.stampsRequired} stamps and receive ${rewardName ?? "a reward"}`;
-  const per = p.config.earnMode === "per_currency_unit" ? `${p.config.pointsPerUnit} point${p.config.pointsPerUnit === 1 ? "" : "s"} per ${currency === "EUR" ? "\u20AC1" : "\u20BA1"}` : `${p.config.pointsPerPurchase} points per purchase`;
-  return rewardName ? `${per}; ${rewardCost} points for ${rewardName}` : per;
+function summarise(p, rewardName, rewardCost, currency, locale2) {
+  const T = (en2, vars) => ownerText(locale2, en2, vars);
+  if (p.programme_type === "stamps") return T("Collect {0} stamps and receive {1}", { 0: p.config.stampsRequired, 1: rewardName ?? T("a reward") });
+  const per = p.config.earnMode === "per_currency_unit" ? T(p.config.pointsPerUnit === 1 ? "{0} point per {1}" : "{0} points per {1}", { 0: p.config.pointsPerUnit, 1: currency === "EUR" ? "\u20AC1" : "\u20BA1" }) : T("{0} points per purchase", { 0: p.config.pointsPerPurchase });
+  return rewardName ? T("{0}; {1} points for {2}", { 0: per, 1: rewardCost ?? 0, 2: rewardName }) : per;
 }
-async function programmeSummaries(bizId, currency) {
+async function programmeSummaries(bizId, currency, locale2) {
   const progs = await many(db, `select * from loyalty_programmes where business_id = $1 and status <> 'archived' order by created_at`, [bizId]);
   const out = [];
   for (const p of progs) {
@@ -35827,7 +36980,7 @@ async function programmeSummaries(bizId, currency) {
       p.programme_type === "stamps" ? `select name, null::int as cost from rewards where programme_id = $1 and is_card_reward limit 1` : `select name, points_cost as cost from rewards where programme_id = $1 and points_cost is not null order by points_cost limit 1`,
       [p.id]
     );
-    out.push({ name: p.name, type: p.programme_type, summary: summarise(p, r2?.name ?? null, r2?.cost ?? null, currency) });
+    out.push({ name: p.name, type: p.programme_type, summary: summarise(p, r2?.name ?? null, r2?.cost ?? null, currency, locale2) });
   }
   return out;
 }
@@ -35903,7 +37056,7 @@ function onboardingRoutes(r2) {
     }
     if (step === 4) return step4(ctx, biz, b, maxStep);
     const card = await maybeOne(db, `select p.config from loyalty_programmes p where p.business_id = $1 and p.programme_type = 'stamps' limit 1`, [biz.id]);
-    return render(ctx, /* @__PURE__ */ (0, import_jsx_runtime48.jsx)(OnboardingStep5, { cafe: { ...b, stamps_required: card?.config?.stampsRequired ?? 9 }, programmes: await programmeSummaries(biz.id, biz.currency), plan: biz.plan.name, maxStep }), {
+    return render(ctx, /* @__PURE__ */ (0, import_jsx_runtime48.jsx)(OnboardingStep5, { cafe: { ...b, stamps_required: card?.config?.stampsRequired ?? 9 }, programmes: await programmeSummaries(biz.id, biz.currency, ctx.locale), plan: biz.plan.name, maxStep }), {
       title: "Review",
       noindex: true
     });
@@ -35985,18 +37138,18 @@ function onboardingRoutes(r2) {
       if (want.has("stamps") && !existing.some((p) => p.programme_type === "stamps")) {
         const p = await one(
           q,
-          `insert into loyalty_programmes (business_id, name, programme_type, config) values ($1, 'Coffee Club', 'stamps', $2) returning id`,
-          [biz.id, { stampsRequired: 9, eligiblePurchase: "Any handcrafted coffee drink", maxStampsPerTransaction: 2, allowWithOtherPromotions: false }]
+          `insert into loyalty_programmes (business_id, name, programme_type, config) values ($1, $3, 'stamps', $2) returning id`,
+          [biz.id, { stampsRequired: 9, eligiblePurchase: ownerText(ctx.locale, "Any handcrafted coffee drink"), maxStampsPerTransaction: 2, allowWithOtherPromotions: false }, ownerText(ctx.locale, "Coffee Club")]
         );
-        await q.query(`insert into rewards (business_id, programme_id, name, reward_type, icon, stamps_cost, is_card_reward, validity_days) values ($1,$2,'Free Regular Coffee','free_item','coffee',9,true,30)`, [biz.id, p.id]);
+        await q.query(`insert into rewards (business_id, programme_id, name, reward_type, icon, stamps_cost, is_card_reward, validity_days) values ($1,$2,$3,'free_item','coffee',9,true,30)`, [biz.id, p.id, ownerText(ctx.locale, "Free Regular Coffee")]);
       }
       if (want.has("points") && !existing.some((p) => p.programme_type === "points")) {
         const p = await one(
           q,
-          `insert into loyalty_programmes (business_id, name, programme_type, config) values ($1, 'Coffee Points', 'points', $2) returning id`,
-          [biz.id, { earnMode: "per_currency_unit", pointsPerUnit: 1, pointsPerPurchase: 10, minSpendMinor: 0, maxPointsPerTransaction: 500, eligiblePurchase: "Any purchase", allowWithOtherPromotions: false }]
+          `insert into loyalty_programmes (business_id, name, programme_type, config) values ($1, $3, 'points', $2) returning id`,
+          [biz.id, { earnMode: "per_currency_unit", pointsPerUnit: 1, pointsPerPurchase: 10, minSpendMinor: 0, maxPointsPerTransaction: 500, eligiblePurchase: ownerText(ctx.locale, "Any purchase"), allowWithOtherPromotions: false }, ownerText(ctx.locale, "Coffee Points")]
         );
-        await q.query(`insert into rewards (business_id, programme_id, name, reward_type, icon, points_cost) values ($1,$2,'Free Coffee Upgrade','free_upgrade','cup',40)`, [biz.id, p.id]);
+        await q.query(`insert into rewards (business_id, programme_id, name, reward_type, icon, points_cost) values ($1,$2,$3,'free_upgrade','cup',40)`, [biz.id, p.id, ownerText(ctx.locale, "Free Coffee Upgrade")]);
       }
       await q.query(`update businesses set onboarding_step = greatest(onboarding_step, 3), settings = settings || $2, updated_at = now() where id = $1`, [biz.id, { onboardingChoice: choice }]);
     });
@@ -36050,7 +37203,7 @@ function onboardingRoutes(r2) {
           const b = Math.min(1e3, Math.max(0, n(v.referral_referred) || 0));
           await saveReferralProgramme(q, biz, {
             enabled: on,
-            name: existing?.name ?? "Bring a friend",
+            name: existing?.name ?? ownerText(ctx.locale, "Bring a friend"),
             description: null,
             config: {
               referrerGrant: { kind: "bonus", programmeId: target.id, amount: a },
@@ -36111,7 +37264,7 @@ function onboardingRoutes(r2) {
     if (biz.status === "onboarding") return redirect(ctx, "/onboarding");
     const cafe = await one(db, "select * from businesses where id = $1", [biz.id]);
     const url = `${appUrl2()}/c/${cafe.slug}`;
-    return render(ctx, /* @__PURE__ */ (0, import_jsx_runtime48.jsx)(OnboardingDone, { cafe, url, svg: qrSvg(url, { ecc: "Q" }), programmes: await programmeSummaries(biz.id, biz.currency) }), { title: "You\u2019re live", noindex: true });
+    return render(ctx, /* @__PURE__ */ (0, import_jsx_runtime48.jsx)(OnboardingDone, { cafe, url, svg: qrSvg(url, { ecc: "Q" }), programmes: await programmeSummaries(biz.id, biz.currency, ctx.locale) }), { title: "You\u2019re live", noindex: true });
   });
 }
 var import_node_crypto7, import_jsx_runtime48, appUrl2;
@@ -36121,6 +37274,7 @@ var init_onboarding = __esm({
     init_referrals();
     init_core();
     init_render();
+    init_owner();
     init_db();
     init_config();
     init_guards();
@@ -36145,29 +37299,29 @@ function LockedFeature({ title, plan }) {
     /* @__PURE__ */ (0, import_jsx_runtime49.jsxs)("div", { children: [
       /* @__PURE__ */ (0, import_jsx_runtime49.jsx)("p", { className: "text-[14.5px] font-medium", children: title }),
       /* @__PURE__ */ (0, import_jsx_runtime49.jsxs)("p", { className: "text-[13.5px] text-muted-ink", children: [
-        "Not included in the ",
-        plan,
-        " plan.",
+        L("Not included in the {0} plan.", { 0: plan }),
         " ",
-        /* @__PURE__ */ (0, import_jsx_runtime49.jsx)("a", { href: "/dashboard/subscription", className: "link", children: "Compare plans" })
+        /* @__PURE__ */ (0, import_jsx_runtime49.jsx)("a", { href: "/dashboard/subscription", className: "link", children: L("Compare plans") })
       ] })
     ] })
   ] });
 }
 function StatusBadge({ s }) {
   const tone = s === "active" ? "success" : s === "scheduled" ? "sage" : s === "draft" ? "neutral" : s === "paused" ? "warning" : "neutral";
-  return /* @__PURE__ */ (0, import_jsx_runtime49.jsx)(Badge, { tone, children: s });
+  return /* @__PURE__ */ (0, import_jsx_runtime49.jsx)(Badge, { tone, children: L(s) });
 }
 function ProgrammesPage({ biz, programmes, challenges, canAddProgramme, pointsAllowed, challengesAllowed }) {
   return /* @__PURE__ */ (0, import_jsx_runtime49.jsxs)(DashboardLayout, { biz, active: "programmes", children: [
     /* @__PURE__ */ (0, import_jsx_runtime49.jsx)(
       PageHeader,
       {
-        title: "Loyalty Programmes",
-        description: "How customers earn. Stamp cards turn full cards into rewards; points programmes let customers spend points on rewards you choose.",
+        title: L("Loyalty Programmes"),
+        description: L("How customers earn. Stamp cards turn full cards into rewards; points programmes let customers spend points on rewards you choose."),
         actions: canAddProgramme ? /* @__PURE__ */ (0, import_jsx_runtime49.jsxs)("a", { href: "/dashboard/programmes/new", className: "btn btn-primary btn-sm", children: [
           /* @__PURE__ */ (0, import_jsx_runtime49.jsx)(LuPlus, { className: "h-4 w-4", "aria-hidden": "true" }),
-          " New programme"
+          " ",
+          " ",
+          L("New programme")
         ] }) : void 0
       }
     ),
@@ -36177,73 +37331,56 @@ function ProgrammesPage({ biz, programmes, challenges, canAddProgramme, pointsAl
           /* @__PURE__ */ (0, import_jsx_runtime49.jsx)("span", { className: "flex h-10 w-10 items-center justify-center rounded-full bg-terracotta-tint text-terracotta-ink", children: p.programme_type === "stamps" ? /* @__PURE__ */ (0, import_jsx_runtime49.jsx)(LuStamp, { className: "h-5 w-5", "aria-hidden": "true" }) : /* @__PURE__ */ (0, import_jsx_runtime49.jsx)(LuStar, { className: "h-5 w-5", "aria-hidden": "true" }) }),
           /* @__PURE__ */ (0, import_jsx_runtime49.jsxs)("div", { children: [
             /* @__PURE__ */ (0, import_jsx_runtime49.jsx)("h2", { className: "text-[17px] font-semibold", children: p.name }),
-            /* @__PURE__ */ (0, import_jsx_runtime49.jsx)("p", { className: "text-[13px] text-muted-ink", children: p.programme_type === "stamps" ? "Stamp card" : "Points" })
+            /* @__PURE__ */ (0, import_jsx_runtime49.jsx)("p", { className: "text-[13px] text-muted-ink", children: p.programme_type === "stamps" ? L("Stamp card") : L("Points") })
           ] })
         ] }),
         /* @__PURE__ */ (0, import_jsx_runtime49.jsx)(StatusBadge, { s: p.status })
       ] }),
       p.programme_type === "stamps" ? /* @__PURE__ */ (0, import_jsx_runtime49.jsxs)("div", { className: "mt-4", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime49.jsx)(StampGrid, { required: Number(p.config.stampsRequired), filled: Math.max(0, Number(p.config.stampsRequired) - 2), size: 30, ariaLabel: "Example card" }),
+        /* @__PURE__ */ (0, import_jsx_runtime49.jsx)(StampGrid, { required: Number(p.config.stampsRequired), filled: Math.max(0, Number(p.config.stampsRequired) - 2), size: 30, ariaLabel: L("Example card") }),
         /* @__PURE__ */ (0, import_jsx_runtime49.jsxs)("p", { className: "mt-3 text-[14.5px]", children: [
-          "Collect ",
-          p.config.stampsRequired,
-          " stamps \u2192 ",
-          /* @__PURE__ */ (0, import_jsx_runtime49.jsx)("span", { className: "font-medium", children: p.card_reward ?? "no reward set" })
+          L("Collect {0} stamps \u2192", { 0: p.config.stampsRequired }),
+          " ",
+          /* @__PURE__ */ (0, import_jsx_runtime49.jsx)("span", { className: "font-medium", children: p.card_reward ?? L("no reward set") })
         ] }),
-        /* @__PURE__ */ (0, import_jsx_runtime49.jsxs)("p", { className: "text-[13px] text-muted-ink", children: [
-          "Qualifying: ",
-          p.config.eligiblePurchase,
-          " \xB7 up to ",
-          p.config.maxStampsPerTransaction ?? 1,
-          " per purchase"
-        ] })
+        /* @__PURE__ */ (0, import_jsx_runtime49.jsx)("p", { className: "text-[13px] text-muted-ink", children: L("Qualifying: {0} \xB7 up to {1} per purchase", { 0: p.config.eligiblePurchase, 1: p.config.maxStampsPerTransaction ?? 1 }) })
       ] }) : /* @__PURE__ */ (0, import_jsx_runtime49.jsxs)("div", { className: "mt-4", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime49.jsx)("p", { className: "text-[14.5px]", children: p.config.earnMode === "per_currency_unit" ? `${p.config.pointsPerUnit} point${p.config.pointsPerUnit === 1 ? "" : "s"} per ${biz.currency === "EUR" ? "\u20AC1" : "\u20BA1"} spent` : `${p.config.pointsPerPurchase} points per qualifying purchase` }),
-        /* @__PURE__ */ (0, import_jsx_runtime49.jsxs)("p", { className: "text-[13px] text-muted-ink", children: [
-          "Qualifying: ",
-          p.config.eligiblePurchase
-        ] })
+        /* @__PURE__ */ (0, import_jsx_runtime49.jsx)("p", { className: "text-[14.5px]", children: p.config.earnMode === "per_currency_unit" ? L("{0} point{1} per {2} spent", { 0: p.config.pointsPerUnit, 1: p.config.pointsPerUnit === 1 ? "" : "s", 2: biz.currency === "EUR" ? "\u20AC1" : "\u20BA1" }) : L("{0} points per qualifying purchase", { 0: p.config.pointsPerPurchase }) }),
+        /* @__PURE__ */ (0, import_jsx_runtime49.jsx)("p", { className: "text-[13px] text-muted-ink", children: L("Qualifying: {0}", { 0: p.config.eligiblePurchase }) })
       ] }),
       /* @__PURE__ */ (0, import_jsx_runtime49.jsxs)("div", { className: "mt-4 flex items-center justify-between border-t border-beige pt-3", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime49.jsxs)("span", { className: "text-[13px] text-muted-ink", children: [
-          num2(p.members),
-          " members with a balance"
-        ] }),
-        /* @__PURE__ */ (0, import_jsx_runtime49.jsx)("a", { href: `/dashboard/programmes/${p.id}`, className: "btn btn-secondary btn-sm", children: "Edit" })
+        /* @__PURE__ */ (0, import_jsx_runtime49.jsx)("span", { className: "text-[13px] text-muted-ink", children: L("{0} members with a balance", { 0: num2(p.members) }) }),
+        /* @__PURE__ */ (0, import_jsx_runtime49.jsx)("a", { href: `/dashboard/programmes/${p.id}`, className: "btn btn-secondary btn-sm", children: L("Edit") })
       ] })
     ] }, p.id)) }),
-    !pointsAllowed && /* @__PURE__ */ (0, import_jsx_runtime49.jsx)("div", { className: "mt-4", children: /* @__PURE__ */ (0, import_jsx_runtime49.jsx)(LockedFeature, { title: "Points-based loyalty", plan: biz.plan.name }) }),
+    !pointsAllowed && /* @__PURE__ */ (0, import_jsx_runtime49.jsx)("div", { className: "mt-4", children: /* @__PURE__ */ (0, import_jsx_runtime49.jsx)(LockedFeature, { title: L("Points-based loyalty"), plan: biz.plan.name }) }),
     /* @__PURE__ */ (0, import_jsx_runtime49.jsxs)("section", { className: "mt-10", children: [
       /* @__PURE__ */ (0, import_jsx_runtime49.jsxs)("div", { className: "mb-4 flex items-end justify-between gap-3", children: [
         /* @__PURE__ */ (0, import_jsx_runtime49.jsxs)("div", { children: [
-          /* @__PURE__ */ (0, import_jsx_runtime49.jsx)("h2", { className: "text-[20px] font-semibold", children: "Visit challenges" }),
-          /* @__PURE__ */ (0, import_jsx_runtime49.jsx)("p", { className: "text-[14px] text-muted-ink", children: "Optional streaks such as \u201Cvisit on three different days this week\u201D. Only verified visits count; several purchases in one visit count once." })
+          /* @__PURE__ */ (0, import_jsx_runtime49.jsx)("h2", { className: "text-[20px] font-semibold", children: L("Visit challenges") }),
+          /* @__PURE__ */ (0, import_jsx_runtime49.jsx)("p", { className: "text-[14px] text-muted-ink", children: L("Optional streaks such as \u201Cvisit on three different days this week\u201D. Only verified visits count; several purchases in one visit count once.") })
         ] }),
         challengesAllowed && /* @__PURE__ */ (0, import_jsx_runtime49.jsxs)("a", { href: "/dashboard/challenges/new", className: "btn btn-secondary btn-sm shrink-0", children: [
           /* @__PURE__ */ (0, import_jsx_runtime49.jsx)(LuPlus, { className: "h-4 w-4", "aria-hidden": "true" }),
-          " New challenge"
+          " ",
+          " ",
+          L("New challenge")
         ] })
       ] }),
-      !challengesAllowed ? /* @__PURE__ */ (0, import_jsx_runtime49.jsx)(LockedFeature, { title: "Configurable visit streaks", plan: biz.plan.name }) : challenges.length === 0 ? /* @__PURE__ */ (0, import_jsx_runtime49.jsx)(Card, { children: /* @__PURE__ */ (0, import_jsx_runtime49.jsx)(EmptyState, { icon: /* @__PURE__ */ (0, import_jsx_runtime49.jsx)(LuTrophy, { className: "h-6 w-6" }), title: "No challenges yet", body: "Challenges are optional. Create one if you want to reward regular visits." }) }) : /* @__PURE__ */ (0, import_jsx_runtime49.jsx)(Card, { children: /* @__PURE__ */ (0, import_jsx_runtime49.jsx)("div", { className: "overflow-x-auto", children: /* @__PURE__ */ (0, import_jsx_runtime49.jsxs)("table", { className: "table", children: [
+      !challengesAllowed ? /* @__PURE__ */ (0, import_jsx_runtime49.jsx)(LockedFeature, { title: L("Configurable visit streaks"), plan: biz.plan.name }) : challenges.length === 0 ? /* @__PURE__ */ (0, import_jsx_runtime49.jsx)(Card, { children: /* @__PURE__ */ (0, import_jsx_runtime49.jsx)(EmptyState, { icon: /* @__PURE__ */ (0, import_jsx_runtime49.jsx)(LuTrophy, { className: "h-6 w-6" }), title: L("No challenges yet"), body: L("Challenges are optional. Create one if you want to reward regular visits.") }) }) : /* @__PURE__ */ (0, import_jsx_runtime49.jsx)(Card, { children: /* @__PURE__ */ (0, import_jsx_runtime49.jsx)("div", { className: "overflow-x-auto", children: /* @__PURE__ */ (0, import_jsx_runtime49.jsxs)("table", { className: "table", children: [
         /* @__PURE__ */ (0, import_jsx_runtime49.jsx)("thead", { children: /* @__PURE__ */ (0, import_jsx_runtime49.jsxs)("tr", { children: [
-          /* @__PURE__ */ (0, import_jsx_runtime49.jsx)("th", { children: "Challenge" }),
-          /* @__PURE__ */ (0, import_jsx_runtime49.jsx)("th", { className: "col-wide", children: "Rule" }),
-          /* @__PURE__ */ (0, import_jsx_runtime49.jsx)("th", { children: "Reward" }),
-          /* @__PURE__ */ (0, import_jsx_runtime49.jsx)("th", { className: "col-wide", children: "Dates" }),
-          /* @__PURE__ */ (0, import_jsx_runtime49.jsx)("th", { className: "col-wide text-right", children: "Completed" }),
-          /* @__PURE__ */ (0, import_jsx_runtime49.jsx)("th", { children: "Status" }),
+          /* @__PURE__ */ (0, import_jsx_runtime49.jsx)("th", { children: L("Challenge") }),
+          /* @__PURE__ */ (0, import_jsx_runtime49.jsx)("th", { className: "col-wide", children: L("Rule") }),
+          /* @__PURE__ */ (0, import_jsx_runtime49.jsx)("th", { children: L("Reward") }),
+          /* @__PURE__ */ (0, import_jsx_runtime49.jsx)("th", { className: "col-wide", children: L("Dates") }),
+          /* @__PURE__ */ (0, import_jsx_runtime49.jsx)("th", { className: "col-wide text-right", children: L("Completed") }),
+          /* @__PURE__ */ (0, import_jsx_runtime49.jsx)("th", { children: L("Status") }),
           /* @__PURE__ */ (0, import_jsx_runtime49.jsx)("th", {})
         ] }) }),
         /* @__PURE__ */ (0, import_jsx_runtime49.jsx)("tbody", { children: challenges.map((c) => /* @__PURE__ */ (0, import_jsx_runtime49.jsxs)("tr", { children: [
           /* @__PURE__ */ (0, import_jsx_runtime49.jsx)("td", { className: "font-medium", children: c.name }),
-          /* @__PURE__ */ (0, import_jsx_runtime49.jsxs)("td", { className: "col-wide text-[13.5px]", children: [
-            c.required_count,
-            " ",
-            c.rule_type === "distinct_days" ? "different days" : "visits",
-            " per ",
-            c.period === "campaign" ? "challenge" : c.period
-          ] }),
-          /* @__PURE__ */ (0, import_jsx_runtime49.jsx)("td", { className: "text-[13.5px]", children: c.reward_label }),
+          /* @__PURE__ */ (0, import_jsx_runtime49.jsx)("td", { className: "col-wide text-[13.5px]", children: L(c.rule_type === "distinct_days" ? "{0} different days per {1}" : "{0} visits per {1}", { 0: c.required_count, 1: L(c.period === "campaign" ? "challenge" : c.period) }) }),
+          /* @__PURE__ */ (0, import_jsx_runtime49.jsx)("td", { className: "text-[13.5px]", children: L(c.reward_label) }),
           /* @__PURE__ */ (0, import_jsx_runtime49.jsxs)("td", { className: "col-wide whitespace-nowrap text-[13.5px] text-muted-ink", children: [
             dateShort(c.start_date, biz.timezone),
             " \u2013 ",
@@ -36251,7 +37388,7 @@ function ProgrammesPage({ biz, programmes, challenges, canAddProgramme, pointsAl
           ] }),
           /* @__PURE__ */ (0, import_jsx_runtime49.jsx)("td", { className: "col-wide text-right tnum", children: c.completions }),
           /* @__PURE__ */ (0, import_jsx_runtime49.jsx)("td", { children: /* @__PURE__ */ (0, import_jsx_runtime49.jsx)(StatusBadge, { s: c.status }) }),
-          /* @__PURE__ */ (0, import_jsx_runtime49.jsx)("td", { children: /* @__PURE__ */ (0, import_jsx_runtime49.jsx)("a", { className: "btn btn-ghost btn-sm", href: `/dashboard/challenges/${c.id}`, children: "Edit" }) })
+          /* @__PURE__ */ (0, import_jsx_runtime49.jsx)("td", { children: /* @__PURE__ */ (0, import_jsx_runtime49.jsx)("a", { className: "btn btn-ghost btn-sm", href: `/dashboard/challenges/${c.id}`, children: L("Edit") }) })
         ] }, c.id)) })
       ] }) }) })
     ] })
@@ -36260,170 +37397,170 @@ function ProgrammesPage({ biz, programmes, challenges, canAddProgramme, pointsAl
 function ProgrammeFormPage({ biz, mode, type, values, errors = {}, pointsAllowed }) {
   const action = mode === "new" ? "/dashboard/programmes/new" : `/dashboard/programmes/${values.id}`;
   return /* @__PURE__ */ (0, import_jsx_runtime49.jsxs)(DashboardLayout, { biz, active: "programmes", children: [
-    /* @__PURE__ */ (0, import_jsx_runtime49.jsx)(PageHeader, { title: mode === "new" ? "New loyalty programme" : `Edit ${values.name}`, back: { href: "/dashboard/programmes", label: "Loyalty Programmes" } }),
+    /* @__PURE__ */ (0, import_jsx_runtime49.jsx)(PageHeader, { title: mode === "new" ? L("New loyalty programme") : L("Edit {0}", { 0: values.name }), back: { href: "/dashboard/programmes", label: L("Loyalty Programmes") } }),
     mode === "new" && /* @__PURE__ */ (0, import_jsx_runtime49.jsxs)("div", { className: "mb-4 flex gap-2", children: [
-      /* @__PURE__ */ (0, import_jsx_runtime49.jsx)("a", { href: "/dashboard/programmes/new?type=stamps", className: cn("btn btn-sm", type === "stamps" ? "btn-primary" : "btn-secondary"), children: "Stamp card" }),
-      pointsAllowed ? /* @__PURE__ */ (0, import_jsx_runtime49.jsx)("a", { href: "/dashboard/programmes/new?type=points", className: cn("btn btn-sm", type === "points" ? "btn-primary" : "btn-secondary"), children: "Points" }) : /* @__PURE__ */ (0, import_jsx_runtime49.jsxs)("span", { className: "btn btn-secondary btn-sm", "aria-disabled": "true", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime49.jsx)("a", { href: "/dashboard/programmes/new?type=stamps", className: cn("btn btn-sm", type === "stamps" ? "btn-primary" : "btn-secondary"), children: L("Stamp card") }),
+      pointsAllowed ? /* @__PURE__ */ (0, import_jsx_runtime49.jsx)("a", { href: "/dashboard/programmes/new?type=points", className: cn("btn btn-sm", type === "points" ? "btn-primary" : "btn-secondary"), children: L("Points") }) : /* @__PURE__ */ (0, import_jsx_runtime49.jsxs)("span", { className: "btn btn-secondary btn-sm", "aria-disabled": "true", children: [
         /* @__PURE__ */ (0, import_jsx_runtime49.jsx)(LuLock, { className: "h-3.5 w-3.5", "aria-hidden": "true" }),
-        " Points (Premium plan)"
+        " ",
+        " ",
+        L("Points (Premium plan)")
       ] })
     ] }),
     /* @__PURE__ */ (0, import_jsx_runtime49.jsx)(Card, { className: "max-w-3xl p-6", children: /* @__PURE__ */ (0, import_jsx_runtime49.jsxs)(Form, { action, className: "grid gap-5", noValidate: true, children: [
       errors.form && /* @__PURE__ */ (0, import_jsx_runtime49.jsx)(Alert, { tone: "error", children: errors.form }),
       /* @__PURE__ */ (0, import_jsx_runtime49.jsx)("input", { type: "hidden", name: "programme_type", value: type }),
-      /* @__PURE__ */ (0, import_jsx_runtime49.jsx)(Field, { label: "Programme name", name: "name", error: errors.name, hint: "Shown to customers, e.g. \u201CCoffee Club\u201D.", children: /* @__PURE__ */ (0, import_jsx_runtime49.jsx)(Input, { name: "name", required: true, maxLength: 80, defaultValue: values.name, error: errors.name }) }),
-      /* @__PURE__ */ (0, import_jsx_runtime49.jsx)(Field, { label: "Qualifying purchases", name: "eligiblePurchase", error: errors.eligiblePurchase, hint: "Be specific so staff and customers know what counts.", children: /* @__PURE__ */ (0, import_jsx_runtime49.jsx)(Input, { name: "eligiblePurchase", required: true, maxLength: 120, defaultValue: values.eligiblePurchase, placeholder: type === "stamps" ? "Any handcrafted coffee drink" : "Any purchase", error: errors.eligiblePurchase }) }),
+      /* @__PURE__ */ (0, import_jsx_runtime49.jsx)(Field, { label: L("Programme name"), name: "name", error: errors.name, hint: L("Shown to customers, e.g. \u201CCoffee Club\u201D."), children: /* @__PURE__ */ (0, import_jsx_runtime49.jsx)(Input, { name: "name", required: true, maxLength: 80, defaultValue: values.name, error: errors.name }) }),
+      /* @__PURE__ */ (0, import_jsx_runtime49.jsx)(Field, { label: L("Qualifying purchases"), name: "eligiblePurchase", error: errors.eligiblePurchase, hint: L("Be specific so staff and customers know what counts."), children: /* @__PURE__ */ (0, import_jsx_runtime49.jsx)(Input, { name: "eligiblePurchase", required: true, maxLength: 120, defaultValue: values.eligiblePurchase, placeholder: type === "stamps" ? L("Any handcrafted coffee drink") : L("Any purchase"), error: errors.eligiblePurchase }) }),
       type === "stamps" ? /* @__PURE__ */ (0, import_jsx_runtime49.jsxs)(import_jsx_runtime49.Fragment, { children: [
         /* @__PURE__ */ (0, import_jsx_runtime49.jsxs)("div", { className: "grid grid-cols-1 gap-5 sm:grid-cols-2", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime49.jsx)(Field, { label: "Stamps for a reward", name: "stampsRequired", error: errors.stampsRequired, children: /* @__PURE__ */ (0, import_jsx_runtime49.jsx)(Input, { name: "stampsRequired", type: "number", min: 2, max: 30, required: true, defaultValue: values.stampsRequired ?? "9", error: errors.stampsRequired }) }),
-          /* @__PURE__ */ (0, import_jsx_runtime49.jsx)(Field, { label: "Most stamps per purchase", name: "maxStampsPerTransaction", error: errors.maxStampsPerTransaction, hint: "Stops typing mistakes at the counter.", children: /* @__PURE__ */ (0, import_jsx_runtime49.jsx)(Input, { name: "maxStampsPerTransaction", type: "number", min: 1, max: 10, required: true, defaultValue: values.maxStampsPerTransaction ?? "1", error: errors.maxStampsPerTransaction }) })
+          /* @__PURE__ */ (0, import_jsx_runtime49.jsx)(Field, { label: L("Stamps for a reward"), name: "stampsRequired", error: errors.stampsRequired, children: /* @__PURE__ */ (0, import_jsx_runtime49.jsx)(Input, { name: "stampsRequired", type: "number", min: 2, max: 30, required: true, defaultValue: values.stampsRequired ?? "9", error: errors.stampsRequired }) }),
+          /* @__PURE__ */ (0, import_jsx_runtime49.jsx)(Field, { label: L("Most stamps per purchase"), name: "maxStampsPerTransaction", error: errors.maxStampsPerTransaction, hint: L("Stops typing mistakes at the counter."), children: /* @__PURE__ */ (0, import_jsx_runtime49.jsx)(Input, { name: "maxStampsPerTransaction", type: "number", min: 1, max: 10, required: true, defaultValue: values.maxStampsPerTransaction ?? "1", error: errors.maxStampsPerTransaction }) })
         ] }),
         /* @__PURE__ */ (0, import_jsx_runtime49.jsxs)("fieldset", { className: "rounded-[14px] border border-beige p-4", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime49.jsx)("legend", { className: "px-1 text-[14px] font-semibold", children: "Reward for a full card" }),
+          /* @__PURE__ */ (0, import_jsx_runtime49.jsx)("legend", { className: "px-1 text-[14px] font-semibold", children: L("Reward for a full card") }),
           /* @__PURE__ */ (0, import_jsx_runtime49.jsxs)("div", { className: "grid gap-4", children: [
-            /* @__PURE__ */ (0, import_jsx_runtime49.jsx)(Field, { label: "Reward name", name: "rewardName", error: errors.rewardName, children: /* @__PURE__ */ (0, import_jsx_runtime49.jsx)(Input, { name: "rewardName", required: true, maxLength: 80, defaultValue: values.rewardName ?? "Free Regular Coffee", error: errors.rewardName }) }),
-            /* @__PURE__ */ (0, import_jsx_runtime49.jsx)(Field, { label: "Description", name: "rewardDescription", optional: true, children: /* @__PURE__ */ (0, import_jsx_runtime49.jsx)(Input, { name: "rewardDescription", maxLength: 200, defaultValue: values.rewardDescription }) }),
+            /* @__PURE__ */ (0, import_jsx_runtime49.jsx)(Field, { label: L("Reward name"), name: "rewardName", error: errors.rewardName, children: /* @__PURE__ */ (0, import_jsx_runtime49.jsx)(Input, { name: "rewardName", required: true, maxLength: 80, defaultValue: values.rewardName ?? L("Free Regular Coffee"), error: errors.rewardName }) }),
+            /* @__PURE__ */ (0, import_jsx_runtime49.jsx)(Field, { label: L("Description"), name: "rewardDescription", optional: true, children: /* @__PURE__ */ (0, import_jsx_runtime49.jsx)(Input, { name: "rewardDescription", maxLength: 200, defaultValue: values.rewardDescription }) }),
             /* @__PURE__ */ (0, import_jsx_runtime49.jsxs)("div", { className: "grid grid-cols-1 gap-4 sm:grid-cols-2", children: [
-              /* @__PURE__ */ (0, import_jsx_runtime49.jsx)(Field, { label: "Valid for (days after unlocking)", name: "validityDays", optional: true, error: errors.validityDays, hint: "Leave empty for no expiry.", children: /* @__PURE__ */ (0, import_jsx_runtime49.jsx)(Input, { name: "validityDays", type: "number", min: 1, max: 730, defaultValue: values.validityDays, error: errors.validityDays }) }),
-              /* @__PURE__ */ (0, import_jsx_runtime49.jsx)(Field, { label: "Icon", name: "rewardIcon", children: /* @__PURE__ */ (0, import_jsx_runtime49.jsx)(Select, { name: "rewardIcon", defaultValue: values.rewardIcon ?? "coffee", children: REWARD_ICONS.map((i) => /* @__PURE__ */ (0, import_jsx_runtime49.jsx)("option", { value: i, children: i }, i)) }) })
+              /* @__PURE__ */ (0, import_jsx_runtime49.jsx)(Field, { label: L("Valid for (days after unlocking)"), name: "validityDays", optional: true, error: errors.validityDays, hint: L("Leave empty for no expiry."), children: /* @__PURE__ */ (0, import_jsx_runtime49.jsx)(Input, { name: "validityDays", type: "number", min: 1, max: 730, defaultValue: values.validityDays, error: errors.validityDays }) }),
+              /* @__PURE__ */ (0, import_jsx_runtime49.jsx)(Field, { label: L("Icon"), name: "rewardIcon", children: /* @__PURE__ */ (0, import_jsx_runtime49.jsx)(Select, { name: "rewardIcon", defaultValue: values.rewardIcon ?? "coffee", children: REWARD_ICONS.map((i) => /* @__PURE__ */ (0, import_jsx_runtime49.jsx)("option", { value: i, children: i }, i)) }) })
             ] })
           ] })
         ] })
       ] }) : /* @__PURE__ */ (0, import_jsx_runtime49.jsxs)(import_jsx_runtime49.Fragment, { children: [
-        /* @__PURE__ */ (0, import_jsx_runtime49.jsx)(Field, { label: "How customers earn", name: "earnMode", children: /* @__PURE__ */ (0, import_jsx_runtime49.jsxs)(Select, { name: "earnMode", defaultValue: values.earnMode ?? "per_currency_unit", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime49.jsxs)("option", { value: "per_currency_unit", children: [
-            "Points per ",
-            biz.currency === "EUR" ? "\u20AC1" : "\u20BA1",
-            " spent"
-          ] }),
-          /* @__PURE__ */ (0, import_jsx_runtime49.jsx)("option", { value: "per_purchase", children: "Fixed points per qualifying purchase" })
+        /* @__PURE__ */ (0, import_jsx_runtime49.jsx)(Field, { label: L("How customers earn"), name: "earnMode", children: /* @__PURE__ */ (0, import_jsx_runtime49.jsxs)(Select, { name: "earnMode", defaultValue: values.earnMode ?? "per_currency_unit", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime49.jsx)("option", { value: "per_currency_unit", children: L("Points per {0} spent", { 0: biz.currency === "EUR" ? "\u20AC1" : "\u20BA1" }) }),
+          /* @__PURE__ */ (0, import_jsx_runtime49.jsx)("option", { value: "per_purchase", children: L("Fixed points per qualifying purchase") })
         ] }) }),
         /* @__PURE__ */ (0, import_jsx_runtime49.jsxs)("div", { className: "grid grid-cols-1 gap-5 sm:grid-cols-3", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime49.jsx)(Field, { label: `Points per ${biz.currency === "EUR" ? "\u20AC1" : "\u20BA1"}`, name: "pointsPerUnit", error: errors.pointsPerUnit, children: /* @__PURE__ */ (0, import_jsx_runtime49.jsx)(Input, { name: "pointsPerUnit", type: "number", min: 1, max: 100, defaultValue: values.pointsPerUnit ?? "1", error: errors.pointsPerUnit }) }),
-          /* @__PURE__ */ (0, import_jsx_runtime49.jsx)(Field, { label: "Points per purchase", name: "pointsPerPurchase", error: errors.pointsPerPurchase, children: /* @__PURE__ */ (0, import_jsx_runtime49.jsx)(Input, { name: "pointsPerPurchase", type: "number", min: 1, max: 1e3, defaultValue: values.pointsPerPurchase ?? "10", error: errors.pointsPerPurchase }) }),
-          /* @__PURE__ */ (0, import_jsx_runtime49.jsx)(Field, { label: "Most points per purchase", name: "maxPointsPerTransaction", error: errors.maxPointsPerTransaction, children: /* @__PURE__ */ (0, import_jsx_runtime49.jsx)(Input, { name: "maxPointsPerTransaction", type: "number", min: 1, max: 1e5, defaultValue: values.maxPointsPerTransaction ?? "500", error: errors.maxPointsPerTransaction }) })
+          /* @__PURE__ */ (0, import_jsx_runtime49.jsx)(Field, { label: L("Points per {0}", { 0: biz.currency === "EUR" ? "\u20AC1" : "\u20BA1" }), name: "pointsPerUnit", error: errors.pointsPerUnit, children: /* @__PURE__ */ (0, import_jsx_runtime49.jsx)(Input, { name: "pointsPerUnit", type: "number", min: 1, max: 100, defaultValue: values.pointsPerUnit ?? "1", error: errors.pointsPerUnit }) }),
+          /* @__PURE__ */ (0, import_jsx_runtime49.jsx)(Field, { label: L("Points per purchase"), name: "pointsPerPurchase", error: errors.pointsPerPurchase, children: /* @__PURE__ */ (0, import_jsx_runtime49.jsx)(Input, { name: "pointsPerPurchase", type: "number", min: 1, max: 1e3, defaultValue: values.pointsPerPurchase ?? "10", error: errors.pointsPerPurchase }) }),
+          /* @__PURE__ */ (0, import_jsx_runtime49.jsx)(Field, { label: L("Most points per purchase"), name: "maxPointsPerTransaction", error: errors.maxPointsPerTransaction, children: /* @__PURE__ */ (0, import_jsx_runtime49.jsx)(Input, { name: "maxPointsPerTransaction", type: "number", min: 1, max: 1e5, defaultValue: values.maxPointsPerTransaction ?? "500", error: errors.maxPointsPerTransaction }) })
         ] }),
-        /* @__PURE__ */ (0, import_jsx_runtime49.jsx)(Field, { label: `Minimum spend (${biz.currency})`, name: "minSpend", optional: true, error: errors.minSpend, hint: "Purchases below this earn no points.", children: /* @__PURE__ */ (0, import_jsx_runtime49.jsx)(Input, { name: "minSpend", inputMode: "decimal", defaultValue: values.minSpend, placeholder: "0.00", error: errors.minSpend }) }),
-        /* @__PURE__ */ (0, import_jsx_runtime49.jsx)("p", { className: "text-[13.5px] text-muted-ink", children: "Add rewards customers can spend points on under Rewards after saving." })
+        /* @__PURE__ */ (0, import_jsx_runtime49.jsx)(Field, { label: L("Minimum spend ({0})", { 0: biz.currency }), name: "minSpend", optional: true, error: errors.minSpend, hint: L("Purchases below this earn no points."), children: /* @__PURE__ */ (0, import_jsx_runtime49.jsx)(Input, { name: "minSpend", inputMode: "decimal", defaultValue: values.minSpend, placeholder: "0.00", error: errors.minSpend }) }),
+        /* @__PURE__ */ (0, import_jsx_runtime49.jsx)("p", { className: "text-[13.5px] text-muted-ink", children: L("Add rewards customers can spend points on under Rewards after saving.") })
       ] }),
-      /* @__PURE__ */ (0, import_jsx_runtime49.jsx)(Checkbox, { name: "allowWithOtherPromotions", value: "1", defaultChecked: values.allowWithOtherPromotions === "1", label: "Give credit for purchases that already used another discount or promotion" }),
-      /* @__PURE__ */ (0, import_jsx_runtime49.jsx)(Field, { label: "Programme terms", name: "terms", optional: true, hint: "Shown on your public loyalty page.", children: /* @__PURE__ */ (0, import_jsx_runtime49.jsx)(Textarea, { name: "terms", rows: 3, maxLength: 2e3, defaultValue: values.terms }) }),
+      /* @__PURE__ */ (0, import_jsx_runtime49.jsx)(Checkbox, { name: "allowWithOtherPromotions", value: "1", defaultChecked: values.allowWithOtherPromotions === "1", label: L("Give credit for purchases that already used another discount or promotion") }),
+      /* @__PURE__ */ (0, import_jsx_runtime49.jsx)(Field, { label: L("Programme terms"), name: "terms", optional: true, hint: L("Shown on your public loyalty page."), children: /* @__PURE__ */ (0, import_jsx_runtime49.jsx)(Textarea, { name: "terms", rows: 3, maxLength: 2e3, defaultValue: values.terms }) }),
       /* @__PURE__ */ (0, import_jsx_runtime49.jsxs)("div", { className: "grid grid-cols-1 gap-5 sm:grid-cols-3", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime49.jsx)(Field, { label: "Status", name: "status", children: /* @__PURE__ */ (0, import_jsx_runtime49.jsxs)(Select, { name: "status", defaultValue: values.status ?? "active", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime49.jsx)("option", { value: "active", children: "Active" }),
-          /* @__PURE__ */ (0, import_jsx_runtime49.jsx)("option", { value: "paused", children: "Paused" }),
-          /* @__PURE__ */ (0, import_jsx_runtime49.jsx)("option", { value: "archived", children: "Archived" })
+        /* @__PURE__ */ (0, import_jsx_runtime49.jsx)(Field, { label: L("Status"), name: "status", children: /* @__PURE__ */ (0, import_jsx_runtime49.jsxs)(Select, { name: "status", defaultValue: values.status ?? "active", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime49.jsx)("option", { value: "active", children: L("Active") }),
+          /* @__PURE__ */ (0, import_jsx_runtime49.jsx)("option", { value: "paused", children: L("Paused") }),
+          /* @__PURE__ */ (0, import_jsx_runtime49.jsx)("option", { value: "archived", children: L("Archived") })
         ] }) }),
-        /* @__PURE__ */ (0, import_jsx_runtime49.jsx)(Field, { label: "Starts", name: "start_date", optional: true, children: /* @__PURE__ */ (0, import_jsx_runtime49.jsx)(Input, { name: "start_date", type: "date", defaultValue: values.start_date }) }),
-        /* @__PURE__ */ (0, import_jsx_runtime49.jsx)(Field, { label: "Ends", name: "end_date", optional: true, error: errors.end_date, children: /* @__PURE__ */ (0, import_jsx_runtime49.jsx)(Input, { name: "end_date", type: "date", defaultValue: values.end_date, error: errors.end_date }) })
+        /* @__PURE__ */ (0, import_jsx_runtime49.jsx)(Field, { label: L("Starts"), name: "start_date", optional: true, children: /* @__PURE__ */ (0, import_jsx_runtime49.jsx)(Input, { name: "start_date", type: "date", defaultValue: values.start_date }) }),
+        /* @__PURE__ */ (0, import_jsx_runtime49.jsx)(Field, { label: L("Ends"), name: "end_date", optional: true, error: errors.end_date, children: /* @__PURE__ */ (0, import_jsx_runtime49.jsx)(Input, { name: "end_date", type: "date", defaultValue: values.end_date, error: errors.end_date }) })
       ] }),
       /* @__PURE__ */ (0, import_jsx_runtime49.jsxs)("div", { className: "flex gap-3", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime49.jsx)(Button, { children: mode === "new" ? "Create programme" : "Save changes" }),
-        /* @__PURE__ */ (0, import_jsx_runtime49.jsx)("a", { href: "/dashboard/programmes", className: "btn btn-ghost", children: "Cancel" })
+        /* @__PURE__ */ (0, import_jsx_runtime49.jsx)(Button, { children: mode === "new" ? L("Create programme") : L("Save changes") }),
+        /* @__PURE__ */ (0, import_jsx_runtime49.jsx)("a", { href: "/dashboard/programmes", className: "btn btn-ghost", children: L("Cancel") })
       ] })
     ] }) })
   ] });
 }
 function ChallengeFormPage({ biz, mode, values, errors = {}, rewards, programmes, segmentsAllowed }) {
   return /* @__PURE__ */ (0, import_jsx_runtime49.jsxs)(DashboardLayout, { biz, active: "programmes", children: [
-    /* @__PURE__ */ (0, import_jsx_runtime49.jsx)(PageHeader, { title: mode === "new" ? "New visit challenge" : `Edit ${values.name}`, back: { href: "/dashboard/programmes", label: "Loyalty Programmes" } }),
+    /* @__PURE__ */ (0, import_jsx_runtime49.jsx)(PageHeader, { title: mode === "new" ? L("New visit challenge") : L("Edit {0}", { 0: values.name }), back: { href: "/dashboard/programmes", label: L("Loyalty Programmes") } }),
     /* @__PURE__ */ (0, import_jsx_runtime49.jsx)(Card, { className: "max-w-3xl p-6", children: /* @__PURE__ */ (0, import_jsx_runtime49.jsxs)(Form, { action: mode === "new" ? "/dashboard/challenges/new" : `/dashboard/challenges/${values.id}`, className: "grid gap-5", noValidate: true, children: [
       errors.form && /* @__PURE__ */ (0, import_jsx_runtime49.jsx)(Alert, { tone: "error", children: errors.form }),
-      /* @__PURE__ */ (0, import_jsx_runtime49.jsx)(Field, { label: "Challenge name", name: "name", error: errors.name, children: /* @__PURE__ */ (0, import_jsx_runtime49.jsx)(Input, { name: "name", required: true, maxLength: 80, defaultValue: values.name, placeholder: "Three-day week", error: errors.name }) }),
-      /* @__PURE__ */ (0, import_jsx_runtime49.jsx)(Field, { label: "Description", name: "description", optional: true, hint: "Explain the rule in one sentence for customers.", children: /* @__PURE__ */ (0, import_jsx_runtime49.jsx)(Input, { name: "description", maxLength: 200, defaultValue: values.description, placeholder: "Visit on three different days this week and get a free pastry." }) }),
+      /* @__PURE__ */ (0, import_jsx_runtime49.jsx)(Field, { label: L("Challenge name"), name: "name", error: errors.name, children: /* @__PURE__ */ (0, import_jsx_runtime49.jsx)(Input, { name: "name", required: true, maxLength: 80, defaultValue: values.name, placeholder: L("Three-day week"), error: errors.name }) }),
+      /* @__PURE__ */ (0, import_jsx_runtime49.jsx)(Field, { label: L("Description"), name: "description", optional: true, hint: L("Explain the rule in one sentence for customers."), children: /* @__PURE__ */ (0, import_jsx_runtime49.jsx)(Input, { name: "description", maxLength: 200, defaultValue: values.description, placeholder: L("Visit on three different days this week and get a free pastry.") }) }),
       /* @__PURE__ */ (0, import_jsx_runtime49.jsxs)("div", { className: "grid grid-cols-1 gap-5 sm:grid-cols-3", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime49.jsx)(Field, { label: "Count", name: "rule_type", children: /* @__PURE__ */ (0, import_jsx_runtime49.jsxs)(Select, { name: "rule_type", defaultValue: values.rule_type ?? "distinct_days", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime49.jsx)("option", { value: "distinct_days", children: "Different visit days" }),
-          /* @__PURE__ */ (0, import_jsx_runtime49.jsx)("option", { value: "visit_count", children: "Verified visits" })
+        /* @__PURE__ */ (0, import_jsx_runtime49.jsx)(Field, { label: L("Count"), name: "rule_type", children: /* @__PURE__ */ (0, import_jsx_runtime49.jsxs)(Select, { name: "rule_type", defaultValue: values.rule_type ?? "distinct_days", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime49.jsx)("option", { value: "distinct_days", children: L("Different visit days") }),
+          /* @__PURE__ */ (0, import_jsx_runtime49.jsx)("option", { value: "visit_count", children: L("Verified visits") })
         ] }) }),
-        /* @__PURE__ */ (0, import_jsx_runtime49.jsx)(Field, { label: "Required", name: "required_count", error: errors.required_count, children: /* @__PURE__ */ (0, import_jsx_runtime49.jsx)(Input, { name: "required_count", type: "number", min: 1, max: 100, defaultValue: values.required_count ?? "3", error: errors.required_count }) }),
-        /* @__PURE__ */ (0, import_jsx_runtime49.jsx)(Field, { label: "Within", name: "period", children: /* @__PURE__ */ (0, import_jsx_runtime49.jsxs)(Select, { name: "period", defaultValue: values.period ?? "week", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime49.jsx)("option", { value: "week", children: "Each week (Mon\u2013Sun)" }),
-          /* @__PURE__ */ (0, import_jsx_runtime49.jsx)("option", { value: "month", children: "Each month" }),
-          /* @__PURE__ */ (0, import_jsx_runtime49.jsx)("option", { value: "campaign", children: "The whole challenge" })
+        /* @__PURE__ */ (0, import_jsx_runtime49.jsx)(Field, { label: L("Required"), name: "required_count", error: errors.required_count, children: /* @__PURE__ */ (0, import_jsx_runtime49.jsx)(Input, { name: "required_count", type: "number", min: 1, max: 100, defaultValue: values.required_count ?? "3", error: errors.required_count }) }),
+        /* @__PURE__ */ (0, import_jsx_runtime49.jsx)(Field, { label: L("Within"), name: "period", children: /* @__PURE__ */ (0, import_jsx_runtime49.jsxs)(Select, { name: "period", defaultValue: values.period ?? "week", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime49.jsx)("option", { value: "week", children: L("Each week (Mon\u2013Sun)") }),
+          /* @__PURE__ */ (0, import_jsx_runtime49.jsx)("option", { value: "month", children: L("Each month") }),
+          /* @__PURE__ */ (0, import_jsx_runtime49.jsx)("option", { value: "campaign", children: L("The whole challenge") })
         ] }) })
       ] }),
       /* @__PURE__ */ (0, import_jsx_runtime49.jsxs)("div", { className: "grid grid-cols-1 gap-5 sm:grid-cols-2", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime49.jsx)(Field, { label: "Starts", name: "start_date", error: errors.start_date, children: /* @__PURE__ */ (0, import_jsx_runtime49.jsx)(Input, { name: "start_date", type: "date", required: true, defaultValue: values.start_date, error: errors.start_date }) }),
-        /* @__PURE__ */ (0, import_jsx_runtime49.jsx)(Field, { label: "Ends", name: "end_date", error: errors.end_date, children: /* @__PURE__ */ (0, import_jsx_runtime49.jsx)(Input, { name: "end_date", type: "date", required: true, defaultValue: values.end_date, error: errors.end_date }) })
+        /* @__PURE__ */ (0, import_jsx_runtime49.jsx)(Field, { label: L("Starts"), name: "start_date", error: errors.start_date, children: /* @__PURE__ */ (0, import_jsx_runtime49.jsx)(Input, { name: "start_date", type: "date", required: true, defaultValue: values.start_date, error: errors.start_date }) }),
+        /* @__PURE__ */ (0, import_jsx_runtime49.jsx)(Field, { label: L("Ends"), name: "end_date", error: errors.end_date, children: /* @__PURE__ */ (0, import_jsx_runtime49.jsx)(Input, { name: "end_date", type: "date", required: true, defaultValue: values.end_date, error: errors.end_date }) })
       ] }),
       /* @__PURE__ */ (0, import_jsx_runtime49.jsxs)("fieldset", { className: "rounded-[14px] border border-beige p-4", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime49.jsx)("legend", { className: "px-1 text-[14px] font-semibold", children: "Reward" }),
+        /* @__PURE__ */ (0, import_jsx_runtime49.jsx)("legend", { className: "px-1 text-[14px] font-semibold", children: L("Reward") }),
         /* @__PURE__ */ (0, import_jsx_runtime49.jsxs)("div", { className: "grid grid-cols-1 gap-4 sm:grid-cols-3", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime49.jsx)(Field, { label: "Type", name: "reward_kind", children: /* @__PURE__ */ (0, import_jsx_runtime49.jsxs)(Select, { name: "reward_kind", defaultValue: values.reward_kind ?? "voucher", children: [
-            /* @__PURE__ */ (0, import_jsx_runtime49.jsx)("option", { value: "voucher", children: "A reward" }),
-            /* @__PURE__ */ (0, import_jsx_runtime49.jsx)("option", { value: "bonus", children: "Bonus stamps or points" })
+          /* @__PURE__ */ (0, import_jsx_runtime49.jsx)(Field, { label: L("Type"), name: "reward_kind", children: /* @__PURE__ */ (0, import_jsx_runtime49.jsxs)(Select, { name: "reward_kind", defaultValue: values.reward_kind ?? "voucher", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime49.jsx)("option", { value: "voucher", children: L("A reward") }),
+            /* @__PURE__ */ (0, import_jsx_runtime49.jsx)("option", { value: "bonus", children: L("Bonus stamps or points") })
           ] }) }),
-          /* @__PURE__ */ (0, import_jsx_runtime49.jsx)("div", { "data-show-when": "reward_kind:voucher", className: "sm:col-span-2", children: /* @__PURE__ */ (0, import_jsx_runtime49.jsx)(Field, { label: "Reward", name: "reward_id", error: errors.reward_id, children: /* @__PURE__ */ (0, import_jsx_runtime49.jsxs)(Select, { name: "reward_id", defaultValue: values.reward_id, children: [
-            /* @__PURE__ */ (0, import_jsx_runtime49.jsx)("option", { value: "", children: "Choose\u2026" }),
+          /* @__PURE__ */ (0, import_jsx_runtime49.jsx)("div", { "data-show-when": "reward_kind:voucher", className: "sm:col-span-2", children: /* @__PURE__ */ (0, import_jsx_runtime49.jsx)(Field, { label: L("Reward"), name: "reward_id", error: errors.reward_id, children: /* @__PURE__ */ (0, import_jsx_runtime49.jsxs)(Select, { name: "reward_id", defaultValue: values.reward_id, children: [
+            /* @__PURE__ */ (0, import_jsx_runtime49.jsx)("option", { value: "", children: L("Choose\u2026") }),
             rewards.map((r2) => /* @__PURE__ */ (0, import_jsx_runtime49.jsx)("option", { value: r2.id, children: r2.name }, r2.id))
           ] }) }) }),
-          /* @__PURE__ */ (0, import_jsx_runtime49.jsx)("div", { "data-show-when": "reward_kind:bonus", className: "sm:col-span-2", children: /* @__PURE__ */ (0, import_jsx_runtime49.jsx)(Field, { label: "Bonus", name: "bonus_amount", error: errors.bonus_amount, children: /* @__PURE__ */ (0, import_jsx_runtime49.jsxs)("div", { className: "flex gap-2", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime49.jsx)("div", { "data-show-when": "reward_kind:bonus", className: "sm:col-span-2", children: /* @__PURE__ */ (0, import_jsx_runtime49.jsx)(Field, { label: L("Bonus"), name: "bonus_amount", error: errors.bonus_amount, children: /* @__PURE__ */ (0, import_jsx_runtime49.jsxs)("div", { className: "flex gap-2", children: [
             /* @__PURE__ */ (0, import_jsx_runtime49.jsx)(Input, { name: "bonus_amount", type: "number", min: 1, max: 1e4, defaultValue: values.bonus_amount, className: "w-24" }),
             /* @__PURE__ */ (0, import_jsx_runtime49.jsx)(Select, { name: "bonus_programme_id", defaultValue: values.bonus_programme_id, children: programmes.map((p) => /* @__PURE__ */ (0, import_jsx_runtime49.jsx)("option", { value: p.id, children: p.name }, p.id)) })
           ] }) }) })
         ] }),
         /* @__PURE__ */ (0, import_jsx_runtime49.jsx)(Island, { name: "ShowWhen", props: {} }),
-        rewards.length === 0 && /* @__PURE__ */ (0, import_jsx_runtime49.jsx)("p", { className: "mt-3 text-[13px] text-muted-ink", children: "Create a campaign reward under Rewards to use it here." })
+        rewards.length === 0 && /* @__PURE__ */ (0, import_jsx_runtime49.jsx)("p", { className: "mt-3 text-[13px] text-muted-ink", children: L("Create a campaign reward under Rewards to use it here.") })
       ] }),
       /* @__PURE__ */ (0, import_jsx_runtime49.jsxs)("div", { className: "grid grid-cols-1 gap-5 sm:grid-cols-3", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime49.jsx)(Field, { label: "Times a customer can complete it", name: "max_completions_per_customer", error: errors.max_completions_per_customer, children: /* @__PURE__ */ (0, import_jsx_runtime49.jsx)(Input, { name: "max_completions_per_customer", type: "number", min: 1, max: 520, defaultValue: values.max_completions_per_customer ?? "4" }) }),
-        /* @__PURE__ */ (0, import_jsx_runtime49.jsx)(Field, { label: "Who can take part", name: "eligible_segment", children: /* @__PURE__ */ (0, import_jsx_runtime49.jsxs)(Select, { name: "eligible_segment", defaultValue: values.eligible_segment ?? "all", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime49.jsx)("option", { value: "all", children: "All members" }),
+        /* @__PURE__ */ (0, import_jsx_runtime49.jsx)(Field, { label: L("Times a customer can complete it"), name: "max_completions_per_customer", error: errors.max_completions_per_customer, children: /* @__PURE__ */ (0, import_jsx_runtime49.jsx)(Input, { name: "max_completions_per_customer", type: "number", min: 1, max: 520, defaultValue: values.max_completions_per_customer ?? "4" }) }),
+        /* @__PURE__ */ (0, import_jsx_runtime49.jsx)(Field, { label: L("Who can take part"), name: "eligible_segment", children: /* @__PURE__ */ (0, import_jsx_runtime49.jsxs)(Select, { name: "eligible_segment", defaultValue: values.eligible_segment ?? "all", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime49.jsx)("option", { value: "all", children: L("All members") }),
           segmentsAllowed && /* @__PURE__ */ (0, import_jsx_runtime49.jsxs)(import_jsx_runtime49.Fragment, { children: [
-            /* @__PURE__ */ (0, import_jsx_runtime49.jsx)("option", { value: "new", children: "New members" }),
-            /* @__PURE__ */ (0, import_jsx_runtime49.jsx)("option", { value: "active", children: "Active members" }),
-            /* @__PURE__ */ (0, import_jsx_runtime49.jsx)("option", { value: "frequent", children: "Frequent visitors" }),
-            /* @__PURE__ */ (0, import_jsx_runtime49.jsx)("option", { value: "inactive", children: "Not visited recently" })
+            /* @__PURE__ */ (0, import_jsx_runtime49.jsx)("option", { value: "new", children: L("New members") }),
+            /* @__PURE__ */ (0, import_jsx_runtime49.jsx)("option", { value: "active", children: L("Active members") }),
+            /* @__PURE__ */ (0, import_jsx_runtime49.jsx)("option", { value: "frequent", children: L("Frequent visitors") }),
+            /* @__PURE__ */ (0, import_jsx_runtime49.jsx)("option", { value: "inactive", children: L("Not visited recently") })
           ] })
         ] }) }),
-        /* @__PURE__ */ (0, import_jsx_runtime49.jsx)(Field, { label: "Visibility", name: "visibility", children: /* @__PURE__ */ (0, import_jsx_runtime49.jsxs)(Select, { name: "visibility", defaultValue: values.visibility ?? "public", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime49.jsx)("option", { value: "public", children: "Shown to eligible members" }),
-          /* @__PURE__ */ (0, import_jsx_runtime49.jsx)("option", { value: "invite_only", children: "Invitation only" })
+        /* @__PURE__ */ (0, import_jsx_runtime49.jsx)(Field, { label: L("Visibility"), name: "visibility", children: /* @__PURE__ */ (0, import_jsx_runtime49.jsxs)(Select, { name: "visibility", defaultValue: values.visibility ?? "public", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime49.jsx)("option", { value: "public", children: L("Shown to eligible members") }),
+          /* @__PURE__ */ (0, import_jsx_runtime49.jsx)("option", { value: "invite_only", children: L("Invitation only") })
         ] }) })
       ] }),
-      /* @__PURE__ */ (0, import_jsx_runtime49.jsx)("p", { className: "-mt-2 text-[13px] text-muted-ink", children: "Invitation-only challenges enrol the members who are in the chosen group when you activate it." }),
-      /* @__PURE__ */ (0, import_jsx_runtime49.jsx)(Field, { label: "Status", name: "status", children: /* @__PURE__ */ (0, import_jsx_runtime49.jsxs)(Select, { name: "status", defaultValue: values.status ?? "draft", className: "sm:w-60", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime49.jsx)("option", { value: "draft", children: "Draft" }),
-        /* @__PURE__ */ (0, import_jsx_runtime49.jsx)("option", { value: "active", children: "Active" }),
-        /* @__PURE__ */ (0, import_jsx_runtime49.jsx)("option", { value: "paused", children: "Paused" }),
-        /* @__PURE__ */ (0, import_jsx_runtime49.jsx)("option", { value: "ended", children: "Ended" })
+      /* @__PURE__ */ (0, import_jsx_runtime49.jsx)("p", { className: "-mt-2 text-[13px] text-muted-ink", children: L("Invitation-only challenges enrol the members who are in the chosen group when you activate it.") }),
+      /* @__PURE__ */ (0, import_jsx_runtime49.jsx)(Field, { label: L("Status"), name: "status", children: /* @__PURE__ */ (0, import_jsx_runtime49.jsxs)(Select, { name: "status", defaultValue: values.status ?? "draft", className: "sm:w-60", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime49.jsx)("option", { value: "draft", children: L("Draft") }),
+        /* @__PURE__ */ (0, import_jsx_runtime49.jsx)("option", { value: "active", children: L("Active") }),
+        /* @__PURE__ */ (0, import_jsx_runtime49.jsx)("option", { value: "paused", children: L("Paused") }),
+        /* @__PURE__ */ (0, import_jsx_runtime49.jsx)("option", { value: "ended", children: L("Ended") })
       ] }) }),
       /* @__PURE__ */ (0, import_jsx_runtime49.jsxs)("div", { className: "flex gap-3", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime49.jsx)(Button, { children: mode === "new" ? "Create challenge" : "Save changes" }),
-        /* @__PURE__ */ (0, import_jsx_runtime49.jsx)("a", { href: "/dashboard/programmes", className: "btn btn-ghost", children: "Cancel" })
+        /* @__PURE__ */ (0, import_jsx_runtime49.jsx)(Button, { children: mode === "new" ? L("Create challenge") : L("Save changes") }),
+        /* @__PURE__ */ (0, import_jsx_runtime49.jsx)("a", { href: "/dashboard/programmes", className: "btn btn-ghost", children: L("Cancel") })
       ] })
     ] }) })
   ] });
 }
 function RewardsPage({ biz, rewards }) {
   const groups = [
-    ["Stamp card rewards", "Unlocked automatically when a card is full. Edit them with the programme.", rewards.filter((r2) => r2.is_card_reward)],
-    ["Points rewards", "Customers spend points on these at the counter.", rewards.filter((r2) => r2.points_cost)],
-    ["Campaign, challenge and referral rewards", "Given by campaigns, challenges and referrals. They have no cost.", rewards.filter((r2) => !r2.is_card_reward && !r2.points_cost)]
+    [L("Stamp card rewards"), L("Unlocked automatically when a card is full. Edit them with the programme."), rewards.filter((r2) => r2.is_card_reward)],
+    [L("Points rewards"), L("Customers spend points on these at the counter."), rewards.filter((r2) => r2.points_cost)],
+    [L("Campaign, challenge and referral rewards"), L("Given by campaigns, challenges and referrals. They have no cost."), rewards.filter((r2) => !r2.is_card_reward && !r2.points_cost)]
   ];
   return /* @__PURE__ */ (0, import_jsx_runtime49.jsxs)(DashboardLayout, { biz, active: "rewards", children: [
     /* @__PURE__ */ (0, import_jsx_runtime49.jsx)(
       PageHeader,
       {
-        title: "Rewards",
-        description: "What customers can unlock. Unavailable rewards are never shown as redeemable.",
+        title: L("Rewards"),
+        description: L("What customers can unlock. Unavailable rewards are never shown as redeemable."),
         actions: /* @__PURE__ */ (0, import_jsx_runtime49.jsxs)("a", { href: "/dashboard/rewards/new", className: "btn btn-primary btn-sm", children: [
           /* @__PURE__ */ (0, import_jsx_runtime49.jsx)(LuPlus, { className: "h-4 w-4", "aria-hidden": "true" }),
-          " Create reward"
+          " ",
+          " ",
+          L("Create reward")
         ] })
       }
     ),
     /* @__PURE__ */ (0, import_jsx_runtime49.jsx)("div", { className: "space-y-6", children: groups.map(([title, help, items]) => /* @__PURE__ */ (0, import_jsx_runtime49.jsxs)(Card, { children: [
       /* @__PURE__ */ (0, import_jsx_runtime49.jsx)(CardHeader, { title, description: help }),
-      items.length === 0 ? /* @__PURE__ */ (0, import_jsx_runtime49.jsx)("p", { className: "px-5 pb-5 text-[14px] text-muted-ink", children: "None yet." }) : /* @__PURE__ */ (0, import_jsx_runtime49.jsx)("div", { className: "overflow-x-auto", children: /* @__PURE__ */ (0, import_jsx_runtime49.jsxs)("table", { className: "table", children: [
+      items.length === 0 ? /* @__PURE__ */ (0, import_jsx_runtime49.jsx)("p", { className: "px-5 pb-5 text-[14px] text-muted-ink", children: L("None yet.") }) : /* @__PURE__ */ (0, import_jsx_runtime49.jsx)("div", { className: "overflow-x-auto", children: /* @__PURE__ */ (0, import_jsx_runtime49.jsxs)("table", { className: "table", children: [
         /* @__PURE__ */ (0, import_jsx_runtime49.jsx)("thead", { children: /* @__PURE__ */ (0, import_jsx_runtime49.jsxs)("tr", { children: [
-          /* @__PURE__ */ (0, import_jsx_runtime49.jsx)("th", { children: "Reward" }),
-          /* @__PURE__ */ (0, import_jsx_runtime49.jsx)("th", { children: "Cost" }),
-          /* @__PURE__ */ (0, import_jsx_runtime49.jsx)("th", { className: "col-wide", children: "Validity" }),
-          /* @__PURE__ */ (0, import_jsx_runtime49.jsx)("th", { className: "col-wide text-right", children: "Issued" }),
-          /* @__PURE__ */ (0, import_jsx_runtime49.jsx)("th", { className: "col-wide text-right", children: "Redeemed" }),
-          /* @__PURE__ */ (0, import_jsx_runtime49.jsx)("th", { children: "Status" }),
+          /* @__PURE__ */ (0, import_jsx_runtime49.jsx)("th", { children: L("Reward") }),
+          /* @__PURE__ */ (0, import_jsx_runtime49.jsx)("th", { children: L("Cost") }),
+          /* @__PURE__ */ (0, import_jsx_runtime49.jsx)("th", { className: "col-wide", children: L("Validity") }),
+          /* @__PURE__ */ (0, import_jsx_runtime49.jsx)("th", { className: "col-wide text-right", children: L("Issued") }),
+          /* @__PURE__ */ (0, import_jsx_runtime49.jsx)("th", { className: "col-wide text-right", children: L("Redeemed") }),
+          /* @__PURE__ */ (0, import_jsx_runtime49.jsx)("th", { children: L("Status") }),
           /* @__PURE__ */ (0, import_jsx_runtime49.jsx)("th", {})
         ] }) }),
         /* @__PURE__ */ (0, import_jsx_runtime49.jsx)("tbody", { children: items.map((r2) => /* @__PURE__ */ (0, import_jsx_runtime49.jsxs)("tr", { children: [
@@ -36434,18 +37571,15 @@ function RewardsPage({ biz, rewards }) {
               /* @__PURE__ */ (0, import_jsx_runtime49.jsx)("div", { className: "text-[12.5px] capitalize text-muted-ink", children: r2.reward_type.replace("_", " ") })
             ] })
           ] }) }),
-          /* @__PURE__ */ (0, import_jsx_runtime49.jsx)("td", { className: "whitespace-nowrap", children: r2.points_cost ? `${r2.points_cost} points` : r2.stamps_cost ? `${r2.stamps_cost} stamps` : "\u2014" }),
+          /* @__PURE__ */ (0, import_jsx_runtime49.jsx)("td", { className: "whitespace-nowrap", children: r2.points_cost ? L("{0} points", { 0: r2.points_cost }) : r2.stamps_cost ? L("{0} stamps", { 0: r2.stamps_cost }) : "\u2014" }),
           /* @__PURE__ */ (0, import_jsx_runtime49.jsxs)("td", { className: "col-wide whitespace-nowrap text-[13.5px] text-muted-ink", children: [
-            r2.validity_days ? `${r2.validity_days} days after unlock` : "No expiry",
-            r2.end_date && /* @__PURE__ */ (0, import_jsx_runtime49.jsxs)("div", { children: [
-              "until ",
-              dateShort(r2.end_date, biz.timezone)
-            ] })
+            r2.validity_days ? L("{0} days after unlock", { 0: r2.validity_days }) : L("No expiry"),
+            r2.end_date && /* @__PURE__ */ (0, import_jsx_runtime49.jsx)("div", { children: L("until {0}", { 0: dateShort(r2.end_date, biz.timezone) }) })
           ] }),
           /* @__PURE__ */ (0, import_jsx_runtime49.jsx)("td", { className: "col-wide text-right tnum", children: r2.issued }),
           /* @__PURE__ */ (0, import_jsx_runtime49.jsx)("td", { className: "col-wide text-right tnum", children: r2.redeemed }),
           /* @__PURE__ */ (0, import_jsx_runtime49.jsx)("td", { children: /* @__PURE__ */ (0, import_jsx_runtime49.jsx)(StatusBadge, { s: r2.status }) }),
-          /* @__PURE__ */ (0, import_jsx_runtime49.jsx)("td", { children: /* @__PURE__ */ (0, import_jsx_runtime49.jsx)("a", { className: "btn btn-ghost btn-sm", href: r2.is_card_reward && r2.programme_id ? `/dashboard/programmes/${r2.programme_id}` : `/dashboard/rewards/${r2.id}`, children: "Edit" }) })
+          /* @__PURE__ */ (0, import_jsx_runtime49.jsx)("td", { children: /* @__PURE__ */ (0, import_jsx_runtime49.jsx)("a", { className: "btn btn-ghost btn-sm", href: r2.is_card_reward && r2.programme_id ? `/dashboard/programmes/${r2.programme_id}` : `/dashboard/rewards/${r2.id}`, children: L("Edit") }) })
         ] }, r2.id)) })
       ] }) })
     ] }, title)) })
@@ -36453,63 +37587,63 @@ function RewardsPage({ biz, rewards }) {
 }
 function RewardFormPage({ biz, mode, values, errors = {}, pointsProgrammes, stats }) {
   return /* @__PURE__ */ (0, import_jsx_runtime49.jsxs)(DashboardLayout, { biz, active: "rewards", children: [
-    /* @__PURE__ */ (0, import_jsx_runtime49.jsx)(PageHeader, { title: mode === "new" ? "Create reward" : `Edit ${values.name}`, back: { href: "/dashboard/rewards", label: "Rewards" } }),
+    /* @__PURE__ */ (0, import_jsx_runtime49.jsx)(PageHeader, { title: mode === "new" ? L("Create reward") : L("Edit {0}", { 0: values.name }), back: { href: "/dashboard/rewards", label: L("Rewards") } }),
     /* @__PURE__ */ (0, import_jsx_runtime49.jsxs)("div", { className: "grid grid-cols-1 gap-5 lg:grid-cols-[1fr_340px]", children: [
       /* @__PURE__ */ (0, import_jsx_runtime49.jsx)(Card, { className: "p-6", children: /* @__PURE__ */ (0, import_jsx_runtime49.jsxs)(Form, { action: mode === "new" ? "/dashboard/rewards/new" : `/dashboard/rewards/${values.id}`, className: "grid gap-5", id: "reward-form", noValidate: true, children: [
         errors.form && /* @__PURE__ */ (0, import_jsx_runtime49.jsx)(Alert, { tone: "error", children: errors.form }),
-        /* @__PURE__ */ (0, import_jsx_runtime49.jsx)(Field, { label: "How it is earned", name: "kind", children: /* @__PURE__ */ (0, import_jsx_runtime49.jsxs)(Select, { name: "kind", defaultValue: values.kind ?? (pointsProgrammes.length ? "points" : "grant"), disabled: mode === "edit", children: [
-          pointsProgrammes.length > 0 && /* @__PURE__ */ (0, import_jsx_runtime49.jsx)("option", { value: "points", children: "Bought with points" }),
-          /* @__PURE__ */ (0, import_jsx_runtime49.jsx)("option", { value: "grant", children: "Given by a campaign, challenge or referral" })
+        /* @__PURE__ */ (0, import_jsx_runtime49.jsx)(Field, { label: L("How it is earned"), name: "kind", children: /* @__PURE__ */ (0, import_jsx_runtime49.jsxs)(Select, { name: "kind", defaultValue: values.kind ?? (pointsProgrammes.length ? "points" : "grant"), disabled: mode === "edit", children: [
+          pointsProgrammes.length > 0 && /* @__PURE__ */ (0, import_jsx_runtime49.jsx)("option", { value: "points", children: L("Bought with points") }),
+          /* @__PURE__ */ (0, import_jsx_runtime49.jsx)("option", { value: "grant", children: L("Given by a campaign, challenge or referral") })
         ] }) }),
         mode === "edit" && /* @__PURE__ */ (0, import_jsx_runtime49.jsx)("input", { type: "hidden", name: "kind", value: values.kind }),
-        /* @__PURE__ */ (0, import_jsx_runtime49.jsx)(Field, { label: "Reward name", name: "name", error: errors.name, children: /* @__PURE__ */ (0, import_jsx_runtime49.jsx)(Input, { name: "name", required: true, maxLength: 80, defaultValue: values.name, placeholder: "Free pastry", error: errors.name }) }),
-        /* @__PURE__ */ (0, import_jsx_runtime49.jsx)(Field, { label: "Description", name: "description", optional: true, children: /* @__PURE__ */ (0, import_jsx_runtime49.jsx)(Input, { name: "description", maxLength: 200, defaultValue: values.description, placeholder: "Any pastry from the counter" }) }),
+        /* @__PURE__ */ (0, import_jsx_runtime49.jsx)(Field, { label: L("Reward name"), name: "name", error: errors.name, children: /* @__PURE__ */ (0, import_jsx_runtime49.jsx)(Input, { name: "name", required: true, maxLength: 80, defaultValue: values.name, placeholder: L("Free pastry"), error: errors.name }) }),
+        /* @__PURE__ */ (0, import_jsx_runtime49.jsx)(Field, { label: L("Description"), name: "description", optional: true, children: /* @__PURE__ */ (0, import_jsx_runtime49.jsx)(Input, { name: "description", maxLength: 200, defaultValue: values.description, placeholder: L("Any pastry from the counter") }) }),
         /* @__PURE__ */ (0, import_jsx_runtime49.jsxs)("div", { className: "grid grid-cols-1 gap-5 sm:grid-cols-2", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime49.jsx)(Field, { label: "Type", name: "reward_type", children: /* @__PURE__ */ (0, import_jsx_runtime49.jsxs)(Select, { name: "reward_type", defaultValue: values.reward_type ?? "free_item", children: [
-            /* @__PURE__ */ (0, import_jsx_runtime49.jsx)("option", { value: "free_item", children: "Free item" }),
-            /* @__PURE__ */ (0, import_jsx_runtime49.jsx)("option", { value: "discount", children: "Discount" }),
-            /* @__PURE__ */ (0, import_jsx_runtime49.jsx)("option", { value: "free_upgrade", children: "Free upgrade" }),
-            /* @__PURE__ */ (0, import_jsx_runtime49.jsx)("option", { value: "custom", children: "Custom" })
+          /* @__PURE__ */ (0, import_jsx_runtime49.jsx)(Field, { label: L("Type"), name: "reward_type", children: /* @__PURE__ */ (0, import_jsx_runtime49.jsxs)(Select, { name: "reward_type", defaultValue: values.reward_type ?? "free_item", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime49.jsx)("option", { value: "free_item", children: L("Free item") }),
+            /* @__PURE__ */ (0, import_jsx_runtime49.jsx)("option", { value: "discount", children: L("Discount") }),
+            /* @__PURE__ */ (0, import_jsx_runtime49.jsx)("option", { value: "free_upgrade", children: L("Free upgrade") }),
+            /* @__PURE__ */ (0, import_jsx_runtime49.jsx)("option", { value: "custom", children: L("Custom") })
           ] }) }),
-          /* @__PURE__ */ (0, import_jsx_runtime49.jsx)(Field, { label: "Icon", name: "icon", children: /* @__PURE__ */ (0, import_jsx_runtime49.jsx)(Select, { name: "icon", defaultValue: values.icon ?? "gift", children: REWARD_ICONS.map((i) => /* @__PURE__ */ (0, import_jsx_runtime49.jsx)("option", { value: i, children: i }, i)) }) })
+          /* @__PURE__ */ (0, import_jsx_runtime49.jsx)(Field, { label: L("Icon"), name: "icon", children: /* @__PURE__ */ (0, import_jsx_runtime49.jsx)(Select, { name: "icon", defaultValue: values.icon ?? "gift", children: REWARD_ICONS.map((i) => /* @__PURE__ */ (0, import_jsx_runtime49.jsx)("option", { value: i, children: i }, i)) }) })
         ] }),
         pointsProgrammes.length > 0 && /* @__PURE__ */ (0, import_jsx_runtime49.jsxs)("div", { className: "grid grid-cols-1 gap-5 sm:grid-cols-2", "data-show-when": "kind:points", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime49.jsx)(Field, { label: "Points programme", name: "programme_id", children: /* @__PURE__ */ (0, import_jsx_runtime49.jsx)(Select, { name: "programme_id", defaultValue: values.programme_id, children: pointsProgrammes.map((p) => /* @__PURE__ */ (0, import_jsx_runtime49.jsx)("option", { value: p.id, children: p.name }, p.id)) }) }),
-          /* @__PURE__ */ (0, import_jsx_runtime49.jsx)(Field, { label: "Points cost", name: "points_cost", error: errors.points_cost, children: /* @__PURE__ */ (0, import_jsx_runtime49.jsx)(Input, { name: "points_cost", type: "number", min: 1, max: 1e5, defaultValue: values.points_cost, error: errors.points_cost }) })
+          /* @__PURE__ */ (0, import_jsx_runtime49.jsx)(Field, { label: L("Points programme"), name: "programme_id", children: /* @__PURE__ */ (0, import_jsx_runtime49.jsx)(Select, { name: "programme_id", defaultValue: values.programme_id, children: pointsProgrammes.map((p) => /* @__PURE__ */ (0, import_jsx_runtime49.jsx)("option", { value: p.id, children: p.name }, p.id)) }) }),
+          /* @__PURE__ */ (0, import_jsx_runtime49.jsx)(Field, { label: L("Points cost"), name: "points_cost", error: errors.points_cost, children: /* @__PURE__ */ (0, import_jsx_runtime49.jsx)(Input, { name: "points_cost", type: "number", min: 1, max: 1e5, defaultValue: values.points_cost, error: errors.points_cost }) })
         ] }),
         /* @__PURE__ */ (0, import_jsx_runtime49.jsxs)("div", { className: "grid grid-cols-1 gap-5 sm:grid-cols-3", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime49.jsx)(Field, { label: "Valid for (days)", name: "validity_days", optional: true, hint: "After it is given.", children: /* @__PURE__ */ (0, import_jsx_runtime49.jsx)(Input, { name: "validity_days", type: "number", min: 1, max: 730, defaultValue: values.validity_days }) }),
-          /* @__PURE__ */ (0, import_jsx_runtime49.jsx)(Field, { label: "Available from", name: "start_date", optional: true, children: /* @__PURE__ */ (0, import_jsx_runtime49.jsx)(Input, { name: "start_date", type: "date", defaultValue: values.start_date }) }),
-          /* @__PURE__ */ (0, import_jsx_runtime49.jsx)(Field, { label: "Available until", name: "end_date", optional: true, error: errors.end_date, children: /* @__PURE__ */ (0, import_jsx_runtime49.jsx)(Input, { name: "end_date", type: "date", defaultValue: values.end_date, error: errors.end_date }) })
+          /* @__PURE__ */ (0, import_jsx_runtime49.jsx)(Field, { label: L("Valid for (days)"), name: "validity_days", optional: true, hint: L("After it is given."), children: /* @__PURE__ */ (0, import_jsx_runtime49.jsx)(Input, { name: "validity_days", type: "number", min: 1, max: 730, defaultValue: values.validity_days }) }),
+          /* @__PURE__ */ (0, import_jsx_runtime49.jsx)(Field, { label: L("Available from"), name: "start_date", optional: true, children: /* @__PURE__ */ (0, import_jsx_runtime49.jsx)(Input, { name: "start_date", type: "date", defaultValue: values.start_date }) }),
+          /* @__PURE__ */ (0, import_jsx_runtime49.jsx)(Field, { label: L("Available until"), name: "end_date", optional: true, error: errors.end_date, children: /* @__PURE__ */ (0, import_jsx_runtime49.jsx)(Input, { name: "end_date", type: "date", defaultValue: values.end_date, error: errors.end_date }) })
         ] }),
         /* @__PURE__ */ (0, import_jsx_runtime49.jsxs)("div", { className: "grid grid-cols-1 gap-5 sm:grid-cols-2", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime49.jsx)(Field, { label: "Limit per customer", name: "per_customer_limit", optional: true, children: /* @__PURE__ */ (0, import_jsx_runtime49.jsx)(Input, { name: "per_customer_limit", type: "number", min: 1, defaultValue: values.per_customer_limit }) }),
-          /* @__PURE__ */ (0, import_jsx_runtime49.jsx)(Field, { label: "Total limit", name: "total_limit", optional: true, hint: "Across all customers.", children: /* @__PURE__ */ (0, import_jsx_runtime49.jsx)(Input, { name: "total_limit", type: "number", min: 1, defaultValue: values.total_limit }) })
+          /* @__PURE__ */ (0, import_jsx_runtime49.jsx)(Field, { label: L("Limit per customer"), name: "per_customer_limit", optional: true, children: /* @__PURE__ */ (0, import_jsx_runtime49.jsx)(Input, { name: "per_customer_limit", type: "number", min: 1, defaultValue: values.per_customer_limit }) }),
+          /* @__PURE__ */ (0, import_jsx_runtime49.jsx)(Field, { label: L("Total limit"), name: "total_limit", optional: true, hint: L("Across all customers."), children: /* @__PURE__ */ (0, import_jsx_runtime49.jsx)(Input, { name: "total_limit", type: "number", min: 1, defaultValue: values.total_limit }) })
         ] }),
-        /* @__PURE__ */ (0, import_jsx_runtime49.jsx)(Field, { label: "Terms and restrictions", name: "terms", optional: true, children: /* @__PURE__ */ (0, import_jsx_runtime49.jsx)(Textarea, { name: "terms", rows: 2, maxLength: 1e3, defaultValue: values.terms, placeholder: "Not valid with other offers." }) }),
-        /* @__PURE__ */ (0, import_jsx_runtime49.jsx)(Field, { label: "Status", name: "status", children: /* @__PURE__ */ (0, import_jsx_runtime49.jsxs)(Select, { name: "status", defaultValue: values.status ?? "active", className: "sm:w-60", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime49.jsx)("option", { value: "active", children: "Active" }),
-          /* @__PURE__ */ (0, import_jsx_runtime49.jsx)("option", { value: "inactive", children: "Inactive" }),
-          /* @__PURE__ */ (0, import_jsx_runtime49.jsx)("option", { value: "archived", children: "Archived" })
+        /* @__PURE__ */ (0, import_jsx_runtime49.jsx)(Field, { label: L("Terms and restrictions"), name: "terms", optional: true, children: /* @__PURE__ */ (0, import_jsx_runtime49.jsx)(Textarea, { name: "terms", rows: 2, maxLength: 1e3, defaultValue: values.terms, placeholder: L("Not valid with other offers.") }) }),
+        /* @__PURE__ */ (0, import_jsx_runtime49.jsx)(Field, { label: L("Status"), name: "status", children: /* @__PURE__ */ (0, import_jsx_runtime49.jsxs)(Select, { name: "status", defaultValue: values.status ?? "active", className: "sm:w-60", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime49.jsx)("option", { value: "active", children: L("Active") }),
+          /* @__PURE__ */ (0, import_jsx_runtime49.jsx)("option", { value: "inactive", children: L("Inactive") }),
+          /* @__PURE__ */ (0, import_jsx_runtime49.jsx)("option", { value: "archived", children: L("Archived") })
         ] }) }),
         /* @__PURE__ */ (0, import_jsx_runtime49.jsx)(Island, { name: "ShowWhen", props: {} }),
         /* @__PURE__ */ (0, import_jsx_runtime49.jsxs)("div", { className: "flex gap-3", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime49.jsx)(Button, { children: mode === "new" ? "Create reward" : "Save changes" }),
-          /* @__PURE__ */ (0, import_jsx_runtime49.jsx)("a", { href: "/dashboard/rewards", className: "btn btn-ghost", children: "Cancel" })
+          /* @__PURE__ */ (0, import_jsx_runtime49.jsx)(Button, { children: mode === "new" ? L("Create reward") : L("Save changes") }),
+          /* @__PURE__ */ (0, import_jsx_runtime49.jsx)("a", { href: "/dashboard/rewards", className: "btn btn-ghost", children: L("Cancel") })
         ] })
       ] }) }),
       /* @__PURE__ */ (0, import_jsx_runtime49.jsxs)("div", { className: "space-y-4", children: [
         /* @__PURE__ */ (0, import_jsx_runtime49.jsxs)(Card, { className: "p-5", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime49.jsx)("h2", { className: "text-[15px] font-semibold", children: "Customer preview" }),
-          /* @__PURE__ */ (0, import_jsx_runtime49.jsx)("p", { className: "mb-3 text-[13px] text-muted-ink", children: "How this reward appears in a customer\u2019s card." }),
-          /* @__PURE__ */ (0, import_jsx_runtime49.jsx)(Island, { name: "RewardPreview", props: { formId: "reward-form", initial: { name: values.name ?? "", description: values.description ?? "", icon: values.icon ?? "gift", validity: values.validity_days ?? "", cost: values.points_cost ?? "" } } })
+          /* @__PURE__ */ (0, import_jsx_runtime49.jsx)("h2", { className: "text-[15px] font-semibold", children: L("Customer preview") }),
+          /* @__PURE__ */ (0, import_jsx_runtime49.jsx)("p", { className: "mb-3 text-[13px] text-muted-ink", children: L("How this reward appears in a customer\u2019s card.") }),
+          /* @__PURE__ */ (0, import_jsx_runtime49.jsx)(Island, { name: "RewardPreview", props: { formId: "reward-form", initial: { name: values.name ?? "", description: values.description ?? "", icon: values.icon ?? "gift", validity: values.validity_days ?? "", cost: values.points_cost ?? "" }, s: { name: L("Reward name"), points: L("{n} points"), ready: L("Ready to redeem"), valid: L(" \xB7 valid {n} days"), tell: L("Tell the staff you\u2019d like to use it, and show your card.") } } })
         ] }),
         stats && /* @__PURE__ */ (0, import_jsx_runtime49.jsxs)(Card, { className: "p-5", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime49.jsx)("h2", { className: "text-[15px] font-semibold", children: "Performance" }),
+          /* @__PURE__ */ (0, import_jsx_runtime49.jsx)("h2", { className: "text-[15px] font-semibold", children: L("Performance") }),
           /* @__PURE__ */ (0, import_jsx_runtime49.jsx)("dl", { className: "mt-3 grid grid-cols-3 gap-3 text-center", children: [
-            ["Issued", stats.issued],
-            ["Redeemed", stats.redeemed],
-            ["Unused", stats.available]
+            [L("Issued"), stats.issued],
+            [L("Redeemed"), stats.redeemed],
+            [L("Unused"), stats.available]
           ].map(([l, v]) => /* @__PURE__ */ (0, import_jsx_runtime49.jsxs)("div", { className: "rounded-[12px] bg-cream py-3", children: [
             /* @__PURE__ */ (0, import_jsx_runtime49.jsx)("dt", { className: "text-[12px] text-muted-ink", children: l }),
             /* @__PURE__ */ (0, import_jsx_runtime49.jsx)("dd", { className: "font-display text-[22px] font-semibold tnum", children: v })
@@ -36524,38 +37658,40 @@ function CampaignsPage({ biz, campaigns, allowed }) {
     /* @__PURE__ */ (0, import_jsx_runtime49.jsx)(
       PageHeader,
       {
-        title: "Campaigns",
-        description: "Offers shown inside customers\u2019 cards. Perkora doesn\u2019t send email or SMS; for win-back campaigns it gives you a contact list of members who opted in.",
+        title: L("Campaigns"),
+        description: L("Offers shown inside customers\u2019 cards. Perkora doesn\u2019t send email or SMS; for win-back campaigns it gives you a contact list of members who opted in."),
         actions: allowed ? /* @__PURE__ */ (0, import_jsx_runtime49.jsxs)("a", { href: "/dashboard/campaigns/new", className: "btn btn-primary btn-sm", children: [
           /* @__PURE__ */ (0, import_jsx_runtime49.jsx)(LuPlus, { className: "h-4 w-4", "aria-hidden": "true" }),
-          " Create campaign"
+          " ",
+          " ",
+          L("Create campaign")
         ] }) : void 0
       }
     ),
-    !allowed ? /* @__PURE__ */ (0, import_jsx_runtime49.jsx)(LockedFeature, { title: "Campaign management and promotional offers", plan: biz.plan.name }) : campaigns.length === 0 ? /* @__PURE__ */ (0, import_jsx_runtime49.jsx)(Card, { children: /* @__PURE__ */ (0, import_jsx_runtime49.jsx)(EmptyState, { icon: /* @__PURE__ */ (0, import_jsx_runtime49.jsx)(LuMegaphone, { className: "h-6 w-6" }), title: "No campaigns yet", body: "Start with a welcome offer or a weekday afternoon promotion.", action: /* @__PURE__ */ (0, import_jsx_runtime49.jsx)("a", { href: "/dashboard/campaigns/new", className: "btn btn-primary", children: "Create campaign" }) }) }) : /* @__PURE__ */ (0, import_jsx_runtime49.jsx)(Card, { children: /* @__PURE__ */ (0, import_jsx_runtime49.jsx)("div", { className: "overflow-x-auto", children: /* @__PURE__ */ (0, import_jsx_runtime49.jsxs)("table", { className: "table", children: [
+    !allowed ? /* @__PURE__ */ (0, import_jsx_runtime49.jsx)(LockedFeature, { title: L("Campaign management and promotional offers"), plan: biz.plan.name }) : campaigns.length === 0 ? /* @__PURE__ */ (0, import_jsx_runtime49.jsx)(Card, { children: /* @__PURE__ */ (0, import_jsx_runtime49.jsx)(EmptyState, { icon: /* @__PURE__ */ (0, import_jsx_runtime49.jsx)(LuMegaphone, { className: "h-6 w-6" }), title: L("No campaigns yet"), body: L("Start with a welcome offer or a weekday afternoon promotion."), action: /* @__PURE__ */ (0, import_jsx_runtime49.jsx)("a", { href: "/dashboard/campaigns/new", className: "btn btn-primary", children: L("Create campaign") }) }) }) : /* @__PURE__ */ (0, import_jsx_runtime49.jsx)(Card, { children: /* @__PURE__ */ (0, import_jsx_runtime49.jsx)("div", { className: "overflow-x-auto", children: /* @__PURE__ */ (0, import_jsx_runtime49.jsxs)("table", { className: "table", children: [
       /* @__PURE__ */ (0, import_jsx_runtime49.jsx)("thead", { children: /* @__PURE__ */ (0, import_jsx_runtime49.jsxs)("tr", { children: [
-        /* @__PURE__ */ (0, import_jsx_runtime49.jsx)("th", { children: "Campaign" }),
-        /* @__PURE__ */ (0, import_jsx_runtime49.jsx)("th", { children: "Benefit" }),
-        /* @__PURE__ */ (0, import_jsx_runtime49.jsx)("th", { className: "col-wide", children: "Dates" }),
-        /* @__PURE__ */ (0, import_jsx_runtime49.jsx)("th", { className: "col-wide text-right", children: "Issued" }),
-        /* @__PURE__ */ (0, import_jsx_runtime49.jsx)("th", { className: "col-wide text-right", children: "Redeemed" }),
-        /* @__PURE__ */ (0, import_jsx_runtime49.jsx)("th", { children: "Status" })
+        /* @__PURE__ */ (0, import_jsx_runtime49.jsx)("th", { children: L("Campaign") }),
+        /* @__PURE__ */ (0, import_jsx_runtime49.jsx)("th", { children: L("Benefit") }),
+        /* @__PURE__ */ (0, import_jsx_runtime49.jsx)("th", { className: "col-wide", children: L("Dates") }),
+        /* @__PURE__ */ (0, import_jsx_runtime49.jsx)("th", { className: "col-wide text-right", children: L("Issued") }),
+        /* @__PURE__ */ (0, import_jsx_runtime49.jsx)("th", { className: "col-wide text-right", children: L("Redeemed") }),
+        /* @__PURE__ */ (0, import_jsx_runtime49.jsx)("th", { children: L("Status") })
       ] }) }),
       /* @__PURE__ */ (0, import_jsx_runtime49.jsx)("tbody", { children: campaigns.map((c) => /* @__PURE__ */ (0, import_jsx_runtime49.jsxs)("tr", { children: [
         /* @__PURE__ */ (0, import_jsx_runtime49.jsxs)("td", { children: [
           /* @__PURE__ */ (0, import_jsx_runtime49.jsx)("a", { href: `/dashboard/campaigns/${c.id}`, className: "font-medium hover:underline", children: c.name }),
-          /* @__PURE__ */ (0, import_jsx_runtime49.jsx)("div", { className: "text-[12.5px] text-muted-ink", children: CAMPAIGN_TYPE_LABEL[c.campaign_type] }),
+          /* @__PURE__ */ (0, import_jsx_runtime49.jsx)("div", { className: "text-[12.5px] text-muted-ink", children: L(CAMPAIGN_TYPE_LABEL[c.campaign_type] ?? c.campaign_type) }),
           /* @__PURE__ */ (0, import_jsx_runtime49.jsxs)("div", { className: "text-[12.5px] text-muted-ink md:hidden", children: [
             dateShort(c.start_date, biz.timezone),
             " \u2013 ",
-            c.end_date ? dateShort(c.end_date, biz.timezone) : "no end"
+            c.end_date ? dateShort(c.end_date, biz.timezone) : L("no end")
           ] })
         ] }),
-        /* @__PURE__ */ (0, import_jsx_runtime49.jsx)("td", { className: "text-[13.5px]", children: c.benefit_label }),
+        /* @__PURE__ */ (0, import_jsx_runtime49.jsx)("td", { className: "text-[13.5px]", children: L(c.benefit_label) }),
         /* @__PURE__ */ (0, import_jsx_runtime49.jsxs)("td", { className: "col-wide whitespace-nowrap text-[13.5px] text-muted-ink", children: [
           dateShort(c.start_date, biz.timezone),
           " \u2013 ",
-          c.end_date ? dateShort(c.end_date, biz.timezone) : "no end"
+          c.end_date ? dateShort(c.end_date, biz.timezone) : L("no end")
         ] }),
         /* @__PURE__ */ (0, import_jsx_runtime49.jsx)("td", { className: "col-wide text-right tnum", children: c.vouchers_issued + c.bonuses }),
         /* @__PURE__ */ (0, import_jsx_runtime49.jsx)("td", { className: "col-wide text-right tnum", children: c.redeemed }),
@@ -36570,61 +37706,57 @@ function CampaignFormPage({ biz, mode, values, errors = {}, rewards, programmes,
   const grantFields = (prefix, label) => /* @__PURE__ */ (0, import_jsx_runtime49.jsxs)("fieldset", { className: "rounded-[12px] border border-beige p-3", children: [
     /* @__PURE__ */ (0, import_jsx_runtime49.jsx)("legend", { className: "px-1 text-[13px] font-semibold", children: label }),
     /* @__PURE__ */ (0, import_jsx_runtime49.jsxs)("div", { className: "grid grid-cols-1 gap-3 sm:grid-cols-3", children: [
-      /* @__PURE__ */ (0, import_jsx_runtime49.jsxs)(Select, { name: `${prefix}_kind`, defaultValue: values[`${prefix}_kind`] ?? "bonus", "aria-label": `${label} type`, children: [
-        /* @__PURE__ */ (0, import_jsx_runtime49.jsx)("option", { value: "bonus", children: "Bonus stamps/points" }),
-        /* @__PURE__ */ (0, import_jsx_runtime49.jsx)("option", { value: "voucher", children: "A reward" })
+      /* @__PURE__ */ (0, import_jsx_runtime49.jsxs)(Select, { name: `${prefix}_kind`, defaultValue: values[`${prefix}_kind`] ?? "bonus", "aria-label": L("{0} type", { 0: label }), children: [
+        /* @__PURE__ */ (0, import_jsx_runtime49.jsx)("option", { value: "bonus", children: L("Bonus stamps/points") }),
+        /* @__PURE__ */ (0, import_jsx_runtime49.jsx)("option", { value: "voucher", children: L("A reward") })
       ] }),
       /* @__PURE__ */ (0, import_jsx_runtime49.jsxs)("div", { className: "flex gap-2", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime49.jsx)(Input, { name: `${prefix}_amount`, type: "number", min: 1, defaultValue: values[`${prefix}_amount`] ?? "1", "aria-label": "Amount", className: "w-20" }),
-        /* @__PURE__ */ (0, import_jsx_runtime49.jsx)(Select, { name: `${prefix}_programme`, defaultValue: values[`${prefix}_programme`], "aria-label": "Programme", children: programmes.map((p) => /* @__PURE__ */ (0, import_jsx_runtime49.jsx)("option", { value: p.id, children: p.name }, p.id)) })
+        /* @__PURE__ */ (0, import_jsx_runtime49.jsx)(Input, { name: `${prefix}_amount`, type: "number", min: 1, defaultValue: values[`${prefix}_amount`] ?? "1", "aria-label": L("Amount"), className: "w-20" }),
+        /* @__PURE__ */ (0, import_jsx_runtime49.jsx)(Select, { name: `${prefix}_programme`, defaultValue: values[`${prefix}_programme`], "aria-label": L("Programme"), children: programmes.map((p) => /* @__PURE__ */ (0, import_jsx_runtime49.jsx)("option", { value: p.id, children: p.name }, p.id)) })
       ] }),
-      /* @__PURE__ */ (0, import_jsx_runtime49.jsxs)(Select, { name: `${prefix}_reward`, defaultValue: values[`${prefix}_reward`], "aria-label": "Reward", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime49.jsx)("option", { value: "", children: "Reward\u2026" }),
+      /* @__PURE__ */ (0, import_jsx_runtime49.jsxs)(Select, { name: `${prefix}_reward`, defaultValue: values[`${prefix}_reward`], "aria-label": L("Reward"), children: [
+        /* @__PURE__ */ (0, import_jsx_runtime49.jsx)("option", { value: "", children: L("Reward\u2026") }),
         rewards.map((r2) => /* @__PURE__ */ (0, import_jsx_runtime49.jsx)("option", { value: r2.id, children: r2.name }, r2.id))
       ] })
     ] })
   ] });
   return /* @__PURE__ */ (0, import_jsx_runtime49.jsxs)(DashboardLayout, { biz, active: "campaigns", children: [
-    /* @__PURE__ */ (0, import_jsx_runtime49.jsx)(PageHeader, { title: mode === "new" ? "Create campaign" : `Edit ${values.name}`, back: { href: "/dashboard/campaigns", label: "Campaigns" } }),
+    /* @__PURE__ */ (0, import_jsx_runtime49.jsx)(PageHeader, { title: mode === "new" ? L("Create campaign") : L("Edit {0}", { 0: values.name }), back: { href: "/dashboard/campaigns", label: L("Campaigns") } }),
     /* @__PURE__ */ (0, import_jsx_runtime49.jsx)(Card, { className: "max-w-3xl p-6", children: /* @__PURE__ */ (0, import_jsx_runtime49.jsxs)(Form, { action: mode === "new" ? "/dashboard/campaigns/new" : `/dashboard/campaigns/${values.id}/edit`, className: "grid gap-5", noValidate: true, children: [
       errors.form && /* @__PURE__ */ (0, import_jsx_runtime49.jsx)(Alert, { tone: "error", children: errors.form }),
-      /* @__PURE__ */ (0, import_jsx_runtime49.jsx)(Field, { label: "Campaign name", name: "name", error: errors.name, hint: "Call it anything you like. Customers see this name on their card.", children: /* @__PURE__ */ (0, import_jsx_runtime49.jsx)(Input, { name: "name", required: true, maxLength: 80, defaultValue: values.name, placeholder: "Student exam week", error: errors.name }) }),
+      /* @__PURE__ */ (0, import_jsx_runtime49.jsx)(Field, { label: L("Campaign name"), name: "name", error: errors.name, hint: L("Call it anything you like. Customers see this name on their card."), children: /* @__PURE__ */ (0, import_jsx_runtime49.jsx)(Input, { name: "name", required: true, maxLength: 80, defaultValue: values.name, placeholder: L("Student exam week"), error: errors.name }) }),
       /* @__PURE__ */ (0, import_jsx_runtime49.jsx)(
         Island,
         {
           name: "FillInput",
-          props: { target: "name", label: "Ideas:", options: ["Student exam week", "Happy hour", "Rainy day special", "Weekend treat", "Morning commuter offer", "Thank-you week"] }
+          props: { target: "name", label: L("Ideas:"), options: [L("Student exam week"), L("Happy hour"), L("Rainy day special"), L("Weekend treat"), L("Morning commuter offer"), L("Thank-you week")] }
         }
       ),
-      /* @__PURE__ */ (0, import_jsx_runtime49.jsx)(Field, { label: "What kind of offer is it?", name: "campaign_type", hint: "This only decides how the offer works. The name above is what customers see.", children: /* @__PURE__ */ (0, import_jsx_runtime49.jsx)(Select, { name: "campaign_type", defaultValue: values.campaign_type ?? "custom", children: Object.entries(CAMPAIGN_TYPE_LABEL).filter(([k]) => k !== "referral" || values.campaign_type === "referral").map(([k, l]) => /* @__PURE__ */ (0, import_jsx_runtime49.jsx)("option", { value: k, children: l }, k)) }) }),
-      referralsAllowed && values.campaign_type !== "referral" && /* @__PURE__ */ (0, import_jsx_runtime49.jsxs)("p", { className: "-mt-2 text-[13.5px] text-muted-ink", children: [
-        "Looking for \u201Cbring a friend\u201D rewards? Set them up on the ",
-        /* @__PURE__ */ (0, import_jsx_runtime49.jsx)("a", { className: "link", href: "/dashboard/referrals", children: "Referrals" }),
-        " page."
-      ] }),
-      /* @__PURE__ */ (0, import_jsx_runtime49.jsx)(Field, { label: "Description", name: "description", optional: true, children: /* @__PURE__ */ (0, import_jsx_runtime49.jsx)(Textarea, { name: "description", rows: 2, maxLength: 400, defaultValue: values.description, placeholder: "Double stamps on weekday afternoons." }) }),
+      /* @__PURE__ */ (0, import_jsx_runtime49.jsx)(Field, { label: L("What kind of offer is it?"), name: "campaign_type", hint: L("This only decides how the offer works. The name above is what customers see."), children: /* @__PURE__ */ (0, import_jsx_runtime49.jsx)(Select, { name: "campaign_type", defaultValue: values.campaign_type ?? "custom", children: Object.entries(CAMPAIGN_TYPE_LABEL).filter(([k]) => k !== "referral" || values.campaign_type === "referral").map(([k, l]) => /* @__PURE__ */ (0, import_jsx_runtime49.jsx)("option", { value: k, children: L(l) }, k)) }) }),
+      referralsAllowed && values.campaign_type !== "referral" && /* @__PURE__ */ (0, import_jsx_runtime49.jsx)("p", { className: "-mt-2 text-[13.5px] text-muted-ink", children: L("Looking for \u201Cbring a friend\u201D rewards? Set them up on the {0} page.", { 0: /* @__PURE__ */ (0, import_jsx_runtime49.jsx)("a", { className: "link", href: "/dashboard/referrals", children: L("Referrals") }) }) }),
+      /* @__PURE__ */ (0, import_jsx_runtime49.jsx)(Field, { label: L("Description"), name: "description", optional: true, children: /* @__PURE__ */ (0, import_jsx_runtime49.jsx)(Textarea, { name: "description", rows: 2, maxLength: 400, defaultValue: values.description, placeholder: L("Double stamps on weekday afternoons.") }) }),
       /* @__PURE__ */ (0, import_jsx_runtime49.jsxs)("div", { className: "grid grid-cols-1 gap-5 sm:grid-cols-2", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime49.jsx)(Field, { label: "Starts", name: "start_date", error: errors.start_date, children: /* @__PURE__ */ (0, import_jsx_runtime49.jsx)(Input, { name: "start_date", type: "date", required: true, defaultValue: values.start_date, error: errors.start_date }) }),
-        /* @__PURE__ */ (0, import_jsx_runtime49.jsx)(Field, { label: "Ends", name: "end_date", optional: true, error: errors.end_date, children: /* @__PURE__ */ (0, import_jsx_runtime49.jsx)(Input, { name: "end_date", type: "date", defaultValue: values.end_date, error: errors.end_date }) })
+        /* @__PURE__ */ (0, import_jsx_runtime49.jsx)(Field, { label: L("Starts"), name: "start_date", error: errors.start_date, children: /* @__PURE__ */ (0, import_jsx_runtime49.jsx)(Input, { name: "start_date", type: "date", required: true, defaultValue: values.start_date, error: errors.start_date }) }),
+        /* @__PURE__ */ (0, import_jsx_runtime49.jsx)(Field, { label: L("Ends"), name: "end_date", optional: true, error: errors.end_date, children: /* @__PURE__ */ (0, import_jsx_runtime49.jsx)(Input, { name: "end_date", type: "date", defaultValue: values.end_date, error: errors.end_date }) })
       ] }),
       /* @__PURE__ */ (0, import_jsx_runtime49.jsxs)("fieldset", { className: "rounded-[14px] border border-beige p-4", "data-show-when": "campaign_type:welcome|bonus_points|limited_time|weekday|birthday|win_back|custom", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime49.jsx)("legend", { className: "px-1 text-[14px] font-semibold", children: "Benefit" }),
+        /* @__PURE__ */ (0, import_jsx_runtime49.jsx)("legend", { className: "px-1 text-[14px] font-semibold", children: L("Benefit") }),
         /* @__PURE__ */ (0, import_jsx_runtime49.jsxs)("div", { className: "grid grid-cols-1 gap-4 sm:grid-cols-2", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime49.jsx)(Field, { label: "What members get", name: "benefit_kind", children: /* @__PURE__ */ (0, import_jsx_runtime49.jsxs)(Select, { name: "benefit_kind", defaultValue: values.benefit_kind ?? "bonus", children: [
-            /* @__PURE__ */ (0, import_jsx_runtime49.jsx)("option", { value: "bonus", children: "Bonus stamps or points on qualifying purchases" }),
-            /* @__PURE__ */ (0, import_jsx_runtime49.jsx)("option", { value: "voucher", children: "A reward added to their card" }),
-            /* @__PURE__ */ (0, import_jsx_runtime49.jsx)("option", { value: "none", children: "Nothing automatic (information only)" })
+          /* @__PURE__ */ (0, import_jsx_runtime49.jsx)(Field, { label: L("What members get"), name: "benefit_kind", children: /* @__PURE__ */ (0, import_jsx_runtime49.jsxs)(Select, { name: "benefit_kind", defaultValue: values.benefit_kind ?? "bonus", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime49.jsx)("option", { value: "bonus", children: L("Bonus stamps or points on qualifying purchases") }),
+            /* @__PURE__ */ (0, import_jsx_runtime49.jsx)("option", { value: "voucher", children: L("A reward added to their card") }),
+            /* @__PURE__ */ (0, import_jsx_runtime49.jsx)("option", { value: "none", children: L("Nothing automatic (information only)") })
           ] }) }),
-          /* @__PURE__ */ (0, import_jsx_runtime49.jsx)("div", { "data-show-when": "benefit_kind:voucher", children: /* @__PURE__ */ (0, import_jsx_runtime49.jsx)(Field, { label: "Reward", name: "benefit_reward", error: errors.benefit_reward, children: /* @__PURE__ */ (0, import_jsx_runtime49.jsxs)(Select, { name: "benefit_reward", defaultValue: values.benefit_reward, children: [
-            /* @__PURE__ */ (0, import_jsx_runtime49.jsx)("option", { value: "", children: "Choose\u2026" }),
+          /* @__PURE__ */ (0, import_jsx_runtime49.jsx)("div", { "data-show-when": "benefit_kind:voucher", children: /* @__PURE__ */ (0, import_jsx_runtime49.jsx)(Field, { label: L("Reward"), name: "benefit_reward", error: errors.benefit_reward, children: /* @__PURE__ */ (0, import_jsx_runtime49.jsxs)(Select, { name: "benefit_reward", defaultValue: values.benefit_reward, children: [
+            /* @__PURE__ */ (0, import_jsx_runtime49.jsx)("option", { value: "", children: L("Choose\u2026") }),
             rewards.map((r2) => /* @__PURE__ */ (0, import_jsx_runtime49.jsx)("option", { value: r2.id, children: r2.name }, r2.id))
           ] }) }) }),
           /* @__PURE__ */ (0, import_jsx_runtime49.jsxs)("div", { "data-show-when": "benefit_kind:bonus", children: [
-            /* @__PURE__ */ (0, import_jsx_runtime49.jsx)(Field, { label: "Programme", name: "benefit_programme", error: errors.benefit_programme, children: /* @__PURE__ */ (0, import_jsx_runtime49.jsx)(Select, { name: "benefit_programme", defaultValue: values.benefit_programme, children: programmes.map((p) => /* @__PURE__ */ (0, import_jsx_runtime49.jsx)("option", { value: p.id, children: p.name }, p.id)) }) }),
-            /* @__PURE__ */ (0, import_jsx_runtime49.jsx)(Field, { label: "Bonus", name: "benefit_amount", error: errors.benefit_amount, children: /* @__PURE__ */ (0, import_jsx_runtime49.jsxs)("div", { className: "flex gap-2", children: [
-              /* @__PURE__ */ (0, import_jsx_runtime49.jsxs)(Select, { name: "benefit_mode", defaultValue: values.benefit_mode ?? "flat", "aria-label": "Bonus mode", children: [
-                /* @__PURE__ */ (0, import_jsx_runtime49.jsx)("option", { value: "flat", children: "Extra" }),
-                /* @__PURE__ */ (0, import_jsx_runtime49.jsx)("option", { value: "multiplier", children: "Multiply by" })
+            /* @__PURE__ */ (0, import_jsx_runtime49.jsx)(Field, { label: L("Programme"), name: "benefit_programme", error: errors.benefit_programme, children: /* @__PURE__ */ (0, import_jsx_runtime49.jsx)(Select, { name: "benefit_programme", defaultValue: values.benefit_programme, children: programmes.map((p) => /* @__PURE__ */ (0, import_jsx_runtime49.jsx)("option", { value: p.id, children: p.name }, p.id)) }) }),
+            /* @__PURE__ */ (0, import_jsx_runtime49.jsx)(Field, { label: L("Bonus"), name: "benefit_amount", error: errors.benefit_amount, children: /* @__PURE__ */ (0, import_jsx_runtime49.jsxs)("div", { className: "flex gap-2", children: [
+              /* @__PURE__ */ (0, import_jsx_runtime49.jsxs)(Select, { name: "benefit_mode", defaultValue: values.benefit_mode ?? "flat", "aria-label": L("Bonus mode"), children: [
+                /* @__PURE__ */ (0, import_jsx_runtime49.jsx)("option", { value: "flat", children: L("Extra") }),
+                /* @__PURE__ */ (0, import_jsx_runtime49.jsx)("option", { value: "multiplier", children: L("Multiply by") })
               ] }),
               /* @__PURE__ */ (0, import_jsx_runtime49.jsx)(Input, { name: "benefit_amount", type: "number", min: 1, max: 1e4, defaultValue: values.benefit_amount ?? "1", className: "w-24", error: errors.benefit_amount })
             ] }) })
@@ -36632,58 +37764,54 @@ function CampaignFormPage({ biz, mode, values, errors = {}, rewards, programmes,
         ] })
       ] }),
       /* @__PURE__ */ (0, import_jsx_runtime49.jsxs)("fieldset", { className: "rounded-[14px] border border-beige p-4", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime49.jsx)("legend", { className: "px-1 text-[14px] font-semibold", children: "Who and when" }),
+        /* @__PURE__ */ (0, import_jsx_runtime49.jsx)("legend", { className: "px-1 text-[14px] font-semibold", children: L("Who and when") }),
         /* @__PURE__ */ (0, import_jsx_runtime49.jsxs)("div", { className: "grid gap-4", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime49.jsx)(Field, { label: "Target customers", name: "target_segment", children: /* @__PURE__ */ (0, import_jsx_runtime49.jsxs)(Select, { name: "target_segment", defaultValue: values.target_segment ?? "all", children: [
-            /* @__PURE__ */ (0, import_jsx_runtime49.jsx)("option", { value: "all", children: "All members" }),
+          /* @__PURE__ */ (0, import_jsx_runtime49.jsx)(Field, { label: L("Target customers"), name: "target_segment", children: /* @__PURE__ */ (0, import_jsx_runtime49.jsxs)(Select, { name: "target_segment", defaultValue: values.target_segment ?? "all", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime49.jsx)("option", { value: "all", children: L("All members") }),
             segmentsAllowed ? /* @__PURE__ */ (0, import_jsx_runtime49.jsxs)(import_jsx_runtime49.Fragment, { children: [
-              /* @__PURE__ */ (0, import_jsx_runtime49.jsx)("option", { value: "new", children: "New members" }),
-              /* @__PURE__ */ (0, import_jsx_runtime49.jsx)("option", { value: "active", children: "Active members" }),
-              /* @__PURE__ */ (0, import_jsx_runtime49.jsx)("option", { value: "frequent", children: "Frequent visitors" }),
-              /* @__PURE__ */ (0, import_jsx_runtime49.jsx)("option", { value: "approaching", children: "Close to a reward" }),
-              /* @__PURE__ */ (0, import_jsx_runtime49.jsx)("option", { value: "unused_rewards", children: "Holding unused rewards" }),
-              /* @__PURE__ */ (0, import_jsx_runtime49.jsxs)("option", { value: "inactive", children: [
-                "Not visited recently (",
-                biz.settings.inactivityDays,
-                "+ days)"
-              ] }),
-              /* @__PURE__ */ (0, import_jsx_runtime49.jsx)("option", { value: "no_visits", children: "Joined, no visit yet" })
+              /* @__PURE__ */ (0, import_jsx_runtime49.jsx)("option", { value: "new", children: L("New members") }),
+              /* @__PURE__ */ (0, import_jsx_runtime49.jsx)("option", { value: "active", children: L("Active members") }),
+              /* @__PURE__ */ (0, import_jsx_runtime49.jsx)("option", { value: "frequent", children: L("Frequent visitors") }),
+              /* @__PURE__ */ (0, import_jsx_runtime49.jsx)("option", { value: "approaching", children: L("Close to a reward") }),
+              /* @__PURE__ */ (0, import_jsx_runtime49.jsx)("option", { value: "unused_rewards", children: L("Holding unused rewards") }),
+              /* @__PURE__ */ (0, import_jsx_runtime49.jsx)("option", { value: "inactive", children: L("Not visited recently ({0}+ days)", { 0: biz.settings.inactivityDays }) }),
+              /* @__PURE__ */ (0, import_jsx_runtime49.jsx)("option", { value: "no_visits", children: L("Joined, no visit yet") })
             ] }) : null
           ] }) }),
           /* @__PURE__ */ (0, import_jsx_runtime49.jsxs)("div", { "data-show-when": "campaign_type:bonus_points|limited_time|weekday|win_back|custom", children: [
-            /* @__PURE__ */ (0, import_jsx_runtime49.jsx)("p", { className: "label", children: "Days" }),
+            /* @__PURE__ */ (0, import_jsx_runtime49.jsx)("p", { className: "label", children: L("Days") }),
             /* @__PURE__ */ (0, import_jsx_runtime49.jsx)("div", { className: "flex flex-wrap gap-2", children: days.map((d, i) => /* @__PURE__ */ (0, import_jsx_runtime49.jsxs)("label", { className: "inline-flex cursor-pointer items-center gap-1.5 rounded-full border border-beige-strong bg-paper px-3 py-1.5 text-[13.5px]", children: [
               /* @__PURE__ */ (0, import_jsx_runtime49.jsx)("input", { type: "checkbox", name: "weekday", value: String(i + 1), defaultChecked: chosenDays.includes(String(i + 1)), className: "checkbox h-4 w-4" }),
-              d
+              L(d)
             ] }, d)) }),
-            /* @__PURE__ */ (0, import_jsx_runtime49.jsx)("p", { className: "hint", children: "Leave all unticked for every day." })
+            /* @__PURE__ */ (0, import_jsx_runtime49.jsx)("p", { className: "hint", children: L("Leave all unticked for every day.") })
           ] }),
           flexible ? /* @__PURE__ */ (0, import_jsx_runtime49.jsxs)("div", { className: "grid grid-cols-1 gap-4 sm:grid-cols-2", "data-show-when": "campaign_type:bonus_points|limited_time|weekday|win_back|custom", children: [
-            /* @__PURE__ */ (0, import_jsx_runtime49.jsx)(Field, { label: "From time", name: "start_time", optional: true, children: /* @__PURE__ */ (0, import_jsx_runtime49.jsx)(Input, { name: "start_time", type: "time", defaultValue: values.start_time }) }),
-            /* @__PURE__ */ (0, import_jsx_runtime49.jsx)(Field, { label: "Until time", name: "end_time", optional: true, children: /* @__PURE__ */ (0, import_jsx_runtime49.jsx)(Input, { name: "end_time", type: "time", defaultValue: values.end_time }) })
-          ] }) : /* @__PURE__ */ (0, import_jsx_runtime49.jsx)(LockedFeature, { title: "Time-of-day windows (flexible campaign rules)", plan: biz.plan.name }),
+            /* @__PURE__ */ (0, import_jsx_runtime49.jsx)(Field, { label: L("From time"), name: "start_time", optional: true, children: /* @__PURE__ */ (0, import_jsx_runtime49.jsx)(Input, { name: "start_time", type: "time", defaultValue: values.start_time }) }),
+            /* @__PURE__ */ (0, import_jsx_runtime49.jsx)(Field, { label: L("Until time"), name: "end_time", optional: true, children: /* @__PURE__ */ (0, import_jsx_runtime49.jsx)(Input, { name: "end_time", type: "time", defaultValue: values.end_time }) })
+          ] }) : /* @__PURE__ */ (0, import_jsx_runtime49.jsx)(LockedFeature, { title: L("Time-of-day windows (flexible campaign rules)"), plan: biz.plan.name }),
           /* @__PURE__ */ (0, import_jsx_runtime49.jsxs)("div", { className: "grid grid-cols-1 gap-4 sm:grid-cols-2", children: [
-            /* @__PURE__ */ (0, import_jsx_runtime49.jsx)(Field, { label: "Uses per customer", name: "usage_limit_per_customer", optional: true, children: /* @__PURE__ */ (0, import_jsx_runtime49.jsx)(Input, { name: "usage_limit_per_customer", type: "number", min: 1, defaultValue: values.usage_limit_per_customer }) }),
-            /* @__PURE__ */ (0, import_jsx_runtime49.jsx)(Field, { label: "Total uses", name: "total_limit", optional: true, children: /* @__PURE__ */ (0, import_jsx_runtime49.jsx)(Input, { name: "total_limit", type: "number", min: 1, defaultValue: values.total_limit }) })
+            /* @__PURE__ */ (0, import_jsx_runtime49.jsx)(Field, { label: L("Uses per customer"), name: "usage_limit_per_customer", optional: true, children: /* @__PURE__ */ (0, import_jsx_runtime49.jsx)(Input, { name: "usage_limit_per_customer", type: "number", min: 1, defaultValue: values.usage_limit_per_customer }) }),
+            /* @__PURE__ */ (0, import_jsx_runtime49.jsx)(Field, { label: L("Total uses"), name: "total_limit", optional: true, children: /* @__PURE__ */ (0, import_jsx_runtime49.jsx)(Input, { name: "total_limit", type: "number", min: 1, defaultValue: values.total_limit }) })
           ] }),
-          /* @__PURE__ */ (0, import_jsx_runtime49.jsx)("div", { "data-show-when": "campaign_type:birthday", children: /* @__PURE__ */ (0, import_jsx_runtime49.jsx)(Field, { label: "Birthday window (days either side)", name: "window_days", optional: true, hint: "The reward appears this many days before and after the birthday.", children: /* @__PURE__ */ (0, import_jsx_runtime49.jsx)(Input, { name: "window_days", type: "number", min: 0, max: 31, defaultValue: values.window_days ?? "7", className: "sm:w-40" }) }) })
+          /* @__PURE__ */ (0, import_jsx_runtime49.jsx)("div", { "data-show-when": "campaign_type:birthday", children: /* @__PURE__ */ (0, import_jsx_runtime49.jsx)(Field, { label: L("Birthday window (days either side)"), name: "window_days", optional: true, hint: L("The reward appears this many days before and after the birthday."), children: /* @__PURE__ */ (0, import_jsx_runtime49.jsx)(Input, { name: "window_days", type: "number", min: 0, max: 31, defaultValue: values.window_days ?? "7", className: "sm:w-40" }) }) })
         ] })
       ] }),
       referralsAllowed && /* @__PURE__ */ (0, import_jsx_runtime49.jsxs)("fieldset", { className: "rounded-[14px] border border-beige p-4", "data-show-when": "campaign_type:referral", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime49.jsx)("legend", { className: "px-1 text-[14px] font-semibold", children: "Referral rewards" }),
+        /* @__PURE__ */ (0, import_jsx_runtime49.jsx)("legend", { className: "px-1 text-[14px] font-semibold", children: L("Referral rewards") }),
         /* @__PURE__ */ (0, import_jsx_runtime49.jsxs)("div", { className: "grid gap-3", children: [
-          grantFields("referrer", "Reward for the member who invites"),
-          grantFields("referred", "Reward for the new member"),
-          /* @__PURE__ */ (0, import_jsx_runtime49.jsx)(Field, { label: "Rewarded referrals per member", name: "max_per_referrer", children: /* @__PURE__ */ (0, import_jsx_runtime49.jsx)(Input, { name: "max_per_referrer", type: "number", min: 1, max: 100, defaultValue: values.max_per_referrer ?? "5", className: "sm:w-40" }) }),
-          /* @__PURE__ */ (0, import_jsx_runtime49.jsx)("p", { className: "text-[13px] text-muted-ink", children: "A referral qualifies after the new member\u2019s first verified visit. Customers can\u2019t refer themselves." })
+          grantFields("referrer", L("Reward for the member who invites")),
+          grantFields("referred", L("Reward for the new member")),
+          /* @__PURE__ */ (0, import_jsx_runtime49.jsx)(Field, { label: L("Rewarded referrals per member"), name: "max_per_referrer", children: /* @__PURE__ */ (0, import_jsx_runtime49.jsx)(Input, { name: "max_per_referrer", type: "number", min: 1, max: 100, defaultValue: values.max_per_referrer ?? "5", className: "sm:w-40" }) }),
+          /* @__PURE__ */ (0, import_jsx_runtime49.jsx)("p", { className: "text-[13px] text-muted-ink", children: L("A referral qualifies after the new member\u2019s first verified visit. Customers can\u2019t refer themselves.") })
         ] })
       ] }),
-      /* @__PURE__ */ (0, import_jsx_runtime49.jsx)(Field, { label: "How customers use it", name: "redemption_instructions", optional: true, children: /* @__PURE__ */ (0, import_jsx_runtime49.jsx)(Input, { name: "redemption_instructions", maxLength: 300, defaultValue: values.redemption_instructions, placeholder: "Show your card when you order." }) }),
-      /* @__PURE__ */ (0, import_jsx_runtime49.jsx)(Checkbox, { name: "is_public", value: "1", defaultChecked: values.is_public !== "0", label: "Also show on the public join page (only for campaigns open to all members)" }),
+      /* @__PURE__ */ (0, import_jsx_runtime49.jsx)(Field, { label: L("How customers use it"), name: "redemption_instructions", optional: true, children: /* @__PURE__ */ (0, import_jsx_runtime49.jsx)(Input, { name: "redemption_instructions", maxLength: 300, defaultValue: values.redemption_instructions, placeholder: L("Show your card when you order.") }) }),
+      /* @__PURE__ */ (0, import_jsx_runtime49.jsx)(Checkbox, { name: "is_public", value: "1", defaultChecked: values.is_public !== "0", label: L("Also show on the public join page (only for campaigns open to all members)") }),
       /* @__PURE__ */ (0, import_jsx_runtime49.jsx)(Island, { name: "ShowWhen", props: {} }),
       /* @__PURE__ */ (0, import_jsx_runtime49.jsxs)("div", { className: "flex flex-wrap gap-3", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime49.jsx)(Button, { name: "intent", value: "preview", children: mode === "new" ? "Save and preview" : "Save changes" }),
-        /* @__PURE__ */ (0, import_jsx_runtime49.jsx)("a", { href: "/dashboard/campaigns", className: "btn btn-ghost", children: "Cancel" })
+        /* @__PURE__ */ (0, import_jsx_runtime49.jsx)(Button, { name: "intent", value: "preview", children: mode === "new" ? L("Save and preview") : L("Save changes") }),
+        /* @__PURE__ */ (0, import_jsx_runtime49.jsx)("a", { href: "/dashboard/campaigns", className: "btn btn-ghost", children: L("Cancel") })
       ] })
     ] }) })
   ] });
@@ -36695,61 +37823,54 @@ function CampaignDetailPage({ biz, c, offerPreview, perf, contacts, eligible, ca
       PageHeader,
       {
         title: c.name,
-        back: { href: "/dashboard/campaigns", label: "Campaigns" },
-        description: `${CAMPAIGN_TYPE_LABEL[c.campaign_type]} \xB7 ${dateShort(c.start_date, biz.timezone)} \u2013 ${c.end_date ? dateShort(c.end_date, biz.timezone) : "no end date"}`,
+        back: { href: "/dashboard/campaigns", label: L("Campaigns") },
+        description: `${L(CAMPAIGN_TYPE_LABEL[c.campaign_type] ?? c.campaign_type)} \xB7 ${dateShort(c.start_date, biz.timezone)} \u2013 ${c.end_date ? dateShort(c.end_date, biz.timezone) : L("no end date")}`,
         actions: /* @__PURE__ */ (0, import_jsx_runtime49.jsxs)(import_jsx_runtime49.Fragment, { children: [
           /* @__PURE__ */ (0, import_jsx_runtime49.jsx)(StatusBadge, { s: c.display_status }),
-          /* @__PURE__ */ (0, import_jsx_runtime49.jsx)("a", { href: `/dashboard/campaigns/${c.id}/edit`, className: "btn btn-secondary btn-sm", children: "Edit" })
+          /* @__PURE__ */ (0, import_jsx_runtime49.jsx)("a", { href: `/dashboard/campaigns/${c.id}/edit`, className: "btn btn-secondary btn-sm", children: L("Edit") })
         ] })
       }
     ),
     /* @__PURE__ */ (0, import_jsx_runtime49.jsxs)("div", { className: "grid grid-cols-1 gap-4 lg:grid-cols-[1fr_380px]", children: [
       /* @__PURE__ */ (0, import_jsx_runtime49.jsxs)("div", { className: "space-y-4", children: [
         /* @__PURE__ */ (0, import_jsx_runtime49.jsxs)(Card, { className: "p-5", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime49.jsx)("h2", { className: "text-[16px] font-semibold", children: "Status" }),
+          /* @__PURE__ */ (0, import_jsx_runtime49.jsx)("h2", { className: "text-[16px] font-semibold", children: L("Status") }),
           publishBlock && /* @__PURE__ */ (0, import_jsx_runtime49.jsx)("div", { className: "mt-3", children: /* @__PURE__ */ (0, import_jsx_runtime49.jsx)(Alert, { tone: "warning", children: publishBlock }) }),
           /* @__PURE__ */ (0, import_jsx_runtime49.jsxs)("div", { className: "mt-3 flex flex-wrap gap-2", children: [
             (c.status === "draft" || c.status === "paused") && /* @__PURE__ */ (0, import_jsx_runtime49.jsxs)(Form, { action: `/dashboard/campaigns/${c.id}/status`, children: [
               /* @__PURE__ */ (0, import_jsx_runtime49.jsx)("input", { type: "hidden", name: "status", value: "published" }),
-              /* @__PURE__ */ (0, import_jsx_runtime49.jsx)(Button, { size: "sm", disabled: !canPublish, children: c.status === "draft" ? "Publish" : "Resume" })
+              /* @__PURE__ */ (0, import_jsx_runtime49.jsx)(Button, { size: "sm", disabled: !canPublish, children: c.status === "draft" ? L("Publish") : L("Resume") })
             ] }),
             c.status === "published" && /* @__PURE__ */ (0, import_jsx_runtime49.jsxs)(Form, { action: `/dashboard/campaigns/${c.id}/status`, children: [
               /* @__PURE__ */ (0, import_jsx_runtime49.jsx)("input", { type: "hidden", name: "status", value: "paused" }),
-              /* @__PURE__ */ (0, import_jsx_runtime49.jsx)(Button, { size: "sm", variant: "secondary", children: "Pause" })
+              /* @__PURE__ */ (0, import_jsx_runtime49.jsx)(Button, { size: "sm", variant: "secondary", children: L("Pause") })
             ] }),
             c.status !== "completed" && c.status !== "draft" && /* @__PURE__ */ (0, import_jsx_runtime49.jsxs)(Form, { action: `/dashboard/campaigns/${c.id}/status`, children: [
               /* @__PURE__ */ (0, import_jsx_runtime49.jsx)("input", { type: "hidden", name: "status", value: "completed" }),
-              /* @__PURE__ */ (0, import_jsx_runtime49.jsx)(Button, { size: "sm", variant: "ghost", children: "End campaign" })
+              /* @__PURE__ */ (0, import_jsx_runtime49.jsx)(Button, { size: "sm", variant: "ghost", children: L("End campaign") })
             ] }),
-            c.status === "draft" && /* @__PURE__ */ (0, import_jsx_runtime49.jsx)(Form, { action: `/dashboard/campaigns/${c.id}/delete`, children: /* @__PURE__ */ (0, import_jsx_runtime49.jsx)(Button, { size: "sm", variant: "danger-ghost", children: "Delete draft" }) })
+            c.status === "draft" && /* @__PURE__ */ (0, import_jsx_runtime49.jsx)(Form, { action: `/dashboard/campaigns/${c.id}/delete`, children: /* @__PURE__ */ (0, import_jsx_runtime49.jsx)(Button, { size: "sm", variant: "danger-ghost", children: L("Delete draft") }) })
           ] }),
-          /* @__PURE__ */ (0, import_jsx_runtime49.jsx)("p", { className: "mt-3 text-[13px] text-muted-ink", children: "Draft campaigns are never shown to customers. Published campaigns become active on their start date and complete after their end date." })
+          /* @__PURE__ */ (0, import_jsx_runtime49.jsx)("p", { className: "mt-3 text-[13px] text-muted-ink", children: L("Draft campaigns are never shown to customers. Published campaigns become active on their start date and complete after their end date.") })
         ] }),
         /* @__PURE__ */ (0, import_jsx_runtime49.jsxs)(Card, { className: "p-5", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime49.jsx)("h2", { className: "text-[16px] font-semibold", children: "Performance" }),
+          /* @__PURE__ */ (0, import_jsx_runtime49.jsx)("h2", { className: "text-[16px] font-semibold", children: L("Performance") }),
           /* @__PURE__ */ (0, import_jsx_runtime49.jsx)("dl", { className: "mt-3 grid grid-cols-2 gap-3 sm:grid-cols-4", children: [
-            ["Eligible now", eligible],
-            ["Viewed in card", perf.viewers],
-            [c.campaign_type === "referral" ? "Referrals qualified" : "Rewards issued", c.campaign_type === "referral" ? `${perf.referrals_qualified} / ${perf.referrals_started}` : perf.vouchers_issued],
-            [c.benefit?.kind === "bonus" ? "Bonuses given" : "Redeemed", c.benefit?.kind === "bonus" ? `${perf.bonuses} (+${perf.bonus_total})` : perf.redeemed]
+            [L("Eligible now"), eligible],
+            [L("Viewed in card"), perf.viewers],
+            [c.campaign_type === "referral" ? L("Referrals qualified") : L("Rewards issued"), c.campaign_type === "referral" ? `${perf.referrals_qualified} / ${perf.referrals_started}` : perf.vouchers_issued],
+            [c.benefit?.kind === "bonus" ? L("Bonuses given") : L("Redeemed"), c.benefit?.kind === "bonus" ? `${perf.bonuses} (+${perf.bonus_total})` : perf.redeemed]
           ].map(([l, v]) => /* @__PURE__ */ (0, import_jsx_runtime49.jsxs)("div", { className: "rounded-[12px] bg-cream px-3 py-3", children: [
             /* @__PURE__ */ (0, import_jsx_runtime49.jsx)("dt", { className: "text-[12.5px] text-muted-ink", children: l }),
             /* @__PURE__ */ (0, import_jsx_runtime49.jsx)("dd", { className: "font-display text-[22px] font-semibold tnum", children: v })
           ] }, l)) }),
-          /* @__PURE__ */ (0, import_jsx_runtime49.jsx)("p", { className: "mt-3 text-[12.5px] text-muted-ink", children: "\u201CViewed\u201D counts members who opened the Offers tab while the campaign ran. Perkora does not track email or SMS opens because it does not send messages." })
+          /* @__PURE__ */ (0, import_jsx_runtime49.jsx)("p", { className: "mt-3 text-[12.5px] text-muted-ink", children: L("\u201CViewed\u201D counts members who opened the Offers tab while the campaign ran. Perkora does not track email or SMS opens because it does not send messages.") })
         ] }),
         voucherDistributable && /* @__PURE__ */ (0, import_jsx_runtime49.jsxs)(Card, { className: "p-5", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime49.jsx)("h2", { className: "text-[16px] font-semibold", children: "Add the reward to eligible cards" }),
-          /* @__PURE__ */ (0, import_jsx_runtime49.jsxs)("p", { className: "mt-1 text-[14px] text-muted-ink", children: [
-            eligible,
-            " member",
-            eligible === 1 ? "" : "s",
-            " currently match this campaign. Adding the reward places it in their card; members who already received it are skipped."
-          ] }),
+          /* @__PURE__ */ (0, import_jsx_runtime49.jsx)("h2", { className: "text-[16px] font-semibold", children: L("Add the reward to eligible cards") }),
+          /* @__PURE__ */ (0, import_jsx_runtime49.jsx)("p", { className: "mt-1 text-[14px] text-muted-ink", children: L(eligible === 1 ? "{0} member currently matches this campaign. Adding the reward places it in their card; members who already received it are skipped." : "{0} members currently match this campaign. Adding the reward places it in their card; members who already received it are skipped.", { 0: eligible }) }),
           /* @__PURE__ */ (0, import_jsx_runtime49.jsx)(Form, { action: `/dashboard/campaigns/${c.id}/distribute`, className: "mt-3", children: /* @__PURE__ */ (0, import_jsx_runtime49.jsxs)(Button, { size: "sm", children: [
-            "Add reward to ",
-            eligible,
-            " card",
+            L("Add reward to {0} card", { 0: eligible }),
             eligible === 1 ? "" : "s"
           ] }) })
         ] }),
@@ -36757,25 +37878,26 @@ function CampaignDetailPage({ biz, c, offerPreview, perf, contacts, eligible, ca
           /* @__PURE__ */ (0, import_jsx_runtime49.jsx)(
             CardHeader,
             {
-              title: "Manual contact list",
-              description: "Perkora does not send messages. These eligible members agreed to hear from you; contact them yourself with the template below.",
-              action: /* @__PURE__ */ (0, import_jsx_runtime49.jsx)("a", { className: "btn btn-secondary btn-sm", href: `/dashboard/campaigns/${c.id}/contacts.csv`, children: "Export CSV" })
+              title: L("Manual contact list"),
+              description: L("Perkora does not send messages. These eligible members agreed to hear from you; contact them yourself with the template below."),
+              action: /* @__PURE__ */ (0, import_jsx_runtime49.jsx)("a", { className: "btn btn-secondary btn-sm", href: `/dashboard/campaigns/${c.id}/contacts.csv`, children: L("Export CSV") })
             }
           ),
           /* @__PURE__ */ (0, import_jsx_runtime49.jsx)("div", { className: "px-5 pb-3", children: /* @__PURE__ */ (0, import_jsx_runtime49.jsxs)("p", { className: "rounded-[12px] bg-cream p-3 text-[14px]", children: [
-            "Hi! We\u2019ve missed you at ",
-            biz.name,
-            ". ",
+            L("Hi! We\u2019ve missed you at {0}.", { 0: biz.name }),
+            " ",
             c.description ?? "",
             " ",
-            c.end_date ? `Valid until ${dateShort(c.end_date, biz.timezone)}.` : "",
-            " Reply STOP to opt out."
+            c.end_date ? L("Valid until {0}.", { 0: dateShort(c.end_date, biz.timezone) }) : "",
+            " ",
+            " ",
+            L("Reply STOP to opt out.")
           ] }) }),
-          contacts.length === 0 ? /* @__PURE__ */ (0, import_jsx_runtime49.jsx)("p", { className: "px-5 pb-5 text-[14px] text-muted-ink", children: "No eligible members have opted in to marketing." }) : /* @__PURE__ */ (0, import_jsx_runtime49.jsx)("div", { className: "overflow-x-auto", children: /* @__PURE__ */ (0, import_jsx_runtime49.jsxs)("table", { className: "table", children: [
+          contacts.length === 0 ? /* @__PURE__ */ (0, import_jsx_runtime49.jsx)("p", { className: "px-5 pb-5 text-[14px] text-muted-ink", children: L("No eligible members have opted in to marketing.") }) : /* @__PURE__ */ (0, import_jsx_runtime49.jsx)("div", { className: "overflow-x-auto", children: /* @__PURE__ */ (0, import_jsx_runtime49.jsxs)("table", { className: "table", children: [
             /* @__PURE__ */ (0, import_jsx_runtime49.jsx)("thead", { children: /* @__PURE__ */ (0, import_jsx_runtime49.jsxs)("tr", { children: [
-              /* @__PURE__ */ (0, import_jsx_runtime49.jsx)("th", { children: "Name" }),
-              /* @__PURE__ */ (0, import_jsx_runtime49.jsx)("th", { children: "Email" }),
-              /* @__PURE__ */ (0, import_jsx_runtime49.jsx)("th", { children: "Phone" })
+              /* @__PURE__ */ (0, import_jsx_runtime49.jsx)("th", { children: L("Name") }),
+              /* @__PURE__ */ (0, import_jsx_runtime49.jsx)("th", { children: L("Email") }),
+              /* @__PURE__ */ (0, import_jsx_runtime49.jsx)("th", { children: L("Phone") })
             ] }) }),
             /* @__PURE__ */ (0, import_jsx_runtime49.jsx)("tbody", { children: contacts.slice(0, 50).map((m, i) => /* @__PURE__ */ (0, import_jsx_runtime49.jsxs)("tr", { children: [
               /* @__PURE__ */ (0, import_jsx_runtime49.jsx)("td", { children: m.name }),
@@ -36786,8 +37908,8 @@ function CampaignDetailPage({ biz, c, offerPreview, perf, contacts, eligible, ca
         ] })
       ] }),
       /* @__PURE__ */ (0, import_jsx_runtime49.jsx)("div", { children: /* @__PURE__ */ (0, import_jsx_runtime49.jsxs)(Card, { className: "p-5", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime49.jsx)("h2", { className: "text-[15px] font-semibold", children: "Customer preview" }),
-        /* @__PURE__ */ (0, import_jsx_runtime49.jsx)("p", { className: "mb-3 text-[13px] text-muted-ink", children: "As shown in the Offers tab of a member\u2019s card." }),
+        /* @__PURE__ */ (0, import_jsx_runtime49.jsx)("h2", { className: "text-[15px] font-semibold", children: L("Customer preview") }),
+        /* @__PURE__ */ (0, import_jsx_runtime49.jsx)("p", { className: "mb-3 text-[13px] text-muted-ink", children: L("As shown in the Offers tab of a member\u2019s card.") }),
         /* @__PURE__ */ (0, import_jsx_runtime49.jsx)("div", { className: "rounded-[16px] bg-cream p-3", children: offerPreview })
       ] }) })
     ] })
@@ -36805,6 +37927,7 @@ var init_Manage = __esm({
     init_schemas();
     init_format();
     init_cn();
+    init_L();
     import_jsx_runtime49 = __toESM(require_jsx_runtime(), 1);
     CAMPAIGN_TYPE_LABEL = {
       custom: "Bonus on purchases or a reward (most offers)",
@@ -36824,37 +37947,33 @@ function ReferralsPage({ biz, values, errors = {}, programmes, rewards, stats, s
   const grant = (prefix, label, allowNone) => /* @__PURE__ */ (0, import_jsx_runtime50.jsxs)("fieldset", { className: "rounded-[14px] border border-beige p-4", children: [
     /* @__PURE__ */ (0, import_jsx_runtime50.jsx)("legend", { className: "px-1 text-[14.5px] font-semibold", children: label }),
     /* @__PURE__ */ (0, import_jsx_runtime50.jsxs)("div", { className: "grid grid-cols-1 gap-3 sm:grid-cols-[170px_minmax(0,1fr)]", children: [
-      /* @__PURE__ */ (0, import_jsx_runtime50.jsxs)(Select, { name: `${prefix}_kind`, defaultValue: values[`${prefix}_kind`] ?? "bonus", "aria-label": `${label}: type`, children: [
-        /* @__PURE__ */ (0, import_jsx_runtime50.jsx)("option", { value: "bonus", children: "Stamps or points" }),
-        /* @__PURE__ */ (0, import_jsx_runtime50.jsx)("option", { value: "voucher", children: "A reward" }),
-        allowNone && /* @__PURE__ */ (0, import_jsx_runtime50.jsx)("option", { value: "none", children: "Nothing" })
+      /* @__PURE__ */ (0, import_jsx_runtime50.jsxs)(Select, { name: `${prefix}_kind`, defaultValue: values[`${prefix}_kind`] ?? "bonus", "aria-label": L("{0}: type", { 0: label }), children: [
+        /* @__PURE__ */ (0, import_jsx_runtime50.jsx)("option", { value: "bonus", children: L("Stamps or points") }),
+        /* @__PURE__ */ (0, import_jsx_runtime50.jsx)("option", { value: "voucher", children: L("A reward") }),
+        allowNone && /* @__PURE__ */ (0, import_jsx_runtime50.jsx)("option", { value: "none", children: L("Nothing") })
       ] }),
       /* @__PURE__ */ (0, import_jsx_runtime50.jsxs)("div", { "data-show-when": `${prefix}_kind:bonus`, className: "flex gap-2", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime50.jsx)(Input, { name: `${prefix}_amount`, type: "number", min: 1, max: 1e3, defaultValue: values[`${prefix}_amount`] ?? "1", "aria-label": "How many", className: "w-24", error: errors[`${prefix}_amount`] }),
-        /* @__PURE__ */ (0, import_jsx_runtime50.jsx)(Select, { name: `${prefix}_programme`, defaultValue: values[`${prefix}_programme`], "aria-label": "Stamps or points", className: "flex-1", children: programmes.map((p) => /* @__PURE__ */ (0, import_jsx_runtime50.jsxs)("option", { value: p.id, children: [
-          p.programme_type === "points" ? "points" : "stamps",
+        /* @__PURE__ */ (0, import_jsx_runtime50.jsx)(Input, { name: `${prefix}_amount`, type: "number", min: 1, max: 1e3, defaultValue: values[`${prefix}_amount`] ?? "1", "aria-label": L("How many"), className: "w-24", error: errors[`${prefix}_amount`] }),
+        /* @__PURE__ */ (0, import_jsx_runtime50.jsx)(Select, { name: `${prefix}_programme`, defaultValue: values[`${prefix}_programme`], "aria-label": L("Stamps or points"), className: "flex-1", children: programmes.map((p) => /* @__PURE__ */ (0, import_jsx_runtime50.jsxs)("option", { value: p.id, children: [
+          p.programme_type === "points" ? L("points") : L("stamps"),
           " \xB7 ",
           p.name
         ] }, p.id)) })
       ] }),
       /* @__PURE__ */ (0, import_jsx_runtime50.jsxs)("div", { "data-show-when": `${prefix}_kind:voucher`, children: [
-        /* @__PURE__ */ (0, import_jsx_runtime50.jsxs)(Select, { name: `${prefix}_reward`, defaultValue: values[`${prefix}_reward`], "aria-label": "Reward", error: errors[`${prefix}_reward`], children: [
-          /* @__PURE__ */ (0, import_jsx_runtime50.jsx)("option", { value: "", children: "Choose a reward\u2026" }),
+        /* @__PURE__ */ (0, import_jsx_runtime50.jsxs)(Select, { name: `${prefix}_reward`, defaultValue: values[`${prefix}_reward`], "aria-label": L("Reward"), error: errors[`${prefix}_reward`], children: [
+          /* @__PURE__ */ (0, import_jsx_runtime50.jsx)("option", { value: "", children: L("Choose a reward\u2026") }),
           rewards.map((r2) => /* @__PURE__ */ (0, import_jsx_runtime50.jsx)("option", { value: r2.id, children: r2.name }, r2.id))
         ] }),
-        rewards.length === 0 && /* @__PURE__ */ (0, import_jsx_runtime50.jsxs)("p", { className: "hint", children: [
-          "No rewards yet. ",
-          /* @__PURE__ */ (0, import_jsx_runtime50.jsx)("a", { className: "link", href: "/dashboard/rewards/new", children: "Create one" }),
-          " first."
-        ] })
+        rewards.length === 0 && /* @__PURE__ */ (0, import_jsx_runtime50.jsx)("p", { className: "hint", children: L("No rewards yet. {0} first.", { 0: /* @__PURE__ */ (0, import_jsx_runtime50.jsx)("a", { className: "link", href: "/dashboard/rewards/new", children: L("Create one") }) }) })
       ] })
     ] })
   ] });
   return /* @__PURE__ */ (0, import_jsx_runtime50.jsxs)(DashboardLayout, { biz, active: "referrals", children: [
-    /* @__PURE__ */ (0, import_jsx_runtime50.jsx)(PageHeader, { title: "Referrals", description: "Reward customers who bring their friends. Each customer gets a personal invite link to share." }),
+    /* @__PURE__ */ (0, import_jsx_runtime50.jsx)(PageHeader, { title: L("Referrals"), description: L("Reward customers who bring their friends. Each customer gets a personal invite link to share.") }),
     locked ? /* @__PURE__ */ (0, import_jsx_runtime50.jsxs)(Card, { className: "max-w-2xl p-6", children: [
-      /* @__PURE__ */ (0, import_jsx_runtime50.jsx)("p", { className: "text-[15px]", children: "Referral rewards aren\u2019t included in your current plan." }),
-      /* @__PURE__ */ (0, import_jsx_runtime50.jsx)("a", { href: "/dashboard/subscription", className: "btn btn-primary mt-4", children: "See plans" })
+      /* @__PURE__ */ (0, import_jsx_runtime50.jsx)("p", { className: "text-[15px]", children: L("Referral rewards aren\u2019t included in your current plan.") }),
+      /* @__PURE__ */ (0, import_jsx_runtime50.jsx)("a", { href: "/dashboard/subscription", className: "btn btn-primary mt-4", children: L("See plans") })
     ] }) : /* @__PURE__ */ (0, import_jsx_runtime50.jsxs)("div", { className: "grid grid-cols-1 gap-6 xl:grid-cols-[minmax(0,1fr)_340px]", children: [
       /* @__PURE__ */ (0, import_jsx_runtime50.jsx)(Card, { className: "p-6", children: /* @__PURE__ */ (0, import_jsx_runtime50.jsxs)(Form, { action: "/dashboard/referrals", className: "grid gap-5", noValidate: true, children: [
         errors.form && /* @__PURE__ */ (0, import_jsx_runtime50.jsx)(Alert, { tone: "error", children: errors.form }),
@@ -36864,51 +37983,53 @@ function ReferralsPage({ biz, values, errors = {}, programmes, rewards, stats, s
             name: "enabled",
             value: "1",
             defaultChecked: values.enabled === "1",
-            label: /* @__PURE__ */ (0, import_jsx_runtime50.jsx)("span", { className: "text-[15.5px] font-semibold", children: "Turn on referral rewards" }),
-            hint: "Customers see an \u201CInvite friends\u201D page with their own link. Turn it off at any time; rewards already earned stay on their cards."
+            label: /* @__PURE__ */ (0, import_jsx_runtime50.jsx)("span", { className: "text-[15.5px] font-semibold", children: L("Turn on referral rewards") }),
+            hint: L("Customers see an \u201CInvite friends\u201D page with their own link. Turn it off at any time; rewards already earned stay on their cards.")
           }
         ),
-        /* @__PURE__ */ (0, import_jsx_runtime50.jsx)(Field, { label: "Name customers see", name: "name", error: errors.name, hint: "For example \u201CBring a friend\u201D or \u201CCoffee buddies\u201D.", children: /* @__PURE__ */ (0, import_jsx_runtime50.jsx)(Input, { name: "name", maxLength: 80, defaultValue: values.name ?? "Bring a friend", error: errors.name }) }),
-        programmes.length === 0 ? /* @__PURE__ */ (0, import_jsx_runtime50.jsx)(Alert, { tone: "info", children: "Set up a stamp card or points programme first, then choose the referral rewards here." }) : /* @__PURE__ */ (0, import_jsx_runtime50.jsxs)(import_jsx_runtime50.Fragment, { children: [
-          grant("referrer", "The customer who invites gets", false),
-          grant("referred", "Their friend gets", true)
+        /* @__PURE__ */ (0, import_jsx_runtime50.jsx)(Field, { label: L("Name customers see"), name: "name", error: errors.name, hint: L("For example \u201CBring a friend\u201D or \u201CCoffee buddies\u201D."), children: /* @__PURE__ */ (0, import_jsx_runtime50.jsx)(Input, { name: "name", maxLength: 80, defaultValue: values.name ?? L("Bring a friend"), error: errors.name }) }),
+        programmes.length === 0 ? /* @__PURE__ */ (0, import_jsx_runtime50.jsx)(Alert, { tone: "info", children: L("Set up a stamp card or points programme first, then choose the referral rewards here.") }) : /* @__PURE__ */ (0, import_jsx_runtime50.jsxs)(import_jsx_runtime50.Fragment, { children: [
+          grant("referrer", L("The customer who invites gets"), false),
+          grant("referred", L("Their friend gets"), true)
         ] }),
         /* @__PURE__ */ (0, import_jsx_runtime50.jsxs)("fieldset", { className: "grid gap-2", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime50.jsx)("legend", { className: "label", children: "When does the inviter get the reward?" }),
+          /* @__PURE__ */ (0, import_jsx_runtime50.jsx)("legend", { className: "label", children: L("When does the inviter get the reward?") }),
           /* @__PURE__ */ (0, import_jsx_runtime50.jsxs)("label", { className: "flex cursor-pointer items-start gap-2.5 rounded-[12px] border border-beige p-3", children: [
             /* @__PURE__ */ (0, import_jsx_runtime50.jsx)("input", { type: "radio", name: "qualify_on", value: "first_visit", defaultChecked: values.qualify_on !== "join", className: "mt-1" }),
             /* @__PURE__ */ (0, import_jsx_runtime50.jsxs)("span", { children: [
-              /* @__PURE__ */ (0, import_jsx_runtime50.jsx)("span", { className: "block text-[14.5px] font-medium", children: "When the friend makes their first purchase (recommended)" }),
-              /* @__PURE__ */ (0, import_jsx_runtime50.jsx)("span", { className: "block text-[13.5px] text-muted-ink", children: "Staff confirm the visit at the counter, so nobody can earn rewards with made-up accounts." })
+              /* @__PURE__ */ (0, import_jsx_runtime50.jsx)("span", { className: "block text-[14.5px] font-medium", children: L("When the friend makes their first purchase (recommended)") }),
+              /* @__PURE__ */ (0, import_jsx_runtime50.jsx)("span", { className: "block text-[13.5px] text-muted-ink", children: L("Staff confirm the visit at the counter, so nobody can earn rewards with made-up accounts.") })
             ] })
           ] }),
           /* @__PURE__ */ (0, import_jsx_runtime50.jsxs)("label", { className: "flex cursor-pointer items-start gap-2.5 rounded-[12px] border border-beige p-3", children: [
             /* @__PURE__ */ (0, import_jsx_runtime50.jsx)("input", { type: "radio", name: "qualify_on", value: "join", defaultChecked: values.qualify_on === "join", className: "mt-1" }),
             /* @__PURE__ */ (0, import_jsx_runtime50.jsxs)("span", { children: [
-              /* @__PURE__ */ (0, import_jsx_runtime50.jsx)("span", { className: "block text-[14.5px] font-medium", children: "As soon as the friend joins" }),
-              /* @__PURE__ */ (0, import_jsx_runtime50.jsx)("span", { className: "block text-[13.5px] text-muted-ink", children: "Faster, but someone could invite fake accounts. The limit below caps this." })
+              /* @__PURE__ */ (0, import_jsx_runtime50.jsx)("span", { className: "block text-[14.5px] font-medium", children: L("As soon as the friend joins") }),
+              /* @__PURE__ */ (0, import_jsx_runtime50.jsx)("span", { className: "block text-[13.5px] text-muted-ink", children: L("Faster, but someone could invite fake accounts. The limit below caps this.") })
             ] })
           ] })
         ] }),
-        /* @__PURE__ */ (0, import_jsx_runtime50.jsx)(Field, { label: "Most rewards one customer can earn", name: "max_per_referrer", error: errors.max_per_referrer, children: /* @__PURE__ */ (0, import_jsx_runtime50.jsx)(Input, { name: "max_per_referrer", type: "number", min: 1, max: 100, defaultValue: values.max_per_referrer ?? "10", className: "sm:w-40", error: errors.max_per_referrer }) }),
-        /* @__PURE__ */ (0, import_jsx_runtime50.jsx)("p", { className: "text-[13px] text-muted-ink", children: "Customers can\u2019t refer themselves, and each friend can only be referred once." }),
+        /* @__PURE__ */ (0, import_jsx_runtime50.jsx)(Field, { label: L("Most rewards one customer can earn"), name: "max_per_referrer", error: errors.max_per_referrer, children: /* @__PURE__ */ (0, import_jsx_runtime50.jsx)(Input, { name: "max_per_referrer", type: "number", min: 1, max: 100, defaultValue: values.max_per_referrer ?? "10", className: "sm:w-40", error: errors.max_per_referrer }) }),
+        /* @__PURE__ */ (0, import_jsx_runtime50.jsx)("p", { className: "text-[13px] text-muted-ink", children: L("Customers can\u2019t refer themselves, and each friend can only be referred once.") }),
         /* @__PURE__ */ (0, import_jsx_runtime50.jsx)(Island, { name: "ShowWhen", props: {} }),
-        /* @__PURE__ */ (0, import_jsx_runtime50.jsx)("div", { children: /* @__PURE__ */ (0, import_jsx_runtime50.jsx)(Button, { children: "Save referral settings" }) })
+        /* @__PURE__ */ (0, import_jsx_runtime50.jsx)("div", { children: /* @__PURE__ */ (0, import_jsx_runtime50.jsx)(Button, { children: L("Save referral settings") }) })
       ] }) }),
       /* @__PURE__ */ (0, import_jsx_runtime50.jsxs)("div", { className: "grid content-start gap-4", children: [
         /* @__PURE__ */ (0, import_jsx_runtime50.jsxs)(Card, { className: "p-5", children: [
           /* @__PURE__ */ (0, import_jsx_runtime50.jsxs)("h2", { className: "flex items-center gap-2 text-[15.5px] font-semibold", children: [
             /* @__PURE__ */ (0, import_jsx_runtime50.jsx)(LuUserPlus, { className: "h-4 w-4", "aria-hidden": "true" }),
-            " What customers see"
+            " ",
+            " ",
+            L("What customers see")
           ] }),
-          summary ? /* @__PURE__ */ (0, import_jsx_runtime50.jsx)("p", { className: "mt-2 text-[14.5px]", children: summary }) : /* @__PURE__ */ (0, import_jsx_runtime50.jsx)("p", { className: "mt-2 text-[14px] text-muted-ink", children: "Referral rewards are off. Customers don\u2019t see an invite page." })
+          summary ? /* @__PURE__ */ (0, import_jsx_runtime50.jsx)("p", { className: "mt-2 text-[14.5px]", children: summary }) : /* @__PURE__ */ (0, import_jsx_runtime50.jsx)("p", { className: "mt-2 text-[14px] text-muted-ink", children: L("Referral rewards are off. Customers don\u2019t see an invite page.") })
         ] }),
         /* @__PURE__ */ (0, import_jsx_runtime50.jsxs)("div", { className: "grid grid-cols-2 gap-3", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime50.jsx)(Stat, { label: "Friends invited", value: num2(stats.pending + stats.qualified), hint: "joined with a link" }),
-          /* @__PURE__ */ (0, import_jsx_runtime50.jsx)(Stat, { label: "Rewards earned", value: num2(stats.qualified), hint: "referrals that counted" })
+          /* @__PURE__ */ (0, import_jsx_runtime50.jsx)(Stat, { label: L("Friends invited"), value: num2(stats.pending + stats.qualified), hint: L("joined with a link") }),
+          /* @__PURE__ */ (0, import_jsx_runtime50.jsx)(Stat, { label: L("Rewards earned"), value: num2(stats.qualified), hint: L("referrals that counted") })
         ] }),
         stats.top.length > 0 && /* @__PURE__ */ (0, import_jsx_runtime50.jsxs)(Card, { className: "p-5", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime50.jsx)("h2", { className: "text-[15px] font-semibold", children: "Top inviters" }),
+          /* @__PURE__ */ (0, import_jsx_runtime50.jsx)("h2", { className: "text-[15px] font-semibold", children: L("Top inviters") }),
           /* @__PURE__ */ (0, import_jsx_runtime50.jsx)("ul", { className: "mt-2 space-y-1.5 text-[14px]", children: stats.top.map((t) => /* @__PURE__ */ (0, import_jsx_runtime50.jsxs)("li", { className: "flex justify-between gap-3", children: [
             /* @__PURE__ */ (0, import_jsx_runtime50.jsx)("span", { className: "truncate", children: t.name }),
             /* @__PURE__ */ (0, import_jsx_runtime50.jsx)("span", { className: "tnum text-muted-ink", children: t.n })
@@ -36927,6 +38048,7 @@ var init_Referrals = __esm({
     init_ui();
     init_Island();
     init_format();
+    init_L();
     import_jsx_runtime50 = __toESM(require_jsx_runtime(), 1);
   }
 });
@@ -36966,15 +38088,15 @@ async function benefitLabel(biz, c) {
   }
   return "Information only";
 }
-async function grantText(biz, g) {
-  if (g.kind === "none") return "nothing";
+async function grantText(biz, g, T) {
+  if (g.kind === "none") return null;
   if (g.kind === "voucher") {
     const r2 = await maybeOne(db, "select name from rewards where id = $1 and business_id = $2", [g.rewardId, biz.id]);
-    return r2 ? `a ${r2.name}` : "a reward";
+    return r2 ? T("a {0}", { 0: r2.name }) : T("a reward");
   }
   const p = await maybeOne(db, "select programme_type from loyalty_programmes where id = $1 and business_id = $2", [g.programmeId, biz.id]);
   const n = g.amount ?? 0;
-  return p?.programme_type === "points" ? `${n} points` : `${n} ${n === 1 ? "stamp" : "stamps"}`;
+  return p?.programme_type === "points" ? T("{0} points", { 0: n }) : T(n === 1 ? "{0} stamp" : "{0} stamps", { 0: n });
 }
 async function referralsPage(ctx, biz, values, errors = {}, status = 200) {
   const locked = !hasFeature(biz, "referrals");
@@ -36996,13 +38118,14 @@ async function referralsPage(ctx, biz, values, errors = {}, status = 200) {
       max_per_referrer: String(c.maxPerReferrer),
       ...fromGrant("referrer", c.referrerGrant),
       ...fromGrant("referred", c.referredGrant)
-    } : { enabled: "", name: "Bring a friend", qualify_on: "first_visit", max_per_referrer: "10", referrer_kind: "bonus", referrer_amount: "1", referred_kind: "bonus", referred_amount: "1" };
+    } : { enabled: "", name: ownerText(ctx.locale, "Bring a friend"), qualify_on: "first_visit", max_per_referrer: "10", referrer_kind: "bonus", referrer_amount: "1", referred_kind: "bonus", referred_amount: "1" };
   }
   let summary = null;
   if (current2?.enabled) {
-    const mine = await grantText(biz, current2.config.referrerGrant);
-    const friend = await grantText(biz, current2.config.referredGrant);
-    summary = `\u201C${current2.name}\u201D: invite a friend and get ${mine} ${current2.config.qualifyOn === "join" ? "as soon as they join" : "after their first purchase"}.${friend !== "nothing" ? ` Your friend gets ${friend}.` : ""}`;
+    const T = (en2, vars) => ownerText(ctx.locale, en2, vars);
+    const mine = await grantText(biz, current2.config.referrerGrant, T) ?? T("nothing");
+    const friend = await grantText(biz, current2.config.referredGrant, T);
+    summary = T(current2.config.qualifyOn === "join" ? "\u201C{0}\u201D: invite a friend and get {1} as soon as they join." : "\u201C{0}\u201D: invite a friend and get {1} after their first purchase.", { 0: current2.name, 1: mine }) + (friend ? " " + T("Your friend gets {0}.", { 0: friend }) : "");
   }
   return render(ctx, /* @__PURE__ */ (0, import_jsx_runtime51.jsx)(ReferralsPage, { biz, values, errors, programmes, rewards, stats, summary, locked }), {
     title: "Referrals",
@@ -37041,7 +38164,7 @@ function dashboardManageRoutes(r2) {
         }
         return { kind: "bonus", programmeId: v[`${who}_programme`], amount };
       };
-      const name = (v.name ?? "").trim() || "Bring a friend";
+      const name = (v.name ?? "").trim() || ownerText(ctx.locale, "Bring a friend");
       if (name.length > 80) errors.name = "Use up to 80 characters.";
       const max = int(v.max_per_referrer) ?? 10;
       if (max < 1 || max > 100) errors.max_per_referrer = "Enter a number from 1 to 100.";
@@ -37103,7 +38226,7 @@ function dashboardManageRoutes(r2) {
     "/dashboard/programmes/new",
     withBiz({ owner: true }, async (ctx, biz) => {
       const type = ctx.query.get("type") === "points" && hasFeature(biz, "points") ? "points" : "stamps";
-      return programmeForm(ctx, biz, "new", type, { name: type === "stamps" ? "Coffee Club" : "Coffee Points", eligiblePurchase: type === "stamps" ? "Any handcrafted coffee drink" : "Any purchase" });
+      return programmeForm(ctx, biz, "new", type, { name: ownerText(ctx.locale, type === "stamps" ? "Coffee Club" : "Coffee Points"), eligiblePurchase: ownerText(ctx.locale, type === "stamps" ? "Any handcrafted coffee drink" : "Any purchase") });
     })
   );
   r2.get(
@@ -37755,6 +38878,7 @@ var init_dashboard_manage = __esm({
     "use strict";
     init_core();
     init_render();
+    init_owner();
     init_db();
     init_guards();
     init_errors2();
@@ -37979,13 +39103,13 @@ async function seedDemo() {
     { name: "Leyla \xD6zkan", email: "leyla.ozkan@example.com", pattern: "new", joinedDaysAgo: 2, points: false, marketing: false, fixed: "leyla" }
   ];
   const used = new Set(personas.map((p) => p.name));
-  const patterns = ["regular", "regular", "weekly", "weekly", "weekly", "occasional", "occasional", "occasional", "lapsed", "lapsed", "new", "joined_only"];
+  const patterns2 = ["regular", "regular", "weekly", "weekly", "weekly", "occasional", "occasional", "occasional", "lapsed", "lapsed", "new", "joined_only"];
   while (personas.length < 72) {
     const pool2 = POOLS[rand() < 0.55 ? 0 : rand() < 0.5 ? 1 : 2];
     const name = `${pick(pool2[0])} ${pick(pool2[1])}`;
     if (used.has(name)) continue;
     used.add(name);
-    const pattern = pick(patterns);
+    const pattern = pick(patterns2);
     const joinedDaysAgo = pattern === "new" || pattern === "joined_only" ? 1 + Math.floor(rand() * 14) : 20 + Math.floor(rand() * 105);
     const slug = name.toLowerCase().replace(/ş/g, "s").replace(/ı/g, "i").replace(/ğ/g, "g").replace(/ü/g, "u").replace(/ö/g, "o").replace(/ç/g, "c").replace(/i̇/g, "i").replace(/[^a-z]+/g, ".");
     personas.push({
@@ -39513,9 +40637,11 @@ function Part({ id, icon, title, summary, open, action, children }) {
       head,
       /* @__PURE__ */ (0, import_jsx_runtime55.jsxs)("span", { className: "btn btn-secondary btn-sm shrink-0 group-open:hidden", children: [
         /* @__PURE__ */ (0, import_jsx_runtime55.jsx)(LuPencil, { className: "h-3.5 w-3.5", "aria-hidden": "true" }),
-        " Change"
+        " ",
+        " ",
+        L("Change")
       ] }),
-      /* @__PURE__ */ (0, import_jsx_runtime55.jsx)("span", { className: "btn btn-ghost btn-sm hidden shrink-0 group-open:inline-flex", children: "Close" })
+      /* @__PURE__ */ (0, import_jsx_runtime55.jsx)("span", { className: "btn btn-ghost btn-sm hidden shrink-0 group-open:inline-flex", children: L("Close") })
     ] }),
     /* @__PURE__ */ (0, import_jsx_runtime55.jsx)("div", { className: "mt-4 border-t border-beige pt-4", children })
   ] });
@@ -39533,8 +40659,8 @@ function MyCafePage({ biz, d, open }) {
       /* @__PURE__ */ (0, import_jsx_runtime55.jsx)("div", { className: "absolute right-4 top-4 flex gap-2 sm:right-6 sm:top-6", children: /* @__PURE__ */ (0, import_jsx_runtime55.jsxs)("a", { href: `/c/${c.slug}`, target: "_blank", rel: "noopener", className: "btn btn-sm border border-white/30 bg-white/15 backdrop-blur hover:bg-white/25", style: { color: heroFg }, children: [
         /* @__PURE__ */ (0, import_jsx_runtime55.jsx)(LuExternalLink, { className: "h-4 w-4", "aria-hidden": "true" }),
         " ",
-        /* @__PURE__ */ (0, import_jsx_runtime55.jsx)("span", { className: "hidden sm:inline", children: "See it as a customer" }),
-        /* @__PURE__ */ (0, import_jsx_runtime55.jsx)("span", { className: "sm:hidden", children: "Customer view" })
+        /* @__PURE__ */ (0, import_jsx_runtime55.jsx)("span", { className: "hidden sm:inline", children: L("See it as a customer") }),
+        /* @__PURE__ */ (0, import_jsx_runtime55.jsx)("span", { className: "sm:hidden", children: L("Customer view") })
       ] }) }),
       /* @__PURE__ */ (0, import_jsx_runtime55.jsxs)("div", { className: "flex items-end gap-4", children: [
         /* @__PURE__ */ (0, import_jsx_runtime55.jsx)(CafeMark, { name: c.name, logoUrl: c.logoUrl, colour: mix(c.primaryColour, "#ffffff", 0.12), size: 84, className: "shrink-0 ring-4 ring-white/40 shadow-lg" }),
@@ -39550,9 +40676,7 @@ function MyCafePage({ biz, d, open }) {
             /* @__PURE__ */ (0, import_jsx_runtime55.jsxs)("span", { className: "inline-flex items-center gap-1", children: [
               /* @__PURE__ */ (0, import_jsx_runtime55.jsx)(LuUsers, { className: "h-3.5 w-3.5", "aria-hidden": "true" }),
               " ",
-              d.members,
-              " ",
-              d.members === 1 ? "member" : "members"
+              L(d.members === 1 ? "{0} member" : "{0} members", { 0: d.members })
             ] })
           ] })
         ] })
@@ -39561,13 +40685,13 @@ function MyCafePage({ biz, d, open }) {
     /* @__PURE__ */ (0, import_jsx_runtime55.jsxs)("div", { className: "mt-6 grid grid-cols-1 gap-6 lg:grid-cols-[minmax(0,1fr)_340px]", children: [
       /* @__PURE__ */ (0, import_jsx_runtime55.jsxs)("div", { className: "space-y-6", children: [
         /* @__PURE__ */ (0, import_jsx_runtime55.jsxs)("section", { children: [
-          /* @__PURE__ */ (0, import_jsx_runtime55.jsx)("h2", { className: "mb-3 text-[18px] font-semibold", children: "How your caf\xE9 looks" }),
+          /* @__PURE__ */ (0, import_jsx_runtime55.jsx)("h2", { className: "mb-3 text-[18px] font-semibold", children: L("How your caf\xE9 looks") }),
           /* @__PURE__ */ (0, import_jsx_runtime55.jsxs)("div", { className: "grid grid-cols-1 gap-3", children: [
-            /* @__PURE__ */ (0, import_jsx_runtime55.jsx)(Part, { id: "logo", open: open === "logo", icon: /* @__PURE__ */ (0, import_jsx_runtime55.jsx)(LuCamera, { className: "h-[18px] w-[18px]" }), title: "Logo", summary: c.logoUrl ? "Shown on cards, the poster and the caf\xE9 list." : "No logo yet \u2014 add one so customers recognise you.", children: /* @__PURE__ */ (0, import_jsx_runtime55.jsxs)(Form, { action: "/dashboard/cafe/image/logo", multipart: true, className: "grid gap-3", children: [
-              /* @__PURE__ */ (0, import_jsx_runtime55.jsx)(Island, { name: "ImagePicker", props: { name: "logo", label: "Logo", current: c.logoUrl, maxSide: 600, shape: "square", hint: "PNG, JPEG or WebP. A square picture works best." } }),
+            /* @__PURE__ */ (0, import_jsx_runtime55.jsx)(Part, { id: "logo", open: open === "logo", icon: /* @__PURE__ */ (0, import_jsx_runtime55.jsx)(LuCamera, { className: "h-[18px] w-[18px]" }), title: L("Logo"), summary: c.logoUrl ? L("Shown on cards, the poster and the caf\xE9 list.") : L("No logo yet \u2014 add one so customers recognise you."), children: /* @__PURE__ */ (0, import_jsx_runtime55.jsxs)(Form, { action: "/dashboard/cafe/image/logo", multipart: true, className: "grid gap-3", children: [
+              /* @__PURE__ */ (0, import_jsx_runtime55.jsx)(Island, { name: "ImagePicker", props: { name: "logo", label: L("Logo"), current: c.logoUrl, maxSide: 600, shape: "square", hint: L("PNG, JPEG or WebP. A square picture works best.") } }),
               /* @__PURE__ */ (0, import_jsx_runtime55.jsxs)("div", { className: "flex flex-wrap gap-2", children: [
-                /* @__PURE__ */ (0, import_jsx_runtime55.jsx)(Button, { size: "sm", children: "Save logo" }),
-                c.logoUrl && /* @__PURE__ */ (0, import_jsx_runtime55.jsx)("button", { type: "submit", name: "remove", value: "1", className: "btn btn-ghost btn-sm text-error", formNoValidate: true, children: "Remove logo" })
+                /* @__PURE__ */ (0, import_jsx_runtime55.jsx)(Button, { size: "sm", children: L("Save logo") }),
+                c.logoUrl && /* @__PURE__ */ (0, import_jsx_runtime55.jsx)("button", { type: "submit", name: "remove", value: "1", className: "btn btn-ghost btn-sm text-error", formNoValidate: true, children: L("Remove logo") })
               ] })
             ] }) }),
             /* @__PURE__ */ (0, import_jsx_runtime55.jsx)(
@@ -39576,13 +40700,13 @@ function MyCafePage({ biz, d, open }) {
                 id: "banner",
                 open: open === "banner",
                 icon: /* @__PURE__ */ (0, import_jsx_runtime55.jsx)(LuImage, { className: "h-[18px] w-[18px]" }),
-                title: "Caf\xE9 photo",
-                summary: c.bannerUrl ? "Shown across the top of your page." : "Add a photo of your caf\xE9, counter or coffee.",
+                title: L("Caf\xE9 photo"),
+                summary: c.bannerUrl ? L("Shown across the top of your page.") : L("Add a photo of your caf\xE9, counter or coffee."),
                 children: /* @__PURE__ */ (0, import_jsx_runtime55.jsxs)(Form, { action: "/dashboard/cafe/image/banner", multipart: true, className: "grid gap-3", children: [
-                  /* @__PURE__ */ (0, import_jsx_runtime55.jsx)(Island, { name: "ImagePicker", props: { name: "banner", label: "Caf\xE9 photo", current: c.bannerUrl, maxSide: 1600, shape: "wide", hint: "A wide photo works best. Large photos are made smaller automatically." } }),
+                  /* @__PURE__ */ (0, import_jsx_runtime55.jsx)(Island, { name: "ImagePicker", props: { name: "banner", label: L("Caf\xE9 photo"), current: c.bannerUrl, maxSide: 1600, shape: "wide", hint: L("A wide photo works best. Large photos are made smaller automatically.") } }),
                   /* @__PURE__ */ (0, import_jsx_runtime55.jsxs)("div", { className: "flex flex-wrap gap-2", children: [
-                    /* @__PURE__ */ (0, import_jsx_runtime55.jsx)(Button, { size: "sm", children: "Save photo" }),
-                    c.bannerUrl && /* @__PURE__ */ (0, import_jsx_runtime55.jsx)("button", { type: "submit", name: "remove", value: "1", className: "btn btn-ghost btn-sm text-error", formNoValidate: true, children: "Remove photo" })
+                    /* @__PURE__ */ (0, import_jsx_runtime55.jsx)(Button, { size: "sm", children: L("Save photo") }),
+                    c.bannerUrl && /* @__PURE__ */ (0, import_jsx_runtime55.jsx)("button", { type: "submit", name: "remove", value: "1", className: "btn btn-ghost btn-sm text-error", formNoValidate: true, children: L("Remove photo") })
                   ] })
                 ] })
               }
@@ -39593,32 +40717,29 @@ function MyCafePage({ biz, d, open }) {
                 id: "colours",
                 open: open === "colours",
                 icon: /* @__PURE__ */ (0, import_jsx_runtime55.jsx)(LuPalette, { className: "h-[18px] w-[18px]" }),
-                title: "Colours",
+                title: L("Colours"),
                 summary: /* @__PURE__ */ (0, import_jsx_runtime55.jsxs)("span", { className: "flex items-center gap-2", children: [
                   /* @__PURE__ */ (0, import_jsx_runtime55.jsxs)("span", { className: "flex shrink-0 -space-x-1", children: [
                     /* @__PURE__ */ (0, import_jsx_runtime55.jsx)("span", { className: "inline-block h-4 w-4 rounded-full ring-2 ring-paper", style: { background: c.primaryColour } }),
                     /* @__PURE__ */ (0, import_jsx_runtime55.jsx)("span", { className: "inline-block h-4 w-4 rounded-full ring-2 ring-paper", style: { background: c.secondaryColour } })
                   ] }),
-                  /* @__PURE__ */ (0, import_jsx_runtime55.jsx)("span", { children: "Your card, stamps and this dashboard use them." })
+                  /* @__PURE__ */ (0, import_jsx_runtime55.jsx)("span", { children: L("Your card, stamps and this dashboard use them.") })
                 ] }),
                 children: /* @__PURE__ */ (0, import_jsx_runtime55.jsxs)(Form, { action: "/dashboard/cafe/colours", className: "grid gap-4", children: [
                   /* @__PURE__ */ (0, import_jsx_runtime55.jsxs)("div", { className: "flex flex-wrap gap-6", children: [
                     /* @__PURE__ */ (0, import_jsx_runtime55.jsxs)("label", { className: "grid gap-1.5 text-[14px] font-medium", children: [
-                      "Main colour",
+                      L("Main colour"),
                       /* @__PURE__ */ (0, import_jsx_runtime55.jsx)("input", { type: "color", name: "primary_colour", defaultValue: c.primaryColour, className: "h-11 w-16 cursor-pointer rounded-[10px] border border-beige-strong bg-paper p-1" })
                     ] }),
                     /* @__PURE__ */ (0, import_jsx_runtime55.jsxs)("label", { className: "grid gap-1.5 text-[14px] font-medium", children: [
-                      "Stamp colour",
+                      L("Stamp colour"),
                       /* @__PURE__ */ (0, import_jsx_runtime55.jsx)("input", { type: "color", name: "secondary_colour", defaultValue: c.secondaryColour, className: "h-11 w-16 cursor-pointer rounded-[10px] border border-beige-strong bg-paper p-1" })
                     ] })
                   ] }),
-                  /* @__PURE__ */ (0, import_jsx_runtime55.jsx)("div", { children: /* @__PURE__ */ (0, import_jsx_runtime55.jsx)(Button, { size: "sm", children: "Save colours" }) }),
-                  /* @__PURE__ */ (0, import_jsx_runtime55.jsxs)("p", { className: "text-[13px] text-muted-ink", children: [
-                    "Layout and stamp design are in",
-                    " ",
-                    /* @__PURE__ */ (0, import_jsx_runtime55.jsx)("a", { className: "link", href: "/dashboard/settings/branding", children: "Settings \u2192 Branding" }),
-                    "."
-                  ] })
+                  /* @__PURE__ */ (0, import_jsx_runtime55.jsx)("div", { children: /* @__PURE__ */ (0, import_jsx_runtime55.jsx)(Button, { size: "sm", children: L("Save colours") }) }),
+                  /* @__PURE__ */ (0, import_jsx_runtime55.jsx)("p", { className: "text-[13px] text-muted-ink", children: L("Layout and stamp design are in {0}.", {
+                    0: /* @__PURE__ */ (0, import_jsx_runtime55.jsx)("a", { className: "link", href: "/dashboard/settings/branding", children: L("Settings \u2192 Branding") })
+                  }) })
                 ] })
               }
             ),
@@ -39628,12 +40749,12 @@ function MyCafePage({ biz, d, open }) {
                 id: "welcome",
                 open: open === "welcome",
                 icon: /* @__PURE__ */ (0, import_jsx_runtime55.jsx)(LuMessageSquareText, { className: "h-[18px] w-[18px]" }),
-                title: "Welcome line",
-                summary: c.settings.tagline ? `\u201C${c.settings.tagline}\u201D` : "A short line under your name, like \u201CFresh coffee by the harbour\u201D.",
+                title: L("Welcome line"),
+                summary: c.settings.tagline ? `\u201C${c.settings.tagline}\u201D` : L("A short line under your name, like \u201CFresh coffee by the harbour\u201D."),
                 children: /* @__PURE__ */ (0, import_jsx_runtime55.jsxs)(Form, { action: "/dashboard/cafe/welcome", className: "grid gap-3", children: [
-                  /* @__PURE__ */ (0, import_jsx_runtime55.jsx)("label", { className: "sr-only", htmlFor: "tagline", children: "Welcome line" }),
-                  /* @__PURE__ */ (0, import_jsx_runtime55.jsx)(Input, { id: "tagline", name: "tagline", maxLength: 140, defaultValue: c.settings.tagline, placeholder: "Fresh coffee by the harbour" }),
-                  /* @__PURE__ */ (0, import_jsx_runtime55.jsx)("div", { children: /* @__PURE__ */ (0, import_jsx_runtime55.jsx)(Button, { size: "sm", children: "Save" }) })
+                  /* @__PURE__ */ (0, import_jsx_runtime55.jsx)("label", { className: "sr-only", htmlFor: "tagline", children: L("Welcome line") }),
+                  /* @__PURE__ */ (0, import_jsx_runtime55.jsx)(Input, { id: "tagline", name: "tagline", maxLength: 140, defaultValue: c.settings.tagline, placeholder: L("Fresh coffee by the harbour") }),
+                  /* @__PURE__ */ (0, import_jsx_runtime55.jsx)("div", { children: /* @__PURE__ */ (0, import_jsx_runtime55.jsx)(Button, { size: "sm", children: L("Save") }) })
                 ] })
               }
             ),
@@ -39643,45 +40764,45 @@ function MyCafePage({ biz, d, open }) {
                 id: "location",
                 open: open === "location",
                 icon: /* @__PURE__ */ (0, import_jsx_runtime55.jsx)(LuMapPin, { className: "h-[18px] w-[18px]" }),
-                title: "Where to find you",
-                summary: [place, d.phone, instagram].filter(Boolean).join(" \xB7 ") || "Add your address, phone and Instagram.",
+                title: L("Where to find you"),
+                summary: [place, d.phone, instagram].filter(Boolean).join(" \xB7 ") || L("Add your address, phone and Instagram."),
                 children: /* @__PURE__ */ (0, import_jsx_runtime55.jsxs)(Form, { action: "/dashboard/cafe/location", className: "grid gap-3 sm:grid-cols-2", children: [
                   /* @__PURE__ */ (0, import_jsx_runtime55.jsxs)("label", { className: "grid gap-1.5 text-[14px] font-medium", children: [
-                    "Address or area",
+                    L("Address or area"),
                     /* @__PURE__ */ (0, import_jsx_runtime55.jsx)(Input, { name: "address", maxLength: 160, defaultValue: c.address ?? "" })
                   ] }),
                   /* @__PURE__ */ (0, import_jsx_runtime55.jsxs)("label", { className: "grid gap-1.5 text-[14px] font-medium", children: [
-                    "City",
+                    L("City"),
                     /* @__PURE__ */ (0, import_jsx_runtime55.jsx)(Input, { name: "city", maxLength: 80, defaultValue: c.city ?? "" })
                   ] }),
                   /* @__PURE__ */ (0, import_jsx_runtime55.jsxs)("label", { className: "grid gap-1.5 text-[14px] font-medium", children: [
-                    "Phone",
+                    L("Phone"),
                     /* @__PURE__ */ (0, import_jsx_runtime55.jsx)(Input, { name: "phone", type: "tel", maxLength: 40, defaultValue: d.phone ?? "" })
                   ] }),
                   /* @__PURE__ */ (0, import_jsx_runtime55.jsxs)("label", { className: "grid gap-1.5 text-[14px] font-medium", children: [
-                    "Instagram",
-                    /* @__PURE__ */ (0, import_jsx_runtime55.jsx)(Input, { name: "instagram", maxLength: 80, defaultValue: instagram, placeholder: "@yourcafe", autoCapitalize: "none" })
+                    L("Instagram"),
+                    /* @__PURE__ */ (0, import_jsx_runtime55.jsx)(Input, { name: "instagram", maxLength: 80, defaultValue: instagram, placeholder: L("@yourcafe"), autoCapitalize: "none" })
                   ] }),
-                  /* @__PURE__ */ (0, import_jsx_runtime55.jsx)("div", { className: "sm:col-span-2", children: /* @__PURE__ */ (0, import_jsx_runtime55.jsx)(Button, { size: "sm", children: "Save details" }) })
+                  /* @__PURE__ */ (0, import_jsx_runtime55.jsx)("div", { className: "sm:col-span-2", children: /* @__PURE__ */ (0, import_jsx_runtime55.jsx)(Button, { size: "sm", children: L("Save details") }) })
                 ] })
               }
             )
           ] })
         ] }),
         /* @__PURE__ */ (0, import_jsx_runtime55.jsxs)("section", { children: [
-          /* @__PURE__ */ (0, import_jsx_runtime55.jsx)("h2", { className: "mb-3 text-[18px] font-semibold", children: "What customers get" }),
+          /* @__PURE__ */ (0, import_jsx_runtime55.jsx)("h2", { className: "mb-3 text-[18px] font-semibold", children: L("What customers get") }),
           /* @__PURE__ */ (0, import_jsx_runtime55.jsxs)("div", { className: "grid grid-cols-1 gap-3", children: [
             /* @__PURE__ */ (0, import_jsx_runtime55.jsx)(
               Part,
               {
                 id: "card",
                 icon: /* @__PURE__ */ (0, import_jsx_runtime55.jsx)(LuStamp, { className: "h-[18px] w-[18px]" }),
-                title: "Loyalty card",
-                summary: d.card ? `${d.card.need} stamps \u2192 ${d.card.reward}${d.card.eligible ? ` \xB7 a stamp for: ${d.card.eligible.toLowerCase()}` : ""}` : "No stamp card yet.",
+                title: L("Loyalty card"),
+                summary: d.card ? d.card.eligible ? L("{0} stamps \u2192 {1} \xB7 a stamp for: {2}", { 0: d.card.need, 1: d.card.reward, 2: d.card.eligible.toLowerCase() }) : L("{0} stamps \u2192 {1}", { 0: d.card.need, 1: d.card.reward }) : L("No stamp card yet."),
                 action: /* @__PURE__ */ (0, import_jsx_runtime55.jsxs)("a", { className: "btn btn-secondary btn-sm shrink-0", href: d.card ? `/dashboard/programmes/${d.card.programmeId}` : "/dashboard/programmes/new", children: [
                   /* @__PURE__ */ (0, import_jsx_runtime55.jsx)(LuPencil, { className: "h-3.5 w-3.5", "aria-hidden": "true" }),
                   " ",
-                  d.card ? "Change" : "Create"
+                  d.card ? L("Change") : L("Create")
                 ] })
               }
             ),
@@ -39689,26 +40810,28 @@ function MyCafePage({ biz, d, open }) {
               /* @__PURE__ */ (0, import_jsx_runtime55.jsxs)("div", { className: "flex items-center gap-3.5", children: [
                 /* @__PURE__ */ (0, import_jsx_runtime55.jsx)("span", { className: "flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-terracotta-tint text-terracotta-ink", children: /* @__PURE__ */ (0, import_jsx_runtime55.jsx)(LuGift, { className: "h-[18px] w-[18px]" }) }),
                 /* @__PURE__ */ (0, import_jsx_runtime55.jsxs)("span", { className: "min-w-0 flex-1", children: [
-                  /* @__PURE__ */ (0, import_jsx_runtime55.jsx)("span", { className: "block text-[15.5px] font-semibold", children: "Extra rewards" }),
-                  /* @__PURE__ */ (0, import_jsx_runtime55.jsx)("span", { className: "block text-[13.5px] text-muted-ink", children: "For points, birthdays, or anything you give by hand." })
+                  /* @__PURE__ */ (0, import_jsx_runtime55.jsx)("span", { className: "block text-[15.5px] font-semibold", children: L("Extra rewards") }),
+                  /* @__PURE__ */ (0, import_jsx_runtime55.jsx)("span", { className: "block text-[13.5px] text-muted-ink", children: L("For points, birthdays, or anything you give by hand.") })
                 ] }),
                 /* @__PURE__ */ (0, import_jsx_runtime55.jsxs)("a", { href: "/dashboard/rewards/new", className: "btn btn-primary btn-sm shrink-0", children: [
                   /* @__PURE__ */ (0, import_jsx_runtime55.jsx)(LuPlus, { className: "h-4 w-4", "aria-hidden": "true" }),
-                  " Add"
+                  " ",
+                  " ",
+                  L("Add")
                 ] })
               ] }),
               extraRewards.length > 0 && /* @__PURE__ */ (0, import_jsx_runtime55.jsx)("ul", { className: "mt-3 divide-y divide-beige border-t border-beige", children: extraRewards.map((r2) => /* @__PURE__ */ (0, import_jsx_runtime55.jsxs)("li", { className: "flex items-center gap-3 py-2.5", children: [
                 /* @__PURE__ */ (0, import_jsx_runtime55.jsxs)("a", { href: `/dashboard/rewards/${r2.id}`, className: "min-w-0 flex-1 hover:underline", children: [
                   /* @__PURE__ */ (0, import_jsx_runtime55.jsx)("span", { className: "block truncate text-[14.5px] font-medium", children: r2.name }),
                   /* @__PURE__ */ (0, import_jsx_runtime55.jsxs)("span", { className: "block text-[12.5px] text-muted-ink", children: [
-                    r2.cost,
-                    r2.status !== "active" ? " \xB7 hidden" : ""
+                    L(r2.cost),
+                    r2.status !== "active" ? L(" \xB7 hidden") : ""
                   ] })
                 ] }),
-                /* @__PURE__ */ (0, import_jsx_runtime55.jsx)(Form, { action: `/dashboard/cafe/rewards/${r2.id}/remove`, children: /* @__PURE__ */ (0, import_jsx_runtime55.jsxs)("button", { type: "submit", className: "btn btn-ghost btn-sm text-error", "aria-label": `Remove ${r2.name}`, children: [
+                /* @__PURE__ */ (0, import_jsx_runtime55.jsx)(Form, { action: `/dashboard/cafe/rewards/${r2.id}/remove`, children: /* @__PURE__ */ (0, import_jsx_runtime55.jsxs)("button", { type: "submit", className: "btn btn-ghost btn-sm text-error", "aria-label": L("Remove {0}", { 0: r2.name }), children: [
                   /* @__PURE__ */ (0, import_jsx_runtime55.jsx)(LuTrash2, { className: "h-4 w-4", "aria-hidden": "true" }),
                   " ",
-                  /* @__PURE__ */ (0, import_jsx_runtime55.jsx)("span", { className: "hidden sm:inline", children: "Remove" })
+                  /* @__PURE__ */ (0, import_jsx_runtime55.jsx)("span", { className: "hidden sm:inline", children: L("Remove") })
                 ] }) })
               ] }, r2.id)) })
             ] }),
@@ -39716,20 +40839,22 @@ function MyCafePage({ biz, d, open }) {
               /* @__PURE__ */ (0, import_jsx_runtime55.jsxs)("div", { className: "flex items-center gap-3.5", children: [
                 /* @__PURE__ */ (0, import_jsx_runtime55.jsx)("span", { className: "flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-terracotta-tint text-terracotta-ink", children: /* @__PURE__ */ (0, import_jsx_runtime55.jsx)(LuMegaphone, { className: "h-[18px] w-[18px]" }) }),
                 /* @__PURE__ */ (0, import_jsx_runtime55.jsxs)("span", { className: "min-w-0 flex-1", children: [
-                  /* @__PURE__ */ (0, import_jsx_runtime55.jsx)("span", { className: "block text-[15.5px] font-semibold", children: "Offers" }),
-                  /* @__PURE__ */ (0, import_jsx_runtime55.jsx)("span", { className: "block text-[13.5px] text-muted-ink", children: d.canOffers ? "Double stamps, happy hour, a treat for regulars." : "Offers and campaigns come with Premium." })
+                  /* @__PURE__ */ (0, import_jsx_runtime55.jsx)("span", { className: "block text-[15.5px] font-semibold", children: L("Offers") }),
+                  /* @__PURE__ */ (0, import_jsx_runtime55.jsx)("span", { className: "block text-[13.5px] text-muted-ink", children: d.canOffers ? L("Double stamps, happy hour, a treat for regulars.") : L("Offers and campaigns come with Premium.") })
                 ] }),
                 d.canOffers ? /* @__PURE__ */ (0, import_jsx_runtime55.jsxs)("a", { href: "/dashboard/campaigns/new", className: "btn btn-primary btn-sm shrink-0", children: [
                   /* @__PURE__ */ (0, import_jsx_runtime55.jsx)(LuPlus, { className: "h-4 w-4", "aria-hidden": "true" }),
-                  " Add"
-                ] }) : /* @__PURE__ */ (0, import_jsx_runtime55.jsx)("a", { href: "/dashboard/subscription", className: "btn btn-secondary btn-sm shrink-0", children: "See plans" })
+                  " ",
+                  " ",
+                  L("Add")
+                ] }) : /* @__PURE__ */ (0, import_jsx_runtime55.jsx)("a", { href: "/dashboard/subscription", className: "btn btn-secondary btn-sm shrink-0", children: L("See plans") })
               ] }),
               d.offers.length > 0 && /* @__PURE__ */ (0, import_jsx_runtime55.jsx)("ul", { className: "mt-3 divide-y divide-beige border-t border-beige", children: d.offers.map((o) => /* @__PURE__ */ (0, import_jsx_runtime55.jsx)("li", { children: /* @__PURE__ */ (0, import_jsx_runtime55.jsxs)("a", { href: `/dashboard/campaigns/${o.id}`, className: "flex items-center gap-3 py-2.5 hover:underline", children: [
                 /* @__PURE__ */ (0, import_jsx_runtime55.jsxs)("span", { className: "min-w-0 flex-1", children: [
                   /* @__PURE__ */ (0, import_jsx_runtime55.jsx)("span", { className: "block truncate text-[14.5px] font-medium", children: o.name }),
-                  o.benefit && /* @__PURE__ */ (0, import_jsx_runtime55.jsx)("span", { className: "block truncate text-[12.5px] text-muted-ink", children: o.benefit })
+                  o.benefit && /* @__PURE__ */ (0, import_jsx_runtime55.jsx)("span", { className: "block truncate text-[12.5px] text-muted-ink", children: L(o.benefit) })
                 ] }),
-                /* @__PURE__ */ (0, import_jsx_runtime55.jsx)(Badge, { tone: o.status === "published" ? "success" : o.status === "paused" ? "warning" : "neutral", children: o.status === "published" ? "Live" : o.status === "paused" ? "Paused" : "Draft" })
+                /* @__PURE__ */ (0, import_jsx_runtime55.jsx)(Badge, { tone: o.status === "published" ? "success" : o.status === "paused" ? "warning" : "neutral", children: o.status === "published" ? L("Live") : o.status === "paused" ? L("Paused") : L("Draft") })
               ] }) }, o.id)) })
             ] })
           ] })
@@ -39737,19 +40862,23 @@ function MyCafePage({ biz, d, open }) {
       ] }),
       /* @__PURE__ */ (0, import_jsx_runtime55.jsxs)("aside", { className: "space-y-4 lg:sticky lg:top-6 lg:self-start", children: [
         d.card && /* @__PURE__ */ (0, import_jsx_runtime55.jsxs)("div", { children: [
-          /* @__PURE__ */ (0, import_jsx_runtime55.jsx)("p", { className: "mb-2 text-center text-[13px] font-medium text-muted-ink", children: "What customers see" }),
+          /* @__PURE__ */ (0, import_jsx_runtime55.jsx)("p", { className: "mb-2 text-center text-[13px] font-medium text-muted-ink", children: L("What customers see") }),
           /* @__PURE__ */ (0, import_jsx_runtime55.jsx)(PreviewPhone, { cafe: c, rule: { need: d.card.need, reward: d.card.reward }, filled: Math.max(1, Math.round(d.card.need * 0.6)) })
         ] }),
         /* @__PURE__ */ (0, import_jsx_runtime55.jsxs)("div", { className: "card p-4 text-center", children: [
           /* @__PURE__ */ (0, import_jsx_runtime55.jsxs)("p", { className: "flex items-center justify-center gap-1.5 text-[15px] font-semibold", children: [
             /* @__PURE__ */ (0, import_jsx_runtime55.jsx)(LuQrCode, { className: "h-4 w-4", "aria-hidden": "true" }),
-            " Your QR code"
+            " ",
+            " ",
+            L("Your QR code")
           ] }),
           /* @__PURE__ */ (0, import_jsx_runtime55.jsx)("div", { className: "mx-auto mt-3 w-[150px] rounded-[12px] bg-white p-2 [&>svg]:h-auto [&>svg]:w-full", "aria-hidden": "true", dangerouslySetInnerHTML: { __html: d.qr } }),
-          /* @__PURE__ */ (0, import_jsx_runtime55.jsx)("p", { className: "mt-2 text-[13px] text-muted-ink", children: "Customers scan it to get your card." }),
+          /* @__PURE__ */ (0, import_jsx_runtime55.jsx)("p", { className: "mt-2 text-[13px] text-muted-ink", children: L("Customers scan it to get your card.") }),
           /* @__PURE__ */ (0, import_jsx_runtime55.jsxs)("a", { href: "/dashboard/settings/qr", className: "btn btn-primary btn-sm mt-3 w-full", children: [
             /* @__PURE__ */ (0, import_jsx_runtime55.jsx)(LuDownload, { className: "h-4 w-4", "aria-hidden": "true" }),
-            " Download poster"
+            " ",
+            " ",
+            L("Download poster")
           ] })
         ] })
       ] })
@@ -39767,6 +40896,7 @@ var init_MyCafe = __esm({
     init_Island();
     init_PreviewPages();
     init_cn();
+    init_L();
     import_jsx_runtime55 = __toESM(require_jsx_runtime(), 1);
   }
 });
@@ -40159,9 +41289,10 @@ function createApp() {
       }
       let out;
       if (e instanceof DomainError) {
-        if (wantsJson(ctx)) out = json({ error: { code: e.code, message: e.message, details: e.details ?? null } }, e.status);
+        const message = ownerText(ctx.locale, e.message);
+        if (wantsJson(ctx)) out = json({ error: { code: e.code, message, details: e.details ?? null } }, e.status);
         else if (e.status === 403 && !ctx.user) out = redirect(ctx, `/sign-in?next=${encodeURIComponent(ctx.path)}`);
-        else out = renderError(ctx, e.status, e.message);
+        else out = renderError(ctx, e.status, message);
       } else if (e instanceof HttpError) {
         out = wantsJson(ctx) ? json({ error: { code: "http_" + e.status, message: e.message } }, e.status) : renderError(ctx, e.status, e.message);
       } else {
@@ -40192,6 +41323,7 @@ var import_node_fs3, import_node_path2, import_node_crypto9, import_node_zlib, M
 var init_app = __esm({
   "src/server/app.ts"() {
     "use strict";
+    init_owner();
     import_node_fs3 = __toESM(require("node:fs"), 1);
     import_node_path2 = __toESM(require("node:path"), 1);
     import_node_crypto9 = __toESM(require("node:crypto"), 1);

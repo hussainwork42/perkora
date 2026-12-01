@@ -1,6 +1,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { renderToString } from 'react-dom/server';
+import { ownerText, withRenderLocale } from '../../shared/i18n/owner';
 import type { ReactNode } from 'react';
 import type { Ctx, Reply } from './core';
 import { htmlReply } from './core';
@@ -44,7 +45,7 @@ export function pageInfo(ctx: Ctx): PageInfo {
     t: ctx.t,
     csrf: ctx.csrfToken,
     user: ctx.user ? { id: ctx.user.id, name: ctx.user.name, email: ctx.user.email, isAdmin: ctx.user.platformRole === 'admin', work: ctx.user.work ?? null } : null,
-    flash: ctx.flash,
+    flash: ctx.flash ? { ...ctx.flash, message: ownerText(ctx.locale, ctx.flash.message) } : null,
     query: Object.fromEntries(ctx.query.entries()),
     badges: (ctx.state.badges as Record<string, number> | undefined) ?? {},
   };
@@ -56,7 +57,7 @@ export function render(ctx: Ctx, node: ReactNode, opts: RenderOpts): Reply {
   const collected = beginIslandCollection();
   let html: string;
   try {
-    html = renderToString(<PageContext.Provider value={info}>{node}</PageContext.Provider>);
+    html = withRenderLocale(ctx.locale, () => renderToString(<PageContext.Provider value={info}>{node}</PageContext.Provider>));
   } finally {
     endIslandCollection();
   }
@@ -70,7 +71,8 @@ export function render(ctx: Ctx, node: ReactNode, opts: RenderOpts): Reply {
     html = html.replace(`<template data-island-slot="${island.id}"></template>`, markup);
   }
   const m = assetManifest();
-  const title = escapeHtml(opts.title.includes('Perkora') ? opts.title : `${opts.title} — Perkora`);
+  const pageTitle = ownerText(ctx.locale, opts.title);
+  const title = escapeHtml(pageTitle.includes('Perkora') ? pageTitle : `${pageTitle} — Perkora`);
   const doc = `<!doctype html>
 <html lang="${ctx.locale}">
 <head>

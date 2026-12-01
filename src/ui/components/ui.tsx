@@ -4,6 +4,7 @@ import { Island } from '../islands/Island';
 import { usePage } from '../page-context';
 import { fmt } from '../../shared/i18n';
 import { LuCircleAlert, LuCircleCheck, LuInfo, LuX } from 'react-icons/lu';
+import { L } from '../L';
 
 export function CsrfField() {
   const { csrf } = usePage();
@@ -77,7 +78,7 @@ export function Field({ label, name, hint, error, children, className, optional 
       {children}
       {error ? (
         <p className="error-text" id={`${name}-error`}>
-          {error}
+          {L(error)}
         </p>
       ) : hint ? (
         <p className="hint" id={`${name}-hint`}>
@@ -174,7 +175,7 @@ export function Alert({ tone = 'info', title, children, className }: { tone?: 'i
       <Icon className={cn('mt-0.5 h-[18px] w-[18px] shrink-0', iconColor)} aria-hidden="true" />
       <div className="min-w-0">
         {title && <p className="font-medium">{title}</p>}
-        {children && <div className={cn(title && 'mt-0.5 text-muted-ink')}>{children}</div>}
+        {children && <div className={cn(title && 'mt-0.5 text-muted-ink')}>{typeof children === 'string' ? L(children) : children}</div>}
       </div>
     </div>
   );
@@ -239,7 +240,7 @@ export function ProgressBar({ value, max, tone = 'terracotta', label }: { value:
 
 export function Tabs({ items, current }: { items: { href: string; label: ReactNode; key: string; count?: number }[]; current: string }) {
   return (
-    <nav className="mb-5 flex gap-1 overflow-x-auto border-b border-beige" aria-label="Sections">
+    <nav className="mb-5 flex gap-1 overflow-x-auto border-b border-beige" aria-label={L('Sections')}>
       {items.map((i) => (
         <a
           key={i.key}
@@ -266,25 +267,25 @@ export function Pagination({ page, pageSize, total, hrefFor }: { page: number; p
   return (
     <div className="flex items-center justify-between gap-3 px-4 py-3 text-sm text-muted-ink">
       <span className="tnum">
-        {from}–{to} of {total}
+        {L('{0}–{1} of {2}', { 0: from, 1: to, 2: total })}
       </span>
       <div className="flex gap-2">
         {page > 1 ? (
           <a className="btn btn-secondary btn-sm" href={hrefFor(page - 1)}>
-            Previous
+            {L('Previous')}
           </a>
         ) : (
           <span className="btn btn-secondary btn-sm" aria-disabled="true">
-            Previous
+            {L('Previous')}
           </span>
         )}
         {page < pages ? (
           <a className="btn btn-secondary btn-sm" href={hrefFor(page + 1)}>
-            Next
+            {L('Next')}
           </a>
         ) : (
           <span className="btn btn-secondary btn-sm" aria-disabled="true">
-            Next
+            {L('Next')}
           </span>
         )}
       </div>
@@ -321,7 +322,7 @@ export function LanguageSwitcher({ className, tone = 'light' }: { className?: st
               locale === l ? (tone === 'dark' ? 'bg-cream text-coffee' : 'bg-espresso text-cream') : tone === 'dark' ? 'text-cream/75' : 'text-muted-ink hover:text-ink',
             )}
           >
-            {l === 'en' ? 'EN' : 'TR'}
+            {l === 'en' ? L('EN') : L('TR')}
           </button>
         ))}
       </div>

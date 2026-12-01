@@ -1,3 +1,4 @@
+import { currentRenderLocale } from './i18n/owner';
 import { intlLocale, type Locale } from './i18n';
 
 const cache = new Map<string, Intl.NumberFormat | Intl.DateTimeFormat>();
@@ -20,53 +21,53 @@ function df(key: string, make: () => Intl.DateTimeFormat): Intl.DateTimeFormat {
 }
 
 /** Format integer minor units (cents / kuruş) as money. Never converts currencies. */
-export function money(minor: number, currency: string, locale: Locale = 'en'): string {
+export function money(minor: number, currency: string, locale: Locale = currentRenderLocale()): string {
   return nf(`m:${locale}:${currency}`, () => new Intl.NumberFormat(intlLocale(locale), { style: 'currency', currency, minimumFractionDigits: 2 })).format(
     minor / 100,
   );
 }
 
-export function moneyWhole(minor: number, currency: string, locale: Locale = 'en'): string {
+export function moneyWhole(minor: number, currency: string, locale: Locale = currentRenderLocale()): string {
   const whole = minor % 100 === 0;
   return nf(`mw:${locale}:${currency}:${whole}`, () =>
     new Intl.NumberFormat(intlLocale(locale), { style: 'currency', currency, minimumFractionDigits: whole ? 0 : 2, maximumFractionDigits: 2 }),
   ).format(minor / 100);
 }
 
-export function num(n: number, locale: Locale = 'en'): string {
+export function num(n: number, locale: Locale = currentRenderLocale()): string {
   return nf(`n:${locale}`, () => new Intl.NumberFormat(intlLocale(locale))).format(n);
 }
 
-export function pct(ratio: number, locale: Locale = 'en', digits = 0): string {
+export function pct(ratio: number, locale: Locale = currentRenderLocale(), digits = 0): string {
   return nf(`p:${locale}:${digits}`, () => new Intl.NumberFormat(intlLocale(locale), { style: 'percent', maximumFractionDigits: digits })).format(ratio);
 }
 
-export function dateShort(d: Date | string, tz: string, locale: Locale = 'en'): string {
+export function dateShort(d: Date | string, tz: string, locale: Locale = currentRenderLocale()): string {
   const date = typeof d === 'string' ? new Date(d.length === 10 ? d + 'T12:00:00Z' : d) : d;
   const zone = typeof d === 'string' && d.length === 10 ? 'UTC' : tz;
   return df(`ds:${locale}:${zone}`, () => new Intl.DateTimeFormat(intlLocale(locale), { day: 'numeric', month: 'short', year: 'numeric', timeZone: zone })).format(date);
 }
 
-export function dateNoYear(d: Date | string, tz: string, locale: Locale = 'en'): string {
+export function dateNoYear(d: Date | string, tz: string, locale: Locale = currentRenderLocale()): string {
   const date = typeof d === 'string' ? new Date(d.length === 10 ? d + 'T12:00:00Z' : d) : d;
   const zone = typeof d === 'string' && d.length === 10 ? 'UTC' : tz;
   return df(`dn:${locale}:${zone}`, () => new Intl.DateTimeFormat(intlLocale(locale), { day: 'numeric', month: 'short', timeZone: zone })).format(date);
 }
 
-export function dateTime(d: Date | string, tz: string, locale: Locale = 'en'): string {
+export function dateTime(d: Date | string, tz: string, locale: Locale = currentRenderLocale()): string {
   const date = typeof d === 'string' ? new Date(d) : d;
   return df(`dt:${locale}:${tz}`, () =>
     new Intl.DateTimeFormat(intlLocale(locale), { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit', timeZone: tz, hourCycle: 'h23' }),
   ).format(date);
 }
 
-export function timeOnly(d: Date | string, tz: string, locale: Locale = 'en'): string {
+export function timeOnly(d: Date | string, tz: string, locale: Locale = currentRenderLocale()): string {
   const date = typeof d === 'string' ? new Date(d) : d;
   return df(`t:${locale}:${tz}`, () => new Intl.DateTimeFormat(intlLocale(locale), { hour: '2-digit', minute: '2-digit', timeZone: tz, hourCycle: 'h23' })).format(date);
 }
 
 /** "3 days ago" style relative time. */
-export function relative(d: Date | string, locale: Locale = 'en', now = new Date()): string {
+export function relative(d: Date | string, locale: Locale = currentRenderLocale(), now = new Date()): string {
   const date = typeof d === 'string' ? new Date(d) : d;
   const diff = (date.getTime() - now.getTime()) / 1000;
   const rtf = new Intl.RelativeTimeFormat(intlLocale(locale), { numeric: 'auto' });

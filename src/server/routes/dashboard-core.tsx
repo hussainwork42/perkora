@@ -3,6 +3,7 @@ import type { Router } from '../http/router';
 import type { Ctx, Reply } from '../http/core';
 import { back, field, formObject, readBody, redirect, reply } from '../http/core';
 import { render } from '../http/render';
+import { ownerText } from '../../shared/i18n/owner';
 import { db, many, maybeOne, one, tx } from '../db';
 import { config } from '../config';
 import { assertCan, can, hasFeature, isReply, requireBusiness, selectBusiness, type BusinessContext, type StaffPermission } from '../auth/guards';
@@ -172,7 +173,7 @@ export function dashboardCoreRoutes(r: Router) {
       const page = Math.max(1, Math.min(1000, Number(ctx.query.get('page')) || 1));
       const showContacts = can(biz, 'view_customers');
       const { total, rows } = await customerQuery(biz, q, segment, sort, PAGE, (page - 1) * PAGE, showContacts);
-      const help = isSegment(segment) ? `${SEGMENT_LABELS[segment].label}: ${SEGMENT_LABELS[segment].describe(biz.settings)}` : '';
+      const help = isSegment(segment) ? `${ownerText(ctx.locale, SEGMENT_LABELS[segment].label)}: ${ownerText(ctx.locale, SEGMENT_LABELS[segment].describe(biz.settings))}` : '';
       return render(ctx, <CustomersPage biz={biz} rows={rows} total={total} page={page} pageSize={PAGE} q={q} segment={segment} sort={sort} segmentsAllowed={segmentsAllowed} segmentHelp={help} showContacts={showContacts} />, {
         title: 'Customers',
         noindex: true,

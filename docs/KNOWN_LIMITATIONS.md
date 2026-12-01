@@ -23,7 +23,7 @@ Read this before selling Perkora or putting a real café on it. Everything below
 
 ## Product scope
 
-- **Turkish coverage.** Turkish covers everything customers and staff see: the marketing site, sign-in and sign-up, the café join page, the customer wallet and account pages, the counter terminal and error pages. The **owner onboarding, owner dashboard and platform admin are English-only** for now. Turkish copy was written for this build and should be reviewed by a native speaker before launch.
+- **Turkish coverage.** Turkish covers the marketing site, sign-in and sign-up, the café join page, the customer wallet and account pages, the counter terminal, owner onboarding, the owner dashboard (My café, Overview, customers, visits, loyalty card, rewards, offers, reports, team, settings, subscription, help), their messages and form errors, and error pages. Owners switch with EN/TR at the bottom of the menu. The **platform admin pages are English-only**. Names a café types in (rewards, offers, its description) are shown as typed, in any language. Turkish copy was written for this build and should be reviewed by a native speaker before launch.
 - **Single location per café.** Each café is one business. There is no multi-branch view, though an owner can own several cafés and switch between them.
 - **No automatic expiry of stamps or points.** Rewards (vouchers) can have an expiry period. Stamp and point balances do not expire.
 - **Photography and images.** The marketing site uses illustrations and interface mock-ups, not photographs. Café logos are stored in PostgreSQL (`uploads` table, 1 MB limit, PNG, JPEG or WebP checked by content), which is fine at this scale. Move them to object storage if many cafés upload images.

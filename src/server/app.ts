@@ -1,3 +1,4 @@
+import { ownerText } from '../shared/i18n/owner';
 import fs from 'node:fs';
 import path from 'node:path';
 import crypto from 'node:crypto';
@@ -218,9 +219,10 @@ export function createApp() {
       }
       let out: Reply;
       if (e instanceof DomainError) {
-        if (wantsJson(ctx)) out = json({ error: { code: e.code, message: e.message, details: e.details ?? null } }, e.status);
+        const message = ownerText(ctx.locale, e.message);
+        if (wantsJson(ctx)) out = json({ error: { code: e.code, message, details: e.details ?? null } }, e.status);
         else if (e.status === 403 && !ctx.user) out = redirect(ctx, `/sign-in?next=${encodeURIComponent(ctx.path)}`);
-        else out = renderError(ctx, e.status, e.message);
+        else out = renderError(ctx, e.status, message);
       } else if (e instanceof HttpError) {
         out = wantsJson(ctx) ? json({ error: { code: 'http_' + e.status, message: e.message } }, e.status) : renderError(ctx, e.status, e.message);
       } else {

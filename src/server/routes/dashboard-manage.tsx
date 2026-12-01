@@ -2,6 +2,7 @@ import type { Router } from '../http/router';
 import type { Ctx } from '../http/core';
 import { field, fieldAll, formObject, readBody, redirect } from '../http/core';
 import { render } from '../http/render';
+import { ownerText } from '../../shared/i18n/owner';
 import { db, many, maybeOne, one, tx } from '../db';
 import { assertCan, assertFeature, hasFeature, type BusinessContext } from '../auth/guards';
 import { DomainError, notFound } from '../domain/errors';
@@ -73,15 +74,15 @@ export async function benefitLabel(biz: BusinessContext, c: any): Promise<string
 
 
 /** Plain-English description of a referral reward, for the dashboard. */
-async function grantText(biz: BusinessContext, g: { kind: string; rewardId?: string; programmeId?: string; amount?: number }): Promise<string> {
-  if (g.kind === 'none') return 'nothing';
+async function grantText(biz: BusinessContext, g: { kind: string; rewardId?: string; programmeId?: string; amount?: number }, T: (en: string, vars?: Record<string, string | number>) => string): Promise<string | null> {
+  if (g.kind === 'none') return null;
   if (g.kind === 'voucher') {
     const r = await maybeOne<{ name: string }>(db, 'select name from rewards where id = $1 and business_id = $2', [g.rewardId, biz.id]);
-    return r ? `a ${r.name}` : 'a reward';
+    return r ? T('a {0}', { 0: r.name }) : T('a reward');
   }
   const p = await maybeOne<{ programme_type: string }>(db, 'select programme_type from loyalty_programmes where id = $1 and business_id = $2', [g.programmeId, biz.id]);
   const n = g.amount ?? 0;
-  return p?.programme_type === 'points' ? `${n} points` : `${n} ${n === 1 ? 'stamp' : 'stamps'}`;
+  return p?.programme_type === 'points' ? T('{0} points', { 0: n }) : T(n === 1 ? '{0} stamp' : '{0} stamps', { 0: n });
 }
 
 async function referralsPage(ctx: Ctx, biz: BusinessContext, values?: Record<string, string>, errors: Record<string, string> = {}, status = 200): Promise<Reply> {
@@ -113,13 +114,16 @@ async function referralsPage(ctx: Ctx, biz: BusinessContext, values?: Record<str
           ...fromGrant('referrer', c!.referrerGrant),
           ...fromGrant('referred', c!.referredGrant),
         }
-      : { enabled: '', name: 'Bring a friend', qualify_on: 'first_visit', max_per_referrer: '10', referrer_kind: 'bonus', referrer_amount: '1', referred_kind: 'bonus', referred_amount: '1' };
+      : { enabled: '', name: ownerText(ctx.locale, 'Bring a friend'), qualify_on: 'first_visit', max_per_referrer: '10', referrer_kind: 'bonus', referrer_amount: '1', referred_kind: 'bonus', referred_amount: '1' };
   }
   let summary: string | null = null;
   if (current?.enabled) {
-    const mine = await grantText(biz, current.config.referrerGrant);
-    const friend = await grantText(biz, current.config.referredGrant);
-    summary = `“${current.name}”: invite a friend and get ${mine} ${current.config.qualifyOn === 'join' ? 'as soon as they join' : 'after their first purchase'}.${friend !== 'nothing' ? ` Your friend gets ${friend}.` : ''}`;
+    const T = (en: string, vars?: Record<string, string | number>) => ownerText(ctx.locale, en, vars);
+    const mine = (await grantText(biz, current.config.referrerGrant, T)) ?? T('nothing');
+    const friend = await grantText(biz, current.config.referredGrant, T);
+    summary =
+      T(current.config.qualifyOn === 'join' ? '“{0}”: invite a friend and get {1} as soon as they join.' : '“{0}”: invite a friend and get {1} after their first purchase.', { 0: current.name, 1: mine }) +
+      (friend ? ' ' + T('Your friend gets {0}.', { 0: friend }) : '');
   }
   return render(ctx, <ReferralsPage biz={biz} values={values} errors={errors} programmes={programmes} rewards={rewards} stats={stats} summary={summary} locked={locked} />, {
     title: 'Referrals',
@@ -159,7 +163,7 @@ export function dashboardManageRoutes(r: Router) {
         }
         return { kind: 'bonus', programmeId: v[`${who}_programme`], amount };
       };
-      const name = (v.name ?? '').trim() || 'Bring a friend';
+      const name = (v.name ?? '').trim() || ownerText(ctx.locale, 'Bring a friend');
       if (name.length > 80) errors.name = 'Use up to 80 characters.';
       const max = int(v.max_per_referrer) ?? 10;
       if (max < 1 || max > 100) errors.max_per_referrer = 'Enter a number from 1 to 100.';
@@ -223,7 +227,7 @@ export function dashboardManageRoutes(r: Router) {
     '/dashboard/programmes/new',
     withBiz({ owner: true }, async (ctx, biz) => {
       const type = ctx.query.get('type') === 'points' && hasFeature(biz, 'points') ? 'points' : 'stamps';
-      return programmeForm(ctx, biz, 'new', type, { name: type === 'stamps' ? 'Coffee Club' : 'Coffee Points', eligiblePurchase: type === 'stamps' ? 'Any handcrafted coffee drink' : 'Any purchase' });
+      return programmeForm(ctx, biz, 'new', type, { name: ownerText(ctx.locale, type === 'stamps' ? 'Coffee Club' : 'Coffee Points'), eligiblePurchase: ownerText(ctx.locale, type === 'stamps' ? 'Any handcrafted coffee drink' : 'Any purchase') });
     }),
   );
 

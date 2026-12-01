@@ -125,7 +125,7 @@ test('the full sales demo works end to end', async (t) => {
     await staff.getByRole('button', { name: /Find by email or phone/ }).click();
     await staff.fill('#member-contact', 'maya.collins@example.com');
     await staff.locator('#member-contact').press('Enter');
-    await staff.getByText('Maya C.').waitFor();
+    await staff.getByRole('heading', { name: 'Maya C.' }).waitFor();
     await staff.getByRole('button', { name: /Add stamp/ }).first().click();
     await staff.getByRole('button', { name: '+1' }).click();
     await staff.getByText(/This unlocks: Free Regular Coffee/).waitFor();
@@ -139,7 +139,7 @@ test('the full sales demo works end to end', async (t) => {
     await staff.getByRole('button', { name: /Find by email or phone/ }).click();
     await staff.fill('#member-contact', 'maya.collins@example.com');
     await staff.locator('#member-contact').press('Enter');
-    await staff.getByText('Maya C.').waitFor();
+    await staff.getByRole('heading', { name: 'Maya C.' }).waitFor();
     await staff.locator('li', { hasText: 'Free Regular Coffee' }).getByRole('button', { name: 'Redeem' }).click();
     await staff.getByRole('button', { name: /Confirm redemption/ }).click();
     await staff.getByText('Reward redeemed').waitFor();

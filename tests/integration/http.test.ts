@@ -414,6 +414,41 @@ describe('one-tap counter: undo', () => {
   });
 });
 
+describe('owner and staff screens in Turkish', () => {
+  test('the dashboard, its messages, form errors and counter errors follow the chosen language', async () => {
+    const owner = new Client();
+    owner.cookies.set('pk_locale', 'tr');
+    await owner.signIn(ownerAEmail, PASSWORD);
+    const home = await owner.get('/dashboard');
+    assert.equal(home.status, 200);
+    assert.match(home.text, /<html lang="tr"/);
+    for (const t of ['Genel bakış', 'Müşteriler', 'Ziyaretler ve damgalar', 'Kasa ekranı', 'Çıkış yap']) assert.ok(home.text.includes(t), t);
+    assert.ok(!home.text.includes('>Overview<'), 'menu is not in English');
+
+    const page = await owner.get('/dashboard/customers');
+    assert.match(page.text, /<title>Müşteriler — Perkora<\/title>/);
+
+    // a flash message after saving, and a field error
+    await owner.get('/dashboard/cafe');
+    const saved = await owner.post('/dashboard/cafe/colours', { primary_colour: '#3B2925', secondary_colour: '#C8743B' });
+    assert.equal(saved.status, 303);
+    assert.ok((await owner.get(saved.location!)).text.includes('Renkler güncellendi.'));
+
+    // errors from the counter come back in Turkish too
+    await owner.get('/terminal');
+    const tooMany = await owner.req('POST', '/api/terminal/award', { json: { membershipId: memberA, programmeId: A.stampProgrammeId, quantity: 9, idempotencyKey: key() } });
+    assert.equal(tooMany.status, 422);
+    assert.match(tooMany.json().error.message, /Alışveriş başına 1 ile 3 arasında damga eklenebilir/);
+
+    // switching back to English
+    const en = new Client();
+    en.cookies.set('pk_locale', 'en');
+    en.cookies.set('pk_session', owner.cookies.get('pk_session')!);
+    const back = await en.get('/dashboard');
+    assert.ok(back.text.includes('Overview') && !back.text.includes('Genel bakış'));
+  });
+});
+
 describe('team and membership flows', () => {
   test('an owner invites staff; only the invited email can accept; staff then use the terminal', async () => {
     const owner = new Client();
