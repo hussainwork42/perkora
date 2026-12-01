@@ -141,9 +141,6 @@ export function DashboardLayout({ biz, active, children, wide }: { biz: Business
                 <a href="/account" className="block rounded-lg px-3 py-2 text-[14px] hover:bg-sand">
                   Account settings
                 </a>
-                <a href="/wallet" className="block rounded-lg px-3 py-2 text-[14px] hover:bg-sand">
-                  My loyalty cards
-                </a>
                 <a href="/privacy" className="block rounded-lg px-3 py-2 text-[14px] hover:bg-sand">
                   Privacy policy
                 </a>

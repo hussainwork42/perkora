@@ -5222,7 +5222,7 @@ async function loadSession(ctx) {
     platformRole: row.platform_role,
     locale: row.locale,
     isDemo: row.is_demo,
-    work: row.work ? { name: row.work.name, role: row.work.role, href: row.work.status === "onboarding" ? row.work.role === "owner" ? "/onboarding" : "/wallet" : row.work.role === "owner" ? "/dashboard" : "/terminal" } : null
+    work: row.work ? { name: row.work.name, role: row.work.role, href: row.work.status === "onboarding" ? row.work.role === "owner" ? "/onboarding" : "/account" : row.work.role === "owner" ? "/dashboard" : "/terminal" } : null
   };
   ctx.user = user;
   if (Date.now() - new Date(row.last_seen_at).getTime() > 10 * 60 * 1e3) {
@@ -7434,6 +7434,8 @@ var init_en2 = __esm({
         referralYouGet: "You get {reward} too.",
         referralInvalid: "That invitation code isn\u2019t valid here, but you can still join.",
         unavailable: "This caf\xE9\u2019s loyalty programme isn\u2019t available right now.",
+        cafeAccountTitle: "You\u2019re signed in with a caf\xE9 account",
+        cafeAccountBody: "Caf\xE9 accounts don\u2019t collect stamps, so your caf\xE9 and your own coffee never get mixed up. To collect stamps here, sign out and join with a different email.",
         terms: "Programme terms",
         welcomeTitle: "Welcome to {cafe}!",
         welcomeBody: "Show your card when you order to collect stamps.",
@@ -7452,6 +7454,7 @@ var init_en2 = __esm({
         empty: "You haven\u2019t joined any caf\xE9 programmes yet.",
         emptyBody: "Scan a caf\xE9\u2019s Perkora QR code, or find it in the list.",
         hello: "Hello, {name}",
+        cafeAccount: "This is a caf\xE9 account, so it has no loyalty cards. To collect stamps, use a separate customer account with a different email.",
         profile: "Profile",
         whereToGo: "Where to go today",
         whereToGoBody: "Your cards, closest to a reward first.",
@@ -7667,6 +7670,7 @@ var init_en2 = __esm({
         claimContinue: "Make it mine",
         claimOther: "Use a different account",
         claimAdmin: "You\u2019re signed in as the Perkora admin. The caf\xE9 owner should open the preview on their own phone and tap \u201CMake it mine\u201D there.",
+        claimCustomer: "This email is a customer account with loyalty cards. Your caf\xE9 needs its own account: tap \u201CUse a different account\u201D below and use another email, for example your caf\xE9\u2019s.",
         claimDemo: "You\u2019re signed in with a demo account. Tap \u201CUse a different account\u201D below, then make it yours with your own email.",
         haveAccount: "Already use Perkora?",
         claimed: "{cafe} is already set up on Perkora.",
@@ -8014,6 +8018,8 @@ var init_tr = __esm({
         referralYouGet: "Siz de {reward} kazan\u0131rs\u0131n\u0131z.",
         referralInvalid: "Bu davet kodu burada ge\xE7erli de\u011Fil, ama yine de kat\u0131labilirsiniz.",
         unavailable: "Bu kafenin sadakat program\u0131 \u015Fu anda kullan\u0131lam\u0131yor.",
+        cafeAccountTitle: "Bir kafe hesab\u0131yla giri\u015F yapt\u0131n\u0131z",
+        cafeAccountBody: "Kafe hesaplar\u0131 damga toplamaz; b\xF6ylece kafeniz ile kendi kahveleriniz hi\xE7 kar\u0131\u015Fmaz. Burada damga toplamak i\xE7in \xE7\u0131k\u0131\u015F yap\u0131n ve farkl\u0131 bir e-postayla kat\u0131l\u0131n.",
         terms: "Program ko\u015Fullar\u0131",
         welcomeTitle: "{cafe} ailesine ho\u015F geldiniz!",
         welcomeBody: "Damga toplamak i\xE7in sipari\u015F verirken kart\u0131n\u0131z\u0131 g\xF6sterin.",
@@ -8032,6 +8038,7 @@ var init_tr = __esm({
         empty: "Hen\xFCz hi\xE7bir kafenin program\u0131na kat\u0131lmad\u0131n\u0131z.",
         emptyBody: "Bir kafenin Perkora QR kodunu okutun ya da listeden bulun.",
         hello: "Merhaba, {name}",
+        cafeAccount: "Bu bir kafe hesab\u0131, bu y\xFCzden sadakat kart\u0131 yok. Damga toplamak i\xE7in farkl\u0131 bir e-postayla ayr\u0131 bir m\xFC\u015Fteri hesab\u0131 kullan\u0131n.",
         profile: "Profil",
         whereToGo: "Bug\xFCn nereye?",
         whereToGoBody: "Kartlar\u0131n\u0131z, \xF6d\xFCle en yak\u0131n olan \xF6nce.",
@@ -8247,6 +8254,7 @@ var init_tr = __esm({
         claimContinue: "Kart\u0131m\u0131 etkinle\u015Ftir",
         claimOther: "Ba\u015Fka bir hesap kullan",
         claimAdmin: "Perkora y\xF6neticisi olarak giri\u015F yapt\u0131n\u0131z. Kafe sahibi \xF6nizlemeyi kendi telefonunda a\xE7\u0131p \u201CKart\u0131m\u0131 etkinle\u015Ftir\u201De dokunmal\u0131.",
+        claimCustomer: "Bu e-posta, sadakat kartlar\u0131 olan bir m\xFC\u015Fteri hesab\u0131. Kafenizin kendi hesab\u0131 olmal\u0131: a\u015Fa\u011F\u0131daki \u201CBa\u015Fka bir hesap kullan\u201Da dokunun ve ba\u015Fka bir e-posta kullan\u0131n, \xF6rne\u011Fin kafenizinkini.",
         claimDemo: "Bir demo hesab\u0131yla giri\u015F yapt\u0131n\u0131z. A\u015Fa\u011F\u0131daki \u201CBa\u015Fka bir hesap kullan\u201Da dokunun, sonra kendi e-postan\u0131zla etkinle\u015Ftirin.",
         haveAccount: "Zaten Perkora kullan\u0131yor musunuz?",
         claimed: "{cafe} zaten Perkora\u2019da kurulu.",
@@ -30154,6 +30162,16 @@ function CafePublicPage({ cafe, programmes, offers, state, errors = {}, values =
         /* @__PURE__ */ (0, import_jsx_runtime31.jsx)("h2", { className: "text-[19px] font-semibold", children: t.common.ownCafe }),
         /* @__PURE__ */ (0, import_jsx_runtime31.jsx)("p", { className: "mt-1 text-[14.5px] text-muted-ink", children: t.common.ownCafeBody }),
         /* @__PURE__ */ (0, import_jsx_runtime31.jsx)("a", { href: user?.work?.href ?? "/home", className: "btn btn-primary btn-lg mt-4 w-full", children: user?.work?.role === "staff" ? t.common.openCounter : t.common.openDashboard })
+      ] }) : state === "cafe-account" ? /* @__PURE__ */ (0, import_jsx_runtime31.jsxs)("section", { className: "card p-5", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime31.jsx)("h2", { className: "text-[19px] font-semibold", children: t.cafe.cafeAccountTitle }),
+        /* @__PURE__ */ (0, import_jsx_runtime31.jsx)("p", { className: "mt-1 text-[14.5px] text-muted-ink", children: t.cafe.cafeAccountBody }),
+        /* @__PURE__ */ (0, import_jsx_runtime31.jsxs)("div", { className: "mt-4 grid gap-2.5", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime31.jsx)("a", { href: user?.work?.href ?? "/home", className: "btn btn-primary btn-lg w-full", children: user?.work?.role === "staff" ? t.common.openCounter : t.common.openDashboard }),
+          /* @__PURE__ */ (0, import_jsx_runtime31.jsxs)(Form, { action: "/sign-out", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime31.jsx)("input", { type: "hidden", name: "next", value: `/c/${cafe.slug}` }),
+            /* @__PURE__ */ (0, import_jsx_runtime31.jsx)("button", { type: "submit", className: "btn btn-secondary w-full", children: t.common.signOut })
+          ] })
+        ] })
       ] }) : state === "unavailable" ? /* @__PURE__ */ (0, import_jsx_runtime31.jsx)(Alert, { tone: "warning", children: t.cafe.unavailable }) : state === "preview" ? /* @__PURE__ */ (0, import_jsx_runtime31.jsxs)(import_jsx_runtime31.Fragment, { children: [
         /* @__PURE__ */ (0, import_jsx_runtime31.jsxs)("section", { className: "card p-5", children: [
           /* @__PURE__ */ (0, import_jsx_runtime31.jsx)("h2", { className: "text-[19px] font-semibold", children: t.cafe.join }),
@@ -30222,7 +30240,7 @@ function CafePublicPage({ cafe, programmes, offers, state, errors = {}, values =
             ] })
           ] }, p.id)) })
         ] }),
-        cafe.isDemo && state !== "member" && /* @__PURE__ */ (0, import_jsx_runtime31.jsxs)("section", { className: "rounded-[14px] border border-dashed border-warning/60 bg-warning-tint/60 p-5", children: [
+        cafe.isDemo && state === "guest" && /* @__PURE__ */ (0, import_jsx_runtime31.jsxs)("section", { className: "rounded-[14px] border border-dashed border-warning/60 bg-warning-tint/60 p-5", children: [
           /* @__PURE__ */ (0, import_jsx_runtime31.jsxs)("p", { className: "flex items-center gap-2 text-[14.5px] font-semibold text-warning-ink", children: [
             /* @__PURE__ */ (0, import_jsx_runtime31.jsx)(LuSparkles, { className: "h-4 w-4", "aria-hidden": "true" }),
             " ",
@@ -30951,6 +30969,14 @@ async function deleteCustomerAccount(userId) {
     await q.query(`update users set status = 'deleted', name = 'Deleted user', email = 'deleted-' || id || '@deleted.invalid' where id = $1`, [userId]);
   });
 }
+async function hasCustomerCards(userId) {
+  const r2 = await maybeOne(
+    db,
+    `select 1 from loyalty_memberships m join customers c on c.id = m.customer_id where c.user_id = $1 and m.status = 'active' limit 1`,
+    [userId]
+  );
+  return Boolean(r2);
+}
 var emailSchema, passwordSchema, nameSchema, signUpSchema;
 var init_accounts = __esm({
   "src/server/domain/accounts.ts"() {
@@ -31116,6 +31142,21 @@ function ResetPasswordPage({ token, email, valid, error }) {
         /* @__PURE__ */ (0, import_jsx_runtime34.jsx)(Button, { size: "lg", children: t.auth.resetSave })
       ] })
     ] })
+  ] });
+}
+function SeparateCafeAccountPage({ email }) {
+  const { t } = usePage();
+  return /* @__PURE__ */ (0, import_jsx_runtime34.jsxs)(AuthLayout, { children: [
+    /* @__PURE__ */ (0, import_jsx_runtime34.jsx)("h1", { className: "text-[26px] font-semibold", children: "Your caf\xE9 needs its own account" }),
+    /* @__PURE__ */ (0, import_jsx_runtime34.jsxs)("p", { className: "mt-2 text-muted-ink", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime34.jsx)("strong", { className: "text-ink", children: email }),
+      " is a customer account with loyalty cards. To keep your caf\xE9 and your own coffee apart, set up the caf\xE9 with a different email, for example the caf\xE9\u2019s own."
+    ] }),
+    /* @__PURE__ */ (0, import_jsx_runtime34.jsxs)(Form, { action: "/sign-out", className: "mt-6", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime34.jsx)("input", { type: "hidden", name: "next", value: "/get-started" }),
+      /* @__PURE__ */ (0, import_jsx_runtime34.jsx)(Button, { size: "lg", className: "w-full", children: "Sign out and set up my caf\xE9" })
+    ] }),
+    /* @__PURE__ */ (0, import_jsx_runtime34.jsx)("a", { href: "/wallet", className: "btn btn-secondary mt-2.5 w-full", children: t.wallet.title })
   ] });
 }
 var import_jsx_runtime34;
@@ -31330,7 +31371,7 @@ async function homeFor(ctx) {
   if (ctx.user.platformRole === "admin") return "/admin";
   const biz = await loadBusinessContext(ctx);
   if (biz) {
-    if (biz.status === "onboarding") return biz.role === "owner" ? "/onboarding" : "/wallet";
+    if (biz.status === "onboarding") return biz.role === "owner" ? "/onboarding" : "/account";
     return biz.role === "owner" ? "/dashboard" : "/terminal";
   }
   return "/wallet";
@@ -32107,6 +32148,7 @@ async function cafePage(ctx, cafe, extra = {}) {
       if (row && tokens.includes(row.preview_token)) previewToken = row.preview_token;
     }
   } else if (cafe.status !== "active" || programmes.length === 0) state = "unavailable";
+  else if (ctx.user?.work && !ownCafe) state = "cafe-account";
   else if (ctx.user) state = await membershipFor(ctx, cafe) ? "member" : "signed-in";
   let referral = null;
   const ref = (ctx.query.get("ref") ?? extra.values?.ref ?? "").trim().toUpperCase();
@@ -32136,6 +32178,7 @@ async function joinAndRedirect(ctx, cafe, marketing, ref, source = "qr") {
 }
 async function walletCtx(ctx) {
   if (!ctx.user) return redirect(ctx, `/sign-in?next=${encodeURIComponent(ctx.path)}`);
+  if (ctx.user.work) return redirect(ctx, ctx.user.work.href, { type: "info", message: ctx.t.wallet.cafeAccount });
   const cafe = await requireCafe(ctx.params.slug);
   if (cafe.status !== "active") return cafePage(ctx, cafe);
   const membershipId = await membershipFor(ctx, cafe);
@@ -32160,6 +32203,7 @@ function customerRoutes(r2) {
     const cafe = await requireCafe(ctx.params.slug);
     if (cafe.status !== "active") return cafePage(ctx, cafe);
     const body = await readBody(ctx);
+    if (ctx.user?.work) return cafePage(ctx, cafe, { status: 409 });
     const marketing = field(body, "marketing") === "1";
     const ref = field(body, "ref").trim().toUpperCase() || null;
     if (ctx.user) return joinAndRedirect(ctx, cafe, marketing, ref);
@@ -32186,6 +32230,7 @@ function customerRoutes(r2) {
   r2.post("/c/:slug/demo-join", async (ctx) => {
     const cafe = await requireCafe(ctx.params.slug);
     if (!cafe.isDemo || !config().DEMO_MODE) throw notFound();
+    if (ctx.user) return redirect(ctx, `/c/${cafe.slug}`);
     await rateLimit(`demo-join:${ctx.ip}`, 30, 3600);
     const n = import_node_crypto5.default.randomInt(1e3, 9999);
     const name = `Demo Guest ${n}`;
@@ -32216,6 +32261,7 @@ function customerRoutes(r2) {
   });
   r2.get("/wallet", async (ctx) => {
     if (!ctx.user) return redirect(ctx, "/sign-in?next=/wallet");
+    if (ctx.user.work) return redirect(ctx, ctx.user.work.href, { type: "info", message: ctx.t.wallet.cafeAccount });
     const rows = await many(
       db,
       `select b.slug, b.name, b.logo_upload_id, b.primary_colour, b.address, b.city, m.id as membership_id, m.last_visit_at,
@@ -33105,7 +33151,6 @@ function DashboardLayout({ biz, active, children, wide }) {
             ] }),
             /* @__PURE__ */ (0, import_jsx_runtime39.jsxs)("div", { className: "absolute bottom-full left-0 mb-2 w-56 rounded-[12px] border border-beige bg-paper p-1.5 shadow-lg", children: [
               /* @__PURE__ */ (0, import_jsx_runtime39.jsx)("a", { href: "/account", className: "block rounded-lg px-3 py-2 text-[14px] hover:bg-sand", children: "Account settings" }),
-              /* @__PURE__ */ (0, import_jsx_runtime39.jsx)("a", { href: "/wallet", className: "block rounded-lg px-3 py-2 text-[14px] hover:bg-sand", children: "My loyalty cards" }),
               /* @__PURE__ */ (0, import_jsx_runtime39.jsx)("a", { href: "/privacy", className: "block rounded-lg px-3 py-2 text-[14px] hover:bg-sand", children: "Privacy policy" }),
               /* @__PURE__ */ (0, import_jsx_runtime39.jsx)(Form, { action: "/sign-out", children: /* @__PURE__ */ (0, import_jsx_runtime39.jsx)("button", { className: "block w-full rounded-lg px-3 py-2 text-left text-[14px] hover:bg-sand", type: "submit", children: "Sign out" }) })
             ] })
@@ -35582,6 +35627,7 @@ function onboardingRoutes(r2) {
   r2.get("/onboarding", async (ctx) => {
     if (!ctx.user) return redirect(ctx, "/get-started");
     const biz = await ownerBusiness(ctx);
+    if (!biz && !ctx.user.work && await hasCustomerCards(ctx.user.id)) return render(ctx, /* @__PURE__ */ (0, import_jsx_runtime48.jsx)(SeparateCafeAccountPage, { email: ctx.user.email }), { title: "Use a separate account", noindex: true, status: 409 });
     if (biz && biz.status !== "onboarding") return redirect(ctx, "/dashboard", void 0, 302);
     const maxStep = biz?.onboardingStep ?? 1;
     const requested = Number(ctx.query.get("step")) || maxStep;
@@ -35637,6 +35683,7 @@ function onboardingRoutes(r2) {
   r2.post("/onboarding/1", async (ctx) => {
     if (!ctx.user) return redirect(ctx, "/get-started");
     let biz = await ownerBusiness(ctx);
+    if (!biz && !ctx.user.work && await hasCustomerCards(ctx.user.id)) return render(ctx, /* @__PURE__ */ (0, import_jsx_runtime48.jsx)(SeparateCafeAccountPage, { email: ctx.user.email }), { title: "Use a separate account", noindex: true, status: 409 });
     if (biz && biz.status !== "onboarding") return redirect(ctx, "/dashboard");
     const body = await readBody(ctx, 2 * 1024 * 1024);
     const v = formObject(body);
@@ -35857,6 +35904,7 @@ var init_onboarding = __esm({
     init_schemas();
     init_Onboarding();
     import_node_crypto7 = __toESM(require("node:crypto"), 1);
+    init_AuthPages();
     import_jsx_runtime48 = __toESM(require_jsx_runtime(), 1);
     appUrl2 = () => config().APP_URL.replace(/\/$/, "");
   }
@@ -38583,7 +38631,7 @@ function ClaimPage({ cafe, token, rule, errors = {}, values = {}, blocked }) {
         /* @__PURE__ */ (0, import_jsx_runtime53.jsx)("h1", { className: "mt-4 text-[26px] font-semibold leading-tight", children: fmt(p.claimTitle, { cafe: cafe.name }) }),
         /* @__PURE__ */ (0, import_jsx_runtime53.jsx)("p", { className: "mt-1.5 text-muted-ink", children: p.claimIntro }),
         errors.form && /* @__PURE__ */ (0, import_jsx_runtime53.jsx)(Alert, { tone: "error", className: "mt-5", children: errors.form }),
-        blocked ? /* @__PURE__ */ (0, import_jsx_runtime53.jsx)(Alert, { tone: "warning", className: "mt-5", children: blocked === "admin" ? p.claimAdmin : p.claimDemo }) : user ? /* @__PURE__ */ (0, import_jsx_runtime53.jsxs)(Form, { action, className: "mt-6 grid gap-4", children: [
+        blocked ? /* @__PURE__ */ (0, import_jsx_runtime53.jsx)(Alert, { tone: "warning", className: "mt-5", children: blocked === "admin" ? p.claimAdmin : blocked === "customer" ? p.claimCustomer : p.claimDemo }) : user ? /* @__PURE__ */ (0, import_jsx_runtime53.jsxs)(Form, { action, className: "mt-6 grid gap-4", children: [
           /* @__PURE__ */ (0, import_jsx_runtime53.jsx)("p", { className: "rounded-[12px] border border-beige bg-cream px-4 py-3 text-[14.5px]", children: fmt(p.claimSignedIn, { email: user.email }) }),
           /* @__PURE__ */ (0, import_jsx_runtime53.jsx)(Button, { size: "lg", children: p.claimContinue }),
           /* @__PURE__ */ (0, import_jsx_runtime53.jsx)("p", { className: "text-[13.5px] text-muted-ink", children: p.ctaNote })
@@ -39058,7 +39106,7 @@ function previewRoutes(r2) {
     const { cafe, row } = found;
     if (row.status !== "preview") return render(ctx, /* @__PURE__ */ (0, import_jsx_runtime54.jsx)(ClaimedPage, { cafe }), { title: cafe.name, noindex: true });
     rememberPreview(ctx, ctx.params.token);
-    return render(ctx, /* @__PURE__ */ (0, import_jsx_runtime54.jsx)(ClaimPage, { cafe, token: ctx.params.token, rule: await previewRule(cafe.id), blocked: claimBlock(ctx) }), {
+    return render(ctx, /* @__PURE__ */ (0, import_jsx_runtime54.jsx)(ClaimPage, { cafe, token: ctx.params.token, rule: await previewRule(cafe.id), blocked: await claimBlock(ctx) }), {
       title: fmt(ctx.t.preview.claimTitle, { cafe: cafe.name }),
       noindex: true,
       themeColor: cafe.primaryColour
@@ -39073,12 +39121,13 @@ function previewRoutes(r2) {
     const rule = await previewRule(cafe.id);
     const body = await readBody(ctx);
     const values = formObject(body);
-    const page = (errors, status) => render(ctx, /* @__PURE__ */ (0, import_jsx_runtime54.jsx)(ClaimPage, { cafe, token, rule, errors, values, blocked: claimBlock(ctx) }), {
+    const blocked = await claimBlock(ctx);
+    const page = (errors, status) => render(ctx, /* @__PURE__ */ (0, import_jsx_runtime54.jsx)(ClaimPage, { cafe, token, rule, errors, values, blocked }), {
       title: fmt(ctx.t.preview.claimTitle, { cafe: cafe.name }),
       status,
       noindex: true
     });
-    if (claimBlock(ctx)) return page({}, 409);
+    if (blocked) return page({}, 409);
     if (!ctx.user) {
       const parsed = signUpSchema.safeParse(values);
       if (!parsed.success) return page(zodErrors(parsed.error), 422);
@@ -39104,9 +39153,10 @@ function previewRoutes(r2) {
     return redirect(ctx, "/onboarding/done", { type: "success", message: fmt(ctx.t.preview.welcome, { cafe: cafe.name }) });
   });
 }
-function claimBlock(ctx) {
+async function claimBlock(ctx) {
   if (ctx.user?.platformRole === "admin") return "admin";
   if (ctx.user?.isDemo) return "demo";
+  if (ctx.user && !ctx.user.work && await hasCustomerCards(ctx.user.id)) return "customer";
   return null;
 }
 async function offeredPlan(businessId) {

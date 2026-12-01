@@ -17,7 +17,7 @@ export function CafePublicPage({ cafe, programmes, offers, state, errors = {}, v
   cafe: PublicCafe;
   programmes: ProgrammeView[];
   offers: OfferView[];
-  state: 'guest' | 'signed-in' | 'member' | 'unavailable' | 'preview';
+  state: 'guest' | 'signed-in' | 'member' | 'unavailable' | 'preview' | 'cafe-account';
   previewToken?: string | null;
   ownCafe?: boolean;
   errors?: Record<string, string>;
@@ -71,6 +71,22 @@ export function CafePublicPage({ cafe, programmes, offers, state, errors = {}, v
             <a href={user?.work?.href ?? '/home'} className="btn btn-primary btn-lg mt-4 w-full">
               {user?.work?.role === 'staff' ? t.common.openCounter : t.common.openDashboard}
             </a>
+          </section>
+        ) : state === 'cafe-account' ? (
+          <section className="card p-5">
+            <h2 className="text-[19px] font-semibold">{t.cafe.cafeAccountTitle}</h2>
+            <p className="mt-1 text-[14.5px] text-muted-ink">{t.cafe.cafeAccountBody}</p>
+            <div className="mt-4 grid gap-2.5">
+              <a href={user?.work?.href ?? '/home'} className="btn btn-primary btn-lg w-full">
+                {user?.work?.role === 'staff' ? t.common.openCounter : t.common.openDashboard}
+              </a>
+              <Form action="/sign-out">
+                <input type="hidden" name="next" value={`/c/${cafe.slug}`} />
+                <button type="submit" className="btn btn-secondary w-full">
+                  {t.common.signOut}
+                </button>
+              </Form>
+            </div>
           </section>
         ) : state === 'unavailable' ? (
           <Alert tone="warning">{t.cafe.unavailable}</Alert>
@@ -182,7 +198,7 @@ export function CafePublicPage({ cafe, programmes, offers, state, errors = {}, v
               </div>
             </section>
 
-            {cafe.isDemo && state !== 'member' && (
+            {cafe.isDemo && state === 'guest' && (
               <section className="rounded-[14px] border border-dashed border-warning/60 bg-warning-tint/60 p-5">
                 <p className="flex items-center gap-2 text-[14.5px] font-semibold text-warning-ink">
                   <LuSparkles className="h-4 w-4" aria-hidden="true" /> {t.cafe.demoShortcut}

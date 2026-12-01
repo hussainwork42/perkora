@@ -103,3 +103,13 @@ export async function deleteCustomerAccount(userId: string) {
     await q.query(`update users set status = 'deleted', name = 'Deleted user', email = 'deleted-' || id || '@deleted.invalid' where id = $1`, [userId]);
   });
 }
+
+/** True when this account collects stamps as a customer somewhere (it is a customer account). */
+export async function hasCustomerCards(userId: string): Promise<boolean> {
+  const r = await maybeOne(
+    db,
+    `select 1 from loyalty_memberships m join customers c on c.id = m.customer_id where c.user_id = $1 and m.status = 'active' limit 1`,
+    [userId],
+  );
+  return Boolean(r);
+}

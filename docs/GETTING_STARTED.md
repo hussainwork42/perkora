@@ -164,6 +164,7 @@ Previews are private: they're not in the public café list and nobody can join u
 - The whole dashboard uses the café's colours.
 - **Overview** shows a short "Get started" list for new cafés, the four numbers that matter and what happened recently.
 - Everyone stays signed in until they tap **Sign out**. Opening Perkora again takes owners to their dashboard and customers to their cards.
+- Café accounts and customer accounts are kept apart: an owner or staff member can't collect stamps with their café account, and a customer account can't run a café. Someone who is both uses two emails.
 
 ### Replying to website messages
 

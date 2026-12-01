@@ -31,7 +31,7 @@ export async function homeFor(ctx: Ctx): Promise<string> {
   if (ctx.user.platformRole === 'admin') return '/admin';
   const biz = await loadBusinessContext(ctx);
   if (biz) {
-    if (biz.status === 'onboarding') return biz.role === 'owner' ? '/onboarding' : '/wallet';
+    if (biz.status === 'onboarding') return biz.role === 'owner' ? '/onboarding' : '/account';
     return biz.role === 'owner' ? '/dashboard' : '/terminal';
   }
   return '/wallet';

@@ -205,7 +205,7 @@ export function ClaimPage({ cafe, token, rule, errors = {}, values = {}, blocked
   rule: PreviewRule;
   errors?: Record<string, string>;
   values?: Record<string, string>;
-  blocked?: 'admin' | 'demo' | null;
+  blocked?: 'admin' | 'demo' | 'customer' | null;
 }) {
   const { t, user } = usePage();
   const p = t.preview;
@@ -225,7 +225,7 @@ export function ClaimPage({ cafe, token, rule, errors = {}, values = {}, blocked
           )}
           {blocked ? (
             <Alert tone="warning" className="mt-5">
-              {blocked === 'admin' ? p.claimAdmin : p.claimDemo}
+              {blocked === 'admin' ? p.claimAdmin : blocked === 'customer' ? p.claimCustomer : p.claimDemo}
             </Alert>
           ) : user ? (
             <Form action={action} className="mt-6 grid gap-4">

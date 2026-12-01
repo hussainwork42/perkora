@@ -12,7 +12,7 @@ import { render } from '../http/render';
 import { db, many, maybeOne, one, tx } from '../db';
 import { config } from '../config';
 import { notFound, DomainError } from '../domain/errors';
-import { createUser, signUpSchema } from '../domain/accounts';
+import { createUser, hasCustomerCards, signUpSchema } from '../domain/accounts';
 import { createSession } from '../auth/session';
 import { rateLimit } from '../auth/ratelimit';
 import { selectBusiness } from '../auth/guards';
@@ -520,7 +520,7 @@ export function previewRoutes(r: Router) {
     const { cafe, row } = found;
     if (row.status !== 'preview') return render(ctx, <ClaimedPage cafe={cafe} />, { title: cafe.name, noindex: true });
     rememberPreview(ctx, ctx.params.token);
-    return render(ctx, <ClaimPage cafe={cafe} token={ctx.params.token} rule={await previewRule(cafe.id)} blocked={claimBlock(ctx)} />, {
+    return render(ctx, <ClaimPage cafe={cafe} token={ctx.params.token} rule={await previewRule(cafe.id)} blocked={await claimBlock(ctx)} />, {
       title: fmt(ctx.t.preview.claimTitle, { cafe: cafe.name }),
       noindex: true,
       themeColor: cafe.primaryColour,
@@ -536,13 +536,14 @@ export function previewRoutes(r: Router) {
     const rule = await previewRule(cafe.id);
     const body = await readBody(ctx);
     const values = formObject(body);
+    const blocked = await claimBlock(ctx);
     const page = (errors: Record<string, string>, status: number) =>
-      render(ctx, <ClaimPage cafe={cafe} token={token} rule={rule} errors={errors} values={values} blocked={claimBlock(ctx)} />, {
+      render(ctx, <ClaimPage cafe={cafe} token={token} rule={rule} errors={errors} values={values} blocked={blocked} />, {
         title: fmt(ctx.t.preview.claimTitle, { cafe: cafe.name }),
         status,
         noindex: true,
       });
-    if (claimBlock(ctx)) return page({}, 409);
+    if (blocked) return page({}, 409);
     if (!ctx.user) {
       const parsed = signUpSchema.safeParse(values);
       if (!parsed.success) return page(zodErrors(parsed.error), 422);
@@ -569,10 +570,11 @@ export function previewRoutes(r: Router) {
   });
 }
 
-/** The admin and the shared demo accounts must never become a café's owner. */
-function claimBlock(ctx: Ctx): 'admin' | 'demo' | null {
+/** The admin, the shared demo accounts and customer accounts never become a café's owner. */
+async function claimBlock(ctx: Ctx): Promise<'admin' | 'demo' | 'customer' | null> {
   if (ctx.user?.platformRole === 'admin') return 'admin';
   if (ctx.user?.isDemo) return 'demo';
+  if (ctx.user && !ctx.user.work && (await hasCustomerCards(ctx.user.id))) return 'customer';
   return null;
 }
 

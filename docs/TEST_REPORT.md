@@ -16,10 +16,10 @@
 | New features: referrals, plans (integration) | `npm run test:integration` | 6 | 6 | 0 |
 | HTTP: auth, roles, tenancy, CSRF, new pages (integration) | `npm run test:integration` | 32 | 32 | 0 |
 | Email: SMTP client, new-message alert, admin replies (integration, local fake mail server) | `npm run test:integration` | 4 | 4 | 0 |
-| Café previews: create, hide, open, claim, plan choice (integration) | `npm run test:integration` | 11 | 11 | 0 |
-| My café, café colours, staying signed in, way back to the café, customer home and offers (integration) | `npm run test:integration` | 9 | 9 | 0 |
+| Café previews: create, hide, open, claim, plan choice (integration) | `npm run test:integration` | 12 | 12 | 0 |
+| My café, café colours, staying signed in, café and customer accounts kept apart, customer home and offers (integration) | `npm run test:integration` | 11 | 11 | 0 |
 | Forgotten passwords by email (integration, local fake mail server) | `npm run test:integration` | 5 | 5 | 0 |
-| **Unit and integration total** | `npm test` | **133** | **133** | **0** |
+| **Unit and integration total** | `npm test` | **136** | **136** | **0** |
 | Browser: 15-step sales demo | `npm run test:e2e` | 11 steps | 11 | 0 |
 | Browser: email-only sign-up, onboarding, café look and a referral | `npm run test:e2e` | 1 | 1 | 0 |
 | Browser: camera scanning (staff terminal and customer) | `npm run test:e2e` | 2 | 2 | 0 |
@@ -168,6 +168,10 @@
 **Café look:** layout, stamp design and welcome message are saved and shown on the join page; unknown values fall back to safe defaults. The onboarding browser test uploads a banner photo (resized in the browser before upload) and checks it on the public page.
 
 **Campaign names:** any name is accepted ("Student exam week").
+
+### Seventh release (December 2026)
+
+**Café and customer accounts never mix.** A café account (owner or staff) has no loyalty cards: the wallet sends it to its dashboard, café pages show "You're signed in with a café account" instead of a join form, and joining is refused on the server too. The demo café's "try it" button no longer replaces a signed-in person with a demo guest (this was how an owner could suddenly find themselves a customer). A customer account with loyalty cards can't set up or claim a café with the same email; it is asked to use a separate email.
 
 ### Sixth release (November 2026)
 

@@ -60,7 +60,7 @@ export async function loadSession(ctx: Ctx) {
     platformRole: row.platform_role,
     locale: row.locale,
     isDemo: row.is_demo,
-    work: row.work ? { name: row.work.name, role: row.work.role, href: row.work.status === 'onboarding' ? (row.work.role === 'owner' ? '/onboarding' : '/wallet') : row.work.role === 'owner' ? '/dashboard' : '/terminal' } : null,
+    work: row.work ? { name: row.work.name, role: row.work.role, href: row.work.status === 'onboarding' ? (row.work.role === 'owner' ? '/onboarding' : '/account') : row.work.role === 'owner' ? '/dashboard' : '/terminal' } : null,
   };
   ctx.user = user;
   // sliding expiry, written at most every 10 minutes

@@ -225,6 +225,18 @@ describe('café previews', () => {
     await db.query(`update plans set monthly_price_minor = 900 where id = 'basic'`);
   });
 
+  test('a customer account can’t claim a café with the same email', async () => {
+    await admin.post('/admin/previews/new', { name: 'Customer Claim Test', stamps_required: '9', reward_name: 'Free coffee' });
+    const b = await one(db, `select id, preview_token from businesses where name = 'Customer Claim Test'`);
+    const c = new Client();
+    await c.post(`/c/${slug}/join`, { email: 'regular.customer@example.com', password: 'regular-cust-1' });
+    const page = await c.get(`/p/${b.preview_token}/claim`);
+    assert.match(page.text, /customer account with loyalty cards/);
+    const r = await c.post(`/p/${b.preview_token}/claim`, {});
+    assert.equal(r.status, 409);
+    assert.equal((await one(db, 'select status from businesses where id = $1', [b.id])).status, 'preview');
+  });
+
   test('an unclaimed preview can be edited and deleted', async () => {
     await admin.post('/admin/previews/new', { name: 'Old Town Test', stamps_required: '10', reward_name: 'Free tea' });
     const b = await one(db, `select id from businesses where name = 'Old Town Test'`);

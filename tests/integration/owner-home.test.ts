@@ -86,20 +86,56 @@ describe('staying signed in', () => {
 });
 
 describe('never stuck as a customer', () => {
-  test('an owner on customer pages always has a way back to their café', async () => {
+  test('a café account never turns into a customer', async () => {
+    // no loyalty cards for café accounts: the wallet sends them back to their dashboard
     const wallet = await owner.get('/wallet');
-    assert.equal(wallet.status, 200);
-    assert.match(wallet.text, /Your café: Harbour Home Test/);
-    assert.match(wallet.text, /href="\/dashboard"[^>]*>Open dashboard/);
+    assert.equal(wallet.status, 303);
+    assert.equal(wallet.location, '/dashboard');
+    // their account page still has the way back
     const account = await owner.get('/account');
     assert.match(account.text, /Open dashboard/);
     assert.match(account.text, /data-island="BackButton"/);
+    // their own café: "This is your café", no join form
     const slug = (await one(db, 'select slug from businesses where id = $1', [cafe.businessId])).slug;
     const own = await owner.get(`/c/${slug}`);
     assert.match(own.text, /This is your café/);
-    assert.ok(!own.text.includes(`action="/c/${slug}/join"`), 'no join form on your own café');
-    // signing in again still leads to the dashboard
+    assert.ok(!own.text.includes(`action="/c/${slug}/join"`));
+    // another café: a clear note instead of a join form, and joining is refused
+    const other = await makeCafe({ name: 'Elsewhere Test Café' });
+    const otherSlug = (await one(db, 'select slug from businesses where id = $1', [other.businessId])).slug;
+    const page = await owner.get(`/c/${otherSlug}`);
+    assert.match(page.text, /signed in with a café account/);
+    assert.ok(!page.text.includes(`action="/c/${otherSlug}/join"`));
+    const join = await owner.post(`/c/${otherSlug}/join`, {});
+    assert.equal(join.status, 409);
+    const n = await one(db, `select count(*)::int as n from loyalty_memberships m join customers c on c.id = m.customer_id where c.user_id = $1`, [cafe.ownerId]);
+    assert.equal(n.n, 0);
     assert.match((await owner.get('/home')).location ?? '', /\/dashboard/);
+  });
+
+  test('the demo “try it” button never swaps a signed-in person for a demo guest', async () => {
+    const demo = await makeCafe({ name: 'Demo Swap Test' });
+    await db.query('update businesses set is_demo = true where id = $1', [demo.businessId]);
+    const slug = (await one(db, 'select slug from businesses where id = $1', [demo.businessId])).slug;
+    const page = await owner.get(`/c/${slug}`);
+    assert.ok(!page.text.includes('/demo-join'));
+    const r = await owner.post(`/c/${slug}/demo-join`, {});
+    assert.equal(r.status, 303);
+    assert.equal(r.location, `/c/${slug}`);
+    assert.match((await owner.get('/home')).location ?? '', /\/dashboard/, 'still the owner');
+  });
+
+  test('a customer account can’t set up or claim a café with the same email', async () => {
+    const c = new Client();
+    const slug = (await one(db, 'select slug from businesses where id = $1', [cafe.businessId])).slug;
+    await c.get(`/c/${slug}`);
+    await c.post(`/c/${slug}/join`, { email: 'coffee.lover@example.com', password: 'coffee-lover-1' });
+    const onb = await c.get('/onboarding');
+    assert.equal(onb.status, 409);
+    assert.match(onb.text, /needs its own account/);
+    const post = await c.post('/onboarding/1', { name: 'Sneaky Café', owner_name: 'X', business_email: 'coffee.lover@example.com' });
+    assert.equal(post.status, 409);
+    assert.equal((await one(db, `select count(*)::int as n from businesses where name = 'Sneaky Café'`)).n, 0);
   });
 
   test('customers without a café don’t see the bar', async () => {

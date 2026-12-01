@@ -8,13 +8,14 @@ import type { Queryable } from '../db';
 import { config } from '../config';
 import { loadBusinessContext, selectBusiness, planFor } from '../auth/guards';
 import { DomainError } from '../domain/errors';
-import { emailSchema } from '../domain/accounts';
+import { hasCustomerCards, emailSchema } from '../domain/accounts';
 import { isValidTimezone } from '../../shared/time';
 import { qrSvg } from '../../shared/qr/qrcode';
 import { detectImage, parseLook, storeImage } from './dashboard-settings';
 import { businessSettingsSchema } from '../../shared/schemas';
 import { OnboardingDone, OnboardingStep1, OnboardingStep2, OnboardingStep3, OnboardingStep4, OnboardingStep5 } from '../../ui/pages/Onboarding';
 import crypto from 'node:crypto';
+import { SeparateCafeAccountPage } from '../../ui/pages/auth/AuthPages';
 
 const appUrl = () => config().APP_URL.replace(/\/$/, '');
 
@@ -92,6 +93,7 @@ export function onboardingRoutes(r: Router) {
   r.get('/onboarding', async (ctx) => {
     if (!ctx.user) return redirect(ctx, '/get-started');
     const biz = await ownerBusiness(ctx);
+    if (!biz && !ctx.user.work && (await hasCustomerCards(ctx.user.id))) return render(ctx, <SeparateCafeAccountPage email={ctx.user.email} />, { title: 'Use a separate account', noindex: true, status: 409 });
     if (biz && biz.status !== 'onboarding') return redirect(ctx, '/dashboard', undefined, 302);
     const maxStep = biz?.onboardingStep ?? 1;
     const requested = Number(ctx.query.get('step')) || maxStep;
@@ -151,6 +153,7 @@ export function onboardingRoutes(r: Router) {
   r.post('/onboarding/1', async (ctx) => {
     if (!ctx.user) return redirect(ctx, '/get-started');
     let biz = await ownerBusiness(ctx);
+    if (!biz && !ctx.user.work && (await hasCustomerCards(ctx.user.id))) return render(ctx, <SeparateCafeAccountPage email={ctx.user.email} />, { title: 'Use a separate account', noindex: true, status: 409 });
     if (biz && biz.status !== 'onboarding') return redirect(ctx, '/dashboard');
     const body = await readBody(ctx, 2 * 1024 * 1024);
     const v = formObject(body);

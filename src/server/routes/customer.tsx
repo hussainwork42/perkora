@@ -94,7 +94,7 @@ async function cafePage(ctx: Ctx, cafe: PublicCafe, extra: { errors?: Record<str
   const programmes = await loadProgrammes(db, cafe.id, today);
   const offers = cafe.settings.showOffersPublicly ? await loadRunningOffers(db, cafe.id, today, { publicOnly: true }) : [];
   const ownCafe = ctx.user ? Boolean(await maybeOne(db, 'select 1 from business_members where business_id = $1 and user_id = $2', [cafe.id, ctx.user.id])) : false;
-  let state: 'guest' | 'signed-in' | 'member' | 'unavailable' | 'preview' = 'guest';
+  let state: 'guest' | 'signed-in' | 'member' | 'unavailable' | 'preview' | 'cafe-account' = 'guest';
   let previewToken: string | null = null;
   if (cafe.status === 'preview') {
     state = 'preview';
@@ -104,6 +104,7 @@ async function cafePage(ctx: Ctx, cafe: PublicCafe, extra: { errors?: Record<str
       if (row && tokens.includes(row.preview_token)) previewToken = row.preview_token;
     }
   } else if (cafe.status !== 'active' || programmes.length === 0) state = 'unavailable';
+  else if (ctx.user?.work && !ownCafe) state = 'cafe-account';
   else if (ctx.user) state = (await membershipFor(ctx, cafe)) ? 'member' : 'signed-in';
   let referral: { code: string; valid: boolean; on: 'join' | 'first_visit'; friendReward: string } | null = null;
   const ref = (ctx.query.get('ref') ?? extra.values?.ref ?? '').trim().toUpperCase();
@@ -137,6 +138,7 @@ async function joinAndRedirect(ctx: Ctx, cafe: PublicCafe, marketing: boolean, r
 /** Load everything a wallet page needs, or redirect to the café's join page. */
 async function walletCtx(ctx: Ctx): Promise<Reply | { cafe: PublicCafe; membershipId: string; referralsOn: boolean }> {
   if (!ctx.user) return redirect(ctx, `/sign-in?next=${encodeURIComponent(ctx.path)}`);
+  if (ctx.user.work) return redirect(ctx, ctx.user.work.href, { type: 'info', message: ctx.t.wallet.cafeAccount });
   const cafe = await requireCafe(ctx.params.slug);
   if (cafe.status !== 'active') return cafePage(ctx, cafe);
   const membershipId = await membershipFor(ctx, cafe);
@@ -167,6 +169,8 @@ export function customerRoutes(r: Router) {
     const cafe = await requireCafe(ctx.params.slug);
     if (cafe.status !== 'active') return cafePage(ctx, cafe);
     const body = await readBody(ctx);
+    // café owners and staff never become customers by accident
+    if (ctx.user?.work) return cafePage(ctx, cafe, { status: 409 });
     const marketing = field(body, 'marketing') === '1';
     const ref = field(body, 'ref').trim().toUpperCase() || null;
     if (ctx.user) return joinAndRedirect(ctx, cafe, marketing, ref);
@@ -194,6 +198,8 @@ export function customerRoutes(r: Router) {
   r.post('/c/:slug/demo-join', async (ctx) => {
     const cafe = await requireCafe(ctx.params.slug);
     if (!cafe.isDemo || !config().DEMO_MODE) throw notFound();
+    // never swap someone who is signed in for a demo guest
+    if (ctx.user) return redirect(ctx, `/c/${cafe.slug}`);
     await rateLimit(`demo-join:${ctx.ip}`, 30, 3600);
     const n = crypto.randomInt(1000, 9999);
     const name = `Demo Guest ${n}`;
@@ -228,6 +234,7 @@ export function customerRoutes(r: Router) {
   /* ------------------------------ wallet */
   r.get('/wallet', async (ctx) => {
     if (!ctx.user) return redirect(ctx, '/sign-in?next=/wallet');
+    if (ctx.user.work) return redirect(ctx, ctx.user.work.href, { type: 'info', message: ctx.t.wallet.cafeAccount });
     const rows = await many<any>(
       db,
       `select b.slug, b.name, b.logo_upload_id, b.primary_colour, b.address, b.city, m.id as membership_id, m.last_visit_at,

@@ -259,3 +259,26 @@ export function ResetPasswordPage({ token, email, valid, error }: { token: strin
     </AuthLayout>
   );
 }
+
+/** A customer account tried to set up a café: cafés get their own account, so the two never mix. */
+export function SeparateCafeAccountPage({ email }: { email: string }) {
+  const { t } = usePage();
+  return (
+    <AuthLayout>
+      <h1 className="text-[26px] font-semibold">Your café needs its own account</h1>
+      <p className="mt-2 text-muted-ink">
+        <strong className="text-ink">{email}</strong> is a customer account with loyalty cards. To keep your café and your own coffee apart, set up the café with a different email, for
+        example the café’s own.
+      </p>
+      <Form action="/sign-out" className="mt-6">
+        <input type="hidden" name="next" value="/get-started" />
+        <Button size="lg" className="w-full">
+          Sign out and set up my café
+        </Button>
+      </Form>
+      <a href="/wallet" className="btn btn-secondary mt-2.5 w-full">
+        {t.wallet.title}
+      </a>
+    </AuthLayout>
+  );
+}
