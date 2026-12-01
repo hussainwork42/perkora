@@ -141,10 +141,13 @@ test('a café owner can onboard, resume, activate and serve a first customer', a
   await p.goto(`${BASE}/terminal`);
   await p.fill('#member-code', friendCode);
   await p.getByRole('button', { name: 'Find', exact: true }).click();
-  await p.getByText('Friend C.').waitFor();
-  await p.getByRole('button', { name: /Add stamp/ }).first().click();
-  await p.getByRole('button', { name: /Confirm and add/ }).click();
-  await p.getByText(/Added/).first().waitFor();
+  await p.getByText('Friend C.').first().waitFor();
+  // quick stamp adds it on scan; if a reward is waiting the card opens and Add stamp is one tap
+  const added = p.getByText(/Added 1 stamp/).first();
+  const addBtn = p.getByRole('button', { name: /Add stamp/ }).first();
+  await added.or(addBtn).waitFor();
+  if (await addBtn.isVisible()) await addBtn.click();
+  await added.waitFor();
 
   // inviter and friend both received their bring-a-friend stamp
   await pre.goto(`${BASE}/wallet/${slug}`);

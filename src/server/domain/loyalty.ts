@@ -770,10 +770,11 @@ export async function awardPurchase(q: Queryable, input: AwardInput): Promise<Aw
   if (guard > 0 && !input.confirmSeparatePurchase) {
     const recent = await maybeOne<{ created_at: Date }>(
       q,
-      `select created_at from loyalty_transactions
-        where membership_id = $1 and programme_id = $2 and transaction_type = 'earn'
-          and created_at > $3::timestamptz - make_interval(secs => $4::int) and created_at <= $3
-        order by created_at desc limit 1`,
+      `select t.created_at from loyalty_transactions t
+        where t.membership_id = $1 and t.programme_id = $2 and t.transaction_type = 'earn'
+          and t.created_at > $3::timestamptz - make_interval(secs => $4::int) and t.created_at <= $3
+          and not exists (select 1 from loyalty_transactions r where r.reverses_transaction_id = t.id)
+        order by t.created_at desc limit 1`,
       [member.id, programme.id, now, guard],
     );
     if (recent) {

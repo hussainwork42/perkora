@@ -7,7 +7,7 @@ import { db, many, maybeOne, tx } from '../db';
 import { isReply, requireBusiness, type BusinessContext } from '../auth/guards';
 import { rateLimit } from '../auth/ratelimit';
 import { DomainError, notFound } from '../domain/errors';
-import { awardPurchase, maybeIssueBirthdayReward, redeemPoints, redeemVoucher } from '../domain/loyalty';
+import { awardPurchase, maybeIssueBirthdayReward, redeemPoints, redeemVoucher, reverseTransaction } from '../domain/loyalty';
 import { loadMemberView } from '../domain/views';
 import { extractToken, verifyMemberToken } from '../domain/qrtoken';
 import { dateShort, formatMemberCode, parseMoneyToMinor, relative, shortName, timeOnly } from '../../shared/format';
@@ -64,6 +64,11 @@ const awardSchema = z.object({
   referenceId: z.string().trim().max(60).optional(),
   usedOtherPromotion: z.boolean().optional(),
   confirmSeparatePurchase: z.boolean().optional(),
+  idempotencyKey: z.string().min(8).max(120),
+});
+
+const undoSchema = z.object({
+  operationId: z.string().uuid(),
   idempotencyKey: z.string().min(8).max(120),
 });
 
@@ -195,6 +200,35 @@ export function terminalRoutes(r: Router) {
           )
         : await tx((q) => redeemPoints(q, { businessId: biz.id, membershipId: body.membershipId, rewardId: body.rewardId ?? '', actorUserId: ctx.user!.id, idempotencyKey: body.idempotencyKey }));
     return json({ result, member: await memberSummary(ctx, biz, body.membershipId) });
+  });
+
+  /** Undo a stamp or points added a moment ago at this counter, by the same person. */
+  r.post('/api/terminal/undo', async (ctx) => {
+    const biz = await terminalBiz(ctx);
+    await rateLimit(`undo:${ctx.user!.id}`, 30, 60);
+    const body = parse(undoSchema, (await readBody(ctx)).json);
+    const t = await maybeOne<{ id: string; membership_id: string; recent: boolean }>(
+      db,
+      `select id, membership_id, created_at > now() - interval '3 minutes' as recent from loyalty_transactions
+        where operation_id = $1 and business_id = $2 and actor_user_id = $3 and source = 'terminal'
+          and transaction_type = 'earn'
+          and not exists (select 1 from loyalty_transactions r where r.reverses_transaction_id = loyalty_transactions.id)
+        order by created_at, id limit 1`,
+      [body.operationId, biz.id, ctx.user!.id],
+    );
+    if (!t) throw new DomainError('not_found', ctx.t.terminal.undoExpired, 404);
+    if (!t.recent) throw new DomainError('conflict', ctx.t.terminal.undoExpired, 409, { reason: 'undo_expired' });
+    const result = await tx((q) =>
+      reverseTransaction(q, {
+        businessId: biz.id,
+        transactionId: t.id,
+        wholeOperation: true,
+        reason: 'Undone at the counter right after it was added',
+        actorUserId: ctx.user!.id,
+        idempotencyKey: body.idempotencyKey,
+      }),
+    );
+    return json({ result, member: await memberSummary(ctx, biz, t.membership_id) });
   });
 
   r.get('/api/terminal/recent', async (ctx) => {

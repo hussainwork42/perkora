@@ -88,25 +88,30 @@ test('the full sales demo works end to end', async (t) => {
     await shot(customer, '04-wallet-code');
   });
 
-  await t.test('5–7. staff find the customer and award a stamp', async () => {
+  await t.test('5–7. staff find the customer; quick stamp adds it in one go, Undo takes it back', async () => {
     await signIn(staff, 'staff@demo.perkora.app');
     await staff.goto(`${BASE}/terminal`);
+    assert.equal(await staff.getByRole('switch', { name: 'Quick stamp' }).getAttribute('aria-checked'), 'true');
     await staff.fill('#member-code', memberCode);
     await staff.getByRole('button', { name: 'Find', exact: true }).click();
-    await staff.getByText(/^Demo \d+\./).first().waitFor();
-    await staff.getByRole('button', { name: /Add stamp/ }).first().click();
-    await staff.getByRole('dialog').waitFor();
-    await shot(staff, '07-terminal-confirm');
-    await staff.getByRole('button', { name: /Confirm and add/ }).click();
+    // one scan, no second tap: the stamp is already on the card
     await staff.getByText(/Added 1 stamp to Coffee Club/).waitFor();
+    await staff.getByText(/^Demo \d+\./).first().waitFor();
     await shot(staff, '07-terminal-success');
+    await staff.getByRole('button', { name: 'Undo' }).click();
+    await staff.getByText(/Nothing was added to Demo \d+\.’s card/).waitFor();
+    await shot(staff, '07-terminal-undone');
+    // the member panel's Add stamp is one tap too
+    await staff.getByRole('button', { name: /Add stamp/ }).first().click();
+    await staff.getByText(/Added 1 stamp to Coffee Club/).waitFor();
   });
 
   await t.test('8–9. the customer’s card shows the new balance', async () => {
     await customer.goto(`${BASE}/wallet/perkora-demo-cafe`);
     // 1 welcome stamp + 1 purchase stamp, plus 1 more if the demo café's weekday-afternoon
     // double-stamp offer is running at the moment the test runs
-    const afternoon = await customer.getByText(/Afternoon Coffee Offer: \+1 stamp/).count();
+    // (an undone award's bonus stays in the history next to its reversal, so count it once)
+    const afternoon = Math.min(1, await customer.getByText(/Afternoon Coffee Offer: \+1 stamp/).count());
     await customer.getByText(`${2 + afternoon} of 9 stamps collected`).waitFor({ timeout: 8000 });
     await customer.getByText('+1 stamp for a qualifying purchase').first().waitFor();
     await shot(customer, '09-wallet-after');
@@ -114,6 +119,9 @@ test('the full sales demo works end to end', async (t) => {
 
   await t.test('10. a reward unlocks for a member close to it', async () => {
     await nextCustomer(staff);
+    // with quick stamp off, the full confirm sheet is used (quantity, receipt number)
+    await staff.getByRole('switch', { name: 'Quick stamp' }).click();
+    assert.equal(await staff.getByRole('switch', { name: 'Quick stamp' }).getAttribute('aria-checked'), 'false');
     await staff.getByRole('button', { name: /Find by email or phone/ }).click();
     await staff.fill('#member-contact', 'maya.collins@example.com');
     await staff.locator('#member-contact').press('Enter');

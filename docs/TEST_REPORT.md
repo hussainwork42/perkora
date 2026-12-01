@@ -1,6 +1,6 @@
 # Test report
 
-**Run date:** 27 November 2026, on the build delivered with this report (fifth release: My café page, café colours in the dashboard, simpler Overview, customer home with offers, staying signed in, plan choice on previews, privacy policy).
+**Run date:** 1 December 2026, on the build delivered with this report (eighth release: one-tap counter with Undo).
 
 **Environment:**
 
@@ -14,12 +14,12 @@
 | Unit | `npm run test:unit` | 23 | 23 | 0 |
 | Loyalty engine (integration, real PostgreSQL) | `npm run test:integration` | 43 | 43 | 0 |
 | New features: referrals, plans (integration) | `npm run test:integration` | 6 | 6 | 0 |
-| HTTP: auth, roles, tenancy, CSRF, new pages (integration) | `npm run test:integration` | 32 | 32 | 0 |
+| HTTP: auth, roles, tenancy, CSRF, new pages, counter Undo (integration) | `npm run test:integration` | 35 | 35 | 0 |
 | Email: SMTP client, new-message alert, admin replies (integration, local fake mail server) | `npm run test:integration` | 4 | 4 | 0 |
 | Café previews: create, hide, open, claim, plan choice (integration) | `npm run test:integration` | 12 | 12 | 0 |
 | My café, café colours, staying signed in, café and customer accounts kept apart, customer home and offers (integration) | `npm run test:integration` | 11 | 11 | 0 |
 | Forgotten passwords by email (integration, local fake mail server) | `npm run test:integration` | 5 | 5 | 0 |
-| **Unit and integration total** | `npm test` | **136** | **136** | **0** |
+| **Unit and integration total** | `npm test` | **139** | **139** | **0** |
 | Browser: 15-step sales demo | `npm run test:e2e` | 11 steps | 11 | 0 |
 | Browser: email-only sign-up, onboarding, café look and a referral | `npm run test:e2e` | 1 | 1 | 0 |
 | Browser: camera scanning (staff terminal and customer) | `npm run test:e2e` | 2 | 2 | 0 |
@@ -168,6 +168,10 @@
 **Café look:** layout, stamp design and welcome message are saved and shown on the join page; unknown values fall back to safe defaults. The onboarding browser test uploads a banner photo (resized in the browser before upload) and checks it on the public page.
 
 **Campaign names:** any name is accepted ("Student exam week").
+
+### Eighth release (December 2026)
+
+**One-tap counter.** With "Quick stamp" on (the default, remembered per device), scanning or finding a customer adds one stamp straight away and shows a large ✓ with the customer's name, the card's progress, **Undo**, **Add one more** and **Open their card**. Scanning does not stamp automatically when a reward is waiting (the card opens with a note) or when the café has more than one stamp card. On the card, Add stamp is one tap; "More options" opens the full sheet (quantity, receipt number, other promotion). Tested over HTTP: Undo works for the person who added the stamp, only at their café, within 3 minutes and only once; customers and other cafés are refused; undoing the stamp that completed a card cancels the unused reward; an undone stamp no longer triggers the double-scan warning. Tested in the browser: scan → stamped → Undo → one-tap Add stamp; switching Quick stamp off brings back the confirm sheet.
 
 ### Seventh release (December 2026)
 

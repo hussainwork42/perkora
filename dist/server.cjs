@@ -6016,10 +6016,11 @@ async function awardPurchase(q, input) {
   if (guard2 > 0 && !input.confirmSeparatePurchase) {
     const recent = await maybeOne(
       q,
-      `select created_at from loyalty_transactions
-        where membership_id = $1 and programme_id = $2 and transaction_type = 'earn'
-          and created_at > $3::timestamptz - make_interval(secs => $4::int) and created_at <= $3
-        order by created_at desc limit 1`,
+      `select t.created_at from loyalty_transactions t
+        where t.membership_id = $1 and t.programme_id = $2 and t.transaction_type = 'earn'
+          and t.created_at > $3::timestamptz - make_interval(secs => $4::int) and t.created_at <= $3
+          and not exists (select 1 from loyalty_transactions r where r.reverses_transaction_id = t.id)
+        order by t.created_at desc limit 1`,
       [member.id, programme.id, now, guard2]
     );
     if (recent) {
@@ -7624,8 +7625,20 @@ var init_en2 = __esm({
         redeemedTitle: "Reward redeemed",
         redemptionCode: "Redemption code",
         nextCustomer: "Next customer",
+        quickStamp: "Quick stamp",
+        quickStampHelp: "Scanning a card adds one stamp straight away.",
+        undo: "Undo",
+        undoing: "Undoing\u2026",
+        undone: "Undone",
+        undoneBody: "Nothing was added to {name}\u2019s card.",
+        undoExpired: "Too late to undo here. The owner can reverse it under Visits & stamps.",
+        oneMore: "Add one more",
+        moreOptions: "More options",
+        openCard: "Open their card",
+        rewardWaitingChoose: "This customer has a reward waiting. Give the reward, or add a stamp.",
+        stampProgress: "{have} of {need} stamps",
         resetIn: "Ready for the next customer in {n}s",
-        recentConfirm: "This customer received credit {n} seconds ago. Is this a separate purchase?",
+        recentConfirm: "This customer got a stamp or points {n}s ago. Is this a separate purchase?",
         yesSeparate: "Yes, separate purchase",
         recent: "Recent at this counter",
         noRecent: "Nothing yet today.",
@@ -8208,8 +8221,20 @@ var init_tr = __esm({
         redeemedTitle: "\xD6d\xFCl kullan\u0131ld\u0131",
         redemptionCode: "Kullan\u0131m kodu",
         nextCustomer: "S\u0131radaki m\xFC\u015Fteri",
+        quickStamp: "H\u0131zl\u0131 damga",
+        quickStampHelp: "Kart okutulunca hemen bir damga eklenir.",
+        undo: "Geri al",
+        undoing: "Geri al\u0131n\u0131yor\u2026",
+        undone: "Geri al\u0131nd\u0131",
+        undoneBody: "{name} kart\u0131na hi\xE7bir \u015Fey eklenmedi.",
+        undoExpired: "Burada geri almak i\xE7in \xE7ok ge\xE7. Kafe sahibi \u201CZiyaretler ve damgalar\u201D b\xF6l\xFCm\xFCnden geri alabilir.",
+        oneMore: "Bir tane daha ekle",
+        moreOptions: "Di\u011Fer se\xE7enekler",
+        openCard: "Kart\u0131n\u0131 a\xE7",
+        rewardWaitingChoose: "Bu m\xFC\u015Fterinin bekleyen bir \xF6d\xFCl\xFC var. \xD6d\xFCl\xFC verin ya da damga ekleyin.",
+        stampProgress: "{need} damgadan {have}",
         resetIn: "{n} sn i\xE7inde s\u0131radaki m\xFC\u015Fteriye haz\u0131r",
-        recentConfirm: "Bu m\xFC\u015Fteri {n} saniye \xF6nce kazan\u0131m ald\u0131. Bu ayr\u0131 bir al\u0131\u015Fveri\u015F mi?",
+        recentConfirm: "Bu m\xFC\u015Fteri {n} sn \xF6nce damga ya da puan ald\u0131. Bu ayr\u0131 bir al\u0131\u015Fveri\u015F mi?",
         yesSeparate: "Evet, ayr\u0131 al\u0131\u015Fveri\u015F",
         recent: "Bu tezg\xE2hta son i\u015Flemler",
         noRecent: "Bug\xFCn hen\xFCz i\u015Flem yok.",
@@ -19891,6 +19916,9 @@ var init_lib = __esm({
 });
 
 // ../../../opt/npm-tools/node_modules/react-icons/lu/index.mjs
+function LuZap(props) {
+  return GenIcon({ "tag": "svg", "attr": { "viewBox": "0 0 24 24", "fill": "none", "stroke": "currentColor", "strokeWidth": "2", "strokeLinecap": "round", "strokeLinejoin": "round" }, "child": [{ "tag": "path", "attr": { "d": "M4 14a1 1 0 0 1-.78-1.63l9.9-10.2a.5.5 0 0 1 .86.46l-1.92 6.02A1 1 0 0 0 13 10h7a1 1 0 0 1 .78 1.63l-9.9 10.2a.5.5 0 0 1-.86-.46l1.92-6.02A1 1 0 0 0 11 14z" }, "child": [] }] })(props);
+}
 function LuX(props) {
   return GenIcon({ "tag": "svg", "attr": { "viewBox": "0 0 24 24", "fill": "none", "stroke": "currentColor", "strokeWidth": "2", "strokeLinecap": "round", "strokeLinejoin": "round" }, "child": [{ "tag": "path", "attr": { "d": "M18 6 6 18" }, "child": [] }, { "tag": "path", "attr": { "d": "m6 6 12 12" }, "child": [] }] })(props);
 }
@@ -21598,6 +21626,29 @@ var init_format = __esm({
 });
 
 // src/ui/islands/StaffTerminal.tsx
+function quickProgramme(m) {
+  if (m.vouchers.length > 0) return null;
+  const cards = m.programmes.filter((p) => p.type === "stamps");
+  return cards.length === 1 ? cards[0] : null;
+}
+function awardSuccess(s, d, prog) {
+  const r2 = d.result;
+  const unit2 = r2.programmeType === "stamps" ? plural2(s.stampOne ?? "{n} stamp|{n} stamps", r2.credited) : `${r2.credited} ${s.points ?? "points"}`;
+  const lines = [fmt2(s.awarded, { n: unit2, programme: r2.programmeName })];
+  for (const b of r2.bonuses ?? []) lines.push(fmt2(s.bonusAdded, { campaign: b.campaignName, n: b.amount }));
+  for (const v of r2.vouchersIssued ?? []) lines.push(fmt2(s.unlocked, { reward: v.rewardName }));
+  for (const c of r2.challengeCompletions ?? []) lines.push(fmt2(s.challengeDone, { name: c.challengeName }));
+  if (r2.duplicate) lines.push(s.duplicate);
+  const after = d.member?.programmes?.find((x2) => x2.id === prog.id);
+  return {
+    title: s.success,
+    who: d.member?.shortName,
+    lines,
+    progress: after && after.type === "stamps" && after.stampsRequired ? { have: after.balance, need: after.stampsRequired } : void 0,
+    undo: r2.duplicate ? void 0 : { operationId: r2.operationId, memberId: r2.membershipId },
+    again: after && after.type === "stamps" ? after : void 0
+  };
+}
 function uuid() {
   if (typeof crypto !== "undefined" && "randomUUID" in crypto) return crypto.randomUUID();
   return "k" + Math.random().toString(36).slice(2) + Date.now().toString(36);
@@ -21611,6 +21662,10 @@ function StaffTerminal({ s, csrf, currency, currencySymbol, initialMemberId, ins
   const [error, setError] = (0, import_react8.useState)(null);
   const [action, setAction] = (0, import_react8.useState)(null);
   const [success, setSuccess] = (0, import_react8.useState)(null);
+  const [notice, setNotice] = (0, import_react8.useState)(null);
+  const [quick, setQuick] = (0, import_react8.useState)(true);
+  const [recentFor, setRecentFor] = (0, import_react8.useState)(null);
+  const busyRef = (0, import_react8.useRef)(false);
   const [recent, setRecent] = (0, import_react8.useState)([]);
   const [scanning, setScanning] = (0, import_react8.useState)(false);
   const [countdown, setCountdown] = (0, import_react8.useState)(0);
@@ -21637,6 +21692,10 @@ function StaffTerminal({ s, csrf, currency, currencySymbol, initialMemberId, ins
   };
   const loadRecent = () => api("/api/terminal/recent").then((d) => setRecent(d.items)).catch(() => void 0);
   (0, import_react8.useEffect)(() => {
+    try {
+      setQuick(localStorage.getItem(QUICK_KEY) !== "off");
+    } catch {
+    }
     loadRecent();
     if (initialMemberId) {
       setBusy(true);
@@ -21648,6 +21707,7 @@ function StaffTerminal({ s, csrf, currency, currencySymbol, initialMemberId, ins
     let n = 10;
     setCountdown(n);
     const t = setInterval(() => {
+      if (busyRef.current) return;
       n -= 1;
       setCountdown(n);
       if (n <= 0) {
@@ -21662,24 +21722,93 @@ function StaffTerminal({ s, csrf, currency, currencySymbol, initialMemberId, ins
     setAction(null);
     setSuccess(null);
     setError(null);
+    setNotice(null);
+    setRecentFor(null);
     setCode("");
     setContact("");
     setShowContact(false);
     if (window.location.search) window.history.replaceState(null, "", "/terminal");
     setTimeout(() => codeRef.current?.focus(), 50);
   };
-  const lookup = async (payload) => {
+  const toggleQuick = () => {
+    const next = !quick;
+    setQuick(next);
+    try {
+      localStorage.setItem(QUICK_KEY, next ? "on" : "off");
+    } catch {
+    }
+  };
+  const explain = (e) => e.code === "insufficient_balance" ? s.insufficient : navigator.onLine === false ? s.offline : fmt2(s.error, { message: e.message });
+  const stampNow = async (m, prog, confirmSeparate = false) => {
+    busyRef.current = true;
+    setBusy(true);
+    setError(null);
+    setNotice(null);
+    try {
+      const d = await api("/api/terminal/award", {
+        membershipId: m.id,
+        programmeId: prog.id,
+        quantity: 1,
+        currency,
+        confirmSeparatePurchase: confirmSeparate,
+        idempotencyKey: uuid()
+      });
+      setMember(d.member);
+      setSuccess(awardSuccess(s, d, prog));
+      loadRecent();
+    } catch (e) {
+      setSuccess(null);
+      setMember(m);
+      if (e.code === "recent_award") {
+        setRecentFor(e.details?.secondsAgo ?? 0);
+        setAction({ kind: "award", prog });
+      } else setError(explain(e));
+    } finally {
+      busyRef.current = false;
+      setBusy(false);
+    }
+  };
+  const undo = async (u) => {
+    busyRef.current = true;
     setBusy(true);
     setError(null);
     try {
-      const d = await api("/api/terminal/lookup", payload);
+      const d = await api("/api/terminal/undo", { operationId: u.operationId, idempotencyKey: uuid() });
+      setSuccess(null);
       setMember(d.member);
+      setNotice(fmt2(s.undoneBody, { name: d.member.shortName }));
+      loadRecent();
+    } catch (e) {
+      setError(e.code === "conflict" || e.code === "not_found" ? s.undoExpired : explain(e));
+    } finally {
+      busyRef.current = false;
+      setBusy(false);
+    }
+  };
+  const lookup = async (payload) => {
+    if (busyRef.current) return;
+    busyRef.current = true;
+    setBusy(true);
+    setError(null);
+    setNotice(null);
+    try {
+      const d = await api("/api/terminal/lookup", payload);
       setScanning(false);
+      const m = d.member;
+      const prog = quick ? quickProgramme(m) : null;
+      if (prog) {
+        busyRef.current = false;
+        await stampNow(m, prog);
+        return;
+      }
+      setMember(m);
+      if (quick && m.vouchers.length > 0 && m.programmes.some((p) => p.type === "stamps")) setNotice(s.rewardWaitingChoose);
     } catch (e) {
       setError(
         e.code === "not_found" ? s.notFound : e.code === "invalid_token" || e.code === "token_expired" ? s.invalidCode : e.code === "other_cafe" ? s.otherCafe : navigator.onLine === false ? s.offline : fmt2(s.error, { message: e.message })
       );
     } finally {
+      busyRef.current = false;
       setBusy(false);
     }
   };
@@ -21696,19 +21825,38 @@ function StaffTerminal({ s, csrf, currency, currencySymbol, initialMemberId, ins
   };
   return /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("div", { className: "mx-auto grid grid-cols-1 max-w-[1100px] gap-5 lg:grid-cols-[1fr_340px]", children: [
     /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("div", { className: "min-w-0", children: [
-      success ? /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(SuccessPanel, { s, success, countdown, onNext: reset }) : member ? /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(
-        MemberPanel,
+      success ? /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(
+        SuccessPanel,
         {
           s,
-          member,
-          currencySymbol,
-          onBack: reset,
-          onAction: (a) => {
-            setError(null);
-            setAction(a);
-          }
+          success,
+          countdown,
+          busy,
+          onNext: reset,
+          onUndo: success.undo ? () => undo(success.undo) : void 0,
+          onAgain: success.again && member ? () => stampNow(member, success.again, true) : void 0,
+          onOpen: success.undo && member ? () => setSuccess(null) : void 0
         }
-      ) : /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("div", { className: "card p-5 sm:p-6", children: [
+      ) : member ? /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)(import_jsx_runtime5.Fragment, { children: [
+        notice && /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(InfoBox, { message: notice }),
+        /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(
+          MemberPanel,
+          {
+            s,
+            member,
+            quick,
+            busy,
+            currencySymbol,
+            onBack: reset,
+            onQuick: (p) => stampNow(member, p),
+            onAction: (a) => {
+              setError(null);
+              setRecentFor(null);
+              setAction(a);
+            }
+          }
+        )
+      ] }) : /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("div", { className: "card p-5 sm:p-6", children: [
         scanning ? /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(Scanner, { s, onCode: (raw) => lookup({ token: raw, code: raw }), onClose: () => setScanning(false) }) : /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("button", { type: "button", className: "btn btn-primary btn-lg w-full text-[17px]", style: { minHeight: 64 }, onClick: () => setScanning(true), children: [
           /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(LuCamera, { className: "h-6 w-6", "aria-hidden": "true" }),
           " ",
@@ -21739,6 +21887,7 @@ function StaffTerminal({ s, csrf, currency, currencySymbol, initialMemberId, ins
             ] })
           ] })
         ] }),
+        /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(QuickToggle, { s, on: quick, onToggle: toggleQuick }),
         showContact ? /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("form", { onSubmit: onSubmitContact, className: "mt-4", children: [
           /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("label", { htmlFor: "member-contact", className: "label", children: s.contactLookup }),
           /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("div", { className: "flex gap-2", children: [
@@ -21748,7 +21897,7 @@ function StaffTerminal({ s, csrf, currency, currencySymbol, initialMemberId, ins
         ] }) : /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("button", { type: "button", className: "mt-3 text-[14px] link", onClick: () => setShowContact(true), children: s.contactLookup }),
         error && /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(ErrorBox, { message: error })
       ] }),
-      member && error && !action && /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(ErrorBox, { message: error })
+      (member || success) && error && !action && /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(ErrorBox, { message: error })
     ] }),
     /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("aside", { className: "space-y-4", children: [
       instructions && /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("div", { className: "card p-4", children: [
@@ -21778,13 +21927,45 @@ function StaffTerminal({ s, csrf, currency, currencySymbol, initialMemberId, ins
         currency,
         currencySymbol,
         api,
-        onClose: () => setAction(null),
+        initialRecentSeconds: recentFor,
+        onClose: () => {
+          setAction(null);
+          setRecentFor(null);
+        },
         onDone: (m, result) => {
           setMember(m);
           setAction(null);
+          setRecentFor(null);
           setSuccess(result);
           loadRecent();
         }
+      }
+    )
+  ] });
+}
+function InfoBox({ message }) {
+  return /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("div", { role: "status", className: "mb-3 flex gap-2.5 rounded-[12px] border border-beige bg-cream px-4 py-3 text-[14.5px]", children: [
+    /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(LuInfo, { className: "mt-0.5 h-[18px] w-[18px] shrink-0 text-muted-ink", "aria-hidden": "true" }),
+    /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("span", { children: message })
+  ] });
+}
+function QuickToggle({ s, on, onToggle }) {
+  return /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("div", { className: "mt-4 flex items-center gap-3 rounded-[12px] border border-beige bg-cream px-3.5 py-3", children: [
+    /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(LuZap, { className: "h-5 w-5 shrink-0 text-terracotta-ink", "aria-hidden": "true" }),
+    /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("span", { className: "min-w-0 flex-1", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("span", { id: "quick-label", className: "block text-[14.5px] font-semibold", children: s.quickStamp }),
+      /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("span", { className: "block text-[13px] text-muted-ink", children: s.quickStampHelp })
+    ] }),
+    /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(
+      "button",
+      {
+        type: "button",
+        role: "switch",
+        "aria-checked": on,
+        "aria-labelledby": "quick-label",
+        onClick: onToggle,
+        className: `relative h-7 w-12 shrink-0 rounded-full transition-colors ${on ? "bg-espresso" : "bg-beige"}`,
+        children: /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("span", { className: `absolute top-1 h-5 w-5 rounded-full bg-paper shadow transition-[left] ${on ? "left-6" : "left-1"}` })
       }
     )
   ] });
@@ -21795,7 +21976,7 @@ function ErrorBox({ message }) {
     /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("span", { children: message })
   ] });
 }
-function MemberPanel({ s, member, onBack, onAction, currencySymbol }) {
+function MemberPanel({ s, member, quick, busy, onBack, onAction, onQuick, currencySymbol }) {
   return /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("div", { className: "card overflow-hidden", children: [
     /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("div", { className: "flex items-center gap-3 border-b border-beige px-5 py-4", children: [
       /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("button", { type: "button", className: "btn btn-ghost btn-sm -ml-2", onClick: onBack, "aria-label": s.nextCustomer, children: /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(LuChevronLeft, { className: "h-5 w-5", "aria-hidden": "true" }) }),
@@ -21828,18 +22009,22 @@ function MemberPanel({ s, member, onBack, onAction, currencySymbol }) {
             /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("span", { className: "text-[14px] font-normal text-muted-ink", children: s.points ?? "points" })
           ] })
         ] }),
-        /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)(
-          "button",
-          {
-            type: "button",
-            className: "btn btn-primary btn-lg shrink-0 sm:w-44",
-            onClick: () => onAction({ kind: "award", prog: p }),
-            children: [
-              p.type === "stamps" ? /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(LuStamp, { className: "h-5 w-5", "aria-hidden": "true" }) : /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(LuStar, { className: "h-5 w-5", "aria-hidden": "true" }),
-              p.type === "stamps" ? s.addStamp : s.addPoints
-            ]
-          }
-        )
+        /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("div", { className: "flex shrink-0 flex-col items-stretch gap-1.5 sm:w-44", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)(
+            "button",
+            {
+              type: "button",
+              className: "btn btn-primary btn-lg",
+              disabled: busy,
+              onClick: () => quick && p.type === "stamps" ? onQuick(p) : onAction({ kind: "award", prog: p }),
+              children: [
+                busy && quick && p.type === "stamps" ? /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(LuLoaderCircle, { className: "h-5 w-5 animate-spin", "aria-hidden": "true" }) : p.type === "stamps" ? /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(LuStamp, { className: "h-5 w-5", "aria-hidden": "true" }) : /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(LuStar, { className: "h-5 w-5", "aria-hidden": "true" }),
+                p.type === "stamps" ? s.addStamp : s.addPoints
+              ]
+            }
+          ),
+          quick && p.type === "stamps" && /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("button", { type: "button", className: "text-center text-[13.5px] link", onClick: () => onAction({ kind: "award", prog: p }), children: s.moreOptions })
+        ] })
       ] }, p.id)),
       /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("div", { className: "pt-2", children: [
         /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("h3", { className: "text-[14px] font-semibold", children: s.rewardsHeld }),
@@ -21874,7 +22059,7 @@ function MemberPanel({ s, member, onBack, onAction, currencySymbol }) {
     ] })
   ] });
 }
-function ConfirmSheet({ s, member, action, currency, currencySymbol, api, onClose, onDone }) {
+function ConfirmSheet({ s, member, action, currency, currencySymbol, api, initialRecentSeconds, onClose, onDone }) {
   const [key] = (0, import_react8.useState)(uuid);
   const [qty, setQty] = (0, import_react8.useState)(1);
   const [amount, setAmount] = (0, import_react8.useState)("");
@@ -21882,7 +22067,7 @@ function ConfirmSheet({ s, member, action, currency, currencySymbol, api, onClos
   const [promo, setPromo] = (0, import_react8.useState)(false);
   const [busy, setBusy] = (0, import_react8.useState)(false);
   const [error, setError] = (0, import_react8.useState)(null);
-  const [recentSeconds, setRecentSeconds] = (0, import_react8.useState)(null);
+  const [recentSeconds, setRecentSeconds] = (0, import_react8.useState)(initialRecentSeconds ?? null);
   const firstRef = (0, import_react8.useRef)(null);
   (0, import_react8.useEffect)(() => {
     const onKey = (e) => e.key === "Escape" && !busy && onClose();
@@ -21935,14 +22120,7 @@ function ConfirmSheet({ s, member, action, currency, currencySymbol, api, onClos
           confirmSeparatePurchase: confirmSeparate,
           idempotencyKey: key
         });
-        const r2 = d.result;
-        const unit2 = r2.programmeType === "stamps" ? plural2(s.stampOne ?? "{n} stamp|{n} stamps", r2.credited) : `${r2.credited} ${s.points ?? "points"}`;
-        const lines = [fmt2(s.awarded, { n: unit2, programme: r2.programmeName })];
-        for (const b of r2.bonuses ?? []) lines.push(fmt2(s.bonusAdded, { campaign: b.campaignName, n: b.amount }));
-        for (const v of r2.vouchersIssued ?? []) lines.push(fmt2(s.unlocked, { reward: v.rewardName }));
-        for (const c of r2.challengeCompletions ?? []) lines.push(fmt2(s.challengeDone, { name: c.challengeName }));
-        if (r2.duplicate) lines.push(s.duplicate);
-        onDone(d.member, { title: s.success, lines });
+        onDone(d.member, awardSuccess(s, d, action.prog));
       } else if (action.kind === "voucher") {
         d = await api("/api/terminal/redeem", { membershipId: member.id, kind: "voucher", customerRewardId: action.voucher.id, idempotencyKey: key });
         onDone(d.member, { title: s.redeemedTitle, lines: [d.result.rewardName, ...d.result.duplicate ? [s.duplicate] : []], code: d.result.redemptionCode });
@@ -22012,7 +22190,7 @@ function ConfirmSheet({ s, member, action, currency, currencySymbol, api, onClos
     preview.length > 0 && /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("div", { className: "mt-5 rounded-[14px] bg-cream px-4 py-3.5", children: preview.map((line, i) => /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("p", { className: i === 0 ? "text-[16px] font-semibold" : "mt-0.5 text-[14.5px] text-muted-ink tnum", children: line }, i)) }),
     recentSeconds !== null ? /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("div", { className: "mt-5 rounded-[14px] border border-warning/40 bg-warning-tint p-4", children: [
       /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("p", { className: "text-[14.5px] text-ink", children: fmt2(s.recentConfirm, { n: recentSeconds }) }),
-      /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("div", { className: "mt-3 grid grid-cols-2 gap-2", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("div", { className: "mt-3 flex flex-col-reverse gap-2 sm:grid sm:grid-cols-2", children: [
         /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("button", { type: "button", className: "btn btn-secondary", onClick: onClose, disabled: busy, children: s.cancel ?? "Cancel" }),
         /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("button", { type: "button", className: "btn btn-primary", onClick: () => submit(true), disabled: busy, children: s.yesSeparate })
       ] })
@@ -22034,18 +22212,36 @@ function ConfirmSheet({ s, member, action, currency, currencySymbol, api, onClos
     error && /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(ErrorBox, { message: error })
   ] }) });
 }
-function SuccessPanel({ s, success, countdown, onNext }) {
-  return /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("div", { className: "card px-6 py-10 text-center", role: "status", "aria-live": "polite", children: [
-    /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("span", { className: "mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-success text-white animate-stamp-in", children: /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(LuCheck, { className: "h-8 w-8", "aria-hidden": "true" }) }),
-    /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("h2", { className: "mt-4 text-[24px] font-semibold", children: success.title }),
+function SuccessPanel({ s, success, countdown, busy, onNext, onUndo, onAgain, onOpen }) {
+  return /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("div", { className: "card px-6 py-9 text-center", role: "status", "aria-live": "polite", children: [
+    /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("span", { className: "mx-auto flex h-20 w-20 items-center justify-center rounded-full bg-success text-white animate-stamp-in", children: /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(LuCheck, { className: "h-10 w-10", "aria-hidden": "true" }) }),
+    success.who && /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("p", { className: "mt-4 text-[15px] text-muted-ink", children: success.who }),
+    /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("h2", { className: `${success.who ? "mt-0.5" : "mt-4"} text-[26px] font-semibold`, children: success.title }),
     /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("ul", { className: "mt-2 space-y-1", children: success.lines.map((l, i) => /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("li", { className: i === 0 ? "text-[17px] font-medium" : "text-[15px] text-muted-ink", children: l }, i)) }),
+    success.progress && /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("div", { className: "mx-auto mt-4 max-w-xs", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("div", { className: "flex gap-1", "aria-hidden": "true", children: Array.from({ length: success.progress.need }, (_, i) => /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("span", { className: `h-2.5 flex-1 rounded-full ${i < success.progress.have ? "bg-terracotta" : "bg-beige"}` }, i)) }),
+      /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("p", { className: "mt-1.5 text-[13.5px] text-muted-ink tnum", children: fmt2(s.stampProgress, { have: success.progress.have, need: success.progress.need }) })
+    ] }),
     success.code && /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("p", { className: "mt-4 text-[13px] text-muted-ink", children: [
       s.redemptionCode,
       ": ",
       /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("span", { className: "font-semibold tracking-[0.08em] text-ink", children: success.code })
     ] }),
-    /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("button", { type: "button", className: "btn btn-primary btn-lg mt-7 w-full max-w-xs", onClick: onNext, autoFocus: true, children: s.nextCustomer }),
-    /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("p", { className: "mt-3 text-[13px] text-muted-ink", children: fmt2(s.resetIn, { n: countdown }) })
+    /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("button", { type: "button", className: "btn btn-primary btn-lg mt-7 w-full max-w-xs", onClick: onNext, autoFocus: true, disabled: busy, children: s.nextCustomer }),
+    (onUndo || onAgain) && /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("div", { className: "mx-auto mt-3 grid w-full max-w-xs grid-cols-2 gap-2", children: [
+      onUndo && /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("button", { type: "button", className: "btn btn-secondary", onClick: onUndo, disabled: busy, children: [
+        /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(LuUndo2, { className: "h-[18px] w-[18px] shrink-0", "aria-hidden": "true" }),
+        " ",
+        s.undo
+      ] }),
+      onAgain && /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("button", { type: "button", className: `btn btn-secondary ${onUndo ? "" : "col-span-2"}`, onClick: onAgain, disabled: busy, children: [
+        /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(LuPlus, { className: "h-[18px] w-[18px] shrink-0", "aria-hidden": "true" }),
+        " ",
+        s.oneMore
+      ] })
+    ] }),
+    onOpen && /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("button", { type: "button", className: "mt-3 text-[14px] link", onClick: onOpen, disabled: busy, children: s.openCard }),
+    /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("p", { className: "mt-3 text-[13px] text-muted-ink", children: busy ? s.undoing : fmt2(s.resetIn, { n: countdown }) })
   ] });
 }
 function Scanner({ s, onCode, onClose }) {
@@ -22060,7 +22256,7 @@ function Scanner({ s, onCode, onClose }) {
     /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("button", { type: "button", className: "btn btn-secondary mt-3 w-full", onClick: onClose, children: s.stopScan })
   ] });
 }
-var import_react8, import_jsx_runtime5, fmt2, plural2;
+var import_react8, import_jsx_runtime5, fmt2, plural2, QUICK_KEY;
 var init_StaffTerminal = __esm({
   "src/ui/islands/StaffTerminal.tsx"() {
     "use strict";
@@ -22074,6 +22270,7 @@ var init_StaffTerminal = __esm({
       const [one3, other] = tmpl.split("|");
       return fmt2(n === 1 ? one3 : other ?? one3, { n, ...v });
     };
+    QUICK_KEY = "pk_quick_stamp";
   }
 });
 
@@ -32750,6 +32947,33 @@ function terminalRoutes(r2) {
     ) : await tx((q) => redeemPoints(q, { businessId: biz.id, membershipId: body.membershipId, rewardId: body.rewardId ?? "", actorUserId: ctx.user.id, idempotencyKey: body.idempotencyKey }));
     return json({ result, member: await memberSummary(ctx, biz, body.membershipId) });
   });
+  r2.post("/api/terminal/undo", async (ctx) => {
+    const biz = await terminalBiz(ctx);
+    await rateLimit(`undo:${ctx.user.id}`, 30, 60);
+    const body = parse(undoSchema, (await readBody(ctx)).json);
+    const t = await maybeOne(
+      db,
+      `select id, membership_id, created_at > now() - interval '3 minutes' as recent from loyalty_transactions
+        where operation_id = $1 and business_id = $2 and actor_user_id = $3 and source = 'terminal'
+          and transaction_type = 'earn'
+          and not exists (select 1 from loyalty_transactions r where r.reverses_transaction_id = loyalty_transactions.id)
+        order by created_at, id limit 1`,
+      [body.operationId, biz.id, ctx.user.id]
+    );
+    if (!t) throw new DomainError("not_found", ctx.t.terminal.undoExpired, 404);
+    if (!t.recent) throw new DomainError("conflict", ctx.t.terminal.undoExpired, 409, { reason: "undo_expired" });
+    const result = await tx(
+      (q) => reverseTransaction(q, {
+        businessId: biz.id,
+        transactionId: t.id,
+        wholeOperation: true,
+        reason: "Undone at the counter right after it was added",
+        actorUserId: ctx.user.id,
+        idempotencyKey: body.idempotencyKey
+      })
+    );
+    return json({ result, member: await memberSummary(ctx, biz, t.membership_id) });
+  });
   r2.get("/api/terminal/recent", async (ctx) => {
     const biz = await terminalBiz(ctx);
     const today = localDate(/* @__PURE__ */ new Date(), biz.timezone);
@@ -32768,7 +32992,7 @@ function terminalRoutes(r2) {
     });
   });
 }
-var import_jsx_runtime38, awardSchema, redeemSchema;
+var import_jsx_runtime38, awardSchema, undoSchema, redeemSchema;
 var init_terminal = __esm({
   "src/server/routes/terminal.tsx"() {
     "use strict";
@@ -32796,6 +33020,10 @@ var init_terminal = __esm({
       referenceId: external_exports.string().trim().max(60).optional(),
       usedOtherPromotion: external_exports.boolean().optional(),
       confirmSeparatePurchase: external_exports.boolean().optional(),
+      idempotencyKey: external_exports.string().min(8).max(120)
+    });
+    undoSchema = external_exports.object({
+      operationId: external_exports.string().uuid(),
       idempotencyKey: external_exports.string().min(8).max(120)
     });
     redeemSchema = external_exports.object({

@@ -340,6 +340,80 @@ describe('end-to-end loyalty over HTTP', () => {
   });
 });
 
+describe('one-tap counter: undo', () => {
+  const stamps = async (membershipId: string) =>
+    (await one(db, 'select coalesce(sum(stamps_delta),0)::int as s from loyalty_transactions where membership_id = $1 and programme_id = $2', [membershipId, A.stampProgrammeId])).s;
+  const stampOnce = (c: Client, membershipId: string, extra: Record<string, unknown> = {}) =>
+    c.req('POST', '/api/terminal/award', { json: { membershipId, programmeId: A.stampProgrammeId, quantity: 1, idempotencyKey: key(), ...extra } });
+  let staff: Client;
+  before(async () => {
+    staff = new Client();
+    await staff.signIn(staffAEmail, PASSWORD);
+    await staff.get('/terminal');
+  });
+  // these tests sign in several people; leave the sign-in limit as later tests expect it
+  after(() => db.query('delete from rate_limits'));
+
+  test('staff can undo a stamp they just added, once, and a new scan is not flagged as a double scan', async () => {
+    const m = await makeMember(A, 'Undo Person');
+    const add = await stampOnce(staff, m.membershipId);
+    assert.equal(add.status, 200);
+    assert.equal(await stamps(m.membershipId), 1);
+    const opId = add.json().result.operationId;
+
+    const undo = await staff.req('POST', '/api/terminal/undo', { json: { operationId: opId, idempotencyKey: key() } });
+    assert.equal(undo.status, 200);
+    assert.equal(await stamps(m.membershipId), 0);
+    assert.equal(undo.json().member.programmes.find((p: any) => p.id === A.stampProgrammeId).balance, 0);
+
+    const twice = await staff.req('POST', '/api/terminal/undo', { json: { operationId: opId, idempotencyKey: key() } });
+    assert.equal(twice.status, 404, 'an undone stamp cannot be undone again');
+    assert.equal(await stamps(m.membershipId), 0);
+
+    const again = await stampOnce(staff, m.membershipId);
+    assert.equal(again.status, 200, 'the undone stamp does not trigger the double-scan warning');
+    assert.equal(await stamps(m.membershipId), 1);
+  });
+
+  test('only the person who added it can undo, only at their café, and only for a few minutes', async () => {
+    const m = await makeMember(A, 'Undo Rules');
+    const add = await stampOnce(staff, m.membershipId);
+    const opId = add.json().result.operationId;
+
+    const owner = new Client();
+    await owner.signIn(ownerAEmail, PASSWORD);
+    await owner.get('/terminal');
+    assert.equal((await owner.req('POST', '/api/terminal/undo', { json: { operationId: opId, idempotencyKey: key() } })).status, 404);
+
+    const ownerB = new Client();
+    await ownerB.signIn((await one(db, 'select email from users where id = $1', [B.ownerId])).email, PASSWORD);
+    await ownerB.get('/terminal');
+    assert.equal((await ownerB.req('POST', '/api/terminal/undo', { json: { operationId: opId, idempotencyKey: key() } })).status, 404);
+
+    const customer = new Client();
+    await customer.signIn(customerEmail, PASSWORD);
+    const cu = await customer.req('POST', '/api/terminal/undo', { json: { operationId: opId, idempotencyKey: key() } });
+    assert.ok([401, 403].includes(cu.status), `status ${cu.status}`);
+    assert.equal(await stamps(m.membershipId), 1);
+
+    await db.query(`update loyalty_transactions set created_at = now() - interval '5 minutes' where operation_id = $1`, [opId]);
+    const late = await staff.req('POST', '/api/terminal/undo', { json: { operationId: opId, idempotencyKey: key() } });
+    assert.equal(late.status, 409);
+    assert.equal(await stamps(m.membershipId), 1, 'too late: the owner reverses it from the dashboard instead');
+  });
+
+  test('undoing the stamp that completed a card also cancels the unused reward', async () => {
+    const m = await makeMember(A, 'Undo Card');
+    for (let i = 0; i < 8; i++) assert.equal((await stampOnce(staff, m.membershipId, { confirmSeparatePurchase: true })).status, 200);
+    const last = await stampOnce(staff, m.membershipId, { confirmSeparatePurchase: true });
+    assert.equal(last.json().result.vouchersIssued.length, 1);
+    const undo = await staff.req('POST', '/api/terminal/undo', { json: { operationId: last.json().result.operationId, idempotencyKey: key() } });
+    assert.equal(undo.status, 200);
+    assert.equal(undo.json().member.vouchers.length, 0);
+    assert.equal(undo.json().member.programmes.find((p: any) => p.id === A.stampProgrammeId).balance, 8);
+  });
+});
+
 describe('team and membership flows', () => {
   test('an owner invites staff; only the invited email can accept; staff then use the terminal', async () => {
     const owner = new Client();

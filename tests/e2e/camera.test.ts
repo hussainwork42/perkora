@@ -94,6 +94,8 @@ test('the staff terminal reads a customer’s QR code through the camera', async
     await staff.fill('main input[name=password]', PASSWORD);
     await staff.locator('main form[action="/sign-in"]').first().locator('button[type=submit]').click();
     await staff.waitForURL(/\/terminal/);
+    // quick stamp off, so the scan only opens the card and leaves Maya's balance alone for the demo test
+    await staff.getByRole('switch', { name: 'Quick stamp' }).click();
     await staff.getByRole('button', { name: /Scan customer QR/ }).click();
     await staff.getByText('Maya C.').first().waitFor({ timeout: 15000 });
     assert.ok(await staff.getByRole('button', { name: /Add stamp/ }).first().isVisible());

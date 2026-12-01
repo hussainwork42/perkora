@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { useQrScanner } from './useQrScanner';
-import { LuCamera, LuCheck, LuChevronLeft, LuCircleAlert, LuGift, LuLoaderCircle, LuMinus, LuPlus, LuSearch, LuStamp, LuStar, LuX } from 'react-icons/lu';
+import { LuCamera, LuCheck, LuChevronLeft, LuCircleAlert, LuGift, LuInfo, LuLoaderCircle, LuMinus, LuPlus, LuSearch, LuStamp, LuStar, LuUndo2, LuX, LuZap } from 'react-icons/lu';
 import { parseMoneyToMinor } from '../../shared/format';
 
 type S = Record<string, string>;
@@ -48,6 +48,45 @@ const plural = (tmpl: string, n: number, v: Record<string, string | number> = {}
   return fmt(n === 1 ? one : (other ?? one), { n, ...v });
 };
 
+interface Success {
+  title: string;
+  who?: string;
+  lines: string[];
+  code?: string;
+  progress?: { have: number; need: number };
+  undo?: { operationId: string; memberId: string };
+  again?: Prog;
+}
+
+const QUICK_KEY = 'pk_quick_stamp';
+
+/** The card a scan can stamp without asking: the café has one stamp card and no reward is waiting. */
+function quickProgramme(m: Member): Prog | null {
+  if (m.vouchers.length > 0) return null;
+  const cards = m.programmes.filter((p) => p.type === 'stamps');
+  return cards.length === 1 ? cards[0] : null;
+}
+
+/** What the counter shows after stamps or points were added. */
+function awardSuccess(s: S, d: any, prog: Prog): Success {
+  const r = d.result;
+  const unit = r.programmeType === 'stamps' ? plural(s.stampOne ?? '{n} stamp|{n} stamps', r.credited) : `${r.credited} ${s.points ?? 'points'}`;
+  const lines = [fmt(s.awarded, { n: unit, programme: r.programmeName })];
+  for (const b of r.bonuses ?? []) lines.push(fmt(s.bonusAdded, { campaign: b.campaignName, n: b.amount }));
+  for (const v of r.vouchersIssued ?? []) lines.push(fmt(s.unlocked, { reward: v.rewardName }));
+  for (const c of r.challengeCompletions ?? []) lines.push(fmt(s.challengeDone, { name: c.challengeName }));
+  if (r.duplicate) lines.push(s.duplicate);
+  const after: Prog | undefined = d.member?.programmes?.find((x: Prog) => x.id === prog.id);
+  return {
+    title: s.success,
+    who: d.member?.shortName,
+    lines,
+    progress: after && after.type === 'stamps' && after.stampsRequired ? { have: after.balance, need: after.stampsRequired } : undefined,
+    undo: r.duplicate ? undefined : { operationId: r.operationId, memberId: r.membershipId },
+    again: after && after.type === 'stamps' ? after : undefined,
+  };
+}
+
 function uuid() {
   if (typeof crypto !== 'undefined' && 'randomUUID' in crypto) return crypto.randomUUID();
   return 'k' + Math.random().toString(36).slice(2) + Date.now().toString(36);
@@ -68,7 +107,11 @@ export default function StaffTerminal({ s, csrf, currency, currencySymbol, initi
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [action, setAction] = useState<Action | null>(null);
-  const [success, setSuccess] = useState<{ title: string; lines: string[]; code?: string } | null>(null);
+  const [success, setSuccess] = useState<Success | null>(null);
+  const [notice, setNotice] = useState<string | null>(null);
+  const [quick, setQuick] = useState(true);
+  const [recentFor, setRecentFor] = useState<number | null>(null);
+  const busyRef = useRef(false);
   const [recent, setRecent] = useState<Recent[]>([]);
   const [scanning, setScanning] = useState(false);
   const [countdown, setCountdown] = useState(0);
@@ -99,6 +142,11 @@ export default function StaffTerminal({ s, csrf, currency, currencySymbol, initi
   const loadRecent = () => api('/api/terminal/recent').then((d) => setRecent(d.items)).catch(() => undefined);
 
   useEffect(() => {
+    try {
+      setQuick(localStorage.getItem(QUICK_KEY) !== 'off');
+    } catch {
+      /* storage blocked: keep the default */
+    }
     loadRecent();
     if (initialMemberId) {
       setBusy(true);
@@ -115,6 +163,7 @@ export default function StaffTerminal({ s, csrf, currency, currencySymbol, initi
     let n = 10;
     setCountdown(n);
     const t = setInterval(() => {
+      if (busyRef.current) return; // wait while Undo or Add one more is running
       n -= 1;
       setCountdown(n);
       if (n <= 0) {
@@ -131,6 +180,8 @@ export default function StaffTerminal({ s, csrf, currency, currencySymbol, initi
     setAction(null);
     setSuccess(null);
     setError(null);
+    setNotice(null);
+    setRecentFor(null);
     setCode('');
     setContact('');
     setShowContact(false);
@@ -138,13 +189,87 @@ export default function StaffTerminal({ s, csrf, currency, currencySymbol, initi
     setTimeout(() => codeRef.current?.focus(), 50);
   };
 
-  const lookup = async (payload: Record<string, string>) => {
+  const toggleQuick = () => {
+    const next = !quick;
+    setQuick(next);
+    try {
+      localStorage.setItem(QUICK_KEY, next ? 'on' : 'off');
+    } catch {
+      /* storage blocked */
+    }
+  };
+
+  const explain = (e: any) =>
+    e.code === 'insufficient_balance' ? s.insufficient : navigator.onLine === false ? s.offline : fmt(s.error, { message: e.message });
+
+  /** One tap: add a single stamp straight away. */
+  const stampNow = async (m: Member, prog: Prog, confirmSeparate = false) => {
+    busyRef.current = true;
+    setBusy(true);
+    setError(null);
+    setNotice(null);
+    try {
+      const d = await api('/api/terminal/award', {
+        membershipId: m.id,
+        programmeId: prog.id,
+        quantity: 1,
+        currency,
+        confirmSeparatePurchase: confirmSeparate,
+        idempotencyKey: uuid(),
+      });
+      setMember(d.member);
+      setSuccess(awardSuccess(s, d, prog));
+      loadRecent();
+    } catch (e: any) {
+      setSuccess(null);
+      setMember(m);
+      if (e.code === 'recent_award') {
+        // stamped moments ago: let staff confirm it is a separate purchase
+        setRecentFor(e.details?.secondsAgo ?? 0);
+        setAction({ kind: 'award', prog });
+      } else setError(explain(e));
+    } finally {
+      busyRef.current = false;
+      setBusy(false);
+    }
+  };
+
+  const undo = async (u: NonNullable<Success['undo']>) => {
+    busyRef.current = true;
     setBusy(true);
     setError(null);
     try {
-      const d = await api('/api/terminal/lookup', payload);
+      const d = await api('/api/terminal/undo', { operationId: u.operationId, idempotencyKey: uuid() });
+      setSuccess(null);
       setMember(d.member);
+      setNotice(fmt(s.undoneBody, { name: d.member.shortName }));
+      loadRecent();
+    } catch (e: any) {
+      setError(e.code === 'conflict' || e.code === 'not_found' ? s.undoExpired : explain(e));
+    } finally {
+      busyRef.current = false;
+      setBusy(false);
+    }
+  };
+
+  const lookup = async (payload: Record<string, string>) => {
+    if (busyRef.current) return;
+    busyRef.current = true;
+    setBusy(true);
+    setError(null);
+    setNotice(null);
+    try {
+      const d = await api('/api/terminal/lookup', payload);
       setScanning(false);
+      const m: Member = d.member;
+      const prog = quick ? quickProgramme(m) : null;
+      if (prog) {
+        busyRef.current = false;
+        await stampNow(m, prog);
+        return;
+      }
+      setMember(m);
+      if (quick && m.vouchers.length > 0 && m.programmes.some((p) => p.type === 'stamps')) setNotice(s.rewardWaitingChoose);
     } catch (e: any) {
       setError(
         e.code === 'not_found'
@@ -158,6 +283,7 @@ export default function StaffTerminal({ s, csrf, currency, currencySymbol, initi
                 : fmt(s.error, { message: e.message }),
       );
     } finally {
+      busyRef.current = false;
       setBusy(false);
     }
   };
@@ -178,18 +304,34 @@ export default function StaffTerminal({ s, csrf, currency, currencySymbol, initi
     <div className="mx-auto grid grid-cols-1 max-w-[1100px] gap-5 lg:grid-cols-[1fr_340px]">
       <div className="min-w-0">
         {success ? (
-          <SuccessPanel s={s} success={success} countdown={countdown} onNext={reset} />
-        ) : member ? (
-          <MemberPanel
+          <SuccessPanel
             s={s}
-            member={member}
-            currencySymbol={currencySymbol}
-            onBack={reset}
-            onAction={(a) => {
-              setError(null);
-              setAction(a);
-            }}
+            success={success}
+            countdown={countdown}
+            busy={busy}
+            onNext={reset}
+            onUndo={success.undo ? () => undo(success.undo!) : undefined}
+            onAgain={success.again && member ? () => stampNow(member, success.again!, true) : undefined}
+            onOpen={success.undo && member ? () => setSuccess(null) : undefined}
           />
+        ) : member ? (
+          <>
+            {notice && <InfoBox message={notice} />}
+            <MemberPanel
+              s={s}
+              member={member}
+              quick={quick}
+              busy={busy}
+              currencySymbol={currencySymbol}
+              onBack={reset}
+              onQuick={(p) => stampNow(member, p)}
+              onAction={(a) => {
+                setError(null);
+                setRecentFor(null);
+                setAction(a);
+              }}
+            />
+          </>
         ) : (
           <div className="card p-5 sm:p-6">
             {scanning ? (
@@ -223,6 +365,7 @@ export default function StaffTerminal({ s, csrf, currency, currencySymbol, initi
                 </button>
               </div>
             </form>
+            <QuickToggle s={s} on={quick} onToggle={toggleQuick} />
             {showContact ? (
               <form onSubmit={onSubmitContact as any} className="mt-4">
                 <label htmlFor="member-contact" className="label">
@@ -243,7 +386,7 @@ export default function StaffTerminal({ s, csrf, currency, currencySymbol, initi
             {error && <ErrorBox message={error} />}
           </div>
         )}
-        {member && error && !action && <ErrorBox message={error} />}
+        {(member || success) && error && !action && <ErrorBox message={error} />}
       </div>
 
       <aside className="space-y-4">
@@ -284,15 +427,53 @@ export default function StaffTerminal({ s, csrf, currency, currencySymbol, initi
           currency={currency}
           currencySymbol={currencySymbol}
           api={api}
-          onClose={() => setAction(null)}
+          initialRecentSeconds={recentFor}
+          onClose={() => {
+            setAction(null);
+            setRecentFor(null);
+          }}
           onDone={(m, result) => {
             setMember(m);
             setAction(null);
+            setRecentFor(null);
             setSuccess(result);
             loadRecent();
           }}
         />
       )}
+    </div>
+  );
+}
+
+function InfoBox({ message }: { message: string }) {
+  return (
+    <div role="status" className="mb-3 flex gap-2.5 rounded-[12px] border border-beige bg-cream px-4 py-3 text-[14.5px]">
+      <LuInfo className="mt-0.5 h-[18px] w-[18px] shrink-0 text-muted-ink" aria-hidden="true" />
+      <span>{message}</span>
+    </div>
+  );
+}
+
+function QuickToggle({ s, on, onToggle }: { s: S; on: boolean; onToggle: () => void }) {
+  return (
+    <div className="mt-4 flex items-center gap-3 rounded-[12px] border border-beige bg-cream px-3.5 py-3">
+      <LuZap className="h-5 w-5 shrink-0 text-terracotta-ink" aria-hidden="true" />
+      <span className="min-w-0 flex-1">
+        <span id="quick-label" className="block text-[14.5px] font-semibold">
+          {s.quickStamp}
+        </span>
+        <span className="block text-[13px] text-muted-ink">{s.quickStampHelp}</span>
+      </span>
+      <button
+        type="button"
+        role="switch"
+        aria-checked={on}
+        aria-labelledby="quick-label"
+        onClick={onToggle}
+        className={`relative h-7 w-12 shrink-0 rounded-full transition-colors ${on ? 'bg-espresso' : 'bg-beige'}`}
+      >
+        <span className={`absolute top-1 h-5 w-5 rounded-full bg-paper shadow transition-[left] ${on ? 'left-6' : 'left-1'}`} />
+      </button>
     </div>
   );
 }
@@ -306,7 +487,16 @@ function ErrorBox({ message }: { message: string }) {
   );
 }
 
-function MemberPanel({ s, member, onBack, onAction, currencySymbol }: { s: S; member: Member; onBack: () => void; onAction: (a: Action) => void; currencySymbol: string }) {
+function MemberPanel({ s, member, quick, busy, onBack, onAction, onQuick, currencySymbol }: {
+  s: S;
+  member: Member;
+  quick: boolean;
+  busy: boolean;
+  onBack: () => void;
+  onAction: (a: Action) => void;
+  onQuick: (p: Prog) => void;
+  currencySymbol: string;
+}) {
   return (
     <div className="card overflow-hidden">
       <div className="flex items-center gap-3 border-b border-beige px-5 py-4">
@@ -343,14 +533,28 @@ function MemberPanel({ s, member, onBack, onAction, currencySymbol }: { s: S; me
                 </p>
               )}
             </div>
-            <button
-              type="button"
-              className="btn btn-primary btn-lg shrink-0 sm:w-44"
-              onClick={() => onAction({ kind: 'award', prog: p })}
-            >
-              {p.type === 'stamps' ? <LuStamp className="h-5 w-5" aria-hidden="true" /> : <LuStar className="h-5 w-5" aria-hidden="true" />}
-              {p.type === 'stamps' ? s.addStamp : s.addPoints}
-            </button>
+            <div className="flex shrink-0 flex-col items-stretch gap-1.5 sm:w-44">
+              <button
+                type="button"
+                className="btn btn-primary btn-lg"
+                disabled={busy}
+                onClick={() => (quick && p.type === 'stamps' ? onQuick(p) : onAction({ kind: 'award', prog: p }))}
+              >
+                {busy && quick && p.type === 'stamps' ? (
+                  <LuLoaderCircle className="h-5 w-5 animate-spin" aria-hidden="true" />
+                ) : p.type === 'stamps' ? (
+                  <LuStamp className="h-5 w-5" aria-hidden="true" />
+                ) : (
+                  <LuStar className="h-5 w-5" aria-hidden="true" />
+                )}
+                {p.type === 'stamps' ? s.addStamp : s.addPoints}
+              </button>
+              {quick && p.type === 'stamps' && (
+                <button type="button" className="text-center text-[13.5px] link" onClick={() => onAction({ kind: 'award', prog: p })}>
+                  {s.moreOptions}
+                </button>
+              )}
+            </div>
           </div>
         ))}
 
@@ -408,15 +612,16 @@ function MemberPanel({ s, member, onBack, onAction, currencySymbol }: { s: S; me
   );
 }
 
-function ConfirmSheet({ s, member, action, currency, currencySymbol, api, onClose, onDone }: {
+function ConfirmSheet({ s, member, action, currency, currencySymbol, api, initialRecentSeconds, onClose, onDone }: {
   s: S;
   member: Member;
   action: Action;
   currency: string;
   currencySymbol: string;
   api: (path: string, body?: unknown) => Promise<any>;
+  initialRecentSeconds?: number | null;
   onClose: () => void;
-  onDone: (m: Member, result: { title: string; lines: string[]; code?: string }) => void;
+  onDone: (m: Member, result: Success) => void;
 }) {
   const [key] = useState(uuid);
   const [qty, setQty] = useState(1);
@@ -425,7 +630,7 @@ function ConfirmSheet({ s, member, action, currency, currencySymbol, api, onClos
   const [promo, setPromo] = useState(false);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
-  const [recentSeconds, setRecentSeconds] = useState<number | null>(null);
+  const [recentSeconds, setRecentSeconds] = useState<number | null>(initialRecentSeconds ?? null);
   const firstRef = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
@@ -481,14 +686,7 @@ function ConfirmSheet({ s, member, action, currency, currencySymbol, api, onClos
           confirmSeparatePurchase: confirmSeparate,
           idempotencyKey: key,
         });
-        const r = d.result;
-        const unit = r.programmeType === 'stamps' ? plural(s.stampOne ?? '{n} stamp|{n} stamps', r.credited) : `${r.credited} ${s.points ?? 'points'}`;
-        const lines = [fmt(s.awarded, { n: unit, programme: r.programmeName })];
-        for (const b of r.bonuses ?? []) lines.push(fmt(s.bonusAdded, { campaign: b.campaignName, n: b.amount }));
-        for (const v of r.vouchersIssued ?? []) lines.push(fmt(s.unlocked, { reward: v.rewardName }));
-        for (const c of r.challengeCompletions ?? []) lines.push(fmt(s.challengeDone, { name: c.challengeName }));
-        if (r.duplicate) lines.push(s.duplicate);
-        onDone(d.member, { title: s.success, lines });
+        onDone(d.member, awardSuccess(s, d, action.prog));
       } else if (action.kind === 'voucher') {
         d = await api('/api/terminal/redeem', { membershipId: member.id, kind: 'voucher', customerRewardId: action.voucher.id, idempotencyKey: key });
         onDone(d.member, { title: s.redeemedTitle, lines: [d.result.rewardName, ...(d.result.duplicate ? [s.duplicate] : [])], code: d.result.redemptionCode });
@@ -588,7 +786,7 @@ function ConfirmSheet({ s, member, action, currency, currencySymbol, api, onClos
         {recentSeconds !== null ? (
           <div className="mt-5 rounded-[14px] border border-warning/40 bg-warning-tint p-4">
             <p className="text-[14.5px] text-ink">{fmt(s.recentConfirm, { n: recentSeconds })}</p>
-            <div className="mt-3 grid grid-cols-2 gap-2">
+            <div className="mt-3 flex flex-col-reverse gap-2 sm:grid sm:grid-cols-2">
               <button type="button" className="btn btn-secondary" onClick={onClose} disabled={busy}>
                 {s.cancel ?? 'Cancel'}
               </button>
@@ -616,13 +814,23 @@ function ConfirmSheet({ s, member, action, currency, currencySymbol, api, onClos
   );
 }
 
-function SuccessPanel({ s, success, countdown, onNext }: { s: S; success: { title: string; lines: string[]; code?: string }; countdown: number; onNext: () => void }) {
+function SuccessPanel({ s, success, countdown, busy, onNext, onUndo, onAgain, onOpen }: {
+  s: S;
+  success: Success;
+  countdown: number;
+  busy: boolean;
+  onNext: () => void;
+  onUndo?: () => void;
+  onAgain?: () => void;
+  onOpen?: () => void;
+}) {
   return (
-    <div className="card px-6 py-10 text-center" role="status" aria-live="polite">
-      <span className="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-success text-white animate-stamp-in">
-        <LuCheck className="h-8 w-8" aria-hidden="true" />
+    <div className="card px-6 py-9 text-center" role="status" aria-live="polite">
+      <span className="mx-auto flex h-20 w-20 items-center justify-center rounded-full bg-success text-white animate-stamp-in">
+        <LuCheck className="h-10 w-10" aria-hidden="true" />
       </span>
-      <h2 className="mt-4 text-[24px] font-semibold">{success.title}</h2>
+      {success.who && <p className="mt-4 text-[15px] text-muted-ink">{success.who}</p>}
+      <h2 className={`${success.who ? 'mt-0.5' : 'mt-4'} text-[26px] font-semibold`}>{success.title}</h2>
       <ul className="mt-2 space-y-1">
         {success.lines.map((l, i) => (
           <li key={i} className={i === 0 ? 'text-[17px] font-medium' : 'text-[15px] text-muted-ink'}>
@@ -630,15 +838,44 @@ function SuccessPanel({ s, success, countdown, onNext }: { s: S; success: { titl
           </li>
         ))}
       </ul>
+      {success.progress && (
+        <div className="mx-auto mt-4 max-w-xs">
+          <div className="flex gap-1" aria-hidden="true">
+            {Array.from({ length: success.progress.need }, (_, i) => (
+              <span key={i} className={`h-2.5 flex-1 rounded-full ${i < success.progress!.have ? 'bg-terracotta' : 'bg-beige'}`} />
+            ))}
+          </div>
+          <p className="mt-1.5 text-[13.5px] text-muted-ink tnum">{fmt(s.stampProgress, { have: success.progress.have, need: success.progress.need })}</p>
+        </div>
+      )}
       {success.code && (
         <p className="mt-4 text-[13px] text-muted-ink">
           {s.redemptionCode}: <span className="font-semibold tracking-[0.08em] text-ink">{success.code}</span>
         </p>
       )}
-      <button type="button" className="btn btn-primary btn-lg mt-7 w-full max-w-xs" onClick={onNext} autoFocus>
+      <button type="button" className="btn btn-primary btn-lg mt-7 w-full max-w-xs" onClick={onNext} autoFocus disabled={busy}>
         {s.nextCustomer}
       </button>
-      <p className="mt-3 text-[13px] text-muted-ink">{fmt(s.resetIn, { n: countdown })}</p>
+      {(onUndo || onAgain) && (
+        <div className="mx-auto mt-3 grid w-full max-w-xs grid-cols-2 gap-2">
+          {onUndo && (
+            <button type="button" className="btn btn-secondary" onClick={onUndo} disabled={busy}>
+              <LuUndo2 className="h-[18px] w-[18px] shrink-0" aria-hidden="true" /> {s.undo}
+            </button>
+          )}
+          {onAgain && (
+            <button type="button" className={`btn btn-secondary ${onUndo ? '' : 'col-span-2'}`} onClick={onAgain} disabled={busy}>
+              <LuPlus className="h-[18px] w-[18px] shrink-0" aria-hidden="true" /> {s.oneMore}
+            </button>
+          )}
+        </div>
+      )}
+      {onOpen && (
+        <button type="button" className="mt-3 text-[14px] link" onClick={onOpen} disabled={busy}>
+          {s.openCard}
+        </button>
+      )}
+      <p className="mt-3 text-[13px] text-muted-ink">{busy ? s.undoing : fmt(s.resetIn, { n: countdown })}</p>
     </div>
   );
 }
