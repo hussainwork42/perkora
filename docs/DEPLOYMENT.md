@@ -112,6 +112,10 @@ Perkora sends three kinds of email, all optional: **password reset links** ("For
 | `MAIL_FROM` | `Perkora <info@yourdomain.com>` | Optional. Defaults to `Perkora <SMTP_USER>` |
 | `NOTIFY_EMAIL` | `you@yourdomain.com` | Optional. Where new-message alerts go and where customers' replies land. Defaults to `SMTP_USER` |
 
+## WhatsApp help button
+
+Set `SUPPORT_WHATSAPP` to your WhatsApp number in international format (for example `90533xxxxxxx`; spaces, `+` and dashes are ignored). Café owners then see a **Message us on WhatsApp** button at the top of their Help page, which opens WhatsApp with a short message naming their café. Leave it unset to hide the button.
+
 On Render: the service → **Environment** → add the variables → **Save changes**. The service restarts by itself. Each reply shows in the message thread as *emailed* or, if the mail server refused it, *not sent* with the reason.
 
 ## Scaling notes

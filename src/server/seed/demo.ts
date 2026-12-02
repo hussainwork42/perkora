@@ -70,7 +70,109 @@ interface Persona {
   schedule?: number[];
 }
 
-export async function seedDemo() {
+const DEMO_TEXT = {
+  en: {
+    cafeName: 'Perkora Demo Café',
+    address: 'Harbour Road (fictional address)',
+    cafeDesc: 'A contemporary independent café serving specialty coffee and everyday favourites.',
+    staffInstr: 'Demo: one stamp per coffee drink (up to 2 per order). Ask for the receipt number on orders over €20.',
+    stampsName: 'Coffee Club',
+    stampsElig: 'Any handcrafted coffee drink',
+    stampsTerms: 'Demonstration settings. One stamp per coffee drink, up to two per order. Rewards have no cash value.',
+    pointsName: 'Coffee Points',
+    pointsElig: 'Food and retail purchases',
+    pointsTerms: 'Demonstration settings. 1 point per €1 on food and retail.',
+    rCoffee: 'Free Regular Coffee',
+    rCoffeeD: 'Any regular-size hot or iced coffee',
+    rUpgrade: 'Free Coffee Upgrade',
+    rUpgradeD: 'Upgrade any drink to large, or add an extra shot',
+    rDemoTerms: 'Demonstration reward.',
+    rPastryPts: 'Pastry of Your Choice',
+    rPastryD: 'Any pastry from the counter',
+    rPastry: 'Free Pastry',
+    rCake: 'Birthday Cake Slice',
+    rCakeD: 'A slice of today’s cake',
+    rIced: 'Half-price Iced Latte',
+    rIcedD: '50% off any iced latte',
+    cWelcome: 'Welcome stamp',
+    cWelcomeD: 'Join the Coffee Club and your first stamp is on us.',
+    cWelcomeR: 'Added automatically when you join.',
+    cAfternoon: 'Afternoon Coffee Offer',
+    cAfternoonD: 'Double stamps on weekday afternoons (demonstration setting).',
+    cAfternoonR: 'Show your card for any coffee between 14:00 and 17:00, Monday to Friday.',
+    cFriend: 'Bring a Friend',
+    cFriendD: 'Invite a friend. After their first visit you get 2 stamps and they get a free pastry.',
+    cBirthday: 'Birthday treat',
+    cBirthdayD: 'A slice of cake on us around your birthday.',
+    cBirthdayR: 'Appears in your card in your birthday week.',
+    cSummer: 'Summer Iced Latte Week',
+    cSummerD: 'Draft for next summer: half-price iced lattes for members.',
+    chName: 'Three-day week',
+    chDesc: 'Visit on three different days in a week and get 2 bonus stamps.',
+    cWinBack: 'We miss you',
+    cWinBackD: 'Haven’t seen you in a while — here’s a free pastry with your next coffee.',
+    showCard: 'Show your card at the counter.',
+    bakeryName: 'Lemon Tree Bakery',
+    bakeryDesc: 'A fictional neighbourhood bakery used to show multi-café wallets.',
+    breadCard: 'Bread Card',
+    breadElig: 'Any loaf of bread',
+    sourdough: 'Free Sourdough Loaf',
+  },
+  tr: {
+    cafeName: 'Perkora Demo Kafe',
+    address: 'Liman Yolu (hayali adres)',
+    cafeDesc: 'Nitelikli kahve ve her gün sevilen lezzetler sunan modern, bağımsız bir kafe.',
+    staffInstr: 'Demo: her kahve için bir damga (sipariş başına en fazla 2). 20 € üzeri siparişlerde fiş numarasını isteyin.',
+    stampsName: 'Kahve Kulübü',
+    stampsElig: 'El yapımı her kahve',
+    stampsTerms: 'Demo ayarları. Her kahve için bir damga, sipariş başına en fazla iki. Ödüllerin nakit değeri yoktur.',
+    pointsName: 'Kahve Puanları',
+    pointsElig: 'Yiyecek ve ürün alışverişleri',
+    pointsTerms: 'Demo ayarları. Yiyecek ve ürünlerde her 1 € için 1 puan.',
+    rCoffee: 'Ücretsiz Kahve',
+    rCoffeeD: 'Normal boy sıcak ya da soğuk her kahve',
+    rUpgrade: 'Ücretsiz Boy Yükseltme',
+    rUpgradeD: 'Herhangi bir içeceği büyük boya yükseltin ya da ekstra shot ekleyin',
+    rDemoTerms: 'Demo ödülü.',
+    rPastryPts: 'Dilediğiniz Hamur İşi',
+    rPastryD: 'Tezgâhtan dilediğiniz bir hamur işi',
+    rPastry: 'Ücretsiz Hamur İşi',
+    rCake: 'Doğum Günü Pastası',
+    rCakeD: 'Günün pastasından bir dilim',
+    rIced: 'Yarı Fiyatına Buzlu Latte',
+    rIcedD: 'Tüm buzlu lattelerde %50 indirim',
+    cWelcome: 'Hoş geldin damgası',
+    cWelcomeD: 'Kahve Kulübü’ne katılın, ilk damga bizden.',
+    cWelcomeR: 'Katıldığınızda otomatik olarak eklenir.',
+    cAfternoon: 'Öğleden Sonra Kahve Fırsatı',
+    cAfternoonD: 'Hafta içi öğleden sonraları çift damga (demo ayarı).',
+    cAfternoonR: 'Pazartesi–cuma 14:00–17:00 arası her kahvede kartınızı gösterin.',
+    cFriend: 'Arkadaşını Getir',
+    cFriendD: 'Bir arkadaşınızı davet edin. İlk ziyaretinden sonra size 2 damga, ona ücretsiz bir hamur işi.',
+    cBirthday: 'Doğum günü ikramı',
+    cBirthdayD: 'Doğum gününüzde bir dilim pasta bizden.',
+    cBirthdayR: 'Doğum gününüzün olduğu hafta kartınızda görünür.',
+    cSummer: 'Yaz Buzlu Latte Haftası',
+    cSummerD: 'Gelecek yaz için taslak: üyelere yarı fiyatına buzlu latte.',
+    chName: 'Haftada üç gün',
+    chDesc: 'Bir hafta içinde üç farklı gün gelin, 2 bonus damga kazanın.',
+    cWinBack: 'Sizi özledik',
+    cWinBackD: 'Bir süredir görüşemedik — bir sonraki kahvenizin yanında hamur işi bizden.',
+    showCard: 'Kartınızı tezgâhta gösterin.',
+    bakeryName: 'Limon Ağacı Fırını',
+    bakeryDesc: 'Birden çok kafenin kartlarını göstermek için kullanılan hayali bir mahalle fırını.',
+    breadCard: 'Ekmek Kartı',
+    breadElig: 'Her somun ekmek',
+    sourdough: 'Ücretsiz Ekşi Mayalı Ekmek',
+  },
+} as const;
+
+export type DemoLang = keyof typeof DEMO_TEXT;
+/** Escapes a value for a SQL string literal (demo text only, never user input). */
+const sql = (v: string) => v.replace(/'/g, "''");
+
+export async function seedDemo(lang: DemoLang = 'en') {
+  const T = DEMO_TEXT[lang];
   if (!config().DEMO_MODE) {
     console.log('DEMO_MODE=false — skipping demo data');
     return;
@@ -91,8 +193,11 @@ export async function seedDemo() {
   /* ---------------- accounts */
   const userId = async (name: string, email: string) => {
     const ex = await maybeOne<{ id: string }>(db, 'select id from users where lower(email) = $1', [email]);
-    if (ex) return ex.id;
-    return (await tx((q) => createUser(q, { name, email, password, isDemo: true }))).id;
+    if (ex) {
+      await db.query('update users set locale = $2 where id = $1 and is_demo', [ex.id, lang]);
+      return ex.id;
+    }
+    return (await tx((q) => createUser(q, { name, email, password, locale: lang, isDemo: true }))).id;
   };
   const ownerId = await userId('Aylin Kaya', 'owner@demo.perkora.app');
   const staffId = await userId('Emre Yıldız', 'staff@demo.perkora.app');
@@ -104,8 +209,8 @@ export async function seedDemo() {
     db,
     `insert into businesses (name, slug, owner_user_id, owner_name, business_email, city, address, description, primary_colour, secondary_colour, timezone, default_currency,
         status, onboarding_step, is_demo, activated_at, settings, created_at)
-     values ('Perkora Demo Café', $1, $2, 'Aylin Kaya', 'hello@demo.perkora.app', 'Girne', 'Harbour Road (fictional address)',
-        'A contemporary independent café serving specialty coffee and everyday favourites.', '#3B2925', '#B86F52', $3, 'EUR',
+     values ('${sql(T.cafeName)}', $1, $2, 'Aylin Kaya', 'hello@demo.perkora.app', 'Girne', '${sql(T.address)}',
+        '${sql(T.cafeDesc)}', '#3B2925', '#B86F52', $3, 'EUR',
         'active', 6, true, $4, $5, $4) returning id`,
     [
       DEMO_SLUG,
@@ -114,7 +219,7 @@ export async function seedDemo() {
       new Date(now.getTime() - 130 * 86400000),
       {
         inactivityDays: 21,
-        staffInstructions: 'Demo: one stamp per coffee drink (up to 2 per order). Ask for the receipt number on orders over €20.',
+        staffInstructions: T.staffInstr,
       },
     ],
   );
@@ -127,21 +232,21 @@ export async function seedDemo() {
   const start = addDays(today, -130);
   const stamps = await one<{ id: string }>(
     db,
-    `insert into loyalty_programmes (business_id, name, programme_type, config, terms, created_at) values ($1, 'Coffee Club', 'stamps', $2, $3, $4) returning id`,
+    `insert into loyalty_programmes (business_id, name, programme_type, config, terms, created_at) values ($1, '${sql(T.stampsName)}', 'stamps', $2, $3, $4) returning id`,
     [
       B,
-      { stampsRequired: 9, eligiblePurchase: 'Any handcrafted coffee drink', maxStampsPerTransaction: 2, allowWithOtherPromotions: false },
-      'Demonstration settings. One stamp per coffee drink, up to two per order. Rewards have no cash value.',
+      { stampsRequired: 9, eligiblePurchase: T.stampsElig, maxStampsPerTransaction: 2, allowWithOtherPromotions: false },
+      T.stampsTerms,
       new Date(now.getTime() - 130 * 86400000),
     ],
   );
   const points = await one<{ id: string }>(
     db,
-    `insert into loyalty_programmes (business_id, name, programme_type, config, terms, created_at) values ($1, 'Coffee Points', 'points', $2, $3, $4) returning id`,
+    `insert into loyalty_programmes (business_id, name, programme_type, config, terms, created_at) values ($1, '${sql(T.pointsName)}', 'points', $2, $3, $4) returning id`,
     [
       B,
-      { earnMode: 'per_currency_unit', pointsPerUnit: 1, pointsPerPurchase: 10, minSpendMinor: 0, maxPointsPerTransaction: 300, eligiblePurchase: 'Food and retail purchases', allowWithOtherPromotions: true },
-      'Demonstration settings. 1 point per €1 on food and retail.',
+      { earnMode: 'per_currency_unit', pointsPerUnit: 1, pointsPerPurchase: 10, minSpendMinor: 0, maxPointsPerTransaction: 300, eligiblePurchase: T.pointsElig, allowWithOtherPromotions: true },
+      T.pointsTerms,
       new Date(now.getTime() - 130 * 86400000),
     ],
   );
@@ -150,12 +255,12 @@ export async function seedDemo() {
     const r = await one<{ id: string }>(db, `insert into rewards (business_id, ${keys.join(', ')}) values ($1, ${keys.map((_, i) => `$${i + 2}`).join(', ')}) returning id`, [B, ...Object.values(cols)]);
     return r.id;
   };
-  await reward({ programme_id: stamps.id, name: 'Free Regular Coffee', description: 'Any regular-size hot or iced coffee', reward_type: 'free_item', icon: 'coffee', stamps_cost: 9, is_card_reward: true, validity_days: 30 });
-  const upgradeId = await reward({ programme_id: points.id, name: 'Free Coffee Upgrade', description: 'Upgrade any drink to large, or add an extra shot', reward_type: 'free_upgrade', icon: 'cup', points_cost: 30, terms: 'Demonstration reward.' });
-  const pastryPtsId = await reward({ programme_id: points.id, name: 'Pastry of Your Choice', description: 'Any pastry from the counter', reward_type: 'free_item', icon: 'croissant', points_cost: 45 });
-  const freePastryId = await reward({ name: 'Free Pastry', description: 'Any pastry from the counter', reward_type: 'free_item', icon: 'croissant', validity_days: 14 });
-  const cakeId = await reward({ name: 'Birthday Cake Slice', description: 'A slice of today’s cake', reward_type: 'free_item', icon: 'cake', validity_days: 14 });
-  await reward({ name: 'Half-price Iced Latte', description: '50% off any iced latte', reward_type: 'discount', icon: 'percent', validity_days: 7, status: 'inactive' });
+  await reward({ programme_id: stamps.id, name: T.rCoffee, description: T.rCoffeeD, reward_type: 'free_item', icon: 'coffee', stamps_cost: 9, is_card_reward: true, validity_days: 30 });
+  const upgradeId = await reward({ programme_id: points.id, name: T.rUpgrade, description: T.rUpgradeD, reward_type: 'free_upgrade', icon: 'cup', points_cost: 30, terms: T.rDemoTerms });
+  const pastryPtsId = await reward({ programme_id: points.id, name: T.rPastryPts, description: T.rPastryD, reward_type: 'free_item', icon: 'croissant', points_cost: 45 });
+  const freePastryId = await reward({ name: T.rPastry, description: T.rPastryD, reward_type: 'free_item', icon: 'croissant', validity_days: 14 });
+  const cakeId = await reward({ name: T.rCake, description: T.rCakeD, reward_type: 'free_item', icon: 'cake', validity_days: 14 });
+  await reward({ name: T.rIced, description: T.rIcedD, reward_type: 'discount', icon: 'percent', validity_days: 7, status: 'inactive' });
 
   /* ---------------- campaigns & challenge (exist before history so bonuses apply) */
   const camp = async (cols: Record<string, unknown>) => {
@@ -164,32 +269,32 @@ export async function seedDemo() {
     return (await one<{ id: string }>(db, `insert into campaigns (business_id, ${keys.join(', ')}) values ($1, ${keys.map((_, i) => `$${i + 2}`).join(', ')}) returning id`, [B, ...Object.values(cols)])).id;
   };
   await camp({
-    name: 'Welcome stamp',
-    description: 'Join the Coffee Club and your first stamp is on us.',
+    name: T.cWelcome,
+    description: T.cWelcomeD,
     campaign_type: 'welcome',
     status: 'published',
     start_date: start,
     benefit: { kind: 'bonus', programmeId: stamps.id, mode: 'flat', amount: 1 },
-    redemption_instructions: 'Added automatically when you join.',
+    redemption_instructions: T.cWelcomeR,
     is_public: true,
     published_at: new Date(now.getTime() - 130 * 86400000),
   });
   await camp({
-    name: 'Afternoon Coffee Offer',
-    description: 'Double stamps on weekday afternoons (demonstration setting).',
+    name: T.cAfternoon,
+    description: T.cAfternoonD,
     campaign_type: 'weekday',
     status: 'published',
     start_date: addDays(today, -45),
     end_date: addDays(today, 30),
     benefit: { kind: 'bonus', programmeId: stamps.id, mode: 'multiplier', amount: 2 },
     eligibility: { weekdays: [1, 2, 3, 4, 5], startTime: '14:00', endTime: '17:00' },
-    redemption_instructions: 'Show your card for any coffee between 14:00 and 17:00, Monday to Friday.',
+    redemption_instructions: T.cAfternoonR,
     is_public: true,
     published_at: new Date(now.getTime() - 45 * 86400000),
   });
   const referralId = await camp({
-    name: 'Bring a Friend',
-    description: 'Invite a friend. After their first visit you get 2 stamps and they get a free pastry.',
+    name: T.cFriend,
+    description: T.cFriendD,
     campaign_type: 'referral',
     status: 'published',
     start_date: addDays(today, -90),
@@ -198,20 +303,20 @@ export async function seedDemo() {
     published_at: new Date(now.getTime() - 90 * 86400000),
   });
   await camp({
-    name: 'Birthday treat',
-    description: 'A slice of cake on us around your birthday.',
+    name: T.cBirthday,
+    description: T.cBirthdayD,
     campaign_type: 'birthday',
     status: 'published',
     start_date: start,
     benefit: { kind: 'voucher', rewardId: cakeId },
     config: { windowDays: 7 },
-    redemption_instructions: 'Appears in your card in your birthday week.',
+    redemption_instructions: T.cBirthdayR,
     is_public: true,
     published_at: new Date(now.getTime() - 130 * 86400000),
   });
   await camp({
-    name: 'Summer Iced Latte Week',
-    description: 'Draft for next summer: half-price iced lattes for members.',
+    name: T.cSummer,
+    description: T.cSummerD,
     campaign_type: 'limited_time',
     status: 'draft',
     start_date: addDays(today, 200),
@@ -220,7 +325,7 @@ export async function seedDemo() {
   });
   await db.query(
     `insert into challenges (business_id, name, description, rule_type, required_count, period, start_date, end_date, reward_kind, bonus_programme_id, bonus_amount, max_completions_per_customer, status)
-     values ($1, 'Three-day week', 'Visit on three different days in a week and get 2 bonus stamps.', 'distinct_days', 3, 'week', $2, $3, 'bonus', $4, 2, 12, 'active')`,
+     values ($1, '${sql(T.chName)}', '${sql(T.chDesc)}', 'distinct_days', 3, 'week', $2, $3, 'bonus', $4, 2, 12, 'active')`,
     [B, addDays(today, -60), addDays(today, 60), stamps.id],
   );
 
@@ -379,8 +484,8 @@ export async function seedDemo() {
 
   /* ---------------- win-back vouchers for members who drifted away */
   const winBackId = await camp({
-    name: 'We miss you',
-    description: 'Haven’t seen you in a while — here’s a free pastry with your next coffee.',
+    name: T.cWinBack,
+    description: T.cWinBackD,
     campaign_type: 'win_back',
     status: 'published',
     start_date: addDays(today, -3),
@@ -388,7 +493,7 @@ export async function seedDemo() {
     target_segment: 'inactive',
     benefit: { kind: 'voucher', rewardId: freePastryId },
     usage_limit_per_customer: 1,
-    redemption_instructions: 'Show your card at the counter.',
+    redemption_instructions: T.showCard,
     is_public: false,
     published_at: new Date(now.getTime() - 3 * 86400000),
   });
@@ -404,7 +509,7 @@ export async function seedDemo() {
   const bakery = await one<{ id: string }>(
     db,
     `insert into businesses (name, slug, owner_user_id, owner_name, city, description, primary_colour, secondary_colour, timezone, default_currency, status, onboarding_step, is_demo, activated_at)
-     values ('Lemon Tree Bakery', 'lemon-tree-bakery-demo', $1, 'Sophie Ward', 'Lefkoşa', 'A fictional neighbourhood bakery used to show multi-café wallets.', '#5C6851', '#C18A35', $2, 'TRY', 'active', 6, true, now() - interval '60 days')
+     values ('${sql(T.bakeryName)}', 'lemon-tree-bakery-demo', $1, 'Sophie Ward', 'Lefkoşa', '${sql(T.bakeryDesc)}', '#5C6851', '#C18A35', $2, 'TRY', 'active', 6, true, now() - interval '60 days')
      returning id`,
     [bakeryOwnerId, TZ],
   );
@@ -412,10 +517,10 @@ export async function seedDemo() {
   await db.query(`insert into subscriptions (business_id, plan_id, status, payment_status, notes) values ($1, 'basic', 'demo', 'not_configured', 'Demonstration account')`, [bakery.id]);
   const bStamps = await one<{ id: string }>(
     db,
-    `insert into loyalty_programmes (business_id, name, programme_type, config) values ($1, 'Bread Card', 'stamps', $2) returning id`,
-    [bakery.id, { stampsRequired: 6, eligiblePurchase: 'Any loaf of bread', maxStampsPerTransaction: 1, allowWithOtherPromotions: false }],
+    `insert into loyalty_programmes (business_id, name, programme_type, config) values ($1, '${sql(T.breadCard)}', 'stamps', $2) returning id`,
+    [bakery.id, { stampsRequired: 6, eligiblePurchase: T.breadElig, maxStampsPerTransaction: 1, allowWithOtherPromotions: false }],
   );
-  await db.query(`insert into rewards (business_id, programme_id, name, reward_type, icon, stamps_cost, is_card_reward, validity_days) values ($1, $2, 'Free Sourdough Loaf', 'free_item', 'gift', 6, true, 21)`, [bakery.id, bStamps.id]);
+  await db.query(`insert into rewards (business_id, programme_id, name, reward_type, icon, stamps_cost, is_card_reward, validity_days) values ($1, $2, '${sql(T.sourdough)}', 'free_item', 'gift', 6, true, 21)`, [bakery.id, bStamps.id]);
   const mayaCustomer = customerIds.get('Maya Collins')!;
   const bm = await tx((q) => joinBusiness(q, { businessId: bakery.id, customerId: mayaCustomer, source: 'demo', marketingConsent: false, now: new Date(now.getTime() - 20 * 86400000) }));
   for (const daysAgo of [18, 11, 4]) {
@@ -429,7 +534,7 @@ export async function seedDemo() {
 }
 
 /** Delete demo records only (businesses/customers/users flagged is_demo), then rebuild. */
-export async function resetDemoData() {
+export async function resetDemoData(lang: DemoLang = 'en') {
   await tx(async (q: Queryable) => {
     const ids = (await many<{ id: string }>(q, 'select id from businesses where is_demo')).map((r) => r.id);
     if (ids.length) {
@@ -467,5 +572,5 @@ export async function resetDemoData() {
     );
   });
   console.log('demo data removed');
-  await seedDemo();
+  await seedDemo(lang);
 }

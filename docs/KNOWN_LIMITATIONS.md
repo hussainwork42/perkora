@@ -28,11 +28,11 @@ Read this before selling Perkora or putting a real café on it. Everything below
 - **No automatic expiry of stamps or points.** Rewards (vouchers) can have an expiry period. Stamp and point balances do not expire.
 - **Photography and images.** The marketing site uses illustrations and interface mock-ups, not photographs. Café logos are stored in PostgreSQL (`uploads` table, 1 MB limit, PNG, JPEG or WebP checked by content), which is fine at this scale. Move them to object storage if many cafés upload images.
 - **Analytics are descriptive.** They count what happened, using the definitions in [METRICS.md](METRICS.md). They do not claim revenue uplift, because Perkora cannot see sales that did not go through the terminal.
-- **Pricing is a proposal.** Basic €9 and Premium €19 per month are shown as introductory proposals. Plan prices, limits and features are editable in the platform admin. There are no discount codes or countdowns.
+- **Pricing is a pilot price.** Basic €50 and Premium €75 per month are shown as introductory pilot prices (set in the platform admin; the database starts with €9 and €19 until changed there). Plan prices, limits and features are editable in the platform admin. There are no discount codes or countdowns.
 
 ## Legal and company details
 
-- The privacy policy and terms of service are carefully written drafts, not legal advice. They must be reviewed by a lawyer familiar with TRNC law and GDPR-style obligations, with real company details added, before taking real customer data.
+- The privacy policy and terms of service were written for this build and are not legal advice. The "draft" notice was taken off the terms page on 3 December 2026 at the owner's request; the text should still be reviewed by a lawyer familiar with TRNC law and GDPR-style obligations, with real company details added, before taking real customer data.
 - No company registration number, address or phone number appears anywhere, because none was provided. Add them before launch.
 - There are no testimonials, customer logos, partner claims or customer counts. Add them only when they are real.
 

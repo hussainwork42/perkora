@@ -196,18 +196,6 @@ export function LegalPage({ kind }: { kind: 'privacy' | 'terms' }) {
   );
 }
 
-function DraftNotice() {
-  return (
-    <div className="my-6">
-      <Alert tone="warning" title="Template for the pilot — not legal advice">
-        This text describes how the Perkora software handles data. It has not been reviewed by a lawyer. Before commercial launch, the operator must review it against the privacy,
-        consumer-protection, electronic-marketing and data-retention rules that apply in Northern Cyprus and anywhere else customers are located, and add the operator’s legal name and
-        contact details.
-      </Alert>
-    </div>
-  );
-}
-
 function PrivacyContent() {
   return (
     <>
@@ -326,8 +314,7 @@ function TermsContent() {
   return (
     <>
       <h1 className="text-[38px] font-semibold tracking-[-0.03em]">Terms of service</h1>
-      <p className="text-muted-ink">Draft for pilot use. Last updated 27 October 2026.</p>
-      <DraftNotice />
+      <p className="text-muted-ink">Last updated 3 December 2026.</p>
       <h2>The service</h2>
       <p>Perkora is software that lets cafés run digital loyalty programmes. Each café sets its own programme rules, rewards and offers and is responsible for honouring them.</p>
       <h2>For customers</h2>

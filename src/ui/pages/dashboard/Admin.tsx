@@ -1,4 +1,4 @@
-import { LuCheck, LuDownload, LuPrinter, LuX } from 'react-icons/lu';
+import { LuCheck, LuDownload, LuMessageCircle, LuPrinter, LuX } from 'react-icons/lu';
 import { DashboardLayout } from '../../layouts/DashboardLayout';
 import { Alert, Badge, Button, Card, CardHeader, Checkbox, Field, Form, Input, PageHeader, Select, Tabs, Textarea } from '../../components/ui';
 import { CafeMark, Logo, StampGrid } from '../../components/brand';
@@ -606,11 +606,27 @@ export function SubscriptionPage({ biz, plans, sub, usage }: {
 
 /* ================================================================ help */
 
-export function HelpPage({ biz }: { biz: BusinessContext }) {
+export function HelpPage({ biz, whatsapp }: { biz: BusinessContext; whatsapp?: string }) {
   const s = biz.settings;
   return (
     <DashboardLayout biz={biz} active="help">
       <PageHeader title={L('Help')} description={L('How to run your programme day to day.')} />
+      {whatsapp && (
+        <Card className="mb-4 flex flex-col gap-4 p-6 sm:flex-row sm:items-center sm:justify-between">
+          <div>
+            <h2 className="text-[17px] font-semibold">{L('Need a hand?')}</h2>
+            <p className="mt-1 text-[14.5px] text-muted-ink">{L('Message the Perkora team on WhatsApp. We usually reply the same day.')}</p>
+          </div>
+          <a
+            href={`https://wa.me/${whatsapp}?text=${encodeURIComponent(L('Hello, I need help with Perkora for {0}.', { 0: biz.name }))}`}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="btn btn-primary shrink-0"
+          >
+            <LuMessageCircle className="h-4 w-4" aria-hidden="true" /> {L('Message us on WhatsApp')}
+          </a>
+        </Card>
+      )}
       <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
         <Card className="p-6">
           <h2 className="text-[17px] font-semibold">{L('At the counter')}</h2>

@@ -416,7 +416,7 @@ export function dashboardSettingsRoutes(r: Router) {
     }),
   );
 
-  r.get('/dashboard/help', withBiz({}, async (ctx, biz) => render(ctx, <HelpPage biz={biz} />, { title: 'Help', noindex: true })));
+  r.get('/dashboard/help', withBiz({}, async (ctx, biz) => render(ctx, <HelpPage biz={biz} whatsapp={config().SUPPORT_WHATSAPP} />, { title: 'Help', noindex: true })));
 }
 
 export { loadBusinessContext };

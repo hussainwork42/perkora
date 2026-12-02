@@ -19,7 +19,7 @@ export async function seedAll() {
   await seedDemo();
 }
 
-export async function resetDemo() {
+export async function resetDemo(lang: 'en' | 'tr' = 'en') {
   const { resetDemoData } = await import('./demo');
-  await resetDemoData();
+  await resetDemoData(lang);
 }

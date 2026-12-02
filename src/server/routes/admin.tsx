@@ -558,9 +558,21 @@ export function adminRoutes(r: Router) {
               Resetting deletes only records marked as demo (the demo cafés, their fictional customers and demo guest accounts) and recreates them. Real cafés and customers are never touched.
             </Alert>
             {config().DEMO_MODE ? (
-              <Form action="/admin/demo/reset" className="mt-4">
-                <Button variant="danger">Reset demo data</Button>
-              </Form>
+              <>
+                <p className="mt-5 text-[14px] text-muted-ink">
+                  Choose the language for the demo café’s rewards, offers and texts. Pick Turkish before a visit to a Turkish-speaking owner; the demo owner and staff accounts open in that language too.
+                </p>
+                <div className="mt-3 flex flex-wrap gap-3">
+                  <Form action="/admin/demo/reset">
+                    <input type="hidden" name="lang" value="en" />
+                    <Button variant="danger">Reset demo in English</Button>
+                  </Form>
+                  <Form action="/admin/demo/reset">
+                    <input type="hidden" name="lang" value="tr" />
+                    <Button variant="danger">Reset demo in Turkish</Button>
+                  </Form>
+                </div>
+              </>
             ) : (
               <p className="mt-4 text-[14px] text-muted-ink">Demo mode is off (DEMO_MODE=false).</p>
             )}
@@ -575,10 +587,11 @@ export function adminRoutes(r: Router) {
     '/admin/demo/reset',
     guard(async (ctx) => {
       if (!config().DEMO_MODE) throw notFound();
+      const lang = field(await readBody(ctx), 'lang') === 'tr' ? 'tr' : 'en';
       const { resetDemoData } = await import('../seed/demo');
-      await resetDemoData();
-      await adminAudit(ctx, 'admin.demo_reset', 'demo', 'all');
-      return redirect(ctx, '/admin/demo', { type: 'success', message: 'Demo data reset.' });
+      await resetDemoData(lang);
+      await adminAudit(ctx, 'admin.demo_reset', 'demo', lang);
+      return redirect(ctx, '/admin/demo', { type: 'success', message: lang === 'tr' ? 'Demo data reset in Turkish.' : 'Demo data reset in English.' });
     }),
   );
 }

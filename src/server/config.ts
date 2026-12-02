@@ -30,6 +30,13 @@ const schema = z.object({
   MAIL_FROM: z.string().optional(),
   /** Where new website messages are announced by email (defaults to the SMTP account). */
   NOTIFY_EMAIL: z.string().optional(),
+  // Optional: WhatsApp number for the "Message us on WhatsApp" button on the owner Help page.
+  // International format, digits only (spaces, + and dashes are ignored), e.g. 90533xxxxxxx.
+  SUPPORT_WHATSAPP: z
+    .string()
+    .optional()
+    .transform((v) => (v ? v.replace(/\D/g, '') : undefined))
+    .refine((v) => !v || (v.length >= 8 && v.length <= 15), 'SUPPORT_WHATSAPP must be a phone number in international format'),
 });
 
 export type Config = z.infer<typeof schema>;

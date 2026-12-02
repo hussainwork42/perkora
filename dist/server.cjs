@@ -4206,7 +4206,10 @@ var init_config = __esm({
       SMTP_PASS: external_exports.string().optional(),
       MAIL_FROM: external_exports.string().optional(),
       /** Where new website messages are announced by email (defaults to the SMTP account). */
-      NOTIFY_EMAIL: external_exports.string().optional()
+      NOTIFY_EMAIL: external_exports.string().optional(),
+      // Optional: WhatsApp number for the "Message us on WhatsApp" button on the owner Help page.
+      // International format, digits only (spaces, + and dashes are ignored), e.g. 90533xxxxxxx.
+      SUPPORT_WHATSAPP: external_exports.string().optional().transform((v) => v ? v.replace(/\D/g, "") : void 0).refine((v) => !v || v.length >= 8 && v.length <= 15, "SUPPORT_WHATSAPP must be a phone number in international format")
     });
     cached = null;
   }
@@ -7761,6 +7764,10 @@ var init_owner_tr = __esm({
       "How numbers are calculated": "Say\u0131lar nas\u0131l hesaplan\u0131r",
       "Customer groups": "M\xFC\u015Fteri gruplar\u0131",
       "Need help?": "Yard\u0131m m\u0131 laz\u0131m?",
+      "Need a hand?": "Yard\u0131ma m\u0131 ihtiyac\u0131n\u0131z var?",
+      "Message the Perkora team on WhatsApp. We usually reply the same day.": "Perkora ekibine WhatsApp\u2019tan yaz\u0131n. Genellikle ayn\u0131 g\xFCn yan\u0131t veririz.",
+      "Hello, I need help with Perkora for {0}.": "Merhaba, {0} i\xE7in Perkora konusunda yard\u0131ma ihtiyac\u0131m var.",
+      "Message us on WhatsApp": "WhatsApp\u2019tan yaz\u0131n",
       "Contact the Perkora team": "Perkora ekibine yaz\u0131n",
       "This invitation isn\u2019t valid": "Bu davet ge\xE7erli de\u011Fil",
       "It may have expired, been revoked or already been used. Ask the caf\xE9 owner for a new link.": "S\xFCresi dolmu\u015F, iptal edilmi\u015F ya da kullan\u0131lm\u0131\u015F olabilir. Kafe sahibinden yeni bir ba\u011Flant\u0131 isteyin.",
@@ -31011,9 +31018,6 @@ function DemoRequestPage({ kind, values = {}, errors = {}, done }) {
 function LegalPage({ kind }) {
   return /* @__PURE__ */ (0, import_jsx_runtime28.jsx)(MarketingLayout, { children: /* @__PURE__ */ (0, import_jsx_runtime28.jsx)("article", { className: "prose-legal mx-auto max-w-[760px] px-4 pt-14 sm:px-6", children: kind === "privacy" ? /* @__PURE__ */ (0, import_jsx_runtime28.jsx)(PrivacyContent, {}) : /* @__PURE__ */ (0, import_jsx_runtime28.jsx)(TermsContent, {}) }) });
 }
-function DraftNotice() {
-  return /* @__PURE__ */ (0, import_jsx_runtime28.jsx)("div", { className: "my-6", children: /* @__PURE__ */ (0, import_jsx_runtime28.jsx)(Alert, { tone: "warning", title: "Template for the pilot \u2014 not legal advice", children: "This text describes how the Perkora software handles data. It has not been reviewed by a lawyer. Before commercial launch, the operator must review it against the privacy, consumer-protection, electronic-marketing and data-retention rules that apply in Northern Cyprus and anywhere else customers are located, and add the operator\u2019s legal name and contact details." }) });
-}
 function PrivacyContent() {
   return /* @__PURE__ */ (0, import_jsx_runtime28.jsxs)(import_jsx_runtime28.Fragment, { children: [
     /* @__PURE__ */ (0, import_jsx_runtime28.jsx)("h1", { className: "text-[38px] font-semibold tracking-[-0.03em]", children: "Privacy policy" }),
@@ -31120,8 +31124,7 @@ function PrivacyContent() {
 function TermsContent() {
   return /* @__PURE__ */ (0, import_jsx_runtime28.jsxs)(import_jsx_runtime28.Fragment, { children: [
     /* @__PURE__ */ (0, import_jsx_runtime28.jsx)("h1", { className: "text-[38px] font-semibold tracking-[-0.03em]", children: "Terms of service" }),
-    /* @__PURE__ */ (0, import_jsx_runtime28.jsx)("p", { className: "text-muted-ink", children: "Draft for pilot use. Last updated 27 October 2026." }),
-    /* @__PURE__ */ (0, import_jsx_runtime28.jsx)(DraftNotice, {}),
+    /* @__PURE__ */ (0, import_jsx_runtime28.jsx)("p", { className: "text-muted-ink", children: "Last updated 3 December 2026." }),
     /* @__PURE__ */ (0, import_jsx_runtime28.jsx)("h2", { children: "The service" }),
     /* @__PURE__ */ (0, import_jsx_runtime28.jsx)("p", { children: "Perkora is software that lets caf\xE9s run digital loyalty programmes. Each caf\xE9 sets its own programme rules, rewards and offers and is responsible for honouring them." }),
     /* @__PURE__ */ (0, import_jsx_runtime28.jsx)("h2", { children: "For customers" }),
@@ -36164,10 +36167,30 @@ function SubscriptionPage({ biz, plans, sub, usage }) {
     /* @__PURE__ */ (0, import_jsx_runtime45.jsx)("p", { className: "mt-4 text-[13px] text-muted-ink", children: L("Prices are introductory proposals and may change. Taxes, payment processing fees and messaging charges may be additional.") })
   ] });
 }
-function HelpPage({ biz }) {
+function HelpPage({ biz, whatsapp }) {
   const s = biz.settings;
   return /* @__PURE__ */ (0, import_jsx_runtime45.jsxs)(DashboardLayout, { biz, active: "help", children: [
     /* @__PURE__ */ (0, import_jsx_runtime45.jsx)(PageHeader, { title: L("Help"), description: L("How to run your programme day to day.") }),
+    whatsapp && /* @__PURE__ */ (0, import_jsx_runtime45.jsxs)(Card, { className: "mb-4 flex flex-col gap-4 p-6 sm:flex-row sm:items-center sm:justify-between", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime45.jsxs)("div", { children: [
+        /* @__PURE__ */ (0, import_jsx_runtime45.jsx)("h2", { className: "text-[17px] font-semibold", children: L("Need a hand?") }),
+        /* @__PURE__ */ (0, import_jsx_runtime45.jsx)("p", { className: "mt-1 text-[14.5px] text-muted-ink", children: L("Message the Perkora team on WhatsApp. We usually reply the same day.") })
+      ] }),
+      /* @__PURE__ */ (0, import_jsx_runtime45.jsxs)(
+        "a",
+        {
+          href: `https://wa.me/${whatsapp}?text=${encodeURIComponent(L("Hello, I need help with Perkora for {0}.", { 0: biz.name }))}`,
+          target: "_blank",
+          rel: "noopener noreferrer",
+          className: "btn btn-primary shrink-0",
+          children: [
+            /* @__PURE__ */ (0, import_jsx_runtime45.jsx)(LuMessageCircle, { className: "h-4 w-4", "aria-hidden": "true" }),
+            " ",
+            L("Message us on WhatsApp")
+          ]
+        }
+      )
+    ] }),
     /* @__PURE__ */ (0, import_jsx_runtime45.jsxs)("div", { className: "grid grid-cols-1 gap-4 lg:grid-cols-2", children: [
       /* @__PURE__ */ (0, import_jsx_runtime45.jsxs)(Card, { className: "p-6", children: [
         /* @__PURE__ */ (0, import_jsx_runtime45.jsx)("h2", { className: "text-[17px] font-semibold", children: L("At the counter") }),
@@ -36617,7 +36640,7 @@ function dashboardSettingsRoutes(r2) {
       return redirect(ctx, "/dashboard/subscription", { type: "success", message: `Request sent. Our team will confirm the ${plan.name} plan with you before anything changes.` });
     })
   );
-  r2.get("/dashboard/help", withBiz({}, async (ctx, biz) => render(ctx, /* @__PURE__ */ (0, import_jsx_runtime46.jsx)(HelpPage, { biz }), { title: "Help", noindex: true })));
+  r2.get("/dashboard/help", withBiz({}, async (ctx, biz) => render(ctx, /* @__PURE__ */ (0, import_jsx_runtime46.jsx)(HelpPage, { biz, whatsapp: config().SUPPORT_WHATSAPP }), { title: "Help", noindex: true })));
 }
 var import_node_crypto6, import_jsx_runtime46, appUrl;
 var init_dashboard_settings = __esm({
@@ -38948,7 +38971,8 @@ function zoned(dateStr, hour, minute, tz = TZ) {
   }
   return new Date(guess);
 }
-async function seedDemo() {
+async function seedDemo(lang = "en") {
+  const T = DEMO_TEXT[lang];
   if (!config().DEMO_MODE) {
     console.log("DEMO_MODE=false \u2014 skipping demo data");
     return;
@@ -38967,8 +38991,11 @@ async function seedDemo() {
   const pick = (a) => a[Math.floor(rand() * a.length)];
   const userId = async (name, email) => {
     const ex = await maybeOne(db, "select id from users where lower(email) = $1", [email]);
-    if (ex) return ex.id;
-    return (await tx((q) => createUser(q, { name, email, password, isDemo: true }))).id;
+    if (ex) {
+      await db.query("update users set locale = $2 where id = $1 and is_demo", [ex.id, lang]);
+      return ex.id;
+    }
+    return (await tx((q) => createUser(q, { name, email, password, locale: lang, isDemo: true }))).id;
   };
   const ownerId = await userId("Aylin Kaya", "owner@demo.perkora.app");
   const staffId = await userId("Emre Y\u0131ld\u0131z", "staff@demo.perkora.app");
@@ -38978,8 +39005,8 @@ async function seedDemo() {
     db,
     `insert into businesses (name, slug, owner_user_id, owner_name, business_email, city, address, description, primary_colour, secondary_colour, timezone, default_currency,
         status, onboarding_step, is_demo, activated_at, settings, created_at)
-     values ('Perkora Demo Caf\xE9', $1, $2, 'Aylin Kaya', 'hello@demo.perkora.app', 'Girne', 'Harbour Road (fictional address)',
-        'A contemporary independent caf\xE9 serving specialty coffee and everyday favourites.', '#3B2925', '#B86F52', $3, 'EUR',
+     values ('${sql(T.cafeName)}', $1, $2, 'Aylin Kaya', 'hello@demo.perkora.app', 'Girne', '${sql(T.address)}',
+        '${sql(T.cafeDesc)}', '#3B2925', '#B86F52', $3, 'EUR',
         'active', 6, true, $4, $5, $4) returning id`,
     [
       DEMO_SLUG,
@@ -38988,7 +39015,7 @@ async function seedDemo() {
       new Date(now.getTime() - 130 * 864e5),
       {
         inactivityDays: 21,
-        staffInstructions: "Demo: one stamp per coffee drink (up to 2 per order). Ask for the receipt number on orders over \u20AC20."
+        staffInstructions: T.staffInstr
       }
     ]
   );
@@ -38999,21 +39026,21 @@ async function seedDemo() {
   const start = addDays(today, -130);
   const stamps = await one(
     db,
-    `insert into loyalty_programmes (business_id, name, programme_type, config, terms, created_at) values ($1, 'Coffee Club', 'stamps', $2, $3, $4) returning id`,
+    `insert into loyalty_programmes (business_id, name, programme_type, config, terms, created_at) values ($1, '${sql(T.stampsName)}', 'stamps', $2, $3, $4) returning id`,
     [
       B,
-      { stampsRequired: 9, eligiblePurchase: "Any handcrafted coffee drink", maxStampsPerTransaction: 2, allowWithOtherPromotions: false },
-      "Demonstration settings. One stamp per coffee drink, up to two per order. Rewards have no cash value.",
+      { stampsRequired: 9, eligiblePurchase: T.stampsElig, maxStampsPerTransaction: 2, allowWithOtherPromotions: false },
+      T.stampsTerms,
       new Date(now.getTime() - 130 * 864e5)
     ]
   );
   const points = await one(
     db,
-    `insert into loyalty_programmes (business_id, name, programme_type, config, terms, created_at) values ($1, 'Coffee Points', 'points', $2, $3, $4) returning id`,
+    `insert into loyalty_programmes (business_id, name, programme_type, config, terms, created_at) values ($1, '${sql(T.pointsName)}', 'points', $2, $3, $4) returning id`,
     [
       B,
-      { earnMode: "per_currency_unit", pointsPerUnit: 1, pointsPerPurchase: 10, minSpendMinor: 0, maxPointsPerTransaction: 300, eligiblePurchase: "Food and retail purchases", allowWithOtherPromotions: true },
-      "Demonstration settings. 1 point per \u20AC1 on food and retail.",
+      { earnMode: "per_currency_unit", pointsPerUnit: 1, pointsPerPurchase: 10, minSpendMinor: 0, maxPointsPerTransaction: 300, eligiblePurchase: T.pointsElig, allowWithOtherPromotions: true },
+      T.pointsTerms,
       new Date(now.getTime() - 130 * 864e5)
     ]
   );
@@ -39022,44 +39049,44 @@ async function seedDemo() {
     const r2 = await one(db, `insert into rewards (business_id, ${keys.join(", ")}) values ($1, ${keys.map((_, i) => `$${i + 2}`).join(", ")}) returning id`, [B, ...Object.values(cols)]);
     return r2.id;
   };
-  await reward({ programme_id: stamps.id, name: "Free Regular Coffee", description: "Any regular-size hot or iced coffee", reward_type: "free_item", icon: "coffee", stamps_cost: 9, is_card_reward: true, validity_days: 30 });
-  const upgradeId = await reward({ programme_id: points.id, name: "Free Coffee Upgrade", description: "Upgrade any drink to large, or add an extra shot", reward_type: "free_upgrade", icon: "cup", points_cost: 30, terms: "Demonstration reward." });
-  const pastryPtsId = await reward({ programme_id: points.id, name: "Pastry of Your Choice", description: "Any pastry from the counter", reward_type: "free_item", icon: "croissant", points_cost: 45 });
-  const freePastryId = await reward({ name: "Free Pastry", description: "Any pastry from the counter", reward_type: "free_item", icon: "croissant", validity_days: 14 });
-  const cakeId = await reward({ name: "Birthday Cake Slice", description: "A slice of today\u2019s cake", reward_type: "free_item", icon: "cake", validity_days: 14 });
-  await reward({ name: "Half-price Iced Latte", description: "50% off any iced latte", reward_type: "discount", icon: "percent", validity_days: 7, status: "inactive" });
+  await reward({ programme_id: stamps.id, name: T.rCoffee, description: T.rCoffeeD, reward_type: "free_item", icon: "coffee", stamps_cost: 9, is_card_reward: true, validity_days: 30 });
+  const upgradeId = await reward({ programme_id: points.id, name: T.rUpgrade, description: T.rUpgradeD, reward_type: "free_upgrade", icon: "cup", points_cost: 30, terms: T.rDemoTerms });
+  const pastryPtsId = await reward({ programme_id: points.id, name: T.rPastryPts, description: T.rPastryD, reward_type: "free_item", icon: "croissant", points_cost: 45 });
+  const freePastryId = await reward({ name: T.rPastry, description: T.rPastryD, reward_type: "free_item", icon: "croissant", validity_days: 14 });
+  const cakeId = await reward({ name: T.rCake, description: T.rCakeD, reward_type: "free_item", icon: "cake", validity_days: 14 });
+  await reward({ name: T.rIced, description: T.rIcedD, reward_type: "discount", icon: "percent", validity_days: 7, status: "inactive" });
   const camp = async (cols) => {
     cols = { created_at: cols.published_at ?? new Date(now.getTime() - 2 * 864e5), ...cols };
     const keys = Object.keys(cols);
     return (await one(db, `insert into campaigns (business_id, ${keys.join(", ")}) values ($1, ${keys.map((_, i) => `$${i + 2}`).join(", ")}) returning id`, [B, ...Object.values(cols)])).id;
   };
   await camp({
-    name: "Welcome stamp",
-    description: "Join the Coffee Club and your first stamp is on us.",
+    name: T.cWelcome,
+    description: T.cWelcomeD,
     campaign_type: "welcome",
     status: "published",
     start_date: start,
     benefit: { kind: "bonus", programmeId: stamps.id, mode: "flat", amount: 1 },
-    redemption_instructions: "Added automatically when you join.",
+    redemption_instructions: T.cWelcomeR,
     is_public: true,
     published_at: new Date(now.getTime() - 130 * 864e5)
   });
   await camp({
-    name: "Afternoon Coffee Offer",
-    description: "Double stamps on weekday afternoons (demonstration setting).",
+    name: T.cAfternoon,
+    description: T.cAfternoonD,
     campaign_type: "weekday",
     status: "published",
     start_date: addDays(today, -45),
     end_date: addDays(today, 30),
     benefit: { kind: "bonus", programmeId: stamps.id, mode: "multiplier", amount: 2 },
     eligibility: { weekdays: [1, 2, 3, 4, 5], startTime: "14:00", endTime: "17:00" },
-    redemption_instructions: "Show your card for any coffee between 14:00 and 17:00, Monday to Friday.",
+    redemption_instructions: T.cAfternoonR,
     is_public: true,
     published_at: new Date(now.getTime() - 45 * 864e5)
   });
   const referralId = await camp({
-    name: "Bring a Friend",
-    description: "Invite a friend. After their first visit you get 2 stamps and they get a free pastry.",
+    name: T.cFriend,
+    description: T.cFriendD,
     campaign_type: "referral",
     status: "published",
     start_date: addDays(today, -90),
@@ -39068,20 +39095,20 @@ async function seedDemo() {
     published_at: new Date(now.getTime() - 90 * 864e5)
   });
   await camp({
-    name: "Birthday treat",
-    description: "A slice of cake on us around your birthday.",
+    name: T.cBirthday,
+    description: T.cBirthdayD,
     campaign_type: "birthday",
     status: "published",
     start_date: start,
     benefit: { kind: "voucher", rewardId: cakeId },
     config: { windowDays: 7 },
-    redemption_instructions: "Appears in your card in your birthday week.",
+    redemption_instructions: T.cBirthdayR,
     is_public: true,
     published_at: new Date(now.getTime() - 130 * 864e5)
   });
   await camp({
-    name: "Summer Iced Latte Week",
-    description: "Draft for next summer: half-price iced lattes for members.",
+    name: T.cSummer,
+    description: T.cSummerD,
     campaign_type: "limited_time",
     status: "draft",
     start_date: addDays(today, 200),
@@ -39090,7 +39117,7 @@ async function seedDemo() {
   });
   await db.query(
     `insert into challenges (business_id, name, description, rule_type, required_count, period, start_date, end_date, reward_kind, bonus_programme_id, bonus_amount, max_completions_per_customer, status)
-     values ($1, 'Three-day week', 'Visit on three different days in a week and get 2 bonus stamps.', 'distinct_days', 3, 'week', $2, $3, 'bonus', $4, 2, 12, 'active')`,
+     values ($1, '${sql(T.chName)}', '${sql(T.chDesc)}', 'distinct_days', 3, 'week', $2, $3, 'bonus', $4, 2, 12, 'active')`,
     [B, addDays(today, -60), addDays(today, 60), stamps.id]
   );
   const personas = [
@@ -39230,8 +39257,8 @@ async function seedDemo() {
     }
   }
   const winBackId = await camp({
-    name: "We miss you",
-    description: "Haven\u2019t seen you in a while \u2014 here\u2019s a free pastry with your next coffee.",
+    name: T.cWinBack,
+    description: T.cWinBackD,
     campaign_type: "win_back",
     status: "published",
     start_date: addDays(today, -3),
@@ -39239,7 +39266,7 @@ async function seedDemo() {
     target_segment: "inactive",
     benefit: { kind: "voucher", rewardId: freePastryId },
     usage_limit_per_customer: 1,
-    redemption_instructions: "Show your card at the counter.",
+    redemption_instructions: T.showCard,
     is_public: false,
     published_at: new Date(now.getTime() - 3 * 864e5)
   });
@@ -39251,7 +39278,7 @@ async function seedDemo() {
   const bakery = await one(
     db,
     `insert into businesses (name, slug, owner_user_id, owner_name, city, description, primary_colour, secondary_colour, timezone, default_currency, status, onboarding_step, is_demo, activated_at)
-     values ('Lemon Tree Bakery', 'lemon-tree-bakery-demo', $1, 'Sophie Ward', 'Lefko\u015Fa', 'A fictional neighbourhood bakery used to show multi-caf\xE9 wallets.', '#5C6851', '#C18A35', $2, 'TRY', 'active', 6, true, now() - interval '60 days')
+     values ('${sql(T.bakeryName)}', 'lemon-tree-bakery-demo', $1, 'Sophie Ward', 'Lefko\u015Fa', '${sql(T.bakeryDesc)}', '#5C6851', '#C18A35', $2, 'TRY', 'active', 6, true, now() - interval '60 days')
      returning id`,
     [bakeryOwnerId, TZ]
   );
@@ -39259,10 +39286,10 @@ async function seedDemo() {
   await db.query(`insert into subscriptions (business_id, plan_id, status, payment_status, notes) values ($1, 'basic', 'demo', 'not_configured', 'Demonstration account')`, [bakery.id]);
   const bStamps = await one(
     db,
-    `insert into loyalty_programmes (business_id, name, programme_type, config) values ($1, 'Bread Card', 'stamps', $2) returning id`,
-    [bakery.id, { stampsRequired: 6, eligiblePurchase: "Any loaf of bread", maxStampsPerTransaction: 1, allowWithOtherPromotions: false }]
+    `insert into loyalty_programmes (business_id, name, programme_type, config) values ($1, '${sql(T.breadCard)}', 'stamps', $2) returning id`,
+    [bakery.id, { stampsRequired: 6, eligiblePurchase: T.breadElig, maxStampsPerTransaction: 1, allowWithOtherPromotions: false }]
   );
-  await db.query(`insert into rewards (business_id, programme_id, name, reward_type, icon, stamps_cost, is_card_reward, validity_days) values ($1, $2, 'Free Sourdough Loaf', 'free_item', 'gift', 6, true, 21)`, [bakery.id, bStamps.id]);
+  await db.query(`insert into rewards (business_id, programme_id, name, reward_type, icon, stamps_cost, is_card_reward, validity_days) values ($1, $2, '${sql(T.sourdough)}', 'free_item', 'gift', 6, true, 21)`, [bakery.id, bStamps.id]);
   const mayaCustomer = customerIds.get("Maya Collins");
   const bm = await tx((q) => joinBusiness(q, { businessId: bakery.id, customerId: mayaCustomer, source: "demo", marketingConsent: false, now: new Date(now.getTime() - 20 * 864e5) }));
   for (const daysAgo of [18, 11, 4]) {
@@ -39273,11 +39300,11 @@ async function seedDemo() {
   const counts = await one(db, `select (select count(*)::int from loyalty_memberships where business_id = $1) as members, (select count(*)::int from loyalty_transactions where business_id = $1) as txns`, [B]);
   console.log(`demo ready in ${((Date.now() - t0) / 1e3).toFixed(1)}s: ${counts.members} members, ${counts.txns} transactions`);
 }
-async function resetDemoData() {
+async function resetDemoData(lang = "en") {
   await tx(async (q) => {
     const ids = (await many(q, "select id from businesses where is_demo")).map((r2) => r2.id);
     if (ids.length) {
-      const del = async (sql) => q.query(sql, [ids]);
+      const del = async (sql2) => q.query(sql2, [ids]);
       await del("update loyalty_transactions set reverses_transaction_id = null where business_id = any($1::uuid[])");
       await del("delete from loyalty_transactions where business_id = any($1::uuid[])");
       await del("delete from reward_redemptions where business_id = any($1::uuid[])");
@@ -39311,9 +39338,9 @@ async function resetDemoData() {
     );
   });
   console.log("demo data removed");
-  await seedDemo();
+  await seedDemo(lang);
 }
-var import_node_crypto8, DEMO_SLUG, TZ, POOLS;
+var import_node_crypto8, DEMO_SLUG, TZ, POOLS, DEMO_TEXT, sql;
 var init_demo = __esm({
   "src/server/seed/demo.ts"() {
     "use strict";
@@ -39340,6 +39367,103 @@ var init_demo = __esm({
         ["Wright", "Collins", "Hughes", "Bennett", "Turner", "Price", "Ward", "Ellis"]
       ]
     ];
+    DEMO_TEXT = {
+      en: {
+        cafeName: "Perkora Demo Caf\xE9",
+        address: "Harbour Road (fictional address)",
+        cafeDesc: "A contemporary independent caf\xE9 serving specialty coffee and everyday favourites.",
+        staffInstr: "Demo: one stamp per coffee drink (up to 2 per order). Ask for the receipt number on orders over \u20AC20.",
+        stampsName: "Coffee Club",
+        stampsElig: "Any handcrafted coffee drink",
+        stampsTerms: "Demonstration settings. One stamp per coffee drink, up to two per order. Rewards have no cash value.",
+        pointsName: "Coffee Points",
+        pointsElig: "Food and retail purchases",
+        pointsTerms: "Demonstration settings. 1 point per \u20AC1 on food and retail.",
+        rCoffee: "Free Regular Coffee",
+        rCoffeeD: "Any regular-size hot or iced coffee",
+        rUpgrade: "Free Coffee Upgrade",
+        rUpgradeD: "Upgrade any drink to large, or add an extra shot",
+        rDemoTerms: "Demonstration reward.",
+        rPastryPts: "Pastry of Your Choice",
+        rPastryD: "Any pastry from the counter",
+        rPastry: "Free Pastry",
+        rCake: "Birthday Cake Slice",
+        rCakeD: "A slice of today\u2019s cake",
+        rIced: "Half-price Iced Latte",
+        rIcedD: "50% off any iced latte",
+        cWelcome: "Welcome stamp",
+        cWelcomeD: "Join the Coffee Club and your first stamp is on us.",
+        cWelcomeR: "Added automatically when you join.",
+        cAfternoon: "Afternoon Coffee Offer",
+        cAfternoonD: "Double stamps on weekday afternoons (demonstration setting).",
+        cAfternoonR: "Show your card for any coffee between 14:00 and 17:00, Monday to Friday.",
+        cFriend: "Bring a Friend",
+        cFriendD: "Invite a friend. After their first visit you get 2 stamps and they get a free pastry.",
+        cBirthday: "Birthday treat",
+        cBirthdayD: "A slice of cake on us around your birthday.",
+        cBirthdayR: "Appears in your card in your birthday week.",
+        cSummer: "Summer Iced Latte Week",
+        cSummerD: "Draft for next summer: half-price iced lattes for members.",
+        chName: "Three-day week",
+        chDesc: "Visit on three different days in a week and get 2 bonus stamps.",
+        cWinBack: "We miss you",
+        cWinBackD: "Haven\u2019t seen you in a while \u2014 here\u2019s a free pastry with your next coffee.",
+        showCard: "Show your card at the counter.",
+        bakeryName: "Lemon Tree Bakery",
+        bakeryDesc: "A fictional neighbourhood bakery used to show multi-caf\xE9 wallets.",
+        breadCard: "Bread Card",
+        breadElig: "Any loaf of bread",
+        sourdough: "Free Sourdough Loaf"
+      },
+      tr: {
+        cafeName: "Perkora Demo Kafe",
+        address: "Liman Yolu (hayali adres)",
+        cafeDesc: "Nitelikli kahve ve her g\xFCn sevilen lezzetler sunan modern, ba\u011F\u0131ms\u0131z bir kafe.",
+        staffInstr: "Demo: her kahve i\xE7in bir damga (sipari\u015F ba\u015F\u0131na en fazla 2). 20 \u20AC \xFCzeri sipari\u015Flerde fi\u015F numaras\u0131n\u0131 isteyin.",
+        stampsName: "Kahve Kul\xFCb\xFC",
+        stampsElig: "El yap\u0131m\u0131 her kahve",
+        stampsTerms: "Demo ayarlar\u0131. Her kahve i\xE7in bir damga, sipari\u015F ba\u015F\u0131na en fazla iki. \xD6d\xFCllerin nakit de\u011Feri yoktur.",
+        pointsName: "Kahve Puanlar\u0131",
+        pointsElig: "Yiyecek ve \xFCr\xFCn al\u0131\u015Fveri\u015Fleri",
+        pointsTerms: "Demo ayarlar\u0131. Yiyecek ve \xFCr\xFCnlerde her 1 \u20AC i\xE7in 1 puan.",
+        rCoffee: "\xDCcretsiz Kahve",
+        rCoffeeD: "Normal boy s\u0131cak ya da so\u011Fuk her kahve",
+        rUpgrade: "\xDCcretsiz Boy Y\xFCkseltme",
+        rUpgradeD: "Herhangi bir i\xE7ece\u011Fi b\xFCy\xFCk boya y\xFCkseltin ya da ekstra shot ekleyin",
+        rDemoTerms: "Demo \xF6d\xFCl\xFC.",
+        rPastryPts: "Diledi\u011Finiz Hamur \u0130\u015Fi",
+        rPastryD: "Tezg\xE2htan diledi\u011Finiz bir hamur i\u015Fi",
+        rPastry: "\xDCcretsiz Hamur \u0130\u015Fi",
+        rCake: "Do\u011Fum G\xFCn\xFC Pastas\u0131",
+        rCakeD: "G\xFCn\xFCn pastas\u0131ndan bir dilim",
+        rIced: "Yar\u0131 Fiyat\u0131na Buzlu Latte",
+        rIcedD: "T\xFCm buzlu lattelerde %50 indirim",
+        cWelcome: "Ho\u015F geldin damgas\u0131",
+        cWelcomeD: "Kahve Kul\xFCb\xFC\u2019ne kat\u0131l\u0131n, ilk damga bizden.",
+        cWelcomeR: "Kat\u0131ld\u0131\u011F\u0131n\u0131zda otomatik olarak eklenir.",
+        cAfternoon: "\xD6\u011Fleden Sonra Kahve F\u0131rsat\u0131",
+        cAfternoonD: "Hafta i\xE7i \xF6\u011Fleden sonralar\u0131 \xE7ift damga (demo ayar\u0131).",
+        cAfternoonR: "Pazartesi\u2013cuma 14:00\u201317:00 aras\u0131 her kahvede kart\u0131n\u0131z\u0131 g\xF6sterin.",
+        cFriend: "Arkada\u015F\u0131n\u0131 Getir",
+        cFriendD: "Bir arkada\u015F\u0131n\u0131z\u0131 davet edin. \u0130lk ziyaretinden sonra size 2 damga, ona \xFCcretsiz bir hamur i\u015Fi.",
+        cBirthday: "Do\u011Fum g\xFCn\xFC ikram\u0131",
+        cBirthdayD: "Do\u011Fum g\xFCn\xFCn\xFCzde bir dilim pasta bizden.",
+        cBirthdayR: "Do\u011Fum g\xFCn\xFCn\xFCz\xFCn oldu\u011Fu hafta kart\u0131n\u0131zda g\xF6r\xFCn\xFCr.",
+        cSummer: "Yaz Buzlu Latte Haftas\u0131",
+        cSummerD: "Gelecek yaz i\xE7in taslak: \xFCyelere yar\u0131 fiyat\u0131na buzlu latte.",
+        chName: "Haftada \xFC\xE7 g\xFCn",
+        chDesc: "Bir hafta i\xE7inde \xFC\xE7 farkl\u0131 g\xFCn gelin, 2 bonus damga kazan\u0131n.",
+        cWinBack: "Sizi \xF6zledik",
+        cWinBackD: "Bir s\xFCredir g\xF6r\xFC\u015Femedik \u2014 bir sonraki kahvenizin yan\u0131nda hamur i\u015Fi bizden.",
+        showCard: "Kart\u0131n\u0131z\u0131 tezg\xE2hta g\xF6sterin.",
+        bakeryName: "Limon A\u011Fac\u0131 F\u0131r\u0131n\u0131",
+        bakeryDesc: "Birden \xE7ok kafenin kartlar\u0131n\u0131 g\xF6stermek i\xE7in kullan\u0131lan hayali bir mahalle f\u0131r\u0131n\u0131.",
+        breadCard: "Ekmek Kart\u0131",
+        breadElig: "Her somun ekmek",
+        sourdough: "\xDCcretsiz Ek\u015Fi Mayal\u0131 Ekmek"
+      }
+    };
+    sql = (v) => v.replace(/'/g, "''");
   }
 });
 
@@ -39795,7 +39919,19 @@ function adminRoutes(r2) {
               demo.length === 0 && /* @__PURE__ */ (0, import_jsx_runtime52.jsx)("li", { className: "text-muted-ink", children: "No demo caf\xE9s. Reset to create them." })
             ] }),
             /* @__PURE__ */ (0, import_jsx_runtime52.jsx)(Alert, { tone: "warning", className: "mt-5", children: "Resetting deletes only records marked as demo (the demo caf\xE9s, their fictional customers and demo guest accounts) and recreates them. Real caf\xE9s and customers are never touched." }),
-            config().DEMO_MODE ? /* @__PURE__ */ (0, import_jsx_runtime52.jsx)(Form, { action: "/admin/demo/reset", className: "mt-4", children: /* @__PURE__ */ (0, import_jsx_runtime52.jsx)(Button, { variant: "danger", children: "Reset demo data" }) }) : /* @__PURE__ */ (0, import_jsx_runtime52.jsx)("p", { className: "mt-4 text-[14px] text-muted-ink", children: "Demo mode is off (DEMO_MODE=false)." })
+            config().DEMO_MODE ? /* @__PURE__ */ (0, import_jsx_runtime52.jsxs)(import_jsx_runtime52.Fragment, { children: [
+              /* @__PURE__ */ (0, import_jsx_runtime52.jsx)("p", { className: "mt-5 text-[14px] text-muted-ink", children: "Choose the language for the demo caf\xE9\u2019s rewards, offers and texts. Pick Turkish before a visit to a Turkish-speaking owner; the demo owner and staff accounts open in that language too." }),
+              /* @__PURE__ */ (0, import_jsx_runtime52.jsxs)("div", { className: "mt-3 flex flex-wrap gap-3", children: [
+                /* @__PURE__ */ (0, import_jsx_runtime52.jsxs)(Form, { action: "/admin/demo/reset", children: [
+                  /* @__PURE__ */ (0, import_jsx_runtime52.jsx)("input", { type: "hidden", name: "lang", value: "en" }),
+                  /* @__PURE__ */ (0, import_jsx_runtime52.jsx)(Button, { variant: "danger", children: "Reset demo in English" })
+                ] }),
+                /* @__PURE__ */ (0, import_jsx_runtime52.jsxs)(Form, { action: "/admin/demo/reset", children: [
+                  /* @__PURE__ */ (0, import_jsx_runtime52.jsx)("input", { type: "hidden", name: "lang", value: "tr" }),
+                  /* @__PURE__ */ (0, import_jsx_runtime52.jsx)(Button, { variant: "danger", children: "Reset demo in Turkish" })
+                ] })
+              ] })
+            ] }) : /* @__PURE__ */ (0, import_jsx_runtime52.jsx)("p", { className: "mt-4 text-[14px] text-muted-ink", children: "Demo mode is off (DEMO_MODE=false)." })
           ] })
         ] }),
         { title: "Demo data", noindex: true }
@@ -39806,10 +39942,11 @@ function adminRoutes(r2) {
     "/admin/demo/reset",
     guard(async (ctx) => {
       if (!config().DEMO_MODE) throw notFound();
+      const lang = field(await readBody(ctx), "lang") === "tr" ? "tr" : "en";
       const { resetDemoData: resetDemoData2 } = await Promise.resolve().then(() => (init_demo(), demo_exports));
-      await resetDemoData2();
-      await adminAudit(ctx, "admin.demo_reset", "demo", "all");
-      return redirect(ctx, "/admin/demo", { type: "success", message: "Demo data reset." });
+      await resetDemoData2(lang);
+      await adminAudit(ctx, "admin.demo_reset", "demo", lang);
+      return redirect(ctx, "/admin/demo", { type: "success", message: lang === "tr" ? "Demo data reset in Turkish." : "Demo data reset in English." });
     })
   );
 }
@@ -40412,7 +40549,7 @@ function previewRoutes(r2) {
       await tx(async (q) => {
         const b = await maybeOne(q, `select id from businesses where id = $1 and status = 'preview' and preview_token is not null for update`, [ctx.params.id]);
         if (!b) throw notFound("Preview");
-        for (const sql of [
+        for (const sql2 of [
           "delete from rewards where business_id = $1",
           "delete from loyalty_programmes where business_id = $1",
           "delete from audit_logs where business_id = $1",
@@ -40420,7 +40557,7 @@ function previewRoutes(r2) {
           "delete from uploads where business_id = $1",
           "delete from businesses where id = $1"
         ])
-          await q.query(sql, [b.id]);
+          await q.query(sql2, [b.id]);
       });
       return redirect(ctx, "/admin/previews", { type: "success", message: "Preview deleted." });
     })
@@ -41373,8 +41510,8 @@ async function migrate(dir = import_node_path3.default.resolve(process.cwd(), "m
   const files = import_node_fs4.default.readdirSync(dir).filter((f) => /^\d+_.+\.sql$/.test(f)).sort();
   let count = 0;
   for (const file of files) {
-    const sql = import_node_fs4.default.readFileSync(import_node_path3.default.join(dir, file), "utf8");
-    const checksum = import_node_crypto10.default.createHash("sha256").update(sql).digest("hex");
+    const sql2 = import_node_fs4.default.readFileSync(import_node_path3.default.join(dir, file), "utf8");
+    const checksum = import_node_crypto10.default.createHash("sha256").update(sql2).digest("hex");
     if (applied.has(file)) {
       if (applied.get(file) !== checksum) {
         throw new Error(`Migration ${file} was modified after it was applied. Create a new migration instead.`);
@@ -41384,7 +41521,7 @@ async function migrate(dir = import_node_path3.default.resolve(process.cwd(), "m
     const client = await pool2.connect();
     try {
       await client.query("begin");
-      await client.query(sql + "\n;select 1;");
+      await client.query(sql2 + "\n;select 1;");
       await client.query("insert into schema_migrations (filename, checksum) values ($1, $2)", [file, checksum]);
       await client.query("commit");
       log(`applied ${file}`);

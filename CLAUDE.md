@@ -70,15 +70,17 @@ Recently shipped:
 - Stay signed in (400-day sliding session), back buttons, password reset by email.
 - One-tap counter: Quick stamp, Undo (same person, same café, within 3 minutes), Add one more.
 - Owner and staff screens in Turkish with an EN/TR switch.
+- Demo café in Turkish: `/admin/demo` → Reset demo in Turkish (or `node dist/cli.cjs demo-reset tr`).
+- WhatsApp help button on the owner Help page (needs `SUPPORT_WHATSAPP`); "draft" notice removed from the terms page.
 
 Open items:
 
-- Plan prices: the migrations seed Basic €9 and Premium €19, but Hussain sells at €50/month and edits prices in `/admin`. Confirm which plans that covers before quoting prices anywhere.
+- Plan prices: the migrations seed Basic €9 and Premium €19; the live site (set in `/admin`) shows Basic €50 and Premium €75. Docs quote the live prices.
 - Set the SMTP variables on Render so password-reset emails work live.
 - Move the web service to Starter, then update `render.yaml`.
 - Have a native speaker review the Turkish.
-- The demo café's offers and rewards are named in English; consider Turkish names for demos with Turkish owners.
-- Ideas offered but not started: Monday email summary for owners, more printables, a WhatsApp help button, removing the "draft" notice from the terms page.
+- Set `SUPPORT_WHATSAPP` on Render so the WhatsApp button shows on the owner Help page.
+- Ideas offered but not started: Monday email summary for owners, more printables.
 
 ## Other docs
 

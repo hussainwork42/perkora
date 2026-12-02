@@ -1,6 +1,8 @@
 # Test report
 
-**Run date:** 1 December 2026, on the build delivered with this report (eighth release: one-tap counter with Undo; owner and staff screens in Turkish).
+**Run date:** 3 December 2026, on the build delivered with this report (ninth release: demo café in Turkish, WhatsApp help button, draft notice removed from the terms page). Unit and integration 143/143, end-to-end 15/15 on fresh demo data. The Turkish demo reset, the WhatsApp help card (EN and TR) and the terms page were also checked by hand in 390 px phone screenshots.
+
+**Previous run:** 1 December 2026 (eighth release: one-tap counter with Undo; owner and staff screens in Turkish).
 
 **Environment:**
 

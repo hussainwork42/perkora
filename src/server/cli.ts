@@ -18,7 +18,7 @@ async function main() {
     }
     case 'demo-reset': {
       const { resetDemo } = await import('./seed/seed');
-      await resetDemo();
+      await resetDemo(process.argv.includes('tr') ? 'tr' : 'en');
       break;
     }
     case 'bootstrap': {
@@ -32,7 +32,7 @@ async function main() {
       break;
     }
     default:
-      console.log('Usage: node dist/cli.cjs <migrate|bootstrap|seed|demo-reset|create-admin --email you@example.com --name "Your Name">');
+      console.log('Usage: node dist/cli.cjs <migrate|bootstrap|seed|demo-reset [tr]|create-admin --email you@example.com --name "Your Name">');
       process.exitCode = 1;
   }
 }

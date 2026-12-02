@@ -6,7 +6,7 @@ This exact script is automated in `tests/e2e/demo-flow.test.ts`, so it is known 
 
 ## Before the meeting
 
-1. Reset the demo so Maya is one visit away from her free coffee: `npm run demo:reset` (or **Admin → Demo → Reset demo data**). Real cafés are not touched.
+1. Reset the demo so Maya is one visit away from her free coffee: `npm run demo:reset` (or **Admin → Demo → Reset demo in English**). For a Turkish-speaking owner, use **Reset demo in Turkish** instead (or `node dist/cli.cjs demo-reset tr`): rewards, offers and the demo accounts switch to Turkish. Real cafés are not touched.
 2. Open three browser windows, or use three devices:
 
 | Window | Who | How |
@@ -72,7 +72,7 @@ The demo password is the `DEMO_PASSWORD` you configured. The sign-in page also s
 - **Turkish.** Switch the customer wallet and the terminal to TR.
 - **Referrals.** Under **Referrals**, show how a café turns on bring-a-friend rewards; Maya's card shows an **Invite friends** card with a WhatsApp button.
 - **Make it yours.** Under **Café Settings → Branding**, switch to the photo-banner layout or change the stamp design and watch the live preview.
-- **Subscription.** Two plans: Basic €9 and Premium €19, as introductory proposals. No card is taken in the app; activation is arranged directly.
+- **Subscription.** Two plans: Basic €50 and Premium €75 per month, as introductory pilot prices. No card is taken in the app; activation is arranged directly.
 
 ## Things not to promise (see KNOWN_LIMITATIONS.md)
 
