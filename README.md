@@ -21,6 +21,8 @@ This repository holds the whole product:
 
 Docs:
 
+- [CLAUDE.md](CLAUDE.md): handover notes for Claude (how the code is organised, how to test and deploy, open items).
+- [docs/FEATURES.md](docs/FEATURES.md): what Perkora does for café owners and customers.
 - [docs/GETTING_STARTED.md](docs/GETTING_STARTED.md): **start here.** Run it on your computer, put it online, and sign up a café, step by step with no developer knowledge needed.
 - [docs/DEMO_GUIDE.md](docs/DEMO_GUIDE.md): the 15-step sales demo.
 - [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md): going live.

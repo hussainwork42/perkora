@@ -1,0 +1,85 @@
+# Perkora: handover notes for Claude
+
+Read this first. It holds what earlier sessions learned while building Perkora, so a new session can carry on without the old chat.
+
+## The product and the owner
+
+- Perkora is a multi-tenant loyalty SaaS for independent cafés in Girne, North Cyprus: digital stamp/points cards, a counter terminal for staff, an owner dashboard and a customer wallet.
+- Live at https://perkora.onrender.com. Render deploys `main` automatically.
+- Owner: Hussain Abbas. He sells Perkora to cafés in person. He is not a developer: reply in plain English, short, with what changed for cafés and customers, not code details. He mostly tests on an iPhone (Safari), so check phone layouts.
+- What the product does, for sales: [docs/FEATURES.md](docs/FEATURES.md). Sales demo: [docs/DEMO_GUIDE.md](docs/DEMO_GUIDE.md).
+
+## Ground rules (from the original brief, still in force)
+
+- Never put production credentials (admin password, secrets) in source code or docs. This repo is public.
+- No invented testimonials, customer counts, company details, addresses or phone numbers.
+- Never claim an integration, test or deployment that was not actually verified.
+- Demo data must be entirely fictional. No fake discounts or fake urgency.
+- Café accounts and customer accounts never mix: a user who owns or works at a café (`ctx.user.work`) cannot join a café as a customer; a user with customer cards cannot onboard or claim a café.
+
+## Stack and layout
+
+- Node ≥ 22.12, TypeScript, React 19 server-rendered pages plus small client "islands". esbuild build: `npm run build` (`tsx scripts/build.ts`).
+- **`dist/` and `public/assets/` are committed.** Always run the build before committing, or the deploy ships old code.
+- New island: register it in both `src/ui/islands/registry.server.ts` and `src/client/entry.tsx`. Islands get their text as props (they cannot use `L()`).
+- Tailwind 4; café colours override CSS variables per subtree (`cafeTheme()` in `src/ui/cn.ts`).
+- Own PostgreSQL driver in `src/server/db` (`db, one, many, maybeOne, tx`), Zod for input. SQL migrations in `migrations/` (001–006) run by `node dist/cli.cjs bootstrap` at start-up.
+- Main code: routes in `src/server/routes/`, loyalty rules in `src/server/domain/loyalty.ts`, pages in `src/ui/pages/`, layouts in `src/ui/layouts/`.
+
+## Languages
+
+- Customer, auth and counter text: `t.*` from `src/shared/i18n/en.ts` and `tr.ts` (keep both in step).
+- Owner and staff screens (dashboard, My café, onboarding, settings): written in English inside `L('…')` from `src/ui/L.tsx`. Turkish lives in `src/shared/i18n/owner-tr.ts`, keyed by the exact English text; `{0}`-style placeholders. **When you add or change owner-screen text, wrap it in `L()` and add or update its Turkish entry**, or it shows in English to Turkish users.
+- Server-built text (flash messages, errors, page titles, insights) is translated where it is shown, by exact or template match; in route handlers use `ownerText(ctx.locale, 'English {0}', { 0: x })` from `src/shared/i18n/owner.ts`.
+- Names a café types (rewards, offers) are never translated.
+- Platform admin (`/admin`) is English-only.
+
+## Run it locally
+
+1. PostgreSQL 14+ with two databases, e.g. `perkora` and `perkora_test`.
+2. `cp .env.example .env`, then set `DATABASE_URL`, `APP_SECRET`, `DEMO_MODE=true`, `DEMO_PASSWORD`, `TEST_DATABASE_URL`.
+3. `npm run build`, then `node dist/cli.cjs bootstrap`, `npm run db:seed`, `npm start`.
+4. `npm run demo:reset` restores the fictional demo café. Sign-in rate limits live in the `rate_limits` table; clear it if local testing gets blocked.
+
+## Tests
+
+- Unit and integration: `npm test` (143 passing at the last release). Needs `TEST_DATABASE_URL`.
+- Browser (Playwright): `npm run test:e2e` (15 passing) against a running local server with fresh demo data. Do not rebuild while it runs (asset names change).
+- Helper scripts in `scripts/dev/` take phone screenshots (`tour.mjs <outdir> <email|-> <width> <height> <paths…>`) and check overflow.
+- Record results in [docs/TEST_REPORT.md](docs/TEST_REPORT.md).
+
+## Deploy
+
+- Push to `main` → Render builds and deploys. Check it finished with `gh api repos/hussainwork42/perkora/deployments?per_page=1`, then that deployment's `/statuses`.
+- `render.yaml`: database `perkora-db` on the paid `basic-256mb` plan ($6/month). The web service is still `plan: free`, which sleeps after 15 minutes idle (the black "waking up" screen). Hussain plans to move it to Starter ($7/month); after he does, change `render.yaml` to match.
+- Production settings are Render environment variables, never files in this repo. Password-reset and reply emails need the `SMTP_*`, `MAIL_FROM` and `NOTIFY_EMAIL` variables set on Render ([docs/DEPLOYMENT.md](docs/DEPLOYMENT.md)).
+- Do not change Hussain's Render billing or plans without his OK.
+
+## Commits
+
+- Commit as `Hussain Abbas`, with the same email as earlier commits in `git log`.
+- Small, clear commit messages that say what changed for users.
+
+## Where things stand (December 2026)
+
+Recently shipped:
+
+- Café previews for sales visits (`/admin/previews`, public `/p/:token`, claim in one tap) with the offered plan shown.
+- My café page, dashboard in the café's colours, simpler Overview.
+- Customer home with profile, stamps across cafés and upcoming offers.
+- Stay signed in (400-day sliding session), back buttons, password reset by email.
+- One-tap counter: Quick stamp, Undo (same person, same café, within 3 minutes), Add one more.
+- Owner and staff screens in Turkish with an EN/TR switch.
+
+Open items:
+
+- Plan prices: the migrations seed Basic €9 and Premium €19, but Hussain sells at €50/month and edits prices in `/admin`. Confirm which plans that covers before quoting prices anywhere.
+- Set the SMTP variables on Render so password-reset emails work live.
+- Move the web service to Starter, then update `render.yaml`.
+- Have a native speaker review the Turkish.
+- The demo café's offers and rewards are named in English; consider Turkish names for demos with Turkish owners.
+- Ideas offered but not started: Monday email summary for owners, more printables, a WhatsApp help button, removing the "draft" notice from the terms page.
+
+## Other docs
+
+[GETTING_STARTED](docs/GETTING_STARTED.md) · [DEPLOYMENT](docs/DEPLOYMENT.md) · [KNOWN_LIMITATIONS](docs/KNOWN_LIMITATIONS.md) · [METRICS](docs/METRICS.md) · [TEST_REPORT](docs/TEST_REPORT.md) · [FEATURES](docs/FEATURES.md)
