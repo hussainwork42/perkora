@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react';
-import { LuCamera, LuDownload, LuExternalLink, LuGift, LuImage, LuMapPin, LuMegaphone, LuPalette, LuPencil, LuPlus, LuQrCode, LuMessageSquareText, LuStamp, LuTrash2, LuUsers } from 'react-icons/lu';
+import { LuCamera, LuDownload, LuExternalLink, LuGift, LuImage, LuMapPin, LuMegaphone, LuPalette, LuPencil, LuPlus, LuQrCode, LuMessageSquareText, LuStamp, LuTrash2, LuUsers, LuUtensils } from 'react-icons/lu';
 import { DashboardLayout } from '../../layouts/DashboardLayout';
 import { Badge, Button, Form, Input } from '../../components/ui';
 import { CafeMark, RewardBadgeIcon } from '../../components/brand';
@@ -20,6 +20,7 @@ export interface MyCafeData {
   joinUrl: string;
   qr: string;
   canOffers: boolean;
+  menu: { items: number; hidden: number; sections: string[] };
 }
 
 /** One part of the café, with its own "Change" panel that opens in place. */
@@ -269,6 +270,24 @@ export function MyCafePage({ biz, d, open }: { biz: BusinessContext; d: MyCafeDa
                     ))}
                   </ul>
                 )}
+              </div>
+              <div className="card flex items-center gap-3.5 p-4" id="menu">
+                <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-terracotta-tint text-terracotta-ink">
+                  <LuUtensils className="h-[18px] w-[18px]" />
+                </span>
+                <span className="min-w-0 flex-1">
+                  <span className="block text-[15.5px] font-semibold">{L('Café menu')}</span>
+                  <span className="block truncate text-[13.5px] text-muted-ink">
+                    {d.menu.items === 0
+                      ? L('Show your drinks and prices on your page and in every card.')
+                      : d.menu.sections.length
+                        ? L('{0} items · {1}', { 0: d.menu.items, 1: d.menu.sections.join(', ') })
+                        : L(d.menu.items === 1 ? '{0} item' : '{0} items', { 0: d.menu.items })}
+                  </span>
+                </span>
+                <a href="/dashboard/menu" className={`btn ${d.menu.items === 0 ? 'btn-primary' : 'btn-secondary'} btn-sm shrink-0`}>
+                  {d.menu.items === 0 ? <LuPlus className="h-4 w-4" aria-hidden="true" /> : <LuPencil className="h-3.5 w-3.5" aria-hidden="true" />} {d.menu.items === 0 ? L('Add') : L('Change')}
+                </a>
               </div>
               <div className="card p-4">
                 <div className="flex items-center gap-3.5">

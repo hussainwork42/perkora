@@ -5,7 +5,7 @@ import { PlanCards, type PlanCardData } from './PlanCards';
 import { Alert, Button, Field, Form, Input, Textarea, FlashMessage } from '../../components/ui';
 import { StampGrid } from '../../components/brand';
 import { BarChart } from '../../charts/charts';
-import { CustomerCardMock, PhoneFrame, TerminalMock } from '../../components/mockups';
+import { CustomerCardMock, MenuMock, PhoneFrame, TerminalMock } from '../../components/mockups';
 import { fmt, plural } from '../../../shared/i18n';
 
 export function FeaturesPage() {
@@ -28,6 +28,8 @@ export function FeaturesPage() {
         );
       case 'qr':
         return <TerminalMock />;
+      case 'menu':
+        return <MenuMock title={t.cafe.menu} section={t.preview.menuSection} />;
       case 'analytics':
         return (
           <div className="rounded-[16px] border border-beige bg-paper p-4">

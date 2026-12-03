@@ -10,6 +10,7 @@ import { db, many, maybeOne } from '../db';
 import { config } from '../config';
 import { DomainError, notFound } from '../domain/errors';
 import { loadCafeById } from '../domain/views';
+import { groupMenu, loadMenu } from '../domain/menu';
 import { businessSettingsSchema } from '../../shared/schemas';
 import { qrSvg } from '../../shared/qr/qrcode';
 import { withBiz, audit } from './dashboard-core';
@@ -66,6 +67,10 @@ export function dashboardCafeRoutes(r: Router) {
         joinUrl,
         qr: qrSvg(joinUrl, { ecc: 'Q' }),
         canOffers: hasFeature(biz, 'campaigns'),
+        menu: await (async () => {
+          const items = await loadMenu(db, biz.id);
+          return { items: items.length, hidden: items.filter((i) => !i.available).length, sections: groupMenu(items).map((s) => s.name).filter(Boolean).slice(0, 4) };
+        })(),
       };
       return render(ctx, <MyCafePage biz={biz} d={data} open={ctx.query.get('edit') ?? ''} />, { title: 'My café', noindex: true });
     }),

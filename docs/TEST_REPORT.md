@@ -1,8 +1,8 @@
 # Test report
 
-**Run date:** 3 December 2026, on the build delivered with this report (ninth release: demo café in Turkish, WhatsApp help button, draft notice removed from the terms page). Unit and integration 143/143, end-to-end 15/15 on fresh demo data. The Turkish demo reset, the WhatsApp help card (EN and TR) and the terms page were also checked by hand in 390 px phone screenshots.
+**Run date:** 3 December 2026 (tenth release: café menu, café preview extras, preview open tracking). Unit and integration 162/162 (new: `tests/unit/menu.test.ts`, `tests/integration/menu.test.ts`), end-to-end 15/15 on fresh demo data. Checked by hand in phone screenshots (iPhone 13 size, English and Turkish) and at 1366 px: the preview with the practice counter in each state, example dashboard, calculator, offer ideas and menu; the owner's menu page and My café; the customer café page, card and menu page; home, features and pricing pages. No browser console errors. One flaky run: step 11 of `demo-flow` (staff look Maya up again to redeem) timed out in two runs in a row, then passed in four runs in a row with the same build; the same step passed on the previous release. Watch for it if it comes back.
 
-**Previous run:** 1 December 2026 (eighth release: one-tap counter with Undo; owner and staff screens in Turkish).
+**Previous runs:** 3 December 2026 (ninth release: demo café in Turkish, WhatsApp help button; 143/143 and 15/15), 1 December 2026 (eighth release: one-tap counter with Undo; owner and staff screens in Turkish).
 
 **Environment:**
 

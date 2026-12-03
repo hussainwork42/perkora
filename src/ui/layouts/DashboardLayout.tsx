@@ -13,6 +13,7 @@ import {
   LuSettings,
   LuStamp,
   LuStore,
+  LuUtensils,
   LuUsers,
   LuUserCog,
   LuUserPlus,
@@ -39,6 +40,7 @@ export function dashboardNav(biz: BusinessContext): NavItem[] {
   const owner = biz.role === 'owner';
   return [
     { key: 'cafe', href: '/dashboard/cafe', label: L('My café'), Icon: LuStore, show: owner, group: '' },
+    { key: 'menu', href: '/dashboard/menu', label: L('Café menu'), Icon: LuUtensils, show: owner, group: '' },
     { key: 'overview', href: '/dashboard', label: L('Overview'), Icon: LuLayoutDashboard, show: owner || can(biz, 'view_reports'), group: '' },
     { key: 'customers', href: '/dashboard/customers', label: L('Customers'), Icon: LuUsers, show: can(biz, 'view_customers'), group: 'Customers' },
     { key: 'transactions', href: '/dashboard/transactions', label: L('Visits & stamps'), Icon: LuReceiptText, show: true, group: 'Customers' },

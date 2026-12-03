@@ -158,3 +158,30 @@ export function StepVisual({ step }: { step: number }) {
 }
 
 export const featureIcons = { LuUsers };
+
+/** A short café menu, for the marketing pages. Item names are the same in both languages. */
+export function MenuMock({ title, section }: { title: string; section: string }) {
+  const items: [string, string][] = [
+    ['Espresso', '€2.50'],
+    ['Flat white', '€3.50'],
+    ['Iced latte', '€4.00'],
+    ['Cheesecake', '€4.50'],
+  ];
+  return (
+    <div className="mx-auto w-full max-w-[340px] rounded-[18px] border border-beige bg-paper p-5 shadow-card">
+      <p className="text-[15px] font-semibold">{title}</p>
+      <p className="mt-3 flex items-center gap-2 text-[11.5px] font-semibold uppercase tracking-[0.08em] text-terracotta-ink">
+        <span>{section}</span>
+        <span className="h-px flex-1 bg-current opacity-20" aria-hidden="true" />
+      </p>
+      <ul className="mt-1 divide-y divide-beige/70">
+        {items.map(([n, p]) => (
+          <li key={n} className="flex items-baseline justify-between py-2 text-[14px]">
+            <span className="font-medium">{n}</span>
+            <span className="font-semibold tnum">{p}</span>
+          </li>
+        ))}
+      </ul>
+    </div>
+  );
+}

@@ -1,7 +1,7 @@
 import { LuCheck } from 'react-icons/lu';
 import { usePage } from '../../page-context';
 import { MarketingLayout } from '../../layouts/MarketingLayout';
-import { CustomerCardMock, DashboardMock, PhoneFrame, StepVisual, TerminalMock } from '../../components/mockups';
+import { CustomerCardMock, DashboardMock, MenuMock, PhoneFrame, StepVisual, TerminalMock } from '../../components/mockups';
 import { StampGrid } from '../../components/brand';
 import { BarChart } from '../../charts/charts';
 import { PlanCards, type PlanCardData } from './PlanCards';
@@ -75,6 +75,13 @@ export function HomePage({ plans }: { plans: PlanCardData[] }) {
               />
             </div>
           </div>
+        </div>
+        <div className="panel mt-4 grid grid-cols-1 items-center gap-8 p-7 md:grid-cols-[minmax(0,1fr)_minmax(0,340px)]">
+          <div>
+            <h3 className="text-[21px] font-semibold">{h.features.menu.title}</h3>
+            <p className="mt-2 max-w-[44ch] text-[15.5px] text-muted-ink">{h.features.menu.body}</p>
+          </div>
+          <MenuMock title={t.cafe.menu} section={t.preview.menuSection} />
         </div>
         <div className="mt-6">
           <a href="/features" className="link text-[15px]">

@@ -67,6 +67,7 @@ export const DEFAULT_PLANS = [
         "QR code to join, no app needed",
         "Bring-a-friend referral rewards",
         "Your own logo, colours and banner",
+        "Café menu on your page and every card",
         "Customer list and visit reports",
         "Up to 3 staff accounts"
       ],
@@ -76,6 +77,7 @@ export const DEFAULT_PLANS = [
         "Katılım için QR kod, uygulama gerekmez",
         "Arkadaşını getir ödülleri",
         "Kendi logonuz, renkleriniz ve kapak görseliniz",
+        "Sayfanızda ve her kartta kafe menüsü",
         "Müşteri listesi ve ziyaret raporları",
         "3 personel hesabına kadar"
       ]

@@ -10,6 +10,7 @@ import { dashboardSettingsRoutes } from './dashboard-settings';
 import { adminRoutes } from './admin';
 import { previewRoutes } from './previews';
 import { dashboardCafeRoutes } from './dashboard-cafe';
+import { dashboardMenuRoutes } from './dashboard-menu';
 
 export function registerRoutes(r: Router) {
   marketingRoutes(r);
@@ -22,5 +23,6 @@ export function registerRoutes(r: Router) {
   dashboardSettingsRoutes(r);
   previewRoutes(r);
   dashboardCafeRoutes(r);
+  dashboardMenuRoutes(r);
   adminRoutes(r);
 }

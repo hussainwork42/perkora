@@ -48,6 +48,8 @@
   --animate-stamp-in: stamp-in 420ms cubic-bezier(0.2, 0.9, 0.25, 1.25) both;
   --animate-fade-in: fade-in 220ms ease-out both;
   --animate-sheet-up: sheet-up 260ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  --animate-scan-line: scan-line 1.1s ease-in-out infinite;
+  --animate-rise: rise 360ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
 }
 
 @keyframes stamp-in {
@@ -56,6 +58,7 @@
   100% { transform: scale(1) rotate(var(--stamp-rot, 0deg)); opacity: 1; }
 }
 @keyframes fade-in { from { opacity: 0; } to { opacity: 1; } }
+@keyframes scan-line { 0%, 100% { top: 14%; } 50% { top: 80%; } }
 @keyframes sheet-up { from { transform: translateY(24px); opacity: 0; } to { transform: none; opacity: 1; } }
 
 /* smooth page-to-page transitions in browsers that support them (Chrome, Edge, Safari 18+) */

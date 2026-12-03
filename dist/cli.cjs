@@ -460,7 +460,7 @@ var init_parseUtil = __esm({
         };
       }
       let errorMessage = "";
-      const maps = errorMaps.filter((m) => !!m).slice().reverse();
+      const maps = errorMaps.filter((m2) => !!m2).slice().reverse();
       for (const map of maps) {
         errorMessage = map(fullIssue, { data, defaultError: errorMessage }).message;
       }
@@ -4145,11 +4145,11 @@ function loadEnvFile(path2 = ".env") {
   try {
     if (!import_node_fs.default.existsSync(path2)) return;
     for (const line of import_node_fs.default.readFileSync(path2, "utf8").split(/\r?\n/)) {
-      const m = /^\s*([A-Z0-9_]+)\s*=\s*(.*)\s*$/.exec(line);
-      if (!m || line.trim().startsWith("#")) continue;
-      let v = m[2];
+      const m2 = /^\s*([A-Z0-9_]+)\s*=\s*(.*)\s*$/.exec(line);
+      if (!m2 || line.trim().startsWith("#")) continue;
+      let v = m2[2];
       if (v.startsWith('"') && v.endsWith('"') || v.startsWith("'") && v.endsWith("'")) v = v.slice(1, -1);
-      if (process.env[m[1]] === void 0) process.env[m[1]] = v;
+      if (process.env[m2[1]] === void 0) process.env[m2[1]] = v;
     }
   } catch {
   }
@@ -4227,9 +4227,9 @@ function parseConnectionString(url) {
 }
 function parseTimestamptz(s) {
   if (s === "infinity" || s === "-infinity") return s;
-  const m = TS_RE.exec(s);
-  if (!m) return new Date(s);
-  const [, y, mo, d, h, mi, sec, frac, sign, oh, om, os] = m;
+  const m2 = TS_RE.exec(s);
+  if (!m2) return new Date(s);
+  const [, y, mo, d, h, mi, sec, frac, sign, oh, om, os] = m2;
   const ms = frac ? Math.round(Number(frac) * 1e3) : 0;
   let t = Date.UTC(Number(y), Number(mo) - 1, Number(d), Number(h), Number(mi), Number(sec), ms);
   if (sign) {
@@ -5116,6 +5116,7 @@ var init_plans = __esm({
             "QR code to join, no app needed",
             "Bring-a-friend referral rewards",
             "Your own logo, colours and banner",
+            "Caf\xE9 menu on your page and every card",
             "Customer list and visit reports",
             "Up to 3 staff accounts"
           ],
@@ -5125,6 +5126,7 @@ var init_plans = __esm({
             "Kat\u0131l\u0131m i\xE7in QR kod, uygulama gerekmez",
             "Arkada\u015F\u0131n\u0131 getir \xF6d\xFClleri",
             "Kendi logonuz, renkleriniz ve kapak g\xF6rseliniz",
+            "Sayfan\u0131zda ve her kartta kafe men\xFCs\xFC",
             "M\xFC\u015Fteri listesi ve ziyaret raporlar\u0131",
             "3 personel hesab\u0131na kadar"
           ]
@@ -5316,8 +5318,8 @@ function localDate(d, tz) {
   return localParts(d, tz).date;
 }
 function toUtc(dateStr) {
-  const [y, m, d] = dateStr.split("-").map(Number);
-  return new Date(Date.UTC(y, m - 1, d));
+  const [y, m2, d] = dateStr.split("-").map(Number);
+  return new Date(Date.UTC(y, m2 - 1, d));
 }
 function fromUtc(d) {
   return d.toISOString().slice(0, 10);
@@ -5336,9 +5338,9 @@ function weekRange(dateStr) {
   return [start, addDays(start, 6)];
 }
 function monthRange(dateStr) {
-  const [y, m] = dateStr.split("-").map(Number);
-  const start = `${y}-${String(m).padStart(2, "0")}-01`;
-  const end = fromUtc(new Date(Date.UTC(y, m, 0)));
+  const [y, m2] = dateStr.split("-").map(Number);
+  const start = `${y}-${String(m2).padStart(2, "0")}-01`;
+  const end = fromUtc(new Date(Date.UTC(y, m2, 0)));
   return [start, end];
 }
 function isoWeekKey(dateStr) {
@@ -5376,35 +5378,35 @@ function paramBuilder(initial = []) {
 function isSegment(s) {
   return typeof s === "string" && SEGMENTS.includes(s);
 }
-function segmentPredicate(segment, s, now, p, m = "m") {
+function segmentPredicate(segment, s, now, p, m2 = "m") {
   const nowP = () => `${p(now)}::timestamptz`;
   switch (segment) {
     case "all":
       return "true";
     case "new":
-      return `${m}.joined_at >= ${nowP()} - make_interval(days => ${p(s.newMemberDays)}::int)`;
+      return `${m2}.joined_at >= ${nowP()} - make_interval(days => ${p(s.newMemberDays)}::int)`;
     case "active":
-      return `${m}.last_visit_at >= ${nowP()} - make_interval(days => ${p(s.inactivityDays)}::int)`;
+      return `${m2}.last_visit_at >= ${nowP()} - make_interval(days => ${p(s.inactivityDays)}::int)`;
     case "frequent":
-      return `(select count(*) from visits v where v.membership_id = ${m}.id and v.occurred_at >= ${nowP()} - interval '30 days' and v.occurred_at <= ${nowP()}) >= ${p(s.frequentVisits)}::int`;
+      return `(select count(*) from visits v where v.membership_id = ${m2}.id and v.occurred_at >= ${nowP()} - interval '30 days' and v.occurred_at <= ${nowP()}) >= ${p(s.frequentVisits)}::int`;
     case "approaching":
       return `(exists (
         select 1 from membership_balances b
         join loyalty_programmes lp on lp.id = b.programme_id
-        where b.membership_id = ${m}.id and lp.status = 'active' and lp.programme_type = 'stamps'
+        where b.membership_id = ${m2}.id and lp.status = 'active' and lp.programme_type = 'stamps'
           and (lp.config->>'stampsRequired')::int - b.balance between 1 and ${p(s.approachingStamps)}::int)
       or exists (
         select 1 from membership_balances b
         join loyalty_programmes lp on lp.id = b.programme_id
         join rewards r on r.programme_id = lp.id and r.status = 'active' and r.points_cost is not null
-        where b.membership_id = ${m}.id and lp.status = 'active' and lp.programme_type = 'points'
+        where b.membership_id = ${m2}.id and lp.status = 'active' and lp.programme_type = 'points'
           and b.balance < r.points_cost and b.balance >= ceil(r.points_cost * 0.8)))`;
     case "unused_rewards":
-      return `exists (select 1 from customer_rewards cr where cr.membership_id = ${m}.id and cr.status = 'available' and (cr.expires_at is null or cr.expires_at > ${nowP()}))`;
+      return `exists (select 1 from customer_rewards cr where cr.membership_id = ${m2}.id and cr.status = 'available' and (cr.expires_at is null or cr.expires_at > ${nowP()}))`;
     case "inactive":
-      return `(${m}.visit_count > 0 and ${m}.last_visit_at < ${nowP()} - make_interval(days => ${p(s.inactivityDays)}::int))`;
+      return `(${m2}.visit_count > 0 and ${m2}.last_visit_at < ${nowP()} - make_interval(days => ${p(s.inactivityDays)}::int))`;
     case "no_visits":
-      return `${m}.visit_count = 0`;
+      return `${m2}.visit_count = 0`;
   }
 }
 async function memberInSegment(q, businessId, membershipId, segment, settings, now) {
@@ -5447,17 +5449,17 @@ async function loadBusinessCtx(q, businessId, requireActive = true) {
   };
 }
 async function lockMembership(q, businessId, membershipId) {
-  const m = await maybeOne(
+  const m2 = await maybeOne(
     q,
     `select id, business_id, customer_id, status, visit_count, last_visit_at, joined_at, referred_by_membership_id
        from loyalty_memberships where id = $1 and business_id = $2 for no key update`,
     [membershipId, businessId]
   );
-  if (!m) throw notFound("Member");
-  if (m.status !== "active") {
+  if (!m2) throw notFound("Member");
+  if (m2.status !== "active") {
     throw new DomainError("membership_inactive", "This membership is not active.", 409);
   }
-  return m;
+  return m2;
 }
 async function loadProgramme(q, businessId, programmeId) {
   const p = await maybeOne(
@@ -6414,7 +6416,7 @@ async function joinBusiness(q, input) {
     }
   }
   const { memberCode, referralCode } = await allocateCodes(q);
-  const m = await one(
+  const m2 = await one(
     q,
     `insert into loyalty_memberships (business_id, customer_id, member_code, referral_code, status, source, marketing_consent,
         consent_updated_at, referred_by_membership_id, joined_at, created_at, updated_at)
@@ -6425,14 +6427,14 @@ async function joinBusiness(q, input) {
     `insert into membership_balances (membership_id, programme_id, business_id, updated_at)
      select $1, id, business_id, $3 from loyalty_programmes where business_id = $2 and status = 'active'
      on conflict do nothing`,
-    [m.id, biz.id, now]
+    [m2.id, biz.id, now]
   );
   if (referrer) {
     const refCampaign = (await runningCampaigns(q, biz.id, today, ["referral"]))[0];
     await q.query(
       `insert into referrals (business_id, campaign_id, referrer_membership_id, referred_membership_id, referral_code, status, created_at)
        values ($1, $2, $3, $4, $5, 'pending', $6)`,
-      [biz.id, refCampaign?.id ?? null, referrer.id, m.id, code, now]
+      [biz.id, refCampaign?.id ?? null, referrer.id, m2.id, code, now]
     );
     referral = "pending";
   }
@@ -6440,23 +6442,23 @@ async function joinBusiness(q, input) {
   const notices = [];
   const op = await beginOperation(q, {
     businessId: biz.id,
-    membershipId: m.id,
+    membershipId: m2.id,
     kind: "join",
-    key: "join:" + m.id,
+    key: "join:" + m2.id,
     actorUserId: input.actorUserId ?? null,
     now
   });
   for (const c of await runningCampaigns(q, biz.id, today, ["welcome"])) {
     const benefit = campaignBenefitSchema.safeParse(c.benefit);
     if (!benefit.success || benefit.data.kind === "none") continue;
-    const usage = await campaignUsage(q, c.id, m.id, benefit.data.kind === "voucher" ? "voucher_issued" : "bonus_awarded");
+    const usage = await campaignUsage(q, c.id, m2.id, benefit.data.kind === "voucher" ? "voucher_issued" : "bonus_awarded");
     if (c.total_limit && usage.total >= c.total_limit) continue;
     const grant = benefit.data.kind === "voucher" ? { kind: "voucher", rewardId: benefit.data.rewardId } : { kind: "bonus", programmeId: benefit.data.programmeId, amount: benefit.data.amount };
     const outcome = await applyGrant(
       q,
       {
         biz,
-        membershipId: m.id,
+        membershipId: m2.id,
         grant,
         operationId: op.id,
         actorUserId: input.actorUserId ?? null,
@@ -6476,7 +6478,7 @@ async function joinBusiness(q, input) {
       await recordCampaignEvent(q, {
         businessId: biz.id,
         campaignId: c.id,
-        membershipId: m.id,
+        membershipId: m2.id,
         customerId: input.customerId,
         type: outcome.kind === "voucher" ? "voucher_issued" : "bonus_awarded",
         dedupeKey: "welcome",
@@ -6487,11 +6489,11 @@ async function joinBusiness(q, input) {
   }
   const refNow = referral === "pending" ? (await runningCampaigns(q, biz.id, today, ["referral"]))[0] : null;
   if (refNow && referralConfigSchema.safeParse(refNow.config).data?.qualifyOn === "join") {
-    const member = await lockMembership(q, biz.id, m.id);
+    const member = await lockMembership(q, biz.id, m2.id);
     const done = await qualifyReferral(q, { biz, member, operationId: op.id, actorUserId: input.actorUserId ?? null, now, today, on: "join" }, notices);
     if (done) referral = "qualified";
   }
-  const result = { membershipId: m.id, memberCode, alreadyMember: false, welcome, referral };
+  const result = { membershipId: m2.id, memberCode, alreadyMember: false, welcome, referral };
   await finishOperation(q, op.id, result);
   return result;
 }
@@ -6525,11 +6527,11 @@ async function distributeCampaignVouchers(q, input) {
   });
   let issued = 0;
   const notices = [];
-  for (const m of members) {
-    const usage = await campaignUsage(q, c.id, m.id, "voucher_issued");
+  for (const m2 of members) {
+    const usage = await campaignUsage(q, c.id, m2.id, "voucher_issued");
     if (usage.mine >= (c.usage_limit_per_customer ?? 1)) continue;
     if (c.total_limit && usage.total >= c.total_limit) break;
-    const blocker = await rewardBlocker(q, reward, m.id, today);
+    const blocker = await rewardBlocker(q, reward, m2.id, today);
     if (blocker) {
       if (blocker === "limit_reached") continue;
       notices.push(blocker);
@@ -6537,7 +6539,7 @@ async function distributeCampaignVouchers(q, input) {
     }
     const voucher = await issueVoucher(q, {
       biz,
-      membershipId: m.id,
+      membershipId: m2.id,
       reward,
       source: "campaign",
       sourceRefId: c.id,
@@ -6547,7 +6549,7 @@ async function distributeCampaignVouchers(q, input) {
     });
     await insertTxn(q, {
       businessId: biz.id,
-      membershipId: m.id,
+      membershipId: m2.id,
       programmeId: reward.programme_id,
       programmeType: null,
       operationId: op.id,
@@ -6564,8 +6566,8 @@ async function distributeCampaignVouchers(q, input) {
     await recordCampaignEvent(q, {
       businessId: biz.id,
       campaignId: c.id,
-      membershipId: m.id,
-      customerId: m.customer_id,
+      membershipId: m2.id,
+      customerId: m2.customer_id,
       type: "voucher_issued",
       dedupeKey: `issue:${usage.mine + 1}`,
       operationId: op.id,
@@ -6591,6 +6593,35 @@ var init_loyalty = __esm({
   }
 });
 
+// src/server/domain/menu.ts
+async function addMenuItems(q, businessId, drafts) {
+  if (!drafts.length) return 0;
+  const { n, max } = await one(q, `select count(*)::int as n, coalesce(max(sort_order), 0)::int as max from menu_items where business_id = $1`, [businessId]);
+  if (n + drafts.length > MENU_LIMIT) throw new DomainError("validation", `A menu can have up to ${MENU_LIMIT} items.`);
+  let order = max;
+  for (const d of drafts) {
+    order += 10;
+    await q.query(`insert into menu_items (business_id, section, name, description, price_minor, sort_order) values ($1, $2, $3, $4, $5, $6)`, [
+      businessId,
+      d.section,
+      d.name,
+      d.description,
+      d.priceMinor,
+      order
+    ]);
+  }
+  return drafts.length;
+}
+var MENU_LIMIT;
+var init_menu = __esm({
+  "src/server/domain/menu.ts"() {
+    "use strict";
+    init_db();
+    init_errors2();
+    MENU_LIMIT = 120;
+  }
+});
+
 // src/server/seed/demo.ts
 var demo_exports = {};
 __export(demo_exports, {
@@ -6608,8 +6639,8 @@ function mulberry32(seed) {
   };
 }
 function zoned(dateStr, hour, minute, tz = TZ) {
-  const [y, m, d] = dateStr.split("-").map(Number);
-  let guess = Date.UTC(y, m - 1, d, hour, minute) - 2 * 3600 * 1e3;
+  const [y, m2, d] = dateStr.split("-").map(Number);
+  let guess = Date.UTC(y, m2 - 1, d, hour, minute) - 2 * 3600 * 1e3;
   for (let i = 0; i < 3; i++) {
     const lp = localParts(new Date(guess), tz);
     const diffMin = lp.hour * 60 + lp.minute - (hour * 60 + minute) + (lp.date === dateStr ? 0 : lp.date > dateStr ? 1440 : -1440);
@@ -6702,6 +6733,7 @@ async function seedDemo(lang = "en") {
   const freePastryId = await reward({ name: T.rPastry, description: T.rPastryD, reward_type: "free_item", icon: "croissant", validity_days: 14 });
   const cakeId = await reward({ name: T.rCake, description: T.rCakeD, reward_type: "free_item", icon: "cake", validity_days: 14 });
   await reward({ name: T.rIced, description: T.rIcedD, reward_type: "discount", icon: "percent", validity_days: 7, status: "inactive" });
+  await tx((q) => addMenuItems(q, B, DEMO_MENU[lang].cafe));
   const camp = async (cols) => {
     cols = { created_at: cols.published_at ?? new Date(now.getTime() - 2 * 864e5), ...cols };
     const keys = Object.keys(cols);
@@ -6866,25 +6898,25 @@ async function seedDemo(lang = "en") {
       memberships.set(p.name, j.membershipId);
       continue;
     }
-    const m = memberships.get(p.name);
-    if (!m) continue;
+    const m2 = memberships.get(p.name);
+    if (!m2) continue;
     const staff = rand() < 0.7 ? staffId : ownerId;
     if (ev.redeem && p.fixed !== "andreas" && (p.fixed === "maya" || rand() < 0.5)) {
       const v = await maybeOne(
         db,
         `select id from customer_rewards where membership_id = $1 and status = 'available' and (expires_at is null or expires_at > $2) and issued_at < $2 order by issued_at limit 1`,
-        [m, ev.at]
+        [m2, ev.at]
       );
       if (v) await tx((q) => redeemVoucher(q, { businessId: B, customerRewardId: v.id, actorUserId: staff, idempotencyKey: import_node_crypto4.default.randomUUID(), now: new Date(ev.at.getTime() - 6e4), source: "seed" }));
     }
     await tx(
-      (q) => awardPurchase(q, { businessId: B, membershipId: m, programmeId: stamps.id, actorUserId: staff, idempotencyKey: import_node_crypto4.default.randomUUID(), quantity: ev.qty, source: "seed", confirmSeparatePurchase: true, now: ev.at })
+      (q) => awardPurchase(q, { businessId: B, membershipId: m2, programmeId: stamps.id, actorUserId: staff, idempotencyKey: import_node_crypto4.default.randomUUID(), quantity: ev.qty, source: "seed", confirmSeparatePurchase: true, now: ev.at })
     );
     if (ev.amount) {
       await tx(
         (q) => awardPurchase(q, {
           businessId: B,
-          membershipId: m,
+          membershipId: m2,
           programmeId: points.id,
           actorUserId: staff,
           idempotencyKey: import_node_crypto4.default.randomUUID(),
@@ -6895,10 +6927,10 @@ async function seedDemo(lang = "en") {
           now: new Date(ev.at.getTime() + 2e4)
         })
       );
-      const bal = await one(db, "select balance from membership_balances where membership_id = $1 and programme_id = $2", [m, points.id]);
+      const bal = await one(db, "select balance from membership_balances where membership_id = $1 and programme_id = $2", [m2, points.id]);
       if (bal.balance >= 45 && rand() < 0.35 && p.fixed !== "maya") {
         await tx(
-          (q) => redeemPoints(q, { businessId: B, membershipId: m, rewardId: rand() < 0.6 ? upgradeId : pastryPtsId, actorUserId: staff, idempotencyKey: import_node_crypto4.default.randomUUID(), now: new Date(ev.at.getTime() + 4e4), source: "seed" })
+          (q) => redeemPoints(q, { businessId: B, membershipId: m2, rewardId: rand() < 0.6 ? upgradeId : pastryPtsId, actorUserId: staff, idempotencyKey: import_node_crypto4.default.randomUUID(), now: new Date(ev.at.getTime() + 4e4), source: "seed" })
         );
       }
     }
@@ -6919,8 +6951,8 @@ async function seedDemo(lang = "en") {
   });
   await tx((q) => distributeCampaignVouchers(q, { businessId: B, campaignId: winBackId, actorUserId: ownerId, now: new Date(now.getTime() - 3 * 864e5 + 36e5) }));
   for (const name of ["Deniz Arslan", "Maya Collins", "Hannah Wright"]) {
-    const m = memberships.get(name);
-    if (m) await db.query(`insert into campaign_events (business_id, campaign_id, membership_id, event_type, dedupe_key) values ($1, $2, $3, 'viewed', $4) on conflict do nothing`, [B, winBackId, m, today]);
+    const m2 = memberships.get(name);
+    if (m2) await db.query(`insert into campaign_events (business_id, campaign_id, membership_id, event_type, dedupe_key) values ($1, $2, $3, 'viewed', $4) on conflict do nothing`, [B, winBackId, m2, today]);
   }
   const bakery = await one(
     db,
@@ -6937,6 +6969,7 @@ async function seedDemo(lang = "en") {
     [bakery.id, { stampsRequired: 6, eligiblePurchase: T.breadElig, maxStampsPerTransaction: 1, allowWithOtherPromotions: false }]
   );
   await db.query(`insert into rewards (business_id, programme_id, name, reward_type, icon, stamps_cost, is_card_reward, validity_days) values ($1, $2, '${sql(T.sourdough)}', 'free_item', 'gift', 6, true, 21)`, [bakery.id, bStamps.id]);
+  await tx((q) => addMenuItems(q, bakery.id, DEMO_MENU[lang].bakery));
   const mayaCustomer = customerIds.get("Maya Collins");
   const bm = await tx((q) => joinBusiness(q, { businessId: bakery.id, customerId: mayaCustomer, source: "demo", marketingConsent: false, now: new Date(now.getTime() - 20 * 864e5) }));
   for (const daysAgo of [18, 11, 4]) {
@@ -6987,7 +7020,7 @@ async function resetDemoData(lang = "en") {
   console.log("demo data removed");
   await seedDemo(lang);
 }
-var import_node_crypto4, DEMO_SLUG, TZ, POOLS, DEMO_TEXT, sql;
+var import_node_crypto4, m, DEMO_MENU, DEMO_SLUG, TZ, POOLS, DEMO_TEXT, sql;
 var init_demo = __esm({
   "src/server/seed/demo.ts"() {
     "use strict";
@@ -6998,6 +7031,36 @@ var init_demo = __esm({
     init_loyalty();
     init_time();
     init_seed();
+    init_menu();
+    m = (section, name, price, description = null) => ({ section, name, description, priceMinor: Math.round(price * 100) });
+    DEMO_MENU = {
+      en: {
+        cafe: [
+          m("Coffee", "Espresso", 2.5),
+          m("Coffee", "Flat white", 3.5, "Double shot with silky milk"),
+          m("Coffee", "Cappuccino", 3.5),
+          m("Coffee", "Iced latte", 4),
+          m("Coffee", "Turkish coffee", 2.8, "Served with a piece of lokum"),
+          m("From the oven", "Butter croissant", 2.8),
+          m("From the oven", "Lemon cheesecake", 4.5),
+          m("From the oven", "Simit", 1.5)
+        ],
+        bakery: [m("Bread", "Sourdough loaf", 180), m("Bread", "Village bread", 90), m("Pastries", "Po\u011Fa\xE7a", 40), m("Pastries", "Cinnamon roll", 85)]
+      },
+      tr: {
+        cafe: [
+          m("Kahveler", "Espresso", 2.5),
+          m("Kahveler", "Flat white", 3.5, "Duble shot, ipeksi s\xFCt"),
+          m("Kahveler", "Cappuccino", 3.5),
+          m("Kahveler", "Buzlu latte", 4),
+          m("Kahveler", "T\xFCrk kahvesi", 2.8, "Lokumla servis edilir"),
+          m("F\u0131r\u0131ndan", "Tereya\u011Fl\u0131 kruvasan", 2.8),
+          m("F\u0131r\u0131ndan", "Limonlu cheesecake", 4.5),
+          m("F\u0131r\u0131ndan", "Simit", 1.5)
+        ],
+        bakery: [m("Ekmekler", "Ek\u015Fi mayal\u0131 ekmek", 180), m("Ekmekler", "K\xF6y ekme\u011Fi", 90), m("Hamur i\u015Fleri", "Po\u011Fa\xE7a", 40), m("Hamur i\u015Fleri", "Tar\xE7\u0131nl\u0131 \xE7\xF6rek", 85)]
+      }
+    };
     DEMO_SLUG = "perkora-demo-cafe";
     TZ = "Asia/Famagusta";
     POOLS = [

@@ -28,6 +28,7 @@ import {
   WalletCardPage,
   WalletCodePage,
   WalletListPage,
+  WalletMenuPage,
   WalletOffersPage,
   WalletReferPage,
   WalletRewardsPage,
@@ -35,6 +36,7 @@ import {
 import type { WalletCafe } from '../../ui/layouts/WalletLayout';
 import { randomCode } from '../auth/crypto';
 import { previewTokens } from './preview-cookie';
+import { groupMenu, loadMenu } from '../domain/menu';
 
 function walletCafe(c: PublicCafe): WalletCafe {
   return {
@@ -93,6 +95,7 @@ async function cafePage(ctx: Ctx, cafe: PublicCafe, extra: { errors?: Record<str
   const today = localDate(new Date(), cafe.timezone);
   const programmes = await loadProgrammes(db, cafe.id, today);
   const offers = cafe.settings.showOffersPublicly ? await loadRunningOffers(db, cafe.id, today, { publicOnly: true }) : [];
+  const menu = groupMenu(await loadMenu(db, cafe.id, { onlyAvailable: true }));
   const ownCafe = ctx.user ? Boolean(await maybeOne(db, 'select 1 from business_members where business_id = $1 and user_id = $2', [cafe.id, ctx.user.id])) : false;
   let state: 'guest' | 'signed-in' | 'member' | 'unavailable' | 'preview' | 'cafe-account' = 'guest';
   let previewToken: string | null = null;
@@ -115,7 +118,7 @@ async function cafePage(ctx: Ctx, cafe: PublicCafe, extra: { errors?: Record<str
   }
   return render(
     ctx,
-    <CafePublicPage cafe={cafe} programmes={programmes} offers={offers} state={state} errors={extra.errors} values={extra.values} referral={referral} previewToken={previewToken} ownCafe={ownCafe} />,
+    <CafePublicPage cafe={cafe} programmes={programmes} offers={offers} state={state} errors={extra.errors} values={extra.values} referral={referral} previewToken={previewToken} ownCafe={ownCafe} menu={menu} />,
     { title: fmt(ctx.t.cafe.joinTitle, { cafe: cafe.name }), description: cafe.description ?? undefined, status: extra.status, themeColor: cafe.primaryColour, noindex: state === 'preview' },
   );
 }
@@ -296,7 +299,8 @@ export function customerRoutes(r: Router) {
     const offers = await offersForMember(w.cafe, w.membershipId);
     const refCfg = w.referralsOn ? await referralSetup(w.cafe) : null;
     const referralPitch = refCfg ? await describeGrant(w.cafe.id, refCfg.referrerGrant, ctx.locale) : null;
-    return render(ctx, <WalletCardPage cafe={walletCafe(w.cafe)} view={view} offers={offers} welcome={ctx.query.get('welcome') === '1'} referralsOn={w.referralsOn} referralPitch={referralPitch} tz={w.cafe.timezone} />, {
+    const menuItems = (await one<{ n: number }>(db, 'select count(*)::int as n from menu_items where business_id = $1 and is_available', [w.cafe.id])).n;
+    return render(ctx, <WalletCardPage cafe={walletCafe(w.cafe)} view={view} offers={offers} welcome={ctx.query.get('welcome') === '1'} referralsOn={w.referralsOn} referralPitch={referralPitch} tz={w.cafe.timezone} menuItems={menuItems} />, {
       title: w.cafe.name,
       noindex: true,
       themeColor: w.cafe.primaryColour,
@@ -308,6 +312,13 @@ export function customerRoutes(r: Router) {
     if (isReplyLike(w)) return w;
     const view = (await loadMemberView(db, w.cafe, w.membershipId, { activityLimit: 1 }))!;
     return render(ctx, <WalletCodePage cafe={walletCafe(w.cafe)} view={view} referralsOn={w.referralsOn} />, { title: ctx.t.wallet.showAtCounter, noindex: true, themeColor: w.cafe.primaryColour });
+  });
+
+  r.get('/wallet/:slug/menu', async (ctx) => {
+    const w = await walletCtx(ctx);
+    if (isReplyLike(w)) return w;
+    const menu = groupMenu(await loadMenu(db, w.cafe.id, { onlyAvailable: true }));
+    return render(ctx, <WalletMenuPage cafe={walletCafe(w.cafe)} menu={menu} currency={w.cafe.currency} referralsOn={w.referralsOn} />, { title: ctx.t.wallet.menuTitle, noindex: true, themeColor: w.cafe.primaryColour });
   });
 
   r.get('/wallet/:slug/rewards', async (ctx) => {

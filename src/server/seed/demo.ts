@@ -14,6 +14,39 @@ import { createUser } from '../domain/accounts';
 import { awardPurchase, distributeCampaignVouchers, joinBusiness, redeemPoints, redeemVoucher } from '../domain/loyalty';
 import { addDays, localDate, localParts } from '../../shared/time';
 import { seedPlans } from './seed';
+import { addMenuItems, type MenuDraft } from '../domain/menu';
+
+const m = (section: string, name: string, price: number, description: string | null = null): MenuDraft => ({ section, name, description, priceMinor: Math.round(price * 100) });
+
+/** Fictional menus for the demo cafés (prices are examples). */
+const DEMO_MENU = {
+  en: {
+    cafe: [
+      m('Coffee', 'Espresso', 2.5),
+      m('Coffee', 'Flat white', 3.5, 'Double shot with silky milk'),
+      m('Coffee', 'Cappuccino', 3.5),
+      m('Coffee', 'Iced latte', 4),
+      m('Coffee', 'Turkish coffee', 2.8, 'Served with a piece of lokum'),
+      m('From the oven', 'Butter croissant', 2.8),
+      m('From the oven', 'Lemon cheesecake', 4.5),
+      m('From the oven', 'Simit', 1.5),
+    ],
+    bakery: [m('Bread', 'Sourdough loaf', 180), m('Bread', 'Village bread', 90), m('Pastries', 'Poğaça', 40), m('Pastries', 'Cinnamon roll', 85)],
+  },
+  tr: {
+    cafe: [
+      m('Kahveler', 'Espresso', 2.5),
+      m('Kahveler', 'Flat white', 3.5, 'Duble shot, ipeksi süt'),
+      m('Kahveler', 'Cappuccino', 3.5),
+      m('Kahveler', 'Buzlu latte', 4),
+      m('Kahveler', 'Türk kahvesi', 2.8, 'Lokumla servis edilir'),
+      m('Fırından', 'Tereyağlı kruvasan', 2.8),
+      m('Fırından', 'Limonlu cheesecake', 4.5),
+      m('Fırından', 'Simit', 1.5),
+    ],
+    bakery: [m('Ekmekler', 'Ekşi mayalı ekmek', 180), m('Ekmekler', 'Köy ekmeği', 90), m('Hamur işleri', 'Poğaça', 40), m('Hamur işleri', 'Tarçınlı çörek', 85)],
+  },
+};
 
 export const DEMO_SLUG = 'perkora-demo-cafe';
 const TZ = 'Asia/Famagusta';
@@ -261,6 +294,7 @@ export async function seedDemo(lang: DemoLang = 'en') {
   const freePastryId = await reward({ name: T.rPastry, description: T.rPastryD, reward_type: 'free_item', icon: 'croissant', validity_days: 14 });
   const cakeId = await reward({ name: T.rCake, description: T.rCakeD, reward_type: 'free_item', icon: 'cake', validity_days: 14 });
   await reward({ name: T.rIced, description: T.rIcedD, reward_type: 'discount', icon: 'percent', validity_days: 7, status: 'inactive' });
+  await tx((q) => addMenuItems(q, B, DEMO_MENU[lang].cafe));
 
   /* ---------------- campaigns & challenge (exist before history so bonuses apply) */
   const camp = async (cols: Record<string, unknown>) => {
@@ -521,6 +555,7 @@ export async function seedDemo(lang: DemoLang = 'en') {
     [bakery.id, { stampsRequired: 6, eligiblePurchase: T.breadElig, maxStampsPerTransaction: 1, allowWithOtherPromotions: false }],
   );
   await db.query(`insert into rewards (business_id, programme_id, name, reward_type, icon, stamps_cost, is_card_reward, validity_days) values ($1, $2, '${sql(T.sourdough)}', 'free_item', 'gift', 6, true, 21)`, [bakery.id, bStamps.id]);
+  await tx((q) => addMenuItems(q, bakery.id, DEMO_MENU[lang].bakery));
   const mayaCustomer = customerIds.get('Maya Collins')!;
   const bm = await tx((q) => joinBusiness(q, { businessId: bakery.id, customerId: mayaCustomer, source: 'demo', marketingConsent: false, now: new Date(now.getTime() - 20 * 86400000) }));
   for (const daysAgo of [18, 11, 4]) {

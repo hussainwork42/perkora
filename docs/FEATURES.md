@@ -1,6 +1,6 @@
 # Perkora: features and benefits
 
-As of 2 December 2026. Copy of the "Perkora: features and benefits" doc, kept here so it travels with the code.
+As of 3 December 2026. Copy of the "Perkora: features and benefits" doc, kept here so it travels with the code.
 
 ## What Perkora is
 
@@ -16,6 +16,7 @@ It is built for independent cafés in Girne and works in English and Turkish.
   - Points programme (Premium)
   - Rewards with expiry dates, limits and terms
   - My café page: logo, photo, colours, welcome line, address, Instagram
+  - Café menu with prices, shown on the café page and in every card
   - Overview with key numbers, a visits chart and tips
   - Customer list with search and ready-made groups
   - Add a customer at the counter, even without a smartphone
@@ -38,6 +39,7 @@ It is built for independent cafés in Girne and works in English and Turkish.
   - Show at the counter in one tap
   - Home page with stamps at every café and today's offers
   - Offers and birthday treats inside the card
+  - The café's menu and prices
   - Invite-a-friend link
   - Full history of stamps and rewards
   - Find other Perkora cafés
@@ -60,6 +62,7 @@ The owner gets a loyalty programme running in one sitting, a clear view of regul
 | Offers and campaigns (Premium) | Double stamps, happy hour by day and time, welcome gifts, birthday treats and win-back offers. Draft, preview, then publish. | Quiet hours get busier, and lapsed customers get a reason to return. |
 | Visit challenges (Premium) | Goals such as "come on three different days this week" with a bonus or reward. | Turns occasional visitors into habits. |
 | Bring a friend | Each customer gets a personal invite link. By default, the reward is given after the friend's first purchase, which staff confirm at the counter. | New customers through word of mouth, with no reward for fake sign-ups. |
+| Café menu | Drinks and food with prices, in sections such as Coffee or Cakes. Add items one by one or paste a whole menu; hide what is off today; change prices any time. | Customers check the menu and prices before they come in, on the café page and inside their card. |
 | Reports | Visits, new customers, rewards given and used, returning rate, top rewards and campaign results, with CSV export. | Decisions based on the café's own numbers, not guesses. |
 | Team | Invite staff with a one-time link and choose what each person can see. Basic includes 3 staff accounts, Premium 15. | Staff can run the counter without access to the owner's settings. |
 | Corrections with a record | Any stamp, points or redemption can be reversed or adjusted with a reason. Nothing is deleted. | Mistakes are easy to fix, and every change shows who made it. |
@@ -88,6 +91,7 @@ Customers get every café card in one place on their phone, with nothing to inst
 | Show at the counter | One tap shows a QR code for staff to scan. | Collecting a stamp takes a second. |
 | Home page | Shows the customer's profile, how close they are to a reward at each Perkora café, and offers running today or soon. | An easy way to decide where to go for coffee today. |
 | Offers | Current offers and birthday treats appear inside the card. | Customers see deals without signing up to mailing lists. |
+| Menu | The café's drinks, food and prices, inside the card and on the café page. | Knows what to order and what it costs before walking in. |
 | Invite a friend | A personal link to share. Both can be rewarded, usually after the friend's first purchase. | A free treat for recommending a favourite café. |
 | History | Every stamp, point and reward, with the date. | Customers can always check their balance is right. |
 | Find cafés | A list of Perkora cafés that choose to be listed. | A way to discover other local cafés. |
@@ -95,13 +99,14 @@ Customers get every café card in one place on their phone, with nothing to inst
 
 ## Plans and getting started
 
-Perkora costs €50 a month per café, and every café starts with a 30-day free trial. No card details are taken online; billing is arranged directly with the café.
+Perkora costs €50 a month (Basic) or €75 a month (Premium) per café, and every café starts with a 30-day free trial. No card details are taken online; billing is arranged directly with the café.
 
 | | Basic | Premium |
 | --- | --- | --- |
 | Digital stamp card and rewards | ✓ | ✓ |
 | QR code to join, no app | ✓ | ✓ |
 | Own logo, colours and café photo | ✓ | ✓ |
+| Café menu with prices | ✓ | ✓ |
 | Bring-a-friend rewards | ✓ | ✓ |
 | Customer list, reports and CSV export | ✓ | ✓ |
 | Points programme | | ✓ |
@@ -114,7 +119,7 @@ Perkora costs €50 a month per café, and every café starts with a 30-day free
 
 Getting started:
 
-1. Before signing up, the owner can open a preview of their own café card with their logo and colours, and claim it in one tap.
+1. Before signing up, the owner can open a preview of their own café card with their logo and colours, and claim it in one tap. The preview also lets them try the counter, see an example of their dashboard, work out what the free coffee costs them with their own prices, see offer ideas and, if it was added, their menu.
 2. Setup takes five short steps: café details, how customers earn, the first reward, the look and QR code, then review and go live.
 3. Print the QR poster, put it by the till, and open the counter screen on a phone or tablet.
 

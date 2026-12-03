@@ -64,6 +64,17 @@ The demo password is the `DEMO_PASSWORD` you configured. The sign-in page also s
 
 15. **The customer sees it.** Reload **Offers** and **Rewards**. The new campaign and reward are there.
 
+## Showing a café its own preview
+
+Before a visit, build the café in **Admin → Previews → New preview**: name, logo, colours, reward and, if you have it, their menu (one item per line, like `Flat white 130`; a section starts with its name and a colon, like `Coffee:`). Show the link or QR code on their phone. On the preview they can:
+
+- **Try the counter.** Tap *Scan customer QR*: a stamp lands on Elif's card, with Undo and Add one more, then the reward is given. It is a practice counter; nothing is saved.
+- **See their dashboard.** Members, how many came back, stamps this week, who is close to a reward and who has not been in for three weeks. These are clearly marked as example numbers.
+- **Work out the cost.** They type their coffee price and what it costs them; it shows what share of a regular's spending goes on the free coffee. It uses only their numbers.
+- **See offer ideas** (Premium) and **their menu** on a phone, in their colours.
+
+After the visit, **Admin → Previews** shows whether the owner opened the link, how often and when (your own opens and WhatsApp's link previews are not counted), so you know when to follow up.
+
 ## Good follow-up moments
 
 - **Win-back.** Open *We miss you* under **Campaigns**. It was sent only to members who had stopped visiting, and nobody gets it twice.
@@ -71,6 +82,7 @@ The demo password is the `DEMO_PASSWORD` you configured. The sign-in page also s
 - **Customer privacy.** In the customer's **Account** page, customers can download their data or delete their account.
 - **Turkish.** Switch the customer wallet and the terminal to TR.
 - **Referrals.** Under **Referrals**, show how a café turns on bring-a-friend rewards; Maya's card shows an **Invite friends** card with a WhatsApp button.
+- **Menu.** Under **Café menu**, paste a menu in one go, hide an item, change a price; Maya's card shows a **Menu** link straight away.
 - **Make it yours.** Under **Café Settings → Branding**, switch to the photo-banner layout or change the stamp design and watch the live preview.
 - **Subscription.** Two plans: Basic €50 and Premium €75 per month, as introductory pilot prices. No card is taken in the app; activation is arranged directly.
 

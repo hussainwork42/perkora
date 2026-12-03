@@ -4,10 +4,12 @@
  * with an email and a password. Until then the café is in status 'preview': not in the
  * public café list, nobody can join, and only people who opened the link see it listed.
  */
+import { LuEye, LuEyeOff } from 'react-icons/lu';
 import type { Router } from '../http/router';
 import type { Ctx } from '../http/core';
 import { field, formObject, readBody, redirect } from '../http/core';
-import { rememberPreview } from './preview-cookie';
+import { countPreviewOpen, rememberPreview } from './preview-cookie';
+import { groupMenu, loadMenu, menuToText, parseMenuText, replaceMenu } from '../domain/menu';
 import { render } from '../http/render';
 import { db, many, maybeOne, one, tx } from '../db';
 import { config } from '../config';
@@ -27,7 +29,7 @@ import { slugify, uniqueSlug } from './onboarding';
 import { parseLook, storeImage } from './dashboard-settings';
 import { zodErrors } from './marketing';
 import { AdminLayout, guard } from './admin';
-import { Alert, Badge, Button, Card, Field, Form, Input, PageHeader, Select } from '../../ui/components/ui';
+import { Alert, Badge, Button, Card, Field, Form, Input, PageHeader, Select, Textarea } from '../../ui/components/ui';
 import { CafeMark } from '../../ui/components/brand';
 import { LookFields } from '../../ui/components/branding-fields';
 import { Island } from '../../ui/islands/Island';
@@ -85,6 +87,7 @@ function readPreviewForm(body: any, errors: Record<string, string>) {
       reward: reward.slice(0, 80),
       eligible: (v.eligible_purchase ?? '').trim().slice(0, 120) || 'Any coffee',
       planId: (v.plan_id ?? '').trim() || null,
+      menu: parseMenuText((v.menu ?? '').slice(0, 8000)).items,
       look,
     },
   };
@@ -142,6 +145,15 @@ function PreviewForm({ action, values, errors = {}, logoUrl, bannerUrl, submit, 
               <Input name="eligible_purchase" maxLength={120} defaultValue={values.eligible_purchase || 'Any coffee'} />
             </Field>
           </fieldset>
+          <Field
+            label="Menu"
+            name="menu"
+            optional
+            hint="One item per line with the price at the end, like “Flat white 130”. Start a section with its name and a colon, like “Coffee:”. Shown in the preview and later on their customers’ cards."
+            error={errors.menu}
+          >
+            <Textarea name="menu" rows={6} maxLength={8000} defaultValue={values.menu} className="font-mono text-[14px]" placeholder={'Coffee:\nEspresso 90\nFlat white 130\nCakes:\nCheesecake 160'} />
+          </Field>
           {plans.length > 0 && (
             <Field label="Plan after the free month" name="plan_id" hint="The preview shows this price, and their free trial starts on this plan." error={errors.plan_id}>
               <Select name="plan_id" defaultValue={values.plan_id || plans.find((p) => p.recommended)?.id || plans[plans.length - 1].id}>
@@ -253,6 +265,7 @@ async function previewValues(id: string): Promise<{ values: PreviewValues; logoU
       page_layout: s.pageLayout,
       stamp_icon: s.stampIcon,
       tagline: s.tagline,
+      menu: menuToText(await loadMenu(db, id)),
     },
   };
 }
@@ -266,7 +279,7 @@ export function previewRoutes(r: Router) {
       const rows = await many<any>(
         db,
         `select b.id, b.name, b.slug, b.city, b.address, b.status, b.preview_token, b.logo_upload_id, b.primary_colour, b.created_at, b.claimed_at,
-                u.email as claimed_email
+                b.preview_views, b.preview_last_viewed_at, u.email as claimed_email
            from businesses b left join users u on u.id = b.claimed_by
           where b.preview_token is not null order by b.claimed_at is not null, b.created_at desc limit 200`,
       );
@@ -313,6 +326,14 @@ export function previewRoutes(r: Router) {
                             <Badge tone="accent">Preview · made {relative(b.created_at)}</Badge>
                           )}
                         </p>
+                        {!claimed && (
+                          <p className={`mt-2 flex items-center gap-1.5 text-[13.5px] ${b.preview_views > 0 ? 'font-medium text-success' : 'text-muted-ink'}`}>
+                            {b.preview_views > 0 ? <LuEye className="h-4 w-4 shrink-0" aria-hidden="true" /> : <LuEyeOff className="h-4 w-4 shrink-0" aria-hidden="true" />}
+                            {b.preview_views > 0
+                              ? `Opened ${b.preview_views === 1 ? 'once' : `${b.preview_views} times`} · last ${relative(b.preview_last_viewed_at)}`
+                              : 'Not opened yet'}
+                          </p>
+                        )}
                       </div>
                     </div>
                     {claimed ? (
@@ -404,6 +425,7 @@ export function previewRoutes(r: Router) {
         );
       if (Object.keys(errors).length) return page(422);
       const id = await createPreview(ctx.user!.id, data);
+      if (data.menu.length) await tx((q) => replaceMenu(q, id, data.menu));
       const imgErrors: Record<string, string> = {};
       const imgs = await saveImages(id, ctx.user!.id, body, imgErrors);
       await db.query(`update businesses set logo_upload_id = coalesce($2::uuid, logo_upload_id), banner_upload_id = coalesce($3::uuid, banner_upload_id) where id = $1`, [id, imgs.logo ?? null, imgs.banner ?? null]);
@@ -453,6 +475,7 @@ export function previewRoutes(r: Router) {
         );
       }
       await updatePreview(id, data);
+      await tx((q) => replaceMenu(q, id, data.menu));
       const imgErrors: Record<string, string> = {};
       const imgs = await saveImages(id, ctx.user!.id, body, imgErrors);
       await db.query(
@@ -495,6 +518,9 @@ export function previewRoutes(r: Router) {
     const { cafe, row } = found;
     if (row.status !== 'preview') return render(ctx, <ClaimedPage cafe={cafe} />, { title: cafe.name, noindex: true });
     rememberPreview(ctx, ctx.params.token);
+    if (countPreviewOpen(ctx, ctx.params.token)) {
+      await db.query(`update businesses set preview_views = preview_views + 1, preview_last_viewed_at = now() where id = $1`, [cafe.id]);
+    }
     const offered = await offeredPlan(cafe.id);
     const previewUrl = `${appUrl()}/p/${ctx.params.token}`;
     const joinUrl = `${appUrl()}/c/${cafe.slug}`;
@@ -509,6 +535,7 @@ export function previewRoutes(r: Router) {
         posterSvg={qrSvg(joinUrl, { ecc: 'Q' })}
         phoneSvg={qrSvg(previewUrl, { ecc: 'M' })}
         price={offered ? moneyWhole(offered.monthlyPriceMinor, offered.currency) : null}
+        menu={groupMenu(await loadMenu(db, cafe.id, { onlyAvailable: true }))}
       />,
       { title: fmt(ctx.t.preview.metaTitle, { cafe: cafe.name }), noindex: true, themeColor: cafe.primaryColour },
     );

@@ -1,4 +1,6 @@
-import { LuChevronRight, LuMapPin, LuMessageCircle, LuQrCode, LuSparkles, LuUser, LuUserPlus } from 'react-icons/lu';
+import { LuChevronRight, LuMapPin, LuMessageCircle, LuQrCode, LuSparkles, LuUser, LuUserPlus, LuUtensils } from 'react-icons/lu';
+import { MenuList } from '../../components/menu';
+import type { MenuSection } from '../../../server/domain/menu';
 import { usePage } from '../../page-context';
 import { Island } from '../../islands/Island';
 import { CafeMark, Logo, RewardBadgeIcon } from '../../components/brand';
@@ -13,8 +15,23 @@ import { alpha, contrastText, mix } from '../../cn';
 
 /* ---------------------------------------------------------------- public café page */
 
-export function CafePublicPage({ cafe, programmes, offers, state, errors = {}, values = {}, referral, previewToken, ownCafe }: {
+/** The café's menu on its public page. */
+function CafeMenuCard({ cafe, menu }: { cafe: PublicCafe; menu: MenuSection[] }) {
+  const { t } = usePage();
+  if (!menu.length) return null;
+  return (
+    <section className="card scroll-mt-4 p-5" id="menu">
+      <h2 className="mb-3 flex items-center gap-2 text-[17px] font-semibold">
+        <LuUtensils className="h-[18px] w-[18px]" style={{ color: cafe.primaryColour }} aria-hidden="true" /> {t.cafe.menu}
+      </h2>
+      <MenuList sections={menu} currency={cafe.currency} accent={cafe.primaryColour} />
+    </section>
+  );
+}
+
+export function CafePublicPage({ cafe, programmes, offers, state, errors = {}, values = {}, referral, previewToken, ownCafe, menu = [] }: {
   cafe: PublicCafe;
+  menu?: MenuSection[];
   programmes: ProgrammeView[];
   offers: OfferView[];
   state: 'guest' | 'signed-in' | 'member' | 'unavailable' | 'preview' | 'cafe-account';
@@ -128,6 +145,7 @@ export function CafePublicPage({ cafe, programmes, offers, state, errors = {}, v
                 </div>
               </section>
             )}
+            <CafeMenuCard cafe={cafe} menu={menu} />
           </>
         ) : (
           <>
@@ -197,6 +215,8 @@ export function CafePublicPage({ cafe, programmes, offers, state, errors = {}, v
                 ))}
               </div>
             </section>
+
+            <CafeMenuCard cafe={cafe} menu={menu} />
 
             {cafe.isDemo && state === 'guest' && (
               <section className="rounded-[14px] border border-dashed border-warning/60 bg-warning-tint/60 p-5">
@@ -436,7 +456,7 @@ export function WalletListPage({ items, offers = [] }: { items: WalletListItem[]
   );
 }
 
-export function WalletCardPage({ cafe, view, offers, welcome, referralsOn, referralPitch, tz }: { cafe: WalletCafe; view: MemberView; offers: OfferView[]; welcome?: boolean; referralsOn: boolean; referralPitch?: string | null; tz: string }) {
+export function WalletCardPage({ cafe, view, offers, welcome, referralsOn, referralPitch, tz, menuItems = 0 }: { cafe: WalletCafe; view: MemberView; offers: OfferView[]; welcome?: boolean; referralsOn: boolean; referralPitch?: string | null; tz: string; menuItems?: number }) {
   const { t, user } = usePage();
   const ready = view.vouchers.filter((v) => v.status === 'available');
   const stampColour = cafe.secondaryColour;
@@ -495,6 +515,19 @@ export function WalletCardPage({ cafe, view, offers, welcome, referralsOn, refer
         ))}
       </div>
 
+      {menuItems > 0 && (
+        <a href={`/wallet/${cafe.slug}/menu`} className="card mt-5 flex items-center gap-4 p-4 hover:border-beige-strong">
+          <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-sand" style={{ color: cafe.primaryColour }}>
+            <LuUtensils className="h-5 w-5" aria-hidden="true" />
+          </span>
+          <span className="min-w-0 flex-1">
+            <span className="block text-[15.5px] font-semibold">{t.wallet.menuTitle}</span>
+            <span className="block text-[13.5px] text-muted-ink">{t.wallet.menuBody}</span>
+          </span>
+          <LuChevronRight className="h-5 w-5 text-muted" aria-hidden="true" />
+        </a>
+      )}
+
       {referralsOn && referralPitch && (
         <a href={`/wallet/${cafe.slug}/refer`} className="card mt-5 flex items-center gap-4 p-4 hover:border-beige-strong">
           <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-sand text-espresso">
@@ -532,6 +565,18 @@ export function WalletCardPage({ cafe, view, offers, welcome, referralsOn, refer
         </div>
       </section>
       <Island name="InstallPrompt" props={{ title: t.wallet.installTitle, body: t.wallet.installBody, iosHint: t.wallet.installIos, install: t.wallet.install, close: t.common.close }} />
+    </WalletLayout>
+  );
+}
+
+export function WalletMenuPage({ cafe, menu, currency, referralsOn }: { cafe: WalletCafe; menu: MenuSection[]; currency: string; referralsOn: boolean }) {
+  const { t } = usePage();
+  return (
+    <WalletLayout cafe={cafe} tab="menu" referralsOn={referralsOn}>
+      <h1 className="mb-3 text-[22px] font-semibold">{t.wallet.menuTitle}</h1>
+      <div className="card p-5">
+        {menu.length ? <MenuList sections={menu} currency={currency} accent={cafe.primaryColour} /> : <p className="py-6 text-center text-muted-ink">{t.wallet.menuBody}</p>}
+      </div>
     </WalletLayout>
   );
 }
