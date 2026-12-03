@@ -68,6 +68,7 @@ export const DEFAULT_PLANS = [
         "Bring-a-friend referral rewards",
         "Your own logo, colours and banner",
         "Café menu on your page and every card",
+        "Offer of the day on every card",
         "Customer list and visit reports",
         "Up to 3 staff accounts"
       ],
@@ -78,6 +79,7 @@ export const DEFAULT_PLANS = [
         "Arkadaşını getir ödülleri",
         "Kendi logonuz, renkleriniz ve kapak görseliniz",
         "Sayfanızda ve her kartta kafe menüsü",
+        "Her kartta günün teklifi",
         "Müşteri listesi ve ziyaret raporları",
         "3 personel hesabına kadar"
       ]

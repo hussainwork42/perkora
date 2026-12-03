@@ -1,11 +1,13 @@
 import type { ReactNode } from 'react';
-import { LuCamera, LuDownload, LuExternalLink, LuGift, LuImage, LuMapPin, LuMegaphone, LuPalette, LuPencil, LuPlus, LuQrCode, LuMessageSquareText, LuStamp, LuTrash2, LuUsers, LuUtensils } from 'react-icons/lu';
+import { LuCamera, LuDownload, LuExternalLink, LuGift, LuImage, LuMapPin, LuMegaphone, LuPalette, LuPencil, LuPlus, LuQrCode, LuMessageSquareText, LuStamp, LuTrash2, LuUsers, LuUtensils, LuSparkles } from 'react-icons/lu';
 import { DashboardLayout } from '../../layouts/DashboardLayout';
 import { Badge, Button, Form, Input } from '../../components/ui';
 import { CafeMark, RewardBadgeIcon } from '../../components/brand';
 import { Island } from '../../islands/Island';
 import { PreviewPhone } from '../preview/PreviewPages';
 import { contrastText, mix } from '../../cn';
+import { dateNoYear } from '../../../shared/format';
+import { addDays } from '../../../shared/time';
 import type { BusinessContext } from '../../../server/auth/guards';
 import type { PublicCafe } from '../../../server/domain/views';
 import { L } from '../../L';
@@ -21,6 +23,8 @@ export interface MyCafeData {
   qr: string;
   canOffers: boolean;
   menu: { items: number; hidden: number; sections: string[] };
+  /** The café's local date, YYYY-MM-DD. */
+  today: string;
 }
 
 /** One part of the café, with its own "Change" panel that opens in place. */
@@ -51,6 +55,70 @@ function Part({ id, icon, title, summary, open, action, children }: { id: string
         <span className="btn btn-ghost btn-sm hidden shrink-0 group-open:inline-flex">{L('Close')}</span>
       </summary>
       <div className="mt-4 border-t border-beige pt-4">{children}</div>
+    </details>
+  );
+}
+
+/** "Offer of the day": a short note customers see on their card, on every plan. */
+function SpecialPart({ cafe, today, open }: { cafe: PublicCafe; today: string; open: boolean }) {
+  const sp = cafe.settings.special;
+  const state = !sp ? 'none' : sp.until < today ? 'ended' : sp.from > today ? 'scheduled' : 'live';
+  const until = (d: string) => (d === today ? L('today only') : L('until {0}', { 0: dateNoYear(d, 'UTC') }));
+  const summary =
+    state === 'live'
+      ? `“${sp!.title}” · ${until(sp!.until)}`
+      : state === 'scheduled'
+        ? L('“{0}” · starts {1}', { 0: sp!.title, 1: dateNoYear(sp!.from, 'UTC') })
+        : L('A drink of the day, a new cake, a deal for today. Customers see it at the top of their card.');
+  const values = state === 'live' || state === 'scheduled' ? sp! : null;
+  return (
+    <details id="special" className={`card group p-4 ${state === 'live' ? 'ring-2 ring-success/30' : ''}`} open={open}>
+      <summary className="flex cursor-pointer list-none items-center gap-3.5 [&::-webkit-details-marker]:hidden">
+        <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-terracotta-tint text-terracotta-ink">
+          <LuSparkles className="h-[18px] w-[18px]" />
+        </span>
+        <span className="min-w-0 flex-1">
+          <span className="flex items-center gap-2 text-[15.5px] font-semibold">
+            {L('Offer of the day')}
+            {state === 'live' && <Badge tone="success">{L('Live')}</Badge>}
+            {state === 'scheduled' && <Badge tone="neutral">{L('Scheduled')}</Badge>}
+          </span>
+          <span className="block text-[13.5px] text-muted-ink">{summary}</span>
+        </span>
+        <span className={`btn ${values ? 'btn-secondary' : 'btn-primary'} btn-sm shrink-0 group-open:hidden`}>
+          {values ? <LuPencil className="h-3.5 w-3.5" aria-hidden="true" /> : <LuPlus className="h-4 w-4" aria-hidden="true" />} {values ? L('Change') : L('Add')}
+        </span>
+        <span className="btn btn-ghost btn-sm hidden shrink-0 group-open:inline-flex">{L('Close')}</span>
+      </summary>
+      <div className="mt-4 border-t border-beige pt-4">
+        <Form action="/dashboard/cafe/special" className="grid gap-3 sm:grid-cols-2">
+          <label className="grid gap-1.5 text-[14px] font-medium sm:col-span-2">
+            {L('What’s on offer')}
+            <Input id="special-title" name="title" maxLength={80} required defaultValue={values?.title ?? ''} placeholder={L('Pistachio latte, today only')} />
+          </label>
+          <label className="grid gap-1.5 text-[14px] font-medium sm:col-span-2">
+            {L('A few words more (optional)')}
+            <Input id="special-details" name="details" maxLength={200} defaultValue={values?.details ?? ''} placeholder={L('Made with Antep pistachios. While it lasts.')} />
+          </label>
+          <label className="grid gap-1.5 text-[14px] font-medium">
+            {L('From')}
+            <Input id="special-from" name="from" type="date" required min={today} max={addDays(today, 30)} defaultValue={values?.from ?? today} />
+          </label>
+          <label className="grid gap-1.5 text-[14px] font-medium">
+            {L('Until')}
+            <Input id="special-until" name="until" type="date" required min={today} max={addDays(today, 60)} defaultValue={values?.until ?? today} />
+          </label>
+          <div className="flex flex-wrap gap-2 sm:col-span-2">
+            <Button size="sm">{L('Show it to customers')}</Button>
+            {sp && (
+              <button type="submit" name="remove" value="1" className="btn btn-ghost btn-sm text-error" formNoValidate>
+                {L('Remove')}
+              </button>
+            )}
+          </div>
+          <p className="text-[13px] text-muted-ink sm:col-span-2">{L('Shown at the top of every customer’s card and on your café page. Included in every plan.')}</p>
+        </Form>
+      </div>
     </details>
   );
 }
@@ -227,6 +295,7 @@ export function MyCafePage({ biz, d, open }: { biz: BusinessContext; d: MyCafeDa
           <section>
             <h2 className="mb-3 text-[18px] font-semibold">{L('What customers get')}</h2>
             <div className="grid grid-cols-1 gap-3">
+              <SpecialPart cafe={c} today={d.today} open={open === 'special'} />
               <Part
                 id="card"
                 icon={<LuStamp className="h-[18px] w-[18px]" />}

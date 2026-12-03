@@ -4989,7 +4989,7 @@ function parseSettings(raw) {
   const r = businessSettingsSchema.safeParse(raw ?? {});
   return r.success ? r.data : businessSettingsSchema.parse({});
 }
-var stampConfigSchema, pointsConfigSchema, SEGMENTS, businessSettingsSchema, grantSchema, campaignBenefitSchema, campaignEligibilitySchema, optionalGrantSchema, referralConfigSchema, planFeaturesSchema;
+var stampConfigSchema, pointsConfigSchema, SEGMENTS, isoDate, specialSchema, businessSettingsSchema, grantSchema, campaignBenefitSchema, campaignEligibilitySchema, optionalGrantSchema, referralConfigSchema, planFeaturesSchema;
 var init_schemas = __esm({
   "src/shared/schemas.ts"() {
     "use strict";
@@ -5010,6 +5010,13 @@ var init_schemas = __esm({
       allowWithOtherPromotions: external_exports.boolean().default(false)
     });
     SEGMENTS = ["all", "new", "active", "frequent", "approaching", "unused_rewards", "inactive", "no_visits"];
+    isoDate = external_exports.string().regex(/^\d{4}-\d{2}-\d{2}$/);
+    specialSchema = external_exports.object({
+      title: external_exports.string().trim().min(1).max(80),
+      details: external_exports.string().trim().max(200).default(""),
+      from: isoDate,
+      until: isoDate
+    });
     businessSettingsSchema = external_exports.object({
       inactivityDays: external_exports.number().int().min(7).max(365).default(21),
       newMemberDays: external_exports.number().int().min(7).max(120).default(30),
@@ -5024,7 +5031,9 @@ var init_schemas = __esm({
       /** Look of the café's customer pages. */
       pageLayout: external_exports.enum(["classic", "banner", "minimal"]).default("classic"),
       stampIcon: external_exports.enum(["bean", "cup", "star", "heart", "leaf", "check"]).default("bean"),
-      tagline: external_exports.string().max(140).default("")
+      tagline: external_exports.string().max(140).default(""),
+      /** A bad value here never resets the café's other settings. */
+      special: specialSchema.nullable().default(null).catch(null)
     });
     grantSchema = external_exports.discriminatedUnion("kind", [
       external_exports.object({ kind: external_exports.literal("voucher"), rewardId: external_exports.string().uuid() }),
@@ -5117,6 +5126,7 @@ var init_plans = __esm({
             "Bring-a-friend referral rewards",
             "Your own logo, colours and banner",
             "Caf\xE9 menu on your page and every card",
+            "Offer of the day on every card",
             "Customer list and visit reports",
             "Up to 3 staff accounts"
           ],
@@ -5127,6 +5137,7 @@ var init_plans = __esm({
             "Arkada\u015F\u0131n\u0131 getir \xF6d\xFClleri",
             "Kendi logonuz, renkleriniz ve kapak g\xF6rseliniz",
             "Sayfan\u0131zda ve her kartta kafe men\xFCs\xFC",
+            "Her kartta g\xFCn\xFCn teklifi",
             "M\xFC\u015Fteri listesi ve ziyaret raporlar\u0131",
             "3 personel hesab\u0131na kadar"
           ]
@@ -6693,7 +6704,8 @@ async function seedDemo(lang = "en") {
       new Date(now.getTime() - 130 * 864e5),
       {
         inactivityDays: 21,
-        staffInstructions: T.staffInstr
+        staffInstructions: T.staffInstr,
+        special: { title: T.specialTitle, details: T.specialDetails, from: today, until: addDays(today, 13) }
       }
     ]
   );
@@ -6784,6 +6796,17 @@ async function seedDemo(lang = "en") {
     redemption_instructions: T.cBirthdayR,
     is_public: true,
     published_at: new Date(now.getTime() - 130 * 864e5)
+  });
+  await camp({
+    name: T.cDouble,
+    description: T.cDoubleD,
+    campaign_type: "limited_time",
+    status: "published",
+    start_date: addDays(today, 5),
+    end_date: addDays(today, 6),
+    benefit: { kind: "bonus", programmeId: stamps.id, mode: "multiplier", amount: 2 },
+    is_public: true,
+    published_at: new Date(now.getTime() - 864e5)
   });
   await camp({
     name: T.cSummer,
@@ -7079,6 +7102,10 @@ var init_demo = __esm({
     ];
     DEMO_TEXT = {
       en: {
+        specialTitle: "Pistachio latte",
+        specialDetails: "Made with Antep pistachios. Ask for it at the counter.",
+        cDouble: "Double Stamp Days",
+        cDoubleD: "Two stamps for every coffee on these two days.",
         cafeName: "Perkora Demo Caf\xE9",
         address: "Harbour Road (fictional address)",
         cafeDesc: "A contemporary independent caf\xE9 serving specialty coffee and everyday favourites.",
@@ -7126,6 +7153,10 @@ var init_demo = __esm({
         sourdough: "Free Sourdough Loaf"
       },
       tr: {
+        specialTitle: "F\u0131st\u0131kl\u0131 latte",
+        specialDetails: "Antep f\u0131st\u0131\u011F\u0131yla. Kasada sorun.",
+        cDouble: "\xC7ift Damga G\xFCnleri",
+        cDoubleD: "Bu iki g\xFCn her kahveye iki damga.",
         cafeName: "Perkora Demo Kafe",
         address: "Liman Yolu (hayali adres)",
         cafeDesc: "Nitelikli kahve ve her g\xFCn sevilen lezzetler sunan modern, ba\u011F\u0131ms\u0131z bir kafe.",

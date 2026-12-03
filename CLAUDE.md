@@ -23,7 +23,7 @@ Read this first. It holds what earlier sessions learned while building Perkora, 
 - **`dist/` and `public/assets/` are committed.** Always run the build before committing, or the deploy ships old code.
 - New island: register it in both `src/ui/islands/registry.server.ts` and `src/client/entry.tsx`. Islands get their text as props (they cannot use `L()`).
 - Tailwind 4; café colours override CSS variables per subtree (`cafeTheme()` in `src/ui/cn.ts`).
-- Own PostgreSQL driver in `src/server/db` (`db, one, many, maybeOne, tx`), Zod for input. SQL migrations in `migrations/` (001–008) run by `node dist/cli.cjs bootstrap` at start-up.
+- Own PostgreSQL driver in `src/server/db` (`db, one, many, maybeOne, tx`), Zod for input. SQL migrations in `migrations/` (001–009) run by `node dist/cli.cjs bootstrap` at start-up.
 - Main code: routes in `src/server/routes/`, loyalty rules in `src/server/domain/loyalty.ts`, pages in `src/ui/pages/`, layouts in `src/ui/layouts/`.
 
 ## Languages
@@ -74,6 +74,9 @@ Recently shipped:
 - WhatsApp help button on the owner Help page (needs `SUPPORT_WHATSAPP`); "draft" notice removed from the terms page.
 - Café menu (`/dashboard/menu`, `src/server/domain/menu.ts`, `menu_items` table): add or paste items, sections, hide, reorder; shown on `/c/:slug#menu`, a Menu link on the card and `/wallet/:slug/menu`. Paste format is shared with the admin preview form. Lira prices whole (₺130), euros with cents.
 - Preview extras on `/p/:token`: practice counter (`CounterDemo` island, nothing saved), example dashboard (labelled "Example"), cost calculator (`RewardCost` island, owner's own numbers only), offer ideas, the preview's menu. Opens are counted in `businesses.preview_views` (not the admin, not link-preview robots, not the same browser within 30 minutes) and shown on `/admin/previews`.
+
+- Offer of the day (`settings.special`: title, details, from, until; `specialFor()` in `src/shared/schemas.ts`; a bad value falls back to none without resetting other settings). Set in My café (`POST /dashboard/cafe/special`), on every plan; shown on the card, the offers tab, the café page and the customer's home. Offers & campaigns links to it.
+- Café card extras: offers starting in the next 14 days (`loadUpcomingOffers`), a menu peek, Find us (directions, call, Instagram). Customer home (`/wallet`): "Your cafés", then "More cafés on Perkora" (listed cafés the customer hasn't joined). The back arrow on wallet pages is `direct` (card → `/wallet`, tabs → card).
 
 Open items:
 

@@ -27,6 +27,22 @@ export type PointsConfig = z.infer<typeof pointsConfigSchema>;
 export const SEGMENTS = ['all', 'new', 'active', 'frequent', 'approaching', 'unused_rewards', 'inactive', 'no_visits'] as const;
 export type SegmentKey = (typeof SEGMENTS)[number];
 
+const isoDate = z.string().regex(/^\d{4}-\d{2}-\d{2}$/);
+
+/** "Offer of the day": a short note the owner posts, shown to customers between two dates. */
+export const specialSchema = z.object({
+  title: z.string().trim().min(1).max(80),
+  details: z.string().trim().max(200).default(''),
+  from: isoDate,
+  until: isoDate,
+});
+export type Special = z.infer<typeof specialSchema>;
+
+/** The offer of the day if it is showing on `today` (the café's local date). */
+export function specialFor(s: Special | null | undefined, today: string): Special | null {
+  return s && s.from <= today && today <= s.until ? s : null;
+}
+
 export const businessSettingsSchema = z.object({
   inactivityDays: z.number().int().min(7).max(365).default(21),
   newMemberDays: z.number().int().min(7).max(120).default(30),
@@ -42,6 +58,8 @@ export const businessSettingsSchema = z.object({
   pageLayout: z.enum(['classic', 'banner', 'minimal']).default('classic'),
   stampIcon: z.enum(['bean', 'cup', 'star', 'heart', 'leaf', 'check']).default('bean'),
   tagline: z.string().max(140).default(''),
+  /** A bad value here never resets the café's other settings. */
+  special: specialSchema.nullable().default(null).catch(null),
 });
 export const PAGE_LAYOUTS = ['classic', 'banner', 'minimal'] as const;
 export const STAMP_ICONS = ['bean', 'cup', 'star', 'heart', 'leaf', 'check'] as const;

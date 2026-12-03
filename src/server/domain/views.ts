@@ -128,7 +128,11 @@ export async function loadRunningOffers(q: Queryable, businessId: string, today:
       order by end_date nulls last, created_at`,
     [businessId, today],
   );
-  return rows.map((r) => {
+  return rows.map(toOfferView);
+}
+
+function toOfferView(r: any): OfferView {
+  {
     const e = campaignEligibilitySchema.safeParse(r.eligibility ?? {});
     return {
       id: r.id,
@@ -144,7 +148,22 @@ export async function loadRunningOffers(q: Queryable, businessId: string, today:
       benefit: r.benefit,
       segment: r.target_segment,
     };
-  });
+  }
+}
+
+/** Public offers for everyone that start within the next `days` days (not running yet). */
+export async function loadUpcomingOffers(q: Queryable, businessId: string, today: string, days = 14): Promise<OfferView[]> {
+  const rows = await many<any>(
+    q,
+    `select id, name, description, campaign_type, start_date, end_date, eligibility, redemption_instructions, benefit, target_segment, is_public
+       from campaigns
+      where business_id = $1 and status = 'published' and is_public and target_segment = 'all'
+        and campaign_type not in ('referral', 'birthday', 'win_back')
+        and start_date > $2::date and start_date <= $2::date + $3::int
+      order by start_date, created_at limit 6`,
+    [businessId, today, days],
+  );
+  return rows.map(toOfferView);
 }
 
 export interface VoucherView {

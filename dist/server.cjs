@@ -5271,11 +5271,14 @@ var init_errors2 = __esm({
 });
 
 // src/shared/schemas.ts
+function specialFor(s, today) {
+  return s && s.from <= today && today <= s.until ? s : null;
+}
 function parseSettings(raw) {
   const r2 = businessSettingsSchema.safeParse(raw ?? {});
   return r2.success ? r2.data : businessSettingsSchema.parse({});
 }
-var stampConfigSchema, pointsConfigSchema, SEGMENTS, businessSettingsSchema, PAGE_LAYOUTS, STAMP_ICONS, grantSchema, campaignBenefitSchema, campaignEligibilitySchema, optionalGrantSchema, referralConfigSchema, REWARD_ICONS, planFeaturesSchema;
+var stampConfigSchema, pointsConfigSchema, SEGMENTS, isoDate, specialSchema, businessSettingsSchema, PAGE_LAYOUTS, STAMP_ICONS, grantSchema, campaignBenefitSchema, campaignEligibilitySchema, optionalGrantSchema, referralConfigSchema, REWARD_ICONS, planFeaturesSchema;
 var init_schemas = __esm({
   "src/shared/schemas.ts"() {
     "use strict";
@@ -5296,6 +5299,13 @@ var init_schemas = __esm({
       allowWithOtherPromotions: external_exports.boolean().default(false)
     });
     SEGMENTS = ["all", "new", "active", "frequent", "approaching", "unused_rewards", "inactive", "no_visits"];
+    isoDate = external_exports.string().regex(/^\d{4}-\d{2}-\d{2}$/);
+    specialSchema = external_exports.object({
+      title: external_exports.string().trim().min(1).max(80),
+      details: external_exports.string().trim().max(200).default(""),
+      from: isoDate,
+      until: isoDate
+    });
     businessSettingsSchema = external_exports.object({
       inactivityDays: external_exports.number().int().min(7).max(365).default(21),
       newMemberDays: external_exports.number().int().min(7).max(120).default(30),
@@ -5310,7 +5320,9 @@ var init_schemas = __esm({
       /** Look of the café's customer pages. */
       pageLayout: external_exports.enum(["classic", "banner", "minimal"]).default("classic"),
       stampIcon: external_exports.enum(["bean", "cup", "star", "heart", "leaf", "check"]).default("bean"),
-      tagline: external_exports.string().max(140).default("")
+      tagline: external_exports.string().max(140).default(""),
+      /** A bad value here never resets the café's other settings. */
+      special: specialSchema.nullable().default(null).catch(null)
     });
     PAGE_LAYOUTS = ["classic", "banner", "minimal"];
     STAMP_ICONS = ["bean", "cup", "star", "heart", "leaf", "check"];
@@ -8185,7 +8197,27 @@ var init_owner_tr = __esm({
       "Enter the name of the item.": "\xDCr\xFCn\xFCn ad\u0131n\u0131 yaz\u0131n.",
       "Use up to 40 characters.": "En fazla 40 karakter kullan\u0131n.",
       "Use up to 200 characters.": "En fazla 200 karakter kullan\u0131n.",
-      "Enter a price like 3.50, or leave it empty.": "3.50 gibi bir fiyat yaz\u0131n ya da bo\u015F b\u0131rak\u0131n."
+      "Enter a price like 3.50, or leave it empty.": "3.50 gibi bir fiyat yaz\u0131n ya da bo\u015F b\u0131rak\u0131n.",
+      // offer of the day
+      "Offer of the day": "G\xFCn\xFCn teklifi",
+      "today only": "sadece bug\xFCn",
+      "\u201C{0}\u201D \xB7 starts {1}": "\u201C{0}\u201D \xB7 {1} tarihinde ba\u015Fl\u0131yor",
+      "A drink of the day, a new cake, a deal for today. Customers see it at the top of their card.": "G\xFCn\xFCn i\xE7ece\u011Fi, yeni bir pasta, bug\xFCne \xF6zel bir f\u0131rsat. M\xFC\u015Fteriler kartlar\u0131n\u0131n en \xFCst\xFCnde g\xF6r\xFCr.",
+      "Scheduled": "Planland\u0131",
+      "What\u2019s on offer": "Teklif ne",
+      "Pistachio latte, today only": "F\u0131st\u0131kl\u0131 latte, sadece bug\xFCn",
+      "A few words more (optional)": "Birka\xE7 kelime daha (iste\u011Fe ba\u011Fl\u0131)",
+      "Made with Antep pistachios. While it lasts.": "Antep f\u0131st\u0131\u011F\u0131yla. Stoklarla s\u0131n\u0131rl\u0131.",
+      "Until": "Biti\u015F",
+      "Show it to customers": "M\xFC\u015Fterilere g\xF6ster",
+      "Shown at the top of every customer\u2019s card and on your caf\xE9 page. Included in every plan.": "Her m\xFC\u015Fterinin kart\u0131n\u0131n en \xFCst\xFCnde ve kafe sayfan\u0131zda g\xF6r\xFCn\xFCr. T\xFCm paketlerde var.",
+      "A quick note for today, like a new cake or a drink of the day. On every plan, from My caf\xE9.": "Bug\xFCn i\xE7in k\u0131sa bir not; yeni bir pasta ya da g\xFCn\xFCn i\xE7ece\u011Fi gibi. T\xFCm paketlerde, Kafem sayfas\u0131ndan.",
+      "Offer of the day removed.": "G\xFCn\xFCn teklifi kald\u0131r\u0131ld\u0131.",
+      "Offer of the day is live. Customers see it on their card now.": "G\xFCn\xFCn teklifi yay\u0131nda. M\xFC\u015Fteriler art\u0131k kartlar\u0131nda g\xF6r\xFCyor.",
+      "Offer of the day saved. It shows from the start date.": "G\xFCn\xFCn teklifi kaydedildi. Ba\u015Flang\u0131\xE7 tarihinden itibaren g\xF6r\xFCn\xFCr.",
+      "Write what\u2019s on offer, in up to 80 characters.": "Teklifi en fazla 80 karakterle yaz\u0131n.",
+      "Choose a start date from today up to 30 days ahead.": "Bug\xFCnden itibaren en fazla 30 g\xFCn sonras\u0131 i\xE7in bir ba\u015Flang\u0131\xE7 tarihi se\xE7in.",
+      "The end date must be on or after the start, and at most 30 days later.": "Biti\u015F tarihi ba\u015Flang\u0131\xE7la ayn\u0131 g\xFCn ya da sonra, en fazla 30 g\xFCn sonra olmal\u0131."
     };
   }
 });
@@ -8710,6 +8742,23 @@ var init_en2 = __esm({
         qrError: "Couldn\u2019t refresh the code. Staff can type your member code.",
         menuTitle: "Menu",
         menuBody: "Drinks, food and prices",
+        special: "Offer of the day",
+        specialToday: "Today only",
+        specialUntil: "Until {date}",
+        specialShort: "Today: {title}",
+        comingSoon: "Coming soon",
+        offerStartsOn: "Starts {date}",
+        fromMenu: "From the menu",
+        seeMenu: "See the full menu",
+        findUs: "Find us",
+        directions: "Directions",
+        call: "Call",
+        yourCafes: "Your caf\xE9s",
+        yourCafesBody: "Your stamps and points, closest to a reward first.",
+        moreCafes: "More caf\xE9s on Perkora",
+        moreCafesBody: "Caf\xE9s you haven\u2019t joined yet. Tap one to see its card.",
+        seeAllCafes: "See all caf\xE9s",
+        cardRule: "{n} stamps \u2192 {reward}",
         inviteCardTitle: "Invite friends",
         inviteCardBody: "Get {reward} for every friend you bring.",
         referYouGetVisit: "Invite a friend. When they make their first purchase, you get {reward}.",
@@ -8957,6 +9006,9 @@ var init_en2 = __esm({
           title: "Bring them back on quiet days",
           body: "Ideas you can switch on in a minute. Customers see them in their card.",
           premium: "Premium",
+          everyPlan: "Every plan",
+          dayTitle: "Offer of the day",
+          dayBody: "A new cake or a drink of the day, at the top of every card.",
           happyTitle: "Double stamps, 2\u20135 pm",
           happyBody: "Weekdays, when it\u2019s quiet.",
           birthdayTitle: "Birthday treat",
@@ -9391,6 +9443,23 @@ var init_tr = __esm({
         qrError: "Kod yenilenemedi. Personel \xFCye kodunuzu yazabilir.",
         menuTitle: "Men\xFC",
         menuBody: "\u0130\xE7ecekler, yiyecekler ve fiyatlar",
+        special: "G\xFCn\xFCn teklifi",
+        specialToday: "Sadece bug\xFCn",
+        specialUntil: "{date} tarihine kadar",
+        specialShort: "Bug\xFCn: {title}",
+        comingSoon: "Yak\u0131nda",
+        offerStartsOn: "{date} tarihinde ba\u015Fl\u0131yor",
+        fromMenu: "Men\xFCden",
+        seeMenu: "T\xFCm men\xFCy\xFC g\xF6r",
+        findUs: "Bizi bulun",
+        directions: "Yol tarifi",
+        call: "Ara",
+        yourCafes: "Kafeleriniz",
+        yourCafesBody: "Damgalar\u0131n\u0131z ve puanlar\u0131n\u0131z, \xF6d\xFCle en yak\u0131n olan \xF6nce.",
+        moreCafes: "Perkora\u2019daki di\u011Fer kafeler",
+        moreCafesBody: "Hen\xFCz kat\u0131lmad\u0131\u011F\u0131n\u0131z kafeler. Kart\u0131n\u0131 g\xF6rmek i\xE7in birine dokunun.",
+        seeAllCafes: "T\xFCm kafeleri g\xF6r",
+        cardRule: "{n} damga \u2192 {reward}",
         inviteCardTitle: "Arkada\u015Flar\u0131n\u0131 davet et",
         inviteCardBody: "Getirdi\u011Finiz her arkada\u015F i\xE7in {reward} kazan\u0131n.",
         referYouGetVisit: "Bir arkada\u015F\u0131n\u0131z\u0131 davet edin. \u0130lk al\u0131\u015Fveri\u015Fini yapt\u0131\u011F\u0131nda {reward} kazan\u0131rs\u0131n\u0131z.",
@@ -9638,6 +9707,9 @@ var init_tr = __esm({
           title: "Sakin g\xFCnlerde geri getirin",
           body: "Bir dakikada a\xE7abilece\u011Finiz fikirler. M\xFC\u015Fteriler kartlar\u0131nda g\xF6r\xFCr.",
           premium: "Premium",
+          everyPlan: "T\xFCm paketler",
+          dayTitle: "G\xFCn\xFCn teklifi",
+          dayBody: "Yeni bir pasta ya da g\xFCn\xFCn i\xE7ece\u011Fi, her kart\u0131n en \xFCst\xFCnde.",
           happyTitle: "14\u201317 aras\u0131 \xE7ift damga",
           happyBody: "Hafta i\xE7i, sakin saatlerde.",
           birthdayTitle: "Do\u011Fum g\xFCn\xFC ikram\u0131",
@@ -21361,6 +21433,9 @@ function LuPrinter(props) {
 function LuPlus(props) {
   return GenIcon({ "tag": "svg", "attr": { "viewBox": "0 0 24 24", "fill": "none", "stroke": "currentColor", "strokeWidth": "2", "strokeLinecap": "round", "strokeLinejoin": "round" }, "child": [{ "tag": "path", "attr": { "d": "M5 12h14" }, "child": [] }, { "tag": "path", "attr": { "d": "M12 5v14" }, "child": [] }] })(props);
 }
+function LuPhone(props) {
+  return GenIcon({ "tag": "svg", "attr": { "viewBox": "0 0 24 24", "fill": "none", "stroke": "currentColor", "strokeWidth": "2", "strokeLinecap": "round", "strokeLinejoin": "round" }, "child": [{ "tag": "path", "attr": { "d": "M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" }, "child": [] }] })(props);
+}
 function LuPercent(props) {
   return GenIcon({ "tag": "svg", "attr": { "viewBox": "0 0 24 24", "fill": "none", "stroke": "currentColor", "strokeWidth": "2", "strokeLinecap": "round", "strokeLinejoin": "round" }, "child": [{ "tag": "line", "attr": { "x1": "19", "x2": "5", "y1": "5", "y2": "19" }, "child": [] }, { "tag": "circle", "attr": { "cx": "6.5", "cy": "6.5", "r": "2.5" }, "child": [] }, { "tag": "circle", "attr": { "cx": "17.5", "cy": "17.5", "r": "2.5" }, "child": [] }] })(props);
 }
@@ -21375,6 +21450,9 @@ function LuPanelLeftClose(props) {
 }
 function LuPalette(props) {
   return GenIcon({ "tag": "svg", "attr": { "viewBox": "0 0 24 24", "fill": "none", "stroke": "currentColor", "strokeWidth": "2", "strokeLinecap": "round", "strokeLinejoin": "round" }, "child": [{ "tag": "circle", "attr": { "cx": "13.5", "cy": "6.5", "r": ".5", "fill": "currentColor" }, "child": [] }, { "tag": "circle", "attr": { "cx": "17.5", "cy": "10.5", "r": ".5", "fill": "currentColor" }, "child": [] }, { "tag": "circle", "attr": { "cx": "8.5", "cy": "7.5", "r": ".5", "fill": "currentColor" }, "child": [] }, { "tag": "circle", "attr": { "cx": "6.5", "cy": "12.5", "r": ".5", "fill": "currentColor" }, "child": [] }, { "tag": "path", "attr": { "d": "M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z" }, "child": [] }] })(props);
+}
+function LuNavigation(props) {
+  return GenIcon({ "tag": "svg", "attr": { "viewBox": "0 0 24 24", "fill": "none", "stroke": "currentColor", "strokeWidth": "2", "strokeLinecap": "round", "strokeLinejoin": "round" }, "child": [{ "tag": "polygon", "attr": { "points": "3 11 22 2 13 21 11 13 3 11" }, "child": [] }] })(props);
 }
 function LuMinus(props) {
   return GenIcon({ "tag": "svg", "attr": { "viewBox": "0 0 24 24", "fill": "none", "stroke": "currentColor", "strokeWidth": "2", "strokeLinecap": "round", "strokeLinejoin": "round" }, "child": [{ "tag": "path", "attr": { "d": "M5 12h14" }, "child": [] }] })(props);
@@ -21411,6 +21489,9 @@ function LuLifeBuoy(props) {
 }
 function LuLayoutDashboard(props) {
   return GenIcon({ "tag": "svg", "attr": { "viewBox": "0 0 24 24", "fill": "none", "stroke": "currentColor", "strokeWidth": "2", "strokeLinecap": "round", "strokeLinejoin": "round" }, "child": [{ "tag": "rect", "attr": { "width": "7", "height": "9", "x": "3", "y": "3", "rx": "1" }, "child": [] }, { "tag": "rect", "attr": { "width": "7", "height": "5", "x": "14", "y": "3", "rx": "1" }, "child": [] }, { "tag": "rect", "attr": { "width": "7", "height": "9", "x": "14", "y": "12", "rx": "1" }, "child": [] }, { "tag": "rect", "attr": { "width": "7", "height": "5", "x": "3", "y": "16", "rx": "1" }, "child": [] }] })(props);
+}
+function LuInstagram(props) {
+  return GenIcon({ "tag": "svg", "attr": { "viewBox": "0 0 24 24", "fill": "none", "stroke": "currentColor", "strokeWidth": "2", "strokeLinecap": "round", "strokeLinejoin": "round" }, "child": [{ "tag": "rect", "attr": { "width": "20", "height": "20", "x": "2", "y": "2", "rx": "5", "ry": "5" }, "child": [] }, { "tag": "path", "attr": { "d": "M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" }, "child": [] }, { "tag": "line", "attr": { "x1": "17.5", "x2": "17.51", "y1": "6.5", "y2": "6.5" }, "child": [] }] })(props);
 }
 function LuInfo(props) {
   return GenIcon({ "tag": "svg", "attr": { "viewBox": "0 0 24 24", "fill": "none", "stroke": "currentColor", "strokeWidth": "2", "strokeLinecap": "round", "strokeLinejoin": "round" }, "child": [{ "tag": "circle", "attr": { "cx": "12", "cy": "12", "r": "10" }, "child": [] }, { "tag": "path", "attr": { "d": "M12 16v-4" }, "child": [] }, { "tag": "path", "attr": { "d": "M12 8h.01" }, "child": [] }] })(props);
@@ -27888,12 +27969,13 @@ var init_ColourFromLogo = __esm({
 });
 
 // src/ui/islands/BackButton.tsx
-function BackButton({ fallback, label, tone = "plain" }) {
+function BackButton({ fallback, label, tone = "plain", direct = false }) {
   return /* @__PURE__ */ (0, import_jsx_runtime19.jsx)(
     "a",
     {
       href: fallback,
       onClick: (e) => {
+        if (direct) return;
         try {
           const ref = document.referrer ? new URL(document.referrer) : null;
           if (ref && ref.origin === location.origin && ref.href !== location.href && history.length > 1) {
@@ -28519,6 +28601,7 @@ var init_plans = __esm({
             "Bring-a-friend referral rewards",
             "Your own logo, colours and banner",
             "Caf\xE9 menu on your page and every card",
+            "Offer of the day on every card",
             "Customer list and visit reports",
             "Up to 3 staff accounts"
           ],
@@ -28529,6 +28612,7 @@ var init_plans = __esm({
             "Arkada\u015F\u0131n\u0131 getir \xF6d\xFClleri",
             "Kendi logonuz, renkleriniz ve kapak g\xF6rseliniz",
             "Sayfan\u0131zda ve her kartta kafe men\xFCs\xFC",
+            "Her kartta g\xFCn\xFCn teklifi",
             "M\xFC\u015Fteri listesi ve ziyaret raporlar\u0131",
             "3 personel hesab\u0131na kadar"
           ]
@@ -31698,7 +31782,7 @@ function WalletLayout({ cafe, tab, children, showTabs = true, referralsOn = true
         look: cafe,
         href: "/wallet",
         subtitle: t.common.poweredBy,
-        left: (light) => /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(Island, { name: "BackButton", props: { fallback: tab === "card" ? "/wallet" : base, label: t.common.back, tone: light ? "plain" : "onColour" } }),
+        left: (light) => /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(Island, { name: "BackButton", props: { fallback: tab === "card" ? "/wallet" : base, label: tab === "card" ? t.wallet.yourCafes : t.common.back, tone: light ? "plain" : "onColour", direct: true } }),
         right: /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("a", { href: "/account", className: cn("flex h-10 w-10 shrink-0 items-center justify-center rounded-full", lightHeader(cafe) ? "bg-sand hover:bg-beige" : "bg-white/15 hover:bg-white/25"), "aria-label": t.account.title, children: /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(LuUser, { className: "h-5 w-5", "aria-hidden": "true" }) })
       }
     ),
@@ -31911,13 +31995,13 @@ function offerWhen(o, locale2) {
   const time = o.startTime || o.endTime ? `${o.startTime ?? "00:00"}\u2013${o.endTime ?? "24:00"}` : null;
   return [days, time].filter(Boolean).join(" \xB7 ") || null;
 }
-function OfferCard({ o, tz, segmentLabel }) {
+function OfferCard({ o, tz, segmentLabel, upcoming }) {
   const { t, locale: locale2 } = usePage();
   const when = offerWhen(o, locale2);
   return /* @__PURE__ */ (0, import_jsx_runtime33.jsx)("article", { className: "card overflow-hidden", children: /* @__PURE__ */ (0, import_jsx_runtime33.jsxs)("div", { className: "border-l-4 border-terracotta p-5", children: [
     /* @__PURE__ */ (0, import_jsx_runtime33.jsxs)("div", { className: "flex items-start justify-between gap-3", children: [
       /* @__PURE__ */ (0, import_jsx_runtime33.jsx)("h3", { className: "text-[16.5px] font-semibold leading-snug", children: o.name }),
-      /* @__PURE__ */ (0, import_jsx_runtime33.jsx)("span", { className: "badge badge-accent shrink-0", children: o.endDate ? fmt(t.wallet.offerValid, { date: dateShort(o.endDate, tz, locale2) }) : t.wallet.offerOngoing })
+      upcoming ? /* @__PURE__ */ (0, import_jsx_runtime33.jsx)("span", { className: "badge shrink-0 bg-sand text-ink", children: fmt(t.wallet.offerStartsOn, { date: dateNoYear(o.startDate, "UTC", locale2) }) }) : /* @__PURE__ */ (0, import_jsx_runtime33.jsx)("span", { className: "badge badge-accent shrink-0", children: o.endDate ? fmt(t.wallet.offerValid, { date: dateShort(o.endDate, tz, locale2) }) : t.wallet.offerOngoing })
     ] }),
     o.description && /* @__PURE__ */ (0, import_jsx_runtime33.jsx)("p", { className: "mt-1.5 text-[14.5px] text-muted-ink", children: o.description }),
     when && /* @__PURE__ */ (0, import_jsx_runtime33.jsxs)("p", { className: "mt-2 flex items-center gap-1.5 text-[13.5px] text-ink", children: [
@@ -31988,6 +32072,31 @@ function ProgrammeSummary({ p, currency }) {
     ] })
   ] });
 }
+function SpecialCard({ special, today, primary, className }) {
+  const { t, locale: locale2 } = usePage();
+  const fg = contrastText(primary);
+  const when = special.until === today ? t.wallet.specialToday : fmt(t.wallet.specialUntil, { date: dateNoYear(special.until, "UTC", locale2) });
+  return /* @__PURE__ */ (0, import_jsx_runtime33.jsxs)(
+    "section",
+    {
+      className: cn("relative overflow-hidden rounded-[20px] p-5 shadow-card", className),
+      style: { background: `linear-gradient(135deg, ${primary}, ${mix(primary, "#000000", 0.22)})`, color: fg },
+      "aria-label": t.wallet.special,
+      children: [
+        /* @__PURE__ */ (0, import_jsx_runtime33.jsxs)("div", { className: "relative flex items-center justify-between gap-3", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime33.jsxs)("p", { className: "flex items-center gap-1.5 text-[12px] font-semibold uppercase tracking-[0.1em] opacity-90", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime33.jsx)(LuSparkles, { className: "h-4 w-4", "aria-hidden": "true" }),
+            " ",
+            t.wallet.special
+          ] }),
+          /* @__PURE__ */ (0, import_jsx_runtime33.jsx)("span", { className: "shrink-0 rounded-full px-2.5 py-0.5 text-[12px] font-semibold", style: { background: alpha(fg, 0.16) }, children: when })
+        ] }),
+        /* @__PURE__ */ (0, import_jsx_runtime33.jsx)("h2", { className: "relative mt-2 text-[21px] font-semibold leading-tight tracking-[-0.01em]", style: { color: fg }, children: special.title }),
+        special.details && /* @__PURE__ */ (0, import_jsx_runtime33.jsx)("p", { className: "relative mt-1 text-[14.5px] opacity-90", style: { color: fg }, children: special.details })
+      ]
+    }
+  );
+}
 var import_jsx_runtime33, WEEKDAY_EN, WEEKDAY_TR;
 var init_parts = __esm({
   "src/ui/pages/customer/parts.tsx"() {
@@ -32018,7 +32127,7 @@ function CafeMenuCard({ cafe, menu }) {
     /* @__PURE__ */ (0, import_jsx_runtime34.jsx)(MenuList, { sections: menu, currency: cafe.currency, accent: cafe.primaryColour })
   ] });
 }
-function CafePublicPage({ cafe, programmes, offers, state, errors = {}, values = {}, referral, previewToken, ownCafe, menu = [] }) {
+function CafePublicPage({ cafe, programmes, offers, state, errors = {}, values = {}, referral, previewToken, ownCafe, menu = [], upcoming = [], special = null, today = "" }) {
   const { t, user } = usePage();
   const fg = contrastText(cafe.primaryColour);
   return /* @__PURE__ */ (0, import_jsx_runtime34.jsxs)("div", { className: "min-h-screen bg-cream pb-16", children: [
@@ -32053,6 +32162,7 @@ function CafePublicPage({ cafe, programmes, offers, state, errors = {}, values =
     ),
     /* @__PURE__ */ (0, import_jsx_runtime34.jsxs)("main", { className: "mx-auto -mt-5 max-w-[560px] space-y-4 px-4", children: [
       /* @__PURE__ */ (0, import_jsx_runtime34.jsx)(FlashMessage, {}),
+      special && !(ownCafe && state !== "preview") && state !== "cafe-account" && state !== "unavailable" && /* @__PURE__ */ (0, import_jsx_runtime34.jsx)(SpecialCard, { special, today, primary: cafe.primaryColour }),
       ownCafe && state !== "preview" ? /* @__PURE__ */ (0, import_jsx_runtime34.jsxs)("section", { className: "card p-5", children: [
         /* @__PURE__ */ (0, import_jsx_runtime34.jsx)("h2", { className: "text-[19px] font-semibold", children: t.common.ownCafe }),
         /* @__PURE__ */ (0, import_jsx_runtime34.jsx)("p", { className: "mt-1 text-[14.5px] text-muted-ink", children: t.common.ownCafeBody }),
@@ -32146,9 +32256,12 @@ function CafePublicPage({ cafe, programmes, offers, state, errors = {}, values =
           /* @__PURE__ */ (0, import_jsx_runtime34.jsx)("p", { className: "mt-1 text-[14px] text-ink/80", children: t.cafe.demoShortcutBody }),
           /* @__PURE__ */ (0, import_jsx_runtime34.jsx)(Form, { action: `/c/${cafe.slug}/demo-join`, className: "mt-3", children: /* @__PURE__ */ (0, import_jsx_runtime34.jsx)(Button, { variant: "secondary", className: "w-full", children: t.cafe.demoShortcutButton }) })
         ] }),
-        offers.length > 0 && /* @__PURE__ */ (0, import_jsx_runtime34.jsxs)("section", { children: [
+        offers.length + upcoming.length > 0 && /* @__PURE__ */ (0, import_jsx_runtime34.jsxs)("section", { children: [
           /* @__PURE__ */ (0, import_jsx_runtime34.jsx)("h2", { className: "mb-3 mt-6 text-[17px] font-semibold", children: t.cafe.offers }),
-          /* @__PURE__ */ (0, import_jsx_runtime34.jsx)("div", { className: "space-y-3", children: offers.map((o) => /* @__PURE__ */ (0, import_jsx_runtime34.jsx)(OfferCard, { o, tz: cafe.timezone }, o.id)) })
+          /* @__PURE__ */ (0, import_jsx_runtime34.jsxs)("div", { className: "space-y-3", children: [
+            offers.map((o) => /* @__PURE__ */ (0, import_jsx_runtime34.jsx)(OfferCard, { o, tz: cafe.timezone }, o.id)),
+            upcoming.map((o) => /* @__PURE__ */ (0, import_jsx_runtime34.jsx)(OfferCard, { o, tz: cafe.timezone, upcoming: true }, o.id))
+          ] })
         ] }),
         programmes.some((p) => p.terms) && /* @__PURE__ */ (0, import_jsx_runtime34.jsxs)("details", { className: "card p-5 text-[14px]", children: [
           /* @__PURE__ */ (0, import_jsx_runtime34.jsx)("summary", { className: "cursor-pointer font-medium", children: t.cafe.terms }),
@@ -32207,12 +32320,38 @@ function CafePass({ i }) {
           /* @__PURE__ */ (0, import_jsx_runtime34.jsx)("div", { className: "h-1.5 overflow-hidden rounded-full bg-white/20", "aria-hidden": "true", children: /* @__PURE__ */ (0, import_jsx_runtime34.jsx)("div", { className: "h-full rounded-full", style: { width: `${s.have / s.need * 100}%`, background: fg } }) }),
           /* @__PURE__ */ (0, import_jsx_runtime34.jsx)("p", { className: "mt-2 text-[13.5px] font-medium", children: i.ready > 0 ? `${t.wallet.rewardWaiting} \xB7 ${plural(t.wallet.rewardsReady, i.ready)}` : s.left === 0 ? t.wallet.cardFull : plural(t.wallet.stampsToGo, s.left, { reward: s.reward.toLowerCase() }) })
         ] }),
-        !s && /* @__PURE__ */ (0, import_jsx_runtime34.jsx)("p", { className: "mt-2 text-[13.5px] font-medium", children: i.ready > 0 ? `${t.wallet.rewardWaiting} \xB7 ${plural(t.wallet.rewardsReady, i.ready)}` : i.points !== null ? `${i.points} ${t.wallet.pointsUnit}` : "" })
+        !s && /* @__PURE__ */ (0, import_jsx_runtime34.jsx)("p", { className: "mt-2 text-[13.5px] font-medium", children: i.ready > 0 ? `${t.wallet.rewardWaiting} \xB7 ${plural(t.wallet.rewardsReady, i.ready)}` : i.points !== null ? `${i.points} ${t.wallet.pointsUnit}` : "" }),
+        i.special && /* @__PURE__ */ (0, import_jsx_runtime34.jsxs)("p", { className: "mt-3 flex items-center gap-1.5 truncate rounded-full bg-white/15 px-3 py-1.5 text-[13px] font-medium", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime34.jsx)(LuSparkles, { className: "h-3.5 w-3.5 shrink-0", "aria-hidden": "true" }),
+          /* @__PURE__ */ (0, import_jsx_runtime34.jsx)("span", { className: "truncate", children: fmt(t.wallet.specialShort, { title: i.special }) })
+        ] })
       ]
     }
   );
 }
-function WalletListPage({ items, offers = [] }) {
+function DirectoryRow({ c }) {
+  const { t } = usePage();
+  return /* @__PURE__ */ (0, import_jsx_runtime34.jsxs)("a", { href: `/c/${c.slug}`, className: "card flex items-center gap-3.5 p-3.5 hover:border-beige-strong", children: [
+    /* @__PURE__ */ (0, import_jsx_runtime34.jsx)(CafeMark, { name: c.name, logoUrl: c.logoUrl, colour: c.primaryColour, size: 48 }),
+    /* @__PURE__ */ (0, import_jsx_runtime34.jsxs)("span", { className: "min-w-0 flex-1", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime34.jsxs)("span", { className: "flex items-center gap-2", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime34.jsx)("span", { className: "truncate text-[16px] font-semibold", children: c.name }),
+        c.isDemo && /* @__PURE__ */ (0, import_jsx_runtime34.jsx)("span", { className: "badge shrink-0 bg-sand text-ink", children: t.cafes.demo })
+      ] }),
+      c.place && /* @__PURE__ */ (0, import_jsx_runtime34.jsxs)("span", { className: "flex items-center gap-1 text-[13px] text-muted-ink", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime34.jsx)(LuMapPin, { className: "h-3.5 w-3.5 shrink-0", "aria-hidden": "true" }),
+        /* @__PURE__ */ (0, import_jsx_runtime34.jsx)("span", { className: "truncate", children: c.place })
+      ] }),
+      c.rule && /* @__PURE__ */ (0, import_jsx_runtime34.jsx)("span", { className: "block truncate text-[13px] text-muted-ink", children: fmt(t.wallet.cardRule, { n: c.rule.need, reward: c.rule.reward }) }),
+      c.special && /* @__PURE__ */ (0, import_jsx_runtime34.jsxs)("span", { className: "mt-1 inline-flex max-w-full items-center gap-1 rounded-full px-2.5 py-0.5 text-[12.5px] font-semibold", style: { background: alpha(c.primaryColour, 0.12), color: mix(c.primaryColour, "#000000", 0.25) }, children: [
+        /* @__PURE__ */ (0, import_jsx_runtime34.jsx)(LuSparkles, { className: "h-3.5 w-3.5 shrink-0", "aria-hidden": "true" }),
+        /* @__PURE__ */ (0, import_jsx_runtime34.jsx)("span", { className: "truncate", children: fmt(t.wallet.specialShort, { title: c.special }) })
+      ] })
+    ] }),
+    /* @__PURE__ */ (0, import_jsx_runtime34.jsx)(LuChevronRight, { className: "h-5 w-5 shrink-0 text-muted", "aria-hidden": "true" })
+  ] });
+}
+function WalletListPage({ items, offers = [], more = [] }) {
   const { t, user, locale: locale2 } = usePage();
   const first = (user?.name ?? "").split(" ")[0];
   return /* @__PURE__ */ (0, import_jsx_runtime34.jsxs)(PlainCustomerLayout, { children: [
@@ -32238,9 +32377,19 @@ function WalletListPage({ items, offers = [] }) {
         /* @__PURE__ */ (0, import_jsx_runtime34.jsx)("a", { href: "/cafes", className: "btn btn-secondary w-full", children: t.wallet.findCafe })
       ] })
     ] }) : /* @__PURE__ */ (0, import_jsx_runtime34.jsxs)("section", { className: "mt-2", children: [
-      /* @__PURE__ */ (0, import_jsx_runtime34.jsx)("h1", { className: "text-[22px] font-semibold", children: t.wallet.whereToGo }),
-      /* @__PURE__ */ (0, import_jsx_runtime34.jsx)("p", { className: "text-[14px] text-muted-ink", children: t.wallet.whereToGoBody }),
+      /* @__PURE__ */ (0, import_jsx_runtime34.jsx)("h1", { className: "text-[22px] font-semibold", children: t.wallet.yourCafes }),
+      /* @__PURE__ */ (0, import_jsx_runtime34.jsx)("p", { className: "text-[14px] text-muted-ink", children: t.wallet.yourCafesBody }),
       /* @__PURE__ */ (0, import_jsx_runtime34.jsx)("ul", { className: "mt-4 space-y-3", children: items.map((i) => /* @__PURE__ */ (0, import_jsx_runtime34.jsx)("li", { children: /* @__PURE__ */ (0, import_jsx_runtime34.jsx)(CafePass, { i }) }, i.slug)) })
+    ] }),
+    more.length > 0 && /* @__PURE__ */ (0, import_jsx_runtime34.jsxs)("section", { className: "mt-8", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime34.jsx)("h2", { className: "text-[20px] font-semibold", children: t.wallet.moreCafes }),
+      /* @__PURE__ */ (0, import_jsx_runtime34.jsx)("p", { className: "text-[14px] text-muted-ink", children: t.wallet.moreCafesBody }),
+      /* @__PURE__ */ (0, import_jsx_runtime34.jsx)("ul", { className: "mt-4 space-y-2.5", children: more.map((c) => /* @__PURE__ */ (0, import_jsx_runtime34.jsx)("li", { children: /* @__PURE__ */ (0, import_jsx_runtime34.jsx)(DirectoryRow, { c }) }, c.slug)) }),
+      /* @__PURE__ */ (0, import_jsx_runtime34.jsxs)("a", { href: "/cafes", className: "btn btn-secondary mt-3 w-full", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime34.jsx)(LuSearch, { className: "h-4 w-4", "aria-hidden": "true" }),
+        " ",
+        t.wallet.seeAllCafes
+      ] })
     ] }),
     /* @__PURE__ */ (0, import_jsx_runtime34.jsxs)("section", { className: "mt-8", children: [
       /* @__PURE__ */ (0, import_jsx_runtime34.jsx)("h2", { className: "text-[20px] font-semibold", children: t.wallet.offersTitle }),
@@ -32277,7 +32426,38 @@ function WalletListPage({ items, offers = [] }) {
     ] })
   ] });
 }
-function WalletCardPage({ cafe, view, offers, welcome, referralsOn, referralPitch, tz, menuItems = 0 }) {
+function FindUs({ info, colour }) {
+  const { t } = usePage();
+  const ig = info.website?.startsWith("https://instagram.com/") ? info.website.slice("https://instagram.com/".length) : null;
+  if (!info.address && !info.phone && !ig) return null;
+  const maps = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent([info.name, info.address].filter(Boolean).join(", "))}`;
+  return /* @__PURE__ */ (0, import_jsx_runtime34.jsxs)("section", { className: "card mt-5 p-5", children: [
+    /* @__PURE__ */ (0, import_jsx_runtime34.jsx)("h2", { className: "text-[15px] font-semibold", children: t.wallet.findUs }),
+    info.address && /* @__PURE__ */ (0, import_jsx_runtime34.jsxs)("p", { className: "mt-1.5 flex items-start gap-2 text-[14.5px] text-muted-ink", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime34.jsx)(LuMapPin, { className: "mt-[3px] h-4 w-4 shrink-0", style: { color: colour }, "aria-hidden": "true" }),
+      " ",
+      info.address
+    ] }),
+    /* @__PURE__ */ (0, import_jsx_runtime34.jsxs)("div", { className: "mt-3.5 flex flex-wrap gap-2", children: [
+      info.address && /* @__PURE__ */ (0, import_jsx_runtime34.jsxs)("a", { href: maps, target: "_blank", rel: "noopener noreferrer", className: "btn btn-secondary btn-sm", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime34.jsx)(LuNavigation, { className: "h-4 w-4", "aria-hidden": "true" }),
+        " ",
+        t.wallet.directions
+      ] }),
+      info.phone && /* @__PURE__ */ (0, import_jsx_runtime34.jsxs)("a", { href: `tel:${info.phone.replace(/[^+0-9]/g, "")}`, className: "btn btn-secondary btn-sm", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime34.jsx)(LuPhone, { className: "h-4 w-4", "aria-hidden": "true" }),
+        " ",
+        t.wallet.call
+      ] }),
+      ig && /* @__PURE__ */ (0, import_jsx_runtime34.jsxs)("a", { href: info.website, target: "_blank", rel: "noopener noreferrer", className: "btn btn-secondary btn-sm", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime34.jsx)(LuInstagram, { className: "h-4 w-4", "aria-hidden": "true" }),
+        " ",
+        `@${ig}`
+      ] })
+    ] })
+  ] });
+}
+function WalletCardPage({ cafe, view, offers, welcome, referralsOn, referralPitch, tz, more }) {
   const { t, user } = usePage();
   const ready = view.vouchers.filter((v) => v.status === "available");
   const stampColour = cafe.secondaryColour;
@@ -32305,6 +32485,7 @@ function WalletCardPage({ cafe, view, offers, welcome, referralsOn, referralPitc
       " ",
       formatMemberCode(view.membership.memberCode)
     ] }),
+    more?.special && /* @__PURE__ */ (0, import_jsx_runtime34.jsx)(SpecialCard, { special: more.special, today: more.today, primary: cafe.primaryColour, className: "mt-5" }),
     ready.length > 0 && /* @__PURE__ */ (0, import_jsx_runtime34.jsxs)("section", { className: "mt-5", children: [
       /* @__PURE__ */ (0, import_jsx_runtime34.jsxs)("h2", { className: "mb-2.5 text-[15px] font-semibold", children: [
         t.wallet.rewardReady,
@@ -32314,14 +32495,33 @@ function WalletCardPage({ cafe, view, offers, welcome, referralsOn, referralPitc
       /* @__PURE__ */ (0, import_jsx_runtime34.jsx)("div", { className: "space-y-2.5", children: ready.map((v) => /* @__PURE__ */ (0, import_jsx_runtime34.jsx)(VoucherCard, { v, tz, compact: true }, v.id)) })
     ] }),
     /* @__PURE__ */ (0, import_jsx_runtime34.jsx)("div", { className: "mt-5 space-y-4", children: view.challenges.map((c) => /* @__PURE__ */ (0, import_jsx_runtime34.jsx)(ChallengeCard, { c, tz }, c.id)) }),
-    menuItems > 0 && /* @__PURE__ */ (0, import_jsx_runtime34.jsxs)("a", { href: `/wallet/${cafe.slug}/menu`, className: "card mt-5 flex items-center gap-4 p-4 hover:border-beige-strong", children: [
-      /* @__PURE__ */ (0, import_jsx_runtime34.jsx)("span", { className: "flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-sand", style: { color: cafe.primaryColour }, children: /* @__PURE__ */ (0, import_jsx_runtime34.jsx)(LuUtensils, { className: "h-5 w-5", "aria-hidden": "true" }) }),
-      /* @__PURE__ */ (0, import_jsx_runtime34.jsxs)("span", { className: "min-w-0 flex-1", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime34.jsx)("span", { className: "block text-[15.5px] font-semibold", children: t.wallet.menuTitle }),
-        /* @__PURE__ */ (0, import_jsx_runtime34.jsx)("span", { className: "block text-[13.5px] text-muted-ink", children: t.wallet.menuBody })
+    (offers.length > 0 || (more?.upcoming.length ?? 0) > 0) && /* @__PURE__ */ (0, import_jsx_runtime34.jsxs)("section", { className: "mt-6", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime34.jsxs)("div", { className: "mb-2.5 flex items-baseline justify-between", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime34.jsx)("h2", { className: "text-[15px] font-semibold", children: t.wallet.tabs.offers }),
+        offers.length + (more?.upcoming.length ?? 0) > 3 && /* @__PURE__ */ (0, import_jsx_runtime34.jsx)("a", { href: `/wallet/${cafe.slug}/offers`, className: "text-[13.5px] link", children: t.wallet.seeAll })
       ] }),
-      /* @__PURE__ */ (0, import_jsx_runtime34.jsx)(LuChevronRight, { className: "h-5 w-5 text-muted", "aria-hidden": "true" })
+      /* @__PURE__ */ (0, import_jsx_runtime34.jsxs)("div", { className: "space-y-2.5", children: [
+        offers.slice(0, 2).map((o) => /* @__PURE__ */ (0, import_jsx_runtime34.jsx)(OfferCard, { o, tz }, o.id)),
+        (more?.upcoming ?? []).slice(0, Math.max(1, 3 - Math.min(2, offers.length))).map((o) => /* @__PURE__ */ (0, import_jsx_runtime34.jsx)(OfferCard, { o, tz, upcoming: true }, o.id))
+      ] })
     ] }),
+    more && more.menu.total > 0 && /* @__PURE__ */ (0, import_jsx_runtime34.jsxs)("section", { className: "card mt-5 p-5", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime34.jsxs)("div", { className: "mb-1 flex items-baseline justify-between gap-3", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime34.jsxs)("h2", { className: "flex items-center gap-2 text-[15px] font-semibold", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime34.jsx)(LuUtensils, { className: "h-4 w-4", style: { color: cafe.primaryColour }, "aria-hidden": "true" }),
+          " ",
+          t.wallet.fromMenu
+        ] }),
+        /* @__PURE__ */ (0, import_jsx_runtime34.jsx)("a", { href: `/wallet/${cafe.slug}/menu`, className: "text-[13.5px] link", children: t.wallet.seeMenu })
+      ] }),
+      /* @__PURE__ */ (0, import_jsx_runtime34.jsx)(MenuList, { sections: more.menu.preview, currency: more.menu.currency, accent: cafe.primaryColour }),
+      more.menu.total > 4 && /* @__PURE__ */ (0, import_jsx_runtime34.jsxs)("a", { href: `/wallet/${cafe.slug}/menu`, className: "btn btn-secondary btn-sm mt-3 w-full", children: [
+        t.wallet.seeMenu,
+        " \xB7 ",
+        more.menu.total
+      ] })
+    ] }),
+    more && /* @__PURE__ */ (0, import_jsx_runtime34.jsx)(FindUs, { info: more.info, colour: cafe.primaryColour }),
     referralsOn && referralPitch && /* @__PURE__ */ (0, import_jsx_runtime34.jsxs)("a", { href: `/wallet/${cafe.slug}/refer`, className: "card mt-5 flex items-center gap-4 p-4 hover:border-beige-strong", children: [
       /* @__PURE__ */ (0, import_jsx_runtime34.jsx)("span", { className: "flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-sand text-espresso", children: /* @__PURE__ */ (0, import_jsx_runtime34.jsx)(LuUserPlus, { className: "h-5 w-5", "aria-hidden": "true" }) }),
       /* @__PURE__ */ (0, import_jsx_runtime34.jsxs)("span", { className: "min-w-0 flex-1", children: [
@@ -32329,13 +32529,6 @@ function WalletCardPage({ cafe, view, offers, welcome, referralsOn, referralPitc
         /* @__PURE__ */ (0, import_jsx_runtime34.jsx)("span", { className: "block text-[13.5px] text-muted-ink", children: fmt(t.wallet.inviteCardBody, { reward: referralPitch }) })
       ] }),
       /* @__PURE__ */ (0, import_jsx_runtime34.jsx)(LuChevronRight, { className: "h-5 w-5 text-muted", "aria-hidden": "true" })
-    ] }),
-    offers.length > 0 && /* @__PURE__ */ (0, import_jsx_runtime34.jsxs)("section", { className: "mt-6", children: [
-      /* @__PURE__ */ (0, import_jsx_runtime34.jsxs)("div", { className: "mb-2.5 flex items-baseline justify-between", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime34.jsx)("h2", { className: "text-[15px] font-semibold", children: t.wallet.tabs.offers }),
-        /* @__PURE__ */ (0, import_jsx_runtime34.jsx)("a", { href: `/wallet/${cafe.slug}/offers`, className: "text-[13.5px] link", children: t.wallet.seeAll })
-      ] }),
-      /* @__PURE__ */ (0, import_jsx_runtime34.jsx)(OfferCard, { o: offers[0], tz })
     ] }),
     /* @__PURE__ */ (0, import_jsx_runtime34.jsxs)("section", { className: "mt-6", children: [
       /* @__PURE__ */ (0, import_jsx_runtime34.jsxs)("div", { className: "mb-1 flex items-baseline justify-between", children: [
@@ -32423,11 +32616,16 @@ function RewardGroup({ title, items, tz }) {
     /* @__PURE__ */ (0, import_jsx_runtime34.jsx)("div", { className: "space-y-2.5", children: items.map((v) => /* @__PURE__ */ (0, import_jsx_runtime34.jsx)(VoucherCard, { v, tz }, v.id)) })
   ] });
 }
-function WalletOffersPage({ cafe, offers, referralsOn, tz, segmentLabels }) {
+function WalletOffersPage({ cafe, offers, upcoming = [], special, today, referralsOn, tz, segmentLabels }) {
   const { t } = usePage();
   return /* @__PURE__ */ (0, import_jsx_runtime34.jsxs)(WalletLayout, { cafe, tab: "offers", referralsOn, children: [
     /* @__PURE__ */ (0, import_jsx_runtime34.jsx)("h1", { className: "text-[24px] font-semibold", children: t.wallet.tabs.offers }),
-    /* @__PURE__ */ (0, import_jsx_runtime34.jsx)("div", { className: "mt-4 space-y-3", children: offers.length === 0 ? /* @__PURE__ */ (0, import_jsx_runtime34.jsx)("p", { className: "card p-6 text-center text-[14.5px] text-muted-ink", children: t.wallet.offersEmpty }) : offers.map((o) => /* @__PURE__ */ (0, import_jsx_runtime34.jsx)(OfferCard, { o, tz, segmentLabel: o.segment !== "all" ? segmentLabels[o.segment] : void 0 }, o.id)) })
+    special && today && /* @__PURE__ */ (0, import_jsx_runtime34.jsx)(SpecialCard, { special, today, primary: cafe.primaryColour, className: "mt-4" }),
+    /* @__PURE__ */ (0, import_jsx_runtime34.jsx)("div", { className: "mt-4 space-y-3", children: offers.length === 0 && !special && upcoming.length === 0 ? /* @__PURE__ */ (0, import_jsx_runtime34.jsx)("p", { className: "card p-6 text-center text-[14.5px] text-muted-ink", children: t.wallet.offersEmpty }) : offers.map((o) => /* @__PURE__ */ (0, import_jsx_runtime34.jsx)(OfferCard, { o, tz, segmentLabel: o.segment !== "all" ? segmentLabels[o.segment] : void 0 }, o.id)) }),
+    upcoming.length > 0 && /* @__PURE__ */ (0, import_jsx_runtime34.jsxs)("section", { className: "mt-6", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime34.jsx)("h2", { className: "mb-2.5 text-[15px] font-semibold", children: t.wallet.comingSoon }),
+      /* @__PURE__ */ (0, import_jsx_runtime34.jsx)("div", { className: "space-y-3", children: upcoming.map((o) => /* @__PURE__ */ (0, import_jsx_runtime34.jsx)(OfferCard, { o, tz, upcoming: true }, o.id)) })
+    ] })
   ] });
 }
 function WalletActivityPage({ cafe, view, referralsOn, tz }) {
@@ -33509,7 +33707,10 @@ async function loadRunningOffers(q, businessId, today, opts = {}) {
       order by end_date nulls last, created_at`,
     [businessId, today]
   );
-  return rows.map((r2) => {
+  return rows.map(toOfferView);
+}
+function toOfferView(r2) {
+  {
     const e = campaignEligibilitySchema.safeParse(r2.eligibility ?? {});
     return {
       id: r2.id,
@@ -33525,7 +33726,20 @@ async function loadRunningOffers(q, businessId, today, opts = {}) {
       benefit: r2.benefit,
       segment: r2.target_segment
     };
-  });
+  }
+}
+async function loadUpcomingOffers(q, businessId, today, days = 14) {
+  const rows = await many(
+    q,
+    `select id, name, description, campaign_type, start_date, end_date, eligibility, redemption_instructions, benefit, target_segment, is_public
+       from campaigns
+      where business_id = $1 and status = 'published' and is_public and target_segment = 'all'
+        and campaign_type not in ('referral', 'birthday', 'win_back')
+        and start_date > $2::date and start_date <= $2::date + $3::int
+      order by start_date, created_at limit 6`,
+    [businessId, today, days]
+  );
+  return rows.map(toOfferView);
 }
 async function loadMemberView(q, cafe, membershipId, opts = {}) {
   const now = opts.now ?? /* @__PURE__ */ new Date();
@@ -34202,6 +34416,8 @@ async function cafePage(ctx, cafe, extra = {}) {
   const programmes = await loadProgrammes(db, cafe.id, today);
   const offers = cafe.settings.showOffersPublicly ? await loadRunningOffers(db, cafe.id, today, { publicOnly: true }) : [];
   const menu = groupMenu(await loadMenu(db, cafe.id, { onlyAvailable: true }));
+  const upcoming = cafe.settings.showOffersPublicly ? await loadUpcomingOffers(db, cafe.id, today) : [];
+  const special = specialFor(cafe.settings.special, today);
   const ownCafe = ctx.user ? Boolean(await maybeOne(db, "select 1 from business_members where business_id = $1 and user_id = $2", [cafe.id, ctx.user.id])) : false;
   let state = "guest";
   let previewToken = null;
@@ -34224,7 +34440,7 @@ async function cafePage(ctx, cafe, extra = {}) {
   }
   return render(
     ctx,
-    /* @__PURE__ */ (0, import_jsx_runtime39.jsx)(CafePublicPage, { cafe, programmes, offers, state, errors: extra.errors, values: extra.values, referral, previewToken, ownCafe, menu }),
+    /* @__PURE__ */ (0, import_jsx_runtime39.jsx)(CafePublicPage, { cafe, programmes, offers, state, errors: extra.errors, values: extra.values, referral, previewToken, ownCafe, menu, upcoming, special, today }),
     { title: fmt(ctx.t.cafe.joinTitle, { cafe: cafe.name }), description: cafe.description ?? void 0, status: extra.status, themeColor: cafe.primaryColour, noindex: state === "preview" }
   );
 }
@@ -34329,7 +34545,7 @@ function customerRoutes(r2) {
     if (ctx.user.work) return redirect(ctx, ctx.user.work.href, { type: "info", message: ctx.t.wallet.cafeAccount });
     const rows = await many(
       db,
-      `select b.slug, b.name, b.logo_upload_id, b.primary_colour, b.address, b.city, m.id as membership_id, m.last_visit_at,
+      `select b.slug, b.name, b.logo_upload_id, b.primary_colour, b.address, b.city, b.settings, b.timezone, m.id as membership_id, m.last_visit_at,
               (select count(*)::int from customer_rewards cr where cr.membership_id = m.id and cr.status = 'available' and (cr.expires_at is null or cr.expires_at > now())) as ready,
               (select json_agg(json_build_object('type', lp.programme_type, 'balance', mb.balance, 'need', (lp.config->>'stampsRequired')::int,
                         'reward', (select r.name from rewards r where r.programme_id = lp.id and r.is_card_reward and r.status <> 'archived' limit 1)) order by lp.programme_type desc)
@@ -34353,7 +34569,8 @@ function customerRoutes(r2) {
         ready: r3.ready,
         stamps,
         points: points ? Number(points.balance) : null,
-        lastVisit: r3.last_visit_at ? new Date(r3.last_visit_at).getTime() : 0
+        lastVisit: r3.last_visit_at ? new Date(r3.last_visit_at).getTime() : 0,
+        special: specialFor(parseSettings(r3.settings).special, localDate(/* @__PURE__ */ new Date(), r3.timezone))?.title ?? null
       };
     }).sort((a, b) => (b.ready > 0 ? 1 : 0) - (a.ready > 0 ? 1 : 0) || (a.stamps?.left ?? 99) - (b.stamps?.left ?? 99) || b.lastVisit - a.lastVisit);
     const offers = await many(
@@ -34367,11 +34584,36 @@ function customerRoutes(r2) {
         order by (b.id = any($1::uuid[])) desc, c.start_date, c.created_at limit 12`,
       [await many(db, `select m.business_id as id from loyalty_memberships m join customers c on c.id = m.customer_id where c.user_id = $1 and m.status = 'active'`, [ctx.user.id]).then((x2) => x2.map((y2) => y2.id))]
     );
+    const others = await many(
+      db,
+      `select b.slug, b.name, b.logo_upload_id, b.primary_colour, b.address, b.city, b.settings, b.timezone, b.is_demo,
+              (select json_build_object('need', (p.config->>'stampsRequired')::int,
+                        'reward', (select r.name from rewards r where r.programme_id = p.id and r.is_card_reward and r.status <> 'archived' limit 1))
+                 from loyalty_programmes p where p.business_id = b.id and p.status = 'active' and p.programme_type = 'stamps' order by p.created_at limit 1) as rule
+         from businesses b
+        where b.status = 'active' and b.list_in_directory and (not b.is_demo or $2)
+          and exists (select 1 from loyalty_programmes p where p.business_id = b.id and p.status = 'active')
+          and not exists (select 1 from loyalty_memberships m join customers c on c.id = m.customer_id
+                           where m.business_id = b.id and c.user_id = $1 and m.status = 'active')
+        order by b.is_demo, b.name limit 40`,
+      [ctx.user.id, config().DEMO_MODE]
+    );
+    const more = others.map((r3) => ({
+      slug: r3.slug,
+      name: r3.name,
+      logoUrl: r3.logo_upload_id ? `/media/${r3.logo_upload_id}` : null,
+      primaryColour: r3.primary_colour,
+      place: [r3.address, r3.city].filter(Boolean).join(", "),
+      rule: r3.rule?.need && r3.rule?.reward ? { need: Number(r3.rule.need), reward: r3.rule.reward } : null,
+      special: specialFor(parseSettings(r3.settings).special, localDate(/* @__PURE__ */ new Date(), r3.timezone))?.title ?? null,
+      isDemo: r3.is_demo
+    })).sort((a, b) => Number(a.isDemo) - Number(b.isDemo) || Number(Boolean(b.special)) - Number(Boolean(a.special)));
     return render(
       ctx,
       /* @__PURE__ */ (0, import_jsx_runtime39.jsx)(
         WalletListPage,
         {
+          more,
           items,
           offers: offers.map((o) => ({ id: o.id, name: o.name, description: o.description, start: o.start_date, end: o.end_date, running: o.running, member: o.member, cafe: { slug: o.slug, name: o.cafe, logoUrl: o.logo_upload_id ? `/media/${o.logo_upload_id}` : null, primaryColour: o.primary_colour } }))
         }
@@ -34387,8 +34629,17 @@ function customerRoutes(r2) {
     const offers = await offersForMember(w.cafe, w.membershipId);
     const refCfg = w.referralsOn ? await referralSetup(w.cafe) : null;
     const referralPitch = refCfg ? await describeGrant(w.cafe.id, refCfg.referrerGrant, ctx.locale) : null;
-    const menuItems = (await one(db, "select count(*)::int as n from menu_items where business_id = $1 and is_available", [w.cafe.id])).n;
-    return render(ctx, /* @__PURE__ */ (0, import_jsx_runtime39.jsx)(WalletCardPage, { cafe: walletCafe(w.cafe), view, offers, welcome: ctx.query.get("welcome") === "1", referralsOn: w.referralsOn, referralPitch, tz: w.cafe.timezone, menuItems }), {
+    const today = localDate(/* @__PURE__ */ new Date(), w.cafe.timezone);
+    const menuItems = await loadMenu(db, w.cafe.id, { onlyAvailable: true });
+    const extra = await maybeOne(db, "select phone from businesses where id = $1", [w.cafe.id]);
+    const more = {
+      today,
+      special: specialFor(w.cafe.settings.special, today),
+      upcoming: await loadUpcomingOffers(db, w.cafe.id, today),
+      menu: { preview: groupMenu(menuItems.slice(0, 4)), total: menuItems.length, currency: w.cafe.currency },
+      info: { address: [w.cafe.address, w.cafe.city].filter(Boolean).join(", "), phone: extra?.phone ?? null, website: w.cafe.website, name: w.cafe.name }
+    };
+    return render(ctx, /* @__PURE__ */ (0, import_jsx_runtime39.jsx)(WalletCardPage, { cafe: walletCafe(w.cafe), view, offers, welcome: ctx.query.get("welcome") === "1", referralsOn: w.referralsOn, referralPitch, tz: w.cafe.timezone, more }), {
       title: w.cafe.name,
       noindex: true,
       themeColor: w.cafe.primaryColour
@@ -34425,7 +34676,13 @@ function customerRoutes(r2) {
       );
     }
     const labels = Object.fromEntries(Object.entries(SEGMENT_LABELS).map(([k, v]) => [k, v.describe(w.cafe.settings)]));
-    return render(ctx, /* @__PURE__ */ (0, import_jsx_runtime39.jsx)(WalletOffersPage, { cafe: walletCafe(w.cafe), offers, referralsOn: w.referralsOn, tz: w.cafe.timezone, segmentLabels: labels }), { title: ctx.t.wallet.tabs.offers, noindex: true });
+    const upcoming = await loadUpcomingOffers(db, w.cafe.id, today);
+    const special = specialFor(w.cafe.settings.special, today);
+    return render(
+      ctx,
+      /* @__PURE__ */ (0, import_jsx_runtime39.jsx)(WalletOffersPage, { cafe: walletCafe(w.cafe), offers, upcoming, special, today, referralsOn: w.referralsOn, tz: w.cafe.timezone, segmentLabels: labels }),
+      { title: ctx.t.wallet.tabs.offers, noindex: true }
+    );
   });
   r2.get("/wallet/:slug/activity", async (ctx) => {
     const w = await walletCtx(ctx);
@@ -34590,6 +34847,7 @@ var init_customer = __esm({
     init_accounts();
     init_loyalty();
     init_views();
+    init_schemas();
     init_qrtoken();
     init_guards();
     init_session();
@@ -38398,6 +38656,14 @@ function CampaignsPage({ biz, campaigns, allowed }) {
         ] }) : void 0
       }
     ),
+    biz.role === "owner" && /* @__PURE__ */ (0, import_jsx_runtime52.jsxs)("a", { href: "/dashboard/cafe?edit=special#special", className: "card mb-4 flex items-center gap-3.5 p-4 hover:border-beige-strong", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime52.jsx)("span", { className: "flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-terracotta-tint text-terracotta-ink", children: /* @__PURE__ */ (0, import_jsx_runtime52.jsx)(LuSparkles, { className: "h-[18px] w-[18px]", "aria-hidden": "true" }) }),
+      /* @__PURE__ */ (0, import_jsx_runtime52.jsxs)("span", { className: "min-w-0 flex-1", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime52.jsx)("span", { className: "block text-[15.5px] font-semibold", children: L("Offer of the day") }),
+        /* @__PURE__ */ (0, import_jsx_runtime52.jsx)("span", { className: "block text-[13.5px] text-muted-ink", children: L("A quick note for today, like a new cake or a drink of the day. On every plan, from My caf\xE9.") })
+      ] }),
+      /* @__PURE__ */ (0, import_jsx_runtime52.jsx)(LuChevronRight, { className: "h-5 w-5 shrink-0 text-muted", "aria-hidden": "true" })
+    ] }),
     !allowed ? /* @__PURE__ */ (0, import_jsx_runtime52.jsx)(LockedFeature, { title: L("Campaign management and promotional offers"), plan: biz.plan.name }) : campaigns.length === 0 ? /* @__PURE__ */ (0, import_jsx_runtime52.jsx)(Card, { children: /* @__PURE__ */ (0, import_jsx_runtime52.jsx)(EmptyState, { icon: /* @__PURE__ */ (0, import_jsx_runtime52.jsx)(LuMegaphone, { className: "h-6 w-6" }), title: L("No campaigns yet"), body: L("Start with a welcome offer or a weekday afternoon promotion."), action: /* @__PURE__ */ (0, import_jsx_runtime52.jsx)("a", { href: "/dashboard/campaigns/new", className: "btn btn-primary", children: L("Create campaign") }) }) }) : /* @__PURE__ */ (0, import_jsx_runtime52.jsx)(Card, { children: /* @__PURE__ */ (0, import_jsx_runtime52.jsx)("div", { className: "overflow-x-auto", children: /* @__PURE__ */ (0, import_jsx_runtime52.jsxs)("table", { className: "table", children: [
       /* @__PURE__ */ (0, import_jsx_runtime52.jsx)("thead", { children: /* @__PURE__ */ (0, import_jsx_runtime52.jsxs)("tr", { children: [
         /* @__PURE__ */ (0, import_jsx_runtime52.jsx)("th", { children: L("Campaign") }),
@@ -39722,7 +39988,8 @@ async function seedDemo(lang = "en") {
       new Date(now.getTime() - 130 * 864e5),
       {
         inactivityDays: 21,
-        staffInstructions: T.staffInstr
+        staffInstructions: T.staffInstr,
+        special: { title: T.specialTitle, details: T.specialDetails, from: today, until: addDays(today, 13) }
       }
     ]
   );
@@ -39813,6 +40080,17 @@ async function seedDemo(lang = "en") {
     redemption_instructions: T.cBirthdayR,
     is_public: true,
     published_at: new Date(now.getTime() - 130 * 864e5)
+  });
+  await camp({
+    name: T.cDouble,
+    description: T.cDoubleD,
+    campaign_type: "limited_time",
+    status: "published",
+    start_date: addDays(today, 5),
+    end_date: addDays(today, 6),
+    benefit: { kind: "bonus", programmeId: stamps.id, mode: "multiplier", amount: 2 },
+    is_public: true,
+    published_at: new Date(now.getTime() - 864e5)
   });
   await camp({
     name: T.cSummer,
@@ -40108,6 +40386,10 @@ var init_demo = __esm({
     ];
     DEMO_TEXT = {
       en: {
+        specialTitle: "Pistachio latte",
+        specialDetails: "Made with Antep pistachios. Ask for it at the counter.",
+        cDouble: "Double Stamp Days",
+        cDoubleD: "Two stamps for every coffee on these two days.",
         cafeName: "Perkora Demo Caf\xE9",
         address: "Harbour Road (fictional address)",
         cafeDesc: "A contemporary independent caf\xE9 serving specialty coffee and everyday favourites.",
@@ -40155,6 +40437,10 @@ var init_demo = __esm({
         sourdough: "Free Sourdough Loaf"
       },
       tr: {
+        specialTitle: "F\u0131st\u0131kl\u0131 latte",
+        specialDetails: "Antep f\u0131st\u0131\u011F\u0131yla. Kasada sorun.",
+        cDouble: "\xC7ift Damga G\xFCnleri",
+        cDoubleD: "Bu iki g\xFCn her kahveye iki damga.",
         cafeName: "Perkora Demo Kafe",
         address: "Liman Yolu (hayali adres)",
         cafeDesc: "Nitelikli kahve ve her g\xFCn sevilen lezzetler sunan modern, ba\u011F\u0131ms\u0131z bir kafe.",
@@ -40836,9 +41122,10 @@ function OfferIdeas({ cafe }) {
   const o = t.preview.offers;
   const fg = contrastText(cafe.primaryColour);
   const ideas = [
-    { Icon: LuClock3, title: o.happyTitle, body: o.happyBody },
-    { Icon: LuCake, title: o.birthdayTitle, body: o.birthdayBody },
-    { Icon: LuHeart, title: o.missTitle, body: o.missBody }
+    { Icon: LuSparkles, title: o.dayTitle, body: o.dayBody, tag: o.everyPlan },
+    { Icon: LuClock3, title: o.happyTitle, body: o.happyBody, tag: o.premium },
+    { Icon: LuCake, title: o.birthdayTitle, body: o.birthdayBody, tag: o.premium },
+    { Icon: LuHeart, title: o.missTitle, body: o.missBody, tag: o.premium }
   ];
   return /* @__PURE__ */ (0, import_jsx_runtime56.jsxs)("section", { className: "panel p-5 sm:p-6", children: [
     /* @__PURE__ */ (0, import_jsx_runtime56.jsx)(
@@ -40847,14 +41134,16 @@ function OfferIdeas({ cafe }) {
         eyebrow: o.eyebrow,
         title: o.title,
         body: o.body,
-        colour: inkOf(cafe.primaryColour),
-        badge: /* @__PURE__ */ (0, import_jsx_runtime56.jsx)("span", { className: "rounded-full bg-espresso px-2 py-0.5 text-[11px] font-semibold uppercase tracking-[0.06em] text-cream", children: o.premium })
+        colour: inkOf(cafe.primaryColour)
       }
     ),
-    /* @__PURE__ */ (0, import_jsx_runtime56.jsx)("ul", { className: "mt-5 grid gap-2.5", children: ideas.map(({ Icon, title, body }) => /* @__PURE__ */ (0, import_jsx_runtime56.jsxs)("li", { className: "flex items-center gap-3.5 rounded-[16px] p-3.5", style: { background: mix(cafe.primaryColour, "#ffffff", 0.9) }, children: [
+    /* @__PURE__ */ (0, import_jsx_runtime56.jsx)("ul", { className: "mt-5 grid gap-2.5", children: ideas.map(({ Icon, title, body, tag }) => /* @__PURE__ */ (0, import_jsx_runtime56.jsxs)("li", { className: "flex items-center gap-3.5 rounded-[16px] p-3.5", style: { background: mix(cafe.primaryColour, "#ffffff", 0.9) }, children: [
       /* @__PURE__ */ (0, import_jsx_runtime56.jsx)("span", { className: "flex h-11 w-11 shrink-0 items-center justify-center rounded-full", style: { background: cafe.primaryColour, color: fg }, children: /* @__PURE__ */ (0, import_jsx_runtime56.jsx)(Icon, { className: "h-5 w-5", "aria-hidden": "true" }) }),
-      /* @__PURE__ */ (0, import_jsx_runtime56.jsxs)("span", { className: "min-w-0", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime56.jsx)("span", { className: "block text-[15px] font-semibold leading-snug", children: title }),
+      /* @__PURE__ */ (0, import_jsx_runtime56.jsxs)("span", { className: "min-w-0 flex-1", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime56.jsxs)("span", { className: "flex flex-wrap items-center gap-x-2 gap-y-0.5", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime56.jsx)("span", { className: "text-[15px] font-semibold leading-snug", children: title }),
+          /* @__PURE__ */ (0, import_jsx_runtime56.jsx)("span", { className: `rounded-full px-2 py-px text-[10.5px] font-semibold uppercase tracking-[0.06em] ${tag === o.premium ? "bg-espresso text-cream" : "bg-success-tint text-success"}`, children: tag })
+        ] }),
         /* @__PURE__ */ (0, import_jsx_runtime56.jsx)("span", { className: "block text-[13.5px] text-muted-ink", children: body })
       ] })
     ] }, title)) })
@@ -41765,6 +42054,55 @@ function Part({ id, icon, title, summary, open, action, children }) {
     /* @__PURE__ */ (0, import_jsx_runtime58.jsx)("div", { className: "mt-4 border-t border-beige pt-4", children })
   ] });
 }
+function SpecialPart({ cafe, today, open }) {
+  const sp = cafe.settings.special;
+  const state = !sp ? "none" : sp.until < today ? "ended" : sp.from > today ? "scheduled" : "live";
+  const until = (d) => d === today ? L("today only") : L("until {0}", { 0: dateNoYear(d, "UTC") });
+  const summary = state === "live" ? `\u201C${sp.title}\u201D \xB7 ${until(sp.until)}` : state === "scheduled" ? L("\u201C{0}\u201D \xB7 starts {1}", { 0: sp.title, 1: dateNoYear(sp.from, "UTC") }) : L("A drink of the day, a new cake, a deal for today. Customers see it at the top of their card.");
+  const values = state === "live" || state === "scheduled" ? sp : null;
+  return /* @__PURE__ */ (0, import_jsx_runtime58.jsxs)("details", { id: "special", className: `card group p-4 ${state === "live" ? "ring-2 ring-success/30" : ""}`, open, children: [
+    /* @__PURE__ */ (0, import_jsx_runtime58.jsxs)("summary", { className: "flex cursor-pointer list-none items-center gap-3.5 [&::-webkit-details-marker]:hidden", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime58.jsx)("span", { className: "flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-terracotta-tint text-terracotta-ink", children: /* @__PURE__ */ (0, import_jsx_runtime58.jsx)(LuSparkles, { className: "h-[18px] w-[18px]" }) }),
+      /* @__PURE__ */ (0, import_jsx_runtime58.jsxs)("span", { className: "min-w-0 flex-1", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime58.jsxs)("span", { className: "flex items-center gap-2 text-[15.5px] font-semibold", children: [
+          L("Offer of the day"),
+          state === "live" && /* @__PURE__ */ (0, import_jsx_runtime58.jsx)(Badge, { tone: "success", children: L("Live") }),
+          state === "scheduled" && /* @__PURE__ */ (0, import_jsx_runtime58.jsx)(Badge, { tone: "neutral", children: L("Scheduled") })
+        ] }),
+        /* @__PURE__ */ (0, import_jsx_runtime58.jsx)("span", { className: "block text-[13.5px] text-muted-ink", children: summary })
+      ] }),
+      /* @__PURE__ */ (0, import_jsx_runtime58.jsxs)("span", { className: `btn ${values ? "btn-secondary" : "btn-primary"} btn-sm shrink-0 group-open:hidden`, children: [
+        values ? /* @__PURE__ */ (0, import_jsx_runtime58.jsx)(LuPencil, { className: "h-3.5 w-3.5", "aria-hidden": "true" }) : /* @__PURE__ */ (0, import_jsx_runtime58.jsx)(LuPlus, { className: "h-4 w-4", "aria-hidden": "true" }),
+        " ",
+        values ? L("Change") : L("Add")
+      ] }),
+      /* @__PURE__ */ (0, import_jsx_runtime58.jsx)("span", { className: "btn btn-ghost btn-sm hidden shrink-0 group-open:inline-flex", children: L("Close") })
+    ] }),
+    /* @__PURE__ */ (0, import_jsx_runtime58.jsx)("div", { className: "mt-4 border-t border-beige pt-4", children: /* @__PURE__ */ (0, import_jsx_runtime58.jsxs)(Form, { action: "/dashboard/cafe/special", className: "grid gap-3 sm:grid-cols-2", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime58.jsxs)("label", { className: "grid gap-1.5 text-[14px] font-medium sm:col-span-2", children: [
+        L("What\u2019s on offer"),
+        /* @__PURE__ */ (0, import_jsx_runtime58.jsx)(Input, { id: "special-title", name: "title", maxLength: 80, required: true, defaultValue: values?.title ?? "", placeholder: L("Pistachio latte, today only") })
+      ] }),
+      /* @__PURE__ */ (0, import_jsx_runtime58.jsxs)("label", { className: "grid gap-1.5 text-[14px] font-medium sm:col-span-2", children: [
+        L("A few words more (optional)"),
+        /* @__PURE__ */ (0, import_jsx_runtime58.jsx)(Input, { id: "special-details", name: "details", maxLength: 200, defaultValue: values?.details ?? "", placeholder: L("Made with Antep pistachios. While it lasts.") })
+      ] }),
+      /* @__PURE__ */ (0, import_jsx_runtime58.jsxs)("label", { className: "grid gap-1.5 text-[14px] font-medium", children: [
+        L("From"),
+        /* @__PURE__ */ (0, import_jsx_runtime58.jsx)(Input, { id: "special-from", name: "from", type: "date", required: true, min: today, max: addDays(today, 30), defaultValue: values?.from ?? today })
+      ] }),
+      /* @__PURE__ */ (0, import_jsx_runtime58.jsxs)("label", { className: "grid gap-1.5 text-[14px] font-medium", children: [
+        L("Until"),
+        /* @__PURE__ */ (0, import_jsx_runtime58.jsx)(Input, { id: "special-until", name: "until", type: "date", required: true, min: today, max: addDays(today, 60), defaultValue: values?.until ?? today })
+      ] }),
+      /* @__PURE__ */ (0, import_jsx_runtime58.jsxs)("div", { className: "flex flex-wrap gap-2 sm:col-span-2", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime58.jsx)(Button, { size: "sm", children: L("Show it to customers") }),
+        sp && /* @__PURE__ */ (0, import_jsx_runtime58.jsx)("button", { type: "submit", name: "remove", value: "1", className: "btn btn-ghost btn-sm text-error", formNoValidate: true, children: L("Remove") })
+      ] }),
+      /* @__PURE__ */ (0, import_jsx_runtime58.jsx)("p", { className: "text-[13px] text-muted-ink sm:col-span-2", children: L("Shown at the top of every customer\u2019s card and on your caf\xE9 page. Included in every plan.") })
+    ] }) })
+  ] });
+}
 function MyCafePage({ biz, d, open }) {
   const c = d.cafe;
   const fg = contrastText(c.primaryColour);
@@ -41911,6 +42249,7 @@ function MyCafePage({ biz, d, open }) {
         /* @__PURE__ */ (0, import_jsx_runtime58.jsxs)("section", { children: [
           /* @__PURE__ */ (0, import_jsx_runtime58.jsx)("h2", { className: "mb-3 text-[18px] font-semibold", children: L("What customers get") }),
           /* @__PURE__ */ (0, import_jsx_runtime58.jsxs)("div", { className: "grid grid-cols-1 gap-3", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime58.jsx)(SpecialPart, { cafe: c, today: d.today, open: open === "special" }),
             /* @__PURE__ */ (0, import_jsx_runtime58.jsx)(
               Part,
               {
@@ -42027,6 +42366,8 @@ var init_MyCafe = __esm({
     init_Island();
     init_PreviewPages();
     init_cn();
+    init_format();
+    init_time();
     init_L();
     import_jsx_runtime58 = __toESM(require_jsx_runtime(), 1);
   }
@@ -42080,7 +42421,8 @@ function dashboardCafeRoutes(r2) {
         menu: await (async () => {
           const items = await loadMenu(db, biz.id);
           return { items: items.length, hidden: items.filter((i) => !i.available).length, sections: groupMenu(items).map((s) => s.name).filter(Boolean).slice(0, 4) };
-        })()
+        })(),
+        today: localDate(/* @__PURE__ */ new Date(), biz.timezone)
       };
       return render(ctx, /* @__PURE__ */ (0, import_jsx_runtime59.jsx)(MyCafePage, { biz, d: data, open: ctx.query.get("edit") ?? "" }), { title: "My caf\xE9", noindex: true });
     })
@@ -42134,6 +42476,27 @@ function dashboardCafeRoutes(r2) {
     })
   );
   r2.post(
+    "/dashboard/cafe/special",
+    withBiz({ owner: true }, async (ctx, biz) => {
+      const v = formObject(await readBody(ctx));
+      if (v.remove === "1") {
+        await saveSettings(biz, { special: null });
+        await audit(biz, ctx.user.id, "cafe.special_removed", "business", biz.id);
+        return redirect(ctx, HOME, { type: "success", message: "Offer of the day removed." });
+      }
+      const today = localDate(/* @__PURE__ */ new Date(), biz.timezone);
+      const parsed = specialSchema.safeParse({ title: (v.title ?? "").replace(/\s+/g, " "), details: (v.details ?? "").replace(/\s+/g, " "), from: v.from || today, until: v.until || today });
+      const back2 = `${HOME}?edit=special#special`;
+      if (!parsed.success) return redirect(ctx, back2, { type: "error", message: "Write what\u2019s on offer, in up to 80 characters." });
+      const s = parsed.data;
+      if (s.from < today || s.from > addDays(today, 30)) return redirect(ctx, back2, { type: "error", message: "Choose a start date from today up to 30 days ahead." });
+      if (s.until < s.from || s.until > addDays(s.from, 30)) return redirect(ctx, back2, { type: "error", message: "The end date must be on or after the start, and at most 30 days later." });
+      await saveSettings(biz, { special: s });
+      await audit(biz, ctx.user.id, "cafe.special_saved", "business", biz.id, { title: s.title, from: s.from, until: s.until });
+      return redirect(ctx, HOME, { type: "success", message: s.from === today ? "Offer of the day is live. Customers see it on their card now." : "Offer of the day saved. It shows from the start date." });
+    })
+  );
+  r2.post(
     "/dashboard/cafe/location",
     withBiz({ owner: true }, async (ctx, biz) => {
       const v = formObject(await readBody(ctx));
@@ -42176,6 +42539,8 @@ var init_dashboard_cafe = __esm({
     init_errors2();
     init_views();
     init_menu2();
+    init_time();
+    init_schemas();
     init_schemas();
     init_qrcode();
     init_dashboard_core();

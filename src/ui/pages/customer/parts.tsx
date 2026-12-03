@@ -1,9 +1,10 @@
-import { LuArrowDownLeft, LuArrowUpRight, LuCalendarClock, LuGift, LuStamp, LuUndo2, LuTrophy, LuUserPlus } from 'react-icons/lu';
+import { LuArrowDownLeft, LuArrowUpRight, LuCalendarClock, LuGift, LuSparkles, LuStamp, LuUndo2, LuTrophy, LuUserPlus } from 'react-icons/lu';
 import { usePage } from '../../page-context';
 import { RewardBadgeIcon, StampGrid } from '../../components/brand';
 import { ProgressBar } from '../../components/ui';
 import { fmt, plural } from '../../../shared/i18n';
-import { dateShort, num, relative } from '../../../shared/format';
+import { dateNoYear, dateShort, num, relative } from '../../../shared/format';
+import type { Special } from '../../../shared/schemas';
 import type { ActivityItem, ChallengeView, MemberView, OfferView, ProgrammeView, VoucherView } from '../../../server/domain/views';
 import { alpha, cn, contrastText, mix } from '../../cn';
 import type { ReactNode } from 'react';
@@ -224,7 +225,7 @@ export function offerWhen(o: OfferView, locale: 'en' | 'tr'): string | null {
   return [days, time].filter(Boolean).join(' · ') || null;
 }
 
-export function OfferCard({ o, tz, segmentLabel }: { o: OfferView; tz: string; segmentLabel?: string }) {
+export function OfferCard({ o, tz, segmentLabel, upcoming }: { o: OfferView; tz: string; segmentLabel?: string; upcoming?: boolean }) {
   const { t, locale } = usePage();
   const when = offerWhen(o, locale);
   return (
@@ -232,7 +233,11 @@ export function OfferCard({ o, tz, segmentLabel }: { o: OfferView; tz: string; s
       <div className="border-l-4 border-terracotta p-5">
         <div className="flex items-start justify-between gap-3">
           <h3 className="text-[16.5px] font-semibold leading-snug">{o.name}</h3>
-          <span className="badge badge-accent shrink-0">{o.endDate ? fmt(t.wallet.offerValid, { date: dateShort(o.endDate, tz, locale) }) : t.wallet.offerOngoing}</span>
+          {upcoming ? (
+            <span className="badge shrink-0 bg-sand text-ink">{fmt(t.wallet.offerStartsOn, { date: dateNoYear(o.startDate, 'UTC', locale) })}</span>
+          ) : (
+            <span className="badge badge-accent shrink-0">{o.endDate ? fmt(t.wallet.offerValid, { date: dateShort(o.endDate, tz, locale) }) : t.wallet.offerOngoing}</span>
+          )}
         </div>
         {o.description && <p className="mt-1.5 text-[14.5px] text-muted-ink">{o.description}</p>}
         {when && (
@@ -325,3 +330,34 @@ export function ProgrammeSummary({ p, currency }: { p: ProgrammeView; currency: 
 }
 
 export { LuGift };
+
+/** The café's "Offer of the day", in its colours, at the top of the card and café page. */
+export function SpecialCard({ special, today, primary, className }: { special: Special; today: string; primary: string; className?: string }) {
+  const { t, locale } = usePage();
+  const fg = contrastText(primary);
+  const when = special.until === today ? t.wallet.specialToday : fmt(t.wallet.specialUntil, { date: dateNoYear(special.until, 'UTC', locale) });
+  return (
+    <section
+      className={cn('relative overflow-hidden rounded-[20px] p-5 shadow-card', className)}
+      style={{ background: `linear-gradient(135deg, ${primary}, ${mix(primary, '#000000', 0.22)})`, color: fg }}
+      aria-label={t.wallet.special}
+    >
+      <div className="relative flex items-center justify-between gap-3">
+        <p className="flex items-center gap-1.5 text-[12px] font-semibold uppercase tracking-[0.1em] opacity-90">
+          <LuSparkles className="h-4 w-4" aria-hidden="true" /> {t.wallet.special}
+        </p>
+        <span className="shrink-0 rounded-full px-2.5 py-0.5 text-[12px] font-semibold" style={{ background: alpha(fg, 0.16) }}>
+          {when}
+        </span>
+      </div>
+      <h2 className="relative mt-2 text-[21px] font-semibold leading-tight tracking-[-0.01em]" style={{ color: fg }}>
+        {special.title}
+      </h2>
+      {special.details && (
+        <p className="relative mt-1 text-[14.5px] opacity-90" style={{ color: fg }}>
+          {special.details}
+        </p>
+      )}
+    </section>
+  );
+}

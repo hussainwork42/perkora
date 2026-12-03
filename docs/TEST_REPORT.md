@@ -1,8 +1,8 @@
 # Test report
 
-**Run date:** 3 December 2026 (tenth release: café menu, café preview extras, preview open tracking). Unit and integration 162/162 (new: `tests/unit/menu.test.ts`, `tests/integration/menu.test.ts`), end-to-end 15/15 on fresh demo data. Checked by hand in phone screenshots (iPhone 13 size, English and Turkish) and at 1366 px: the preview with the practice counter in each state, example dashboard, calculator, offer ideas and menu; the owner's menu page and My café; the customer café page, card and menu page; home, features and pricing pages. No browser console errors. One flaky run: step 11 of `demo-flow` (staff look Maya up again to redeem) timed out in two runs in a row, then passed in four runs in a row with the same build; the same step passed on the previous release. Watch for it if it comes back.
+**Run date:** 3 December 2026 (eleventh release: offer of the day, richer café card, customer home with “Your cafés” and “More cafés on Perkora”, back arrow to the customer's cafés). Unit and integration 172/172 (new: `tests/integration/customer-cafes.test.ts`), end-to-end 15/15 on fresh demo data. Checked by hand at iPhone 13 size in English and Turkish: the card with the offer of the day, offers coming soon, menu peek and Find us; the customer home with both lists; the café page; the owner's Offer of the day form and the Offers page link. In a real browser, the back arrow went rewards → card → the customer's cafés.
 
-**Previous runs:** 3 December 2026 (ninth release: demo café in Turkish, WhatsApp help button; 143/143 and 15/15), 1 December 2026 (eighth release: one-tap counter with Undo; owner and staff screens in Turkish).
+**Previous runs:** 3 December 2026 (tenth release: café menu and café preview extras; 162/162 and 15/15; one flaky run of `demo-flow` step 11, then four passes), 3 December 2026 (ninth release: demo café in Turkish, WhatsApp help button; 143/143 and 15/15), 1 December 2026 (eighth release: one-tap counter with Undo; owner and staff screens in Turkish).
 
 **Environment:**
 

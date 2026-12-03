@@ -9,7 +9,8 @@ import { notFound } from '../domain/errors';
 import { DomainError } from '../domain/errors';
 import { createUser, changePassword, deleteCustomerAccount, ensureCustomerForUser, nameSchema, passwordSchema, signUpSchema } from '../domain/accounts';
 import { joinBusiness, maybeIssueBirthdayReward } from '../domain/loyalty';
-import { loadCafeBySlug, loadMemberView, loadProgrammes, loadRunningOffers, type PublicCafe } from '../domain/views';
+import { loadCafeBySlug, loadMemberView, loadProgrammes, loadRunningOffers, loadUpcomingOffers, type PublicCafe } from '../domain/views';
+import { parseSettings, specialFor } from '../../shared/schemas';
 import { issueMemberToken, memberScanUrl } from '../domain/qrtoken';
 import { planFor } from '../auth/guards';
 import { createSession, destroyAllSessions, destroySession } from '../auth/session';
@@ -96,6 +97,8 @@ async function cafePage(ctx: Ctx, cafe: PublicCafe, extra: { errors?: Record<str
   const programmes = await loadProgrammes(db, cafe.id, today);
   const offers = cafe.settings.showOffersPublicly ? await loadRunningOffers(db, cafe.id, today, { publicOnly: true }) : [];
   const menu = groupMenu(await loadMenu(db, cafe.id, { onlyAvailable: true }));
+  const upcoming = cafe.settings.showOffersPublicly ? await loadUpcomingOffers(db, cafe.id, today) : [];
+  const special = specialFor(cafe.settings.special, today);
   const ownCafe = ctx.user ? Boolean(await maybeOne(db, 'select 1 from business_members where business_id = $1 and user_id = $2', [cafe.id, ctx.user.id])) : false;
   let state: 'guest' | 'signed-in' | 'member' | 'unavailable' | 'preview' | 'cafe-account' = 'guest';
   let previewToken: string | null = null;
@@ -118,7 +121,7 @@ async function cafePage(ctx: Ctx, cafe: PublicCafe, extra: { errors?: Record<str
   }
   return render(
     ctx,
-    <CafePublicPage cafe={cafe} programmes={programmes} offers={offers} state={state} errors={extra.errors} values={extra.values} referral={referral} previewToken={previewToken} ownCafe={ownCafe} menu={menu} />,
+    <CafePublicPage cafe={cafe} programmes={programmes} offers={offers} state={state} errors={extra.errors} values={extra.values} referral={referral} previewToken={previewToken} ownCafe={ownCafe} menu={menu} upcoming={upcoming} special={special} today={today} />,
     { title: fmt(ctx.t.cafe.joinTitle, { cafe: cafe.name }), description: cafe.description ?? undefined, status: extra.status, themeColor: cafe.primaryColour, noindex: state === 'preview' },
   );
 }
@@ -240,7 +243,7 @@ export function customerRoutes(r: Router) {
     if (ctx.user.work) return redirect(ctx, ctx.user.work.href, { type: 'info', message: ctx.t.wallet.cafeAccount });
     const rows = await many<any>(
       db,
-      `select b.slug, b.name, b.logo_upload_id, b.primary_colour, b.address, b.city, m.id as membership_id, m.last_visit_at,
+      `select b.slug, b.name, b.logo_upload_id, b.primary_colour, b.address, b.city, b.settings, b.timezone, m.id as membership_id, m.last_visit_at,
               (select count(*)::int from customer_rewards cr where cr.membership_id = m.id and cr.status = 'available' and (cr.expires_at is null or cr.expires_at > now())) as ready,
               (select json_agg(json_build_object('type', lp.programme_type, 'balance', mb.balance, 'need', (lp.config->>'stampsRequired')::int,
                         'reward', (select r.name from rewards r where r.programme_id = lp.id and r.is_card_reward and r.status <> 'archived' limit 1)) order by lp.programme_type desc)
@@ -266,6 +269,7 @@ export function customerRoutes(r: Router) {
           stamps,
           points: points ? Number(points.balance) : null,
           lastVisit: r.last_visit_at ? new Date(r.last_visit_at).getTime() : 0,
+          special: specialFor(parseSettings(r.settings).special, localDate(new Date(), r.timezone))?.title ?? null,
         };
       })
       // reward waiting first, then the card closest to its reward, then the most recent visit
@@ -281,9 +285,37 @@ export function customerRoutes(r: Router) {
         order by (b.id = any($1::uuid[])) desc, c.start_date, c.created_at limit 12`,
       [await many<{ id: string }>(db, `select m.business_id as id from loyalty_memberships m join customers c on c.id = m.customer_id where c.user_id = $1 and m.status = 'active'`, [ctx.user.id]).then((x) => x.map((y) => y.id))],
     );
+    // cafés on Perkora this customer hasn't joined: today's offers first, then by name
+    const others = await many<any>(
+      db,
+      `select b.slug, b.name, b.logo_upload_id, b.primary_colour, b.address, b.city, b.settings, b.timezone, b.is_demo,
+              (select json_build_object('need', (p.config->>'stampsRequired')::int,
+                        'reward', (select r.name from rewards r where r.programme_id = p.id and r.is_card_reward and r.status <> 'archived' limit 1))
+                 from loyalty_programmes p where p.business_id = b.id and p.status = 'active' and p.programme_type = 'stamps' order by p.created_at limit 1) as rule
+         from businesses b
+        where b.status = 'active' and b.list_in_directory and (not b.is_demo or $2)
+          and exists (select 1 from loyalty_programmes p where p.business_id = b.id and p.status = 'active')
+          and not exists (select 1 from loyalty_memberships m join customers c on c.id = m.customer_id
+                           where m.business_id = b.id and c.user_id = $1 and m.status = 'active')
+        order by b.is_demo, b.name limit 40`,
+      [ctx.user.id, config().DEMO_MODE],
+    );
+    const more = others
+      .map((r) => ({
+        slug: r.slug,
+        name: r.name,
+        logoUrl: r.logo_upload_id ? `/media/${r.logo_upload_id}` : null,
+        primaryColour: r.primary_colour,
+        place: [r.address, r.city].filter(Boolean).join(', '),
+        rule: r.rule?.need && r.rule?.reward ? { need: Number(r.rule.need), reward: r.rule.reward } : null,
+        special: specialFor(parseSettings(r.settings).special, localDate(new Date(), r.timezone))?.title ?? null,
+        isDemo: r.is_demo,
+      }))
+      .sort((a, b) => Number(a.isDemo) - Number(b.isDemo) || Number(Boolean(b.special)) - Number(Boolean(a.special)));
     return render(
       ctx,
       <WalletListPage
+        more={more}
         items={items}
         offers={offers.map((o) => ({ id: o.id, name: o.name, description: o.description, start: o.start_date, end: o.end_date, running: o.running, member: o.member, cafe: { slug: o.slug, name: o.cafe, logoUrl: o.logo_upload_id ? `/media/${o.logo_upload_id}` : null, primaryColour: o.primary_colour } }))}
       />,
@@ -299,8 +331,17 @@ export function customerRoutes(r: Router) {
     const offers = await offersForMember(w.cafe, w.membershipId);
     const refCfg = w.referralsOn ? await referralSetup(w.cafe) : null;
     const referralPitch = refCfg ? await describeGrant(w.cafe.id, refCfg.referrerGrant, ctx.locale) : null;
-    const menuItems = (await one<{ n: number }>(db, 'select count(*)::int as n from menu_items where business_id = $1 and is_available', [w.cafe.id])).n;
-    return render(ctx, <WalletCardPage cafe={walletCafe(w.cafe)} view={view} offers={offers} welcome={ctx.query.get('welcome') === '1'} referralsOn={w.referralsOn} referralPitch={referralPitch} tz={w.cafe.timezone} menuItems={menuItems} />, {
+    const today = localDate(new Date(), w.cafe.timezone);
+    const menuItems = await loadMenu(db, w.cafe.id, { onlyAvailable: true });
+    const extra = await maybeOne<{ phone: string | null }>(db, 'select phone from businesses where id = $1', [w.cafe.id]);
+    const more = {
+      today,
+      special: specialFor(w.cafe.settings.special, today),
+      upcoming: await loadUpcomingOffers(db, w.cafe.id, today),
+      menu: { preview: groupMenu(menuItems.slice(0, 4)), total: menuItems.length, currency: w.cafe.currency },
+      info: { address: [w.cafe.address, w.cafe.city].filter(Boolean).join(', '), phone: extra?.phone ?? null, website: w.cafe.website, name: w.cafe.name },
+    };
+    return render(ctx, <WalletCardPage cafe={walletCafe(w.cafe)} view={view} offers={offers} welcome={ctx.query.get('welcome') === '1'} referralsOn={w.referralsOn} referralPitch={referralPitch} tz={w.cafe.timezone} more={more} />, {
       title: w.cafe.name,
       noindex: true,
       themeColor: w.cafe.primaryColour,
@@ -342,7 +383,13 @@ export function customerRoutes(r: Router) {
       );
     }
     const labels = Object.fromEntries(Object.entries(SEGMENT_LABELS).map(([k, v]) => [k, v.describe(w.cafe.settings)]));
-    return render(ctx, <WalletOffersPage cafe={walletCafe(w.cafe)} offers={offers} referralsOn={w.referralsOn} tz={w.cafe.timezone} segmentLabels={labels} />, { title: ctx.t.wallet.tabs.offers, noindex: true });
+    const upcoming = await loadUpcomingOffers(db, w.cafe.id, today);
+    const special = specialFor(w.cafe.settings.special, today);
+    return render(
+      ctx,
+      <WalletOffersPage cafe={walletCafe(w.cafe)} offers={offers} upcoming={upcoming} special={special} today={today} referralsOn={w.referralsOn} tz={w.cafe.timezone} segmentLabels={labels} />,
+      { title: ctx.t.wallet.tabs.offers, noindex: true },
+    );
   });
 
   r.get('/wallet/:slug/activity', async (ctx) => {

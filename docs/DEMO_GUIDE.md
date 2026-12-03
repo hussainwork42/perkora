@@ -82,6 +82,7 @@ After the visit, **Admin → Previews** shows whether the owner opened the link,
 - **Customer privacy.** In the customer's **Account** page, customers can download their data or delete their account.
 - **Turkish.** Switch the customer wallet and the terminal to TR.
 - **Referrals.** Under **Referrals**, show how a café turns on bring-a-friend rewards; Maya's card shows an **Invite friends** card with a WhatsApp button.
+- **Offer of the day.** In **My café**, open *Offer of the day*, write “Cheesecake is back” and save. Open Maya's card: it is at the top, under her stamps. It comes with every plan, so it is a good answer to “what do Basic cafés get?”.
 - **Menu.** Under **Café menu**, paste a menu in one go, hide an item, change a price; Maya's card shows a **Menu** link straight away.
 - **Make it yours.** Under **Café Settings → Branding**, switch to the photo-banner layout or change the stamp design and watch the live preview.
 - **Subscription.** Two plans: Basic €50 and Premium €75 per month, as introductory pilot prices. No card is taken in the app; activation is arranged directly.

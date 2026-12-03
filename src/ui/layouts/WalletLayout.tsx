@@ -31,7 +31,7 @@ export function WalletLayout({ cafe, tab, children, showTabs = true, referralsOn
         look={cafe}
         href="/wallet"
         subtitle={t.common.poweredBy}
-        left={(light) => <Island name="BackButton" props={{ fallback: tab === 'card' ? '/wallet' : base, label: t.common.back, tone: light ? 'plain' : 'onColour' }} />}
+        left={(light) => <Island name="BackButton" props={{ fallback: tab === 'card' ? '/wallet' : base, label: tab === 'card' ? t.wallet.yourCafes : t.common.back, tone: light ? 'plain' : 'onColour', direct: true }} />}
         right={
           <a href="/account" className={cn('flex h-10 w-10 shrink-0 items-center justify-center rounded-full', lightHeader(cafe) ? 'bg-sand hover:bg-beige' : 'bg-white/15 hover:bg-white/25')} aria-label={t.account.title}>
             <LuUser className="h-5 w-5" aria-hidden="true" />

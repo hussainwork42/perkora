@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react';
-import { LuGift, LuMegaphone, LuPlus, LuStamp, LuStar, LuTrophy, LuLock } from 'react-icons/lu';
+import { LuChevronRight, LuGift, LuMegaphone, LuPlus, LuSparkles, LuStamp, LuStar, LuTrophy, LuLock } from 'react-icons/lu';
 import { DashboardLayout } from '../../layouts/DashboardLayout';
 import { Alert, Badge, Button, Card, CardHeader, Checkbox, EmptyState, Field, Form, Input, PageHeader, Select, Textarea } from '../../components/ui';
 import { RewardBadgeIcon, StampGrid } from '../../components/brand';
@@ -724,6 +724,18 @@ export function CampaignsPage({ biz, campaigns, allowed }: { biz: BusinessContex
           ) : undefined
         }
       />
+      {biz.role === 'owner' && (
+        <a href="/dashboard/cafe?edit=special#special" className="card mb-4 flex items-center gap-3.5 p-4 hover:border-beige-strong">
+          <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-terracotta-tint text-terracotta-ink">
+            <LuSparkles className="h-[18px] w-[18px]" aria-hidden="true" />
+          </span>
+          <span className="min-w-0 flex-1">
+            <span className="block text-[15.5px] font-semibold">{L('Offer of the day')}</span>
+            <span className="block text-[13.5px] text-muted-ink">{L('A quick note for today, like a new cake or a drink of the day. On every plan, from My café.')}</span>
+          </span>
+          <LuChevronRight className="h-5 w-5 shrink-0 text-muted" aria-hidden="true" />
+        </a>
+      )}
       {!allowed ? (
         <LockedFeature title={L('Campaign management and promotional offers')} plan={biz.plan.name} />
       ) : campaigns.length === 0 ? (

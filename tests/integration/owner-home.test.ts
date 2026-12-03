@@ -219,7 +219,7 @@ describe('the customer’s home', () => {
     );
     const home = await guest.get('/wallet');
     assert.equal(home.status, 200);
-    assert.match(home.text, /Where to go today/);
+    assert.match(home.text, /Your cafés/);
     assert.match(home.text, /3\/9/);
     assert.match(home.text, /6 more stamps/);
     assert.match(home.text, /Double stamps Friday/);

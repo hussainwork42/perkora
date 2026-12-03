@@ -1,4 +1,4 @@
-import { LuChevronRight, LuMapPin, LuMessageCircle, LuQrCode, LuSparkles, LuUser, LuUserPlus, LuUtensils } from 'react-icons/lu';
+import { LuChevronRight, LuMapPin, LuMessageCircle, LuQrCode, LuSparkles, LuUser, LuUserPlus, LuUtensils, LuNavigation, LuPhone, LuInstagram, LuSearch } from 'react-icons/lu';
 import { MenuList } from '../../components/menu';
 import type { MenuSection } from '../../../server/domain/menu';
 import { usePage } from '../../page-context';
@@ -7,7 +7,8 @@ import { CafeMark, Logo, RewardBadgeIcon } from '../../components/brand';
 import { CafeHero } from '../../components/cafe-look';
 import { Alert, Button, Checkbox, DemoBanner, Field, FlashMessage, Form, Input, LanguageSwitcher, PasswordField, Select, TermsNote, WorkBar } from '../../components/ui';
 import { PlainCustomerLayout, WalletLayout, type WalletCafe } from '../../layouts/WalletLayout';
-import { ActivityList, ChallengeCard, OfferCard, PassButton, PointsPanel, ProgrammeSummary, StampCardPanel, VoucherCard } from './parts';
+import { ActivityList, ChallengeCard, OfferCard, PassButton, PointsPanel, ProgrammeSummary, SpecialCard, StampCardPanel, VoucherCard } from './parts';
+import type { Special } from '../../../shared/schemas';
 import { fmt, plural, type Messages } from '../../../shared/i18n';
 import { dateNoYear, dateShort, formatMemberCode, num } from '../../../shared/format';
 import type { MemberView, OfferView, ProgrammeView, PublicCafe } from '../../../server/domain/views';
@@ -29,9 +30,12 @@ function CafeMenuCard({ cafe, menu }: { cafe: PublicCafe; menu: MenuSection[] })
   );
 }
 
-export function CafePublicPage({ cafe, programmes, offers, state, errors = {}, values = {}, referral, previewToken, ownCafe, menu = [] }: {
+export function CafePublicPage({ cafe, programmes, offers, state, errors = {}, values = {}, referral, previewToken, ownCafe, menu = [], upcoming = [], special = null, today = '' }: {
   cafe: PublicCafe;
   menu?: MenuSection[];
+  upcoming?: OfferView[];
+  special?: Special | null;
+  today?: string;
   programmes: ProgrammeView[];
   offers: OfferView[];
   state: 'guest' | 'signed-in' | 'member' | 'unavailable' | 'preview' | 'cafe-account';
@@ -81,6 +85,7 @@ export function CafePublicPage({ cafe, programmes, offers, state, errors = {}, v
 
       <main className="mx-auto -mt-5 max-w-[560px] space-y-4 px-4">
         <FlashMessage />
+        {special && !(ownCafe && state !== 'preview') && state !== 'cafe-account' && state !== 'unavailable' && <SpecialCard special={special} today={today} primary={cafe.primaryColour} />}
         {ownCafe && state !== 'preview' ? (
           <section className="card p-5">
             <h2 className="text-[19px] font-semibold">{t.common.ownCafe}</h2>
@@ -232,12 +237,15 @@ export function CafePublicPage({ cafe, programmes, offers, state, errors = {}, v
               </section>
             )}
 
-            {offers.length > 0 && (
+            {offers.length + upcoming.length > 0 && (
               <section>
                 <h2 className="mb-3 mt-6 text-[17px] font-semibold">{t.cafe.offers}</h2>
                 <div className="space-y-3">
                   {offers.map((o) => (
                     <OfferCard key={o.id} o={o} tz={cafe.timezone} />
+                  ))}
+                  {upcoming.map((o) => (
+                    <OfferCard key={o.id} o={o} tz={cafe.timezone} upcoming />
                   ))}
                 </div>
               </section>
@@ -276,6 +284,20 @@ export interface WalletListItem {
   ready: number;
   stamps: { have: number; need: number; left: number; reward: string } | null;
   points: number | null;
+  /** Title of the café's offer of the day, when one is showing today. */
+  special?: string | null;
+}
+
+/** A Perkora café the customer hasn't joined yet. */
+export interface DirectoryCafe {
+  slug: string;
+  name: string;
+  logoUrl: string | null;
+  primaryColour: string;
+  place: string;
+  rule: { need: number; reward: string } | null;
+  special: string | null;
+  isDemo: boolean;
 }
 
 export interface PublicOffer {
@@ -345,11 +367,47 @@ function CafePass({ i }: { i: WalletListItem }) {
           {i.ready > 0 ? `${t.wallet.rewardWaiting} · ${plural(t.wallet.rewardsReady, i.ready)}` : i.points !== null ? `${i.points} ${t.wallet.pointsUnit}` : ''}
         </p>
       )}
+      {i.special && (
+        <p className="mt-3 flex items-center gap-1.5 truncate rounded-full bg-white/15 px-3 py-1.5 text-[13px] font-medium">
+          <LuSparkles className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+          <span className="truncate">{fmt(t.wallet.specialShort, { title: i.special })}</span>
+        </p>
+      )}
     </a>
   );
 }
 
-export function WalletListPage({ items, offers = [] }: { items: WalletListItem[]; offers?: PublicOffer[] }) {
+/** A café the customer hasn't joined: name, area, its card rule and today's offer. */
+function DirectoryRow({ c }: { c: DirectoryCafe }) {
+  const { t } = usePage();
+  return (
+    <a href={`/c/${c.slug}`} className="card flex items-center gap-3.5 p-3.5 hover:border-beige-strong">
+      <CafeMark name={c.name} logoUrl={c.logoUrl} colour={c.primaryColour} size={48} />
+      <span className="min-w-0 flex-1">
+        <span className="flex items-center gap-2">
+          <span className="truncate text-[16px] font-semibold">{c.name}</span>
+          {c.isDemo && <span className="badge shrink-0 bg-sand text-ink">{t.cafes.demo}</span>}
+        </span>
+        {c.place && (
+          <span className="flex items-center gap-1 text-[13px] text-muted-ink">
+            <LuMapPin className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+            <span className="truncate">{c.place}</span>
+          </span>
+        )}
+        {c.rule && <span className="block truncate text-[13px] text-muted-ink">{fmt(t.wallet.cardRule, { n: c.rule.need, reward: c.rule.reward })}</span>}
+        {c.special && (
+          <span className="mt-1 inline-flex max-w-full items-center gap-1 rounded-full px-2.5 py-0.5 text-[12.5px] font-semibold" style={{ background: alpha(c.primaryColour, 0.12), color: mix(c.primaryColour, '#000000', 0.25) }}>
+            <LuSparkles className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+            <span className="truncate">{fmt(t.wallet.specialShort, { title: c.special })}</span>
+          </span>
+        )}
+      </span>
+      <LuChevronRight className="h-5 w-5 shrink-0 text-muted" aria-hidden="true" />
+    </a>
+  );
+}
+
+export function WalletListPage({ items, offers = [], more = [] }: { items: WalletListItem[]; offers?: PublicOffer[]; more?: DirectoryCafe[] }) {
   const { t, user, locale } = usePage();
   const first = (user?.name ?? '').split(' ')[0];
   return (
@@ -387,8 +445,8 @@ export function WalletListPage({ items, offers = [] }: { items: WalletListItem[]
         </div>
       ) : (
         <section className="mt-2">
-          <h1 className="text-[22px] font-semibold">{t.wallet.whereToGo}</h1>
-          <p className="text-[14px] text-muted-ink">{t.wallet.whereToGoBody}</p>
+          <h1 className="text-[22px] font-semibold">{t.wallet.yourCafes}</h1>
+          <p className="text-[14px] text-muted-ink">{t.wallet.yourCafesBody}</p>
           <ul className="mt-4 space-y-3">
             {items.map((i) => (
               <li key={i.slug}>
@@ -396,6 +454,24 @@ export function WalletListPage({ items, offers = [] }: { items: WalletListItem[]
               </li>
             ))}
           </ul>
+        </section>
+      )}
+
+      {/* cafés the customer hasn't joined yet */}
+      {more.length > 0 && (
+        <section className="mt-8">
+          <h2 className="text-[20px] font-semibold">{t.wallet.moreCafes}</h2>
+          <p className="text-[14px] text-muted-ink">{t.wallet.moreCafesBody}</p>
+          <ul className="mt-4 space-y-2.5">
+            {more.map((c) => (
+              <li key={c.slug}>
+                <DirectoryRow c={c} />
+              </li>
+            ))}
+          </ul>
+          <a href="/cafes" className="btn btn-secondary mt-3 w-full">
+            <LuSearch className="h-4 w-4" aria-hidden="true" /> {t.wallet.seeAllCafes}
+          </a>
         </section>
       )}
 
@@ -456,7 +532,50 @@ export function WalletListPage({ items, offers = [] }: { items: WalletListItem[]
   );
 }
 
-export function WalletCardPage({ cafe, view, offers, welcome, referralsOn, referralPitch, tz, menuItems = 0 }: { cafe: WalletCafe; view: MemberView; offers: OfferView[]; welcome?: boolean; referralsOn: boolean; referralPitch?: string | null; tz: string; menuItems?: number }) {
+export interface CardExtras {
+  today: string;
+  special: Special | null;
+  upcoming: OfferView[];
+  menu: { preview: MenuSection[]; total: number; currency: string };
+  info: { name: string; address: string; phone: string | null; website: string | null };
+}
+
+/** Address, phone and Instagram, with one-tap buttons. */
+function FindUs({ info, colour }: { info: CardExtras['info']; colour: string }) {
+  const { t } = usePage();
+  const ig = info.website?.startsWith('https://instagram.com/') ? info.website.slice('https://instagram.com/'.length) : null;
+  if (!info.address && !info.phone && !ig) return null;
+  const maps = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent([info.name, info.address].filter(Boolean).join(', '))}`;
+  return (
+    <section className="card mt-5 p-5">
+      <h2 className="text-[15px] font-semibold">{t.wallet.findUs}</h2>
+      {info.address && (
+        <p className="mt-1.5 flex items-start gap-2 text-[14.5px] text-muted-ink">
+          <LuMapPin className="mt-[3px] h-4 w-4 shrink-0" style={{ color: colour }} aria-hidden="true" /> {info.address}
+        </p>
+      )}
+      <div className="mt-3.5 flex flex-wrap gap-2">
+        {info.address && (
+          <a href={maps} target="_blank" rel="noopener noreferrer" className="btn btn-secondary btn-sm">
+            <LuNavigation className="h-4 w-4" aria-hidden="true" /> {t.wallet.directions}
+          </a>
+        )}
+        {info.phone && (
+          <a href={`tel:${info.phone.replace(/[^+0-9]/g, '')}`} className="btn btn-secondary btn-sm">
+            <LuPhone className="h-4 w-4" aria-hidden="true" /> {t.wallet.call}
+          </a>
+        )}
+        {ig && (
+          <a href={info.website!} target="_blank" rel="noopener noreferrer" className="btn btn-secondary btn-sm">
+            <LuInstagram className="h-4 w-4" aria-hidden="true" /> {`@${ig}`}
+          </a>
+        )}
+      </div>
+    </section>
+  );
+}
+
+export function WalletCardPage({ cafe, view, offers, welcome, referralsOn, referralPitch, tz, more }: { cafe: WalletCafe; view: MemberView; offers: OfferView[]; welcome?: boolean; referralsOn: boolean; referralPitch?: string | null; tz: string; more?: CardExtras }) {
   const { t, user } = usePage();
   const ready = view.vouchers.filter((v) => v.status === 'available');
   const stampColour = cafe.secondaryColour;
@@ -496,6 +615,8 @@ export function WalletCardPage({ cafe, view, offers, welcome, referralsOn, refer
         {t.wallet.memberCode} {formatMemberCode(view.membership.memberCode)}
       </p>
 
+      {more?.special && <SpecialCard special={more.special} today={more.today} primary={cafe.primaryColour} className="mt-5" />}
+
       {ready.length > 0 && (
         <section className="mt-5">
           <h2 className="mb-2.5 text-[15px] font-semibold">
@@ -515,18 +636,47 @@ export function WalletCardPage({ cafe, view, offers, welcome, referralsOn, refer
         ))}
       </div>
 
-      {menuItems > 0 && (
-        <a href={`/wallet/${cafe.slug}/menu`} className="card mt-5 flex items-center gap-4 p-4 hover:border-beige-strong">
-          <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-sand" style={{ color: cafe.primaryColour }}>
-            <LuUtensils className="h-5 w-5" aria-hidden="true" />
-          </span>
-          <span className="min-w-0 flex-1">
-            <span className="block text-[15.5px] font-semibold">{t.wallet.menuTitle}</span>
-            <span className="block text-[13.5px] text-muted-ink">{t.wallet.menuBody}</span>
-          </span>
-          <LuChevronRight className="h-5 w-5 text-muted" aria-hidden="true" />
-        </a>
+      {(offers.length > 0 || (more?.upcoming.length ?? 0) > 0) && (
+        <section className="mt-6">
+          <div className="mb-2.5 flex items-baseline justify-between">
+            <h2 className="text-[15px] font-semibold">{t.wallet.tabs.offers}</h2>
+            {offers.length + (more?.upcoming.length ?? 0) > 3 && (
+              <a href={`/wallet/${cafe.slug}/offers`} className="text-[13.5px] link">
+                {t.wallet.seeAll}
+              </a>
+            )}
+          </div>
+          <div className="space-y-2.5">
+            {offers.slice(0, 2).map((o) => (
+              <OfferCard key={o.id} o={o} tz={tz} />
+            ))}
+            {(more?.upcoming ?? []).slice(0, Math.max(1, 3 - Math.min(2, offers.length))).map((o) => (
+              <OfferCard key={o.id} o={o} tz={tz} upcoming />
+            ))}
+          </div>
+        </section>
       )}
+
+      {more && more.menu.total > 0 && (
+        <section className="card mt-5 p-5">
+          <div className="mb-1 flex items-baseline justify-between gap-3">
+            <h2 className="flex items-center gap-2 text-[15px] font-semibold">
+              <LuUtensils className="h-4 w-4" style={{ color: cafe.primaryColour }} aria-hidden="true" /> {t.wallet.fromMenu}
+            </h2>
+            <a href={`/wallet/${cafe.slug}/menu`} className="text-[13.5px] link">
+              {t.wallet.seeMenu}
+            </a>
+          </div>
+          <MenuList sections={more.menu.preview} currency={more.menu.currency} accent={cafe.primaryColour} />
+          {more.menu.total > 4 && (
+            <a href={`/wallet/${cafe.slug}/menu`} className="btn btn-secondary btn-sm mt-3 w-full">
+              {t.wallet.seeMenu} · {more.menu.total}
+            </a>
+          )}
+        </section>
+      )}
+
+      {more && <FindUs info={more.info} colour={cafe.primaryColour} />}
 
       {referralsOn && referralPitch && (
         <a href={`/wallet/${cafe.slug}/refer`} className="card mt-5 flex items-center gap-4 p-4 hover:border-beige-strong">
@@ -541,17 +691,6 @@ export function WalletCardPage({ cafe, view, offers, welcome, referralsOn, refer
         </a>
       )}
 
-      {offers.length > 0 && (
-        <section className="mt-6">
-          <div className="mb-2.5 flex items-baseline justify-between">
-            <h2 className="text-[15px] font-semibold">{t.wallet.tabs.offers}</h2>
-            <a href={`/wallet/${cafe.slug}/offers`} className="text-[13.5px] link">
-              {t.wallet.seeAll}
-            </a>
-          </div>
-          <OfferCard o={offers[0]} tz={tz} />
-        </section>
-      )}
 
       <section className="mt-6">
         <div className="mb-1 flex items-baseline justify-between">
@@ -664,18 +803,38 @@ function RewardGroup({ title, items, tz }: { title: string; items: MemberView['v
   );
 }
 
-export function WalletOffersPage({ cafe, offers, referralsOn, tz, segmentLabels }: { cafe: WalletCafe; offers: OfferView[]; referralsOn: boolean; tz: string; segmentLabels: Record<string, string> }) {
+export function WalletOffersPage({ cafe, offers, upcoming = [], special, today, referralsOn, tz, segmentLabels }: {
+  cafe: WalletCafe;
+  offers: OfferView[];
+  upcoming?: OfferView[];
+  special?: Special | null;
+  today?: string;
+  referralsOn: boolean;
+  tz: string;
+  segmentLabels: Record<string, string>;
+}) {
   const { t } = usePage();
   return (
     <WalletLayout cafe={cafe} tab="offers" referralsOn={referralsOn}>
       <h1 className="text-[24px] font-semibold">{t.wallet.tabs.offers}</h1>
+      {special && today && <SpecialCard special={special} today={today} primary={cafe.primaryColour} className="mt-4" />}
       <div className="mt-4 space-y-3">
-        {offers.length === 0 ? (
+        {offers.length === 0 && !special && upcoming.length === 0 ? (
           <p className="card p-6 text-center text-[14.5px] text-muted-ink">{t.wallet.offersEmpty}</p>
         ) : (
           offers.map((o) => <OfferCard key={o.id} o={o} tz={tz} segmentLabel={o.segment !== 'all' ? segmentLabels[o.segment] : undefined} />)
         )}
       </div>
+      {upcoming.length > 0 && (
+        <section className="mt-6">
+          <h2 className="mb-2.5 text-[15px] font-semibold">{t.wallet.comingSoon}</h2>
+          <div className="space-y-3">
+            {upcoming.map((o) => (
+              <OfferCard key={o.id} o={o} tz={tz} upcoming />
+            ))}
+          </div>
+        </section>
+      )}
     </WalletLayout>
   );
 }

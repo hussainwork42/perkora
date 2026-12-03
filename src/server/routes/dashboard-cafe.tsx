@@ -11,6 +11,8 @@ import { config } from '../config';
 import { DomainError, notFound } from '../domain/errors';
 import { loadCafeById } from '../domain/views';
 import { groupMenu, loadMenu } from '../domain/menu';
+import { localDate, addDays } from '../../shared/time';
+import { specialSchema } from '../../shared/schemas';
 import { businessSettingsSchema } from '../../shared/schemas';
 import { qrSvg } from '../../shared/qr/qrcode';
 import { withBiz, audit } from './dashboard-core';
@@ -71,6 +73,7 @@ export function dashboardCafeRoutes(r: Router) {
           const items = await loadMenu(db, biz.id);
           return { items: items.length, hidden: items.filter((i) => !i.available).length, sections: groupMenu(items).map((s) => s.name).filter(Boolean).slice(0, 4) };
         })(),
+        today: localDate(new Date(), biz.timezone),
       };
       return render(ctx, <MyCafePage biz={biz} d={data} open={ctx.query.get('edit') ?? ''} />, { title: 'My café', noindex: true });
     }),
@@ -126,6 +129,28 @@ export function dashboardCafeRoutes(r: Router) {
       await saveSettings(biz, { tagline });
       await audit(biz, ctx.user!.id, 'cafe.welcome', 'business', biz.id);
       return redirect(ctx, HOME, { type: 'success', message: tagline ? 'Welcome line updated.' : 'Welcome line removed.' });
+    }),
+  );
+
+  r.post(
+    '/dashboard/cafe/special',
+    withBiz({ owner: true }, async (ctx, biz) => {
+      const v = formObject(await readBody(ctx));
+      if (v.remove === '1') {
+        await saveSettings(biz, { special: null });
+        await audit(biz, ctx.user!.id, 'cafe.special_removed', 'business', biz.id);
+        return redirect(ctx, HOME, { type: 'success', message: 'Offer of the day removed.' });
+      }
+      const today = localDate(new Date(), biz.timezone);
+      const parsed = specialSchema.safeParse({ title: (v.title ?? '').replace(/\s+/g, ' '), details: (v.details ?? '').replace(/\s+/g, ' '), from: v.from || today, until: v.until || today });
+      const back = `${HOME}?edit=special#special`;
+      if (!parsed.success) return redirect(ctx, back, { type: 'error', message: 'Write what’s on offer, in up to 80 characters.' });
+      const s = parsed.data;
+      if (s.from < today || s.from > addDays(today, 30)) return redirect(ctx, back, { type: 'error', message: 'Choose a start date from today up to 30 days ahead.' });
+      if (s.until < s.from || s.until > addDays(s.from, 30)) return redirect(ctx, back, { type: 'error', message: 'The end date must be on or after the start, and at most 30 days later.' });
+      await saveSettings(biz, { special: s });
+      await audit(biz, ctx.user!.id, 'cafe.special_saved', 'business', biz.id, { title: s.title, from: s.from, until: s.until });
+      return redirect(ctx, HOME, { type: 'success', message: s.from === today ? 'Offer of the day is live. Customers see it on their card now.' : 'Offer of the day saved. It shows from the start date.' });
     }),
   );
 

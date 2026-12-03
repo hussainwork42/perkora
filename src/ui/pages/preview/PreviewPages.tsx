@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react';
-import { LuCake, LuCheck, LuClock3, LuHeart, LuInfo, LuMapPin, LuQrCode, LuSearch, LuSmartphone, LuUserRoundX } from 'react-icons/lu';
+import { LuCake, LuCheck, LuClock3, LuHeart, LuSparkles, LuInfo, LuMapPin, LuQrCode, LuSearch, LuSmartphone, LuUserRoundX } from 'react-icons/lu';
 import { Island } from '../../islands/Island';
 import { MenuList } from '../../components/menu';
 import { alpha, contrastText, mix } from '../../cn';
@@ -190,9 +190,10 @@ function OfferIdeas({ cafe }: { cafe: PublicCafe }) {
   const o = t.preview.offers;
   const fg = contrastText(cafe.primaryColour);
   const ideas = [
-    { Icon: LuClock3, title: o.happyTitle, body: o.happyBody },
-    { Icon: LuCake, title: o.birthdayTitle, body: o.birthdayBody },
-    { Icon: LuHeart, title: o.missTitle, body: o.missBody },
+    { Icon: LuSparkles, title: o.dayTitle, body: o.dayBody, tag: o.everyPlan },
+    { Icon: LuClock3, title: o.happyTitle, body: o.happyBody, tag: o.premium },
+    { Icon: LuCake, title: o.birthdayTitle, body: o.birthdayBody, tag: o.premium },
+    { Icon: LuHeart, title: o.missTitle, body: o.missBody, tag: o.premium },
   ];
   return (
     <section className="panel p-5 sm:p-6">
@@ -201,16 +202,18 @@ function OfferIdeas({ cafe }: { cafe: PublicCafe }) {
         title={o.title}
         body={o.body}
         colour={inkOf(cafe.primaryColour)}
-        badge={<span className="rounded-full bg-espresso px-2 py-0.5 text-[11px] font-semibold uppercase tracking-[0.06em] text-cream">{o.premium}</span>}
       />
       <ul className="mt-5 grid gap-2.5">
-        {ideas.map(({ Icon, title, body }) => (
+        {ideas.map(({ Icon, title, body, tag }) => (
           <li key={title} className="flex items-center gap-3.5 rounded-[16px] p-3.5" style={{ background: mix(cafe.primaryColour, '#ffffff', 0.9) }}>
             <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full" style={{ background: cafe.primaryColour, color: fg }}>
               <Icon className="h-5 w-5" aria-hidden="true" />
             </span>
-            <span className="min-w-0">
-              <span className="block text-[15px] font-semibold leading-snug">{title}</span>
+            <span className="min-w-0 flex-1">
+              <span className="flex flex-wrap items-center gap-x-2 gap-y-0.5">
+                <span className="text-[15px] font-semibold leading-snug">{title}</span>
+                <span className={`rounded-full px-2 py-px text-[10.5px] font-semibold uppercase tracking-[0.06em] ${tag === o.premium ? 'bg-espresso text-cream' : 'bg-success-tint text-success'}`}>{tag}</span>
+              </span>
               <span className="block text-[13.5px] text-muted-ink">{body}</span>
             </span>
           </li>

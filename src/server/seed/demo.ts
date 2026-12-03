@@ -105,6 +105,10 @@ interface Persona {
 
 const DEMO_TEXT = {
   en: {
+    specialTitle: 'Pistachio latte',
+    specialDetails: 'Made with Antep pistachios. Ask for it at the counter.',
+    cDouble: 'Double Stamp Days',
+    cDoubleD: 'Two stamps for every coffee on these two days.',
     cafeName: 'Perkora Demo Café',
     address: 'Harbour Road (fictional address)',
     cafeDesc: 'A contemporary independent café serving specialty coffee and everyday favourites.',
@@ -152,6 +156,10 @@ const DEMO_TEXT = {
     sourdough: 'Free Sourdough Loaf',
   },
   tr: {
+    specialTitle: 'Fıstıklı latte',
+    specialDetails: 'Antep fıstığıyla. Kasada sorun.',
+    cDouble: 'Çift Damga Günleri',
+    cDoubleD: 'Bu iki gün her kahveye iki damga.',
     cafeName: 'Perkora Demo Kafe',
     address: 'Liman Yolu (hayali adres)',
     cafeDesc: 'Nitelikli kahve ve her gün sevilen lezzetler sunan modern, bağımsız bir kafe.',
@@ -253,6 +261,7 @@ export async function seedDemo(lang: DemoLang = 'en') {
       {
         inactivityDays: 21,
         staffInstructions: T.staffInstr,
+        special: { title: T.specialTitle, details: T.specialDetails, from: today, until: addDays(today, 13) },
       },
     ],
   );
@@ -347,6 +356,17 @@ export async function seedDemo(lang: DemoLang = 'en') {
     redemption_instructions: T.cBirthdayR,
     is_public: true,
     published_at: new Date(now.getTime() - 130 * 86400000),
+  });
+  await camp({
+    name: T.cDouble,
+    description: T.cDoubleD,
+    campaign_type: 'limited_time',
+    status: 'published',
+    start_date: addDays(today, 5),
+    end_date: addDays(today, 6),
+    benefit: { kind: 'bonus', programmeId: stamps.id, mode: 'multiplier', amount: 2 },
+    is_public: true,
+    published_at: new Date(now.getTime() - 86400000),
   });
   await camp({
     name: T.cSummer,

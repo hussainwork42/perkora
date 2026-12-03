@@ -3,13 +3,15 @@ import { LuChevronLeft } from 'react-icons/lu';
 /**
  * In-app back button. Installed on the home screen, Perkora has no browser bar, so every page
  * that isn't a starting point gets one. Goes back in history when the previous page was ours,
- * otherwise to a sensible parent page.
+ * otherwise to a sensible parent page. With `direct`, it always goes to that page (used where the
+ * way back must be the same every time, like a café card back to the customer's cafés).
  */
-export default function BackButton({ fallback, label, tone = 'plain' }: { fallback: string; label: string; tone?: 'plain' | 'onColour' }) {
+export default function BackButton({ fallback, label, tone = 'plain', direct = false }: { fallback: string; label: string; tone?: 'plain' | 'onColour'; direct?: boolean }) {
   return (
     <a
       href={fallback}
       onClick={(e: any) => {
+        if (direct) return;
         try {
           const ref = document.referrer ? new URL(document.referrer) : null;
           if (ref && ref.origin === location.origin && ref.href !== location.href && history.length > 1) {
