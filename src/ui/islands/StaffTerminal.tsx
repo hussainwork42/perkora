@@ -1,7 +1,8 @@
 import { useEffect, useRef, useState } from 'react';
 import { useQrScanner } from './useQrScanner';
-import { LuCamera, LuCheck, LuChevronLeft, LuCircleAlert, LuGift, LuInfo, LuLoaderCircle, LuMinus, LuPlus, LuSearch, LuStamp, LuStar, LuUndo2, LuX, LuZap } from 'react-icons/lu';
+import { LuCamera, LuCheck, LuChevronLeft, LuCircleAlert, LuGift, LuInfo, LuLoaderCircle, LuMinus, LuPlus, LuScanLine, LuSearch, LuSparkles, LuStamp, LuStar, LuUndo2, LuX, LuZap } from 'react-icons/lu';
 import { parseMoneyToMinor } from '../../shared/format';
+import { alpha, contrastText, mix } from '../cn';
 
 type S = Record<string, string>;
 
@@ -92,14 +93,63 @@ function uuid() {
   return 'k' + Math.random().toString(36).slice(2) + Date.now().toString(36);
 }
 
-export default function StaffTerminal({ s, csrf, currency, currencySymbol, initialMemberId, instructions }: {
+interface Stats {
+  stamps: number;
+  rewards: number;
+  customers: number;
+}
+
+/** The top of the counter in the café's colours: greeting, today's offer and today's numbers. */
+function CounterBand({ s, look, greeting, special, stats }: { s: S; look: { primary: string; secondary: string }; greeting: string; special: string | null; stats: Stats }) {
+  const fg = contrastText(look.primary);
+  const chip = look.secondary.toLowerCase() === look.primary.toLowerCase() ? mix(look.primary, '#ffffff', 0.25) : look.secondary;
+  const tiles: [string, number][] = [
+    [s.statsStamps, stats.stamps],
+    [s.statsRewards, stats.rewards],
+    [s.statsCustomers, stats.customers],
+  ];
+  return (
+    <div style={{ background: `linear-gradient(180deg, ${look.primary}, ${mix(look.primary, '#000000', 0.14)})`, color: fg }}>
+      <div className="mx-auto max-w-[1100px] px-4 pb-6 pt-3">
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <h1 className="font-display text-[26px] font-semibold leading-tight tracking-[-0.02em] sm:text-[30px]" style={{ color: fg }}>
+            {greeting}
+          </h1>
+          {special && (
+            <p className="inline-flex max-w-full items-center gap-1.5 rounded-full px-3.5 py-1.5 text-[14px] font-semibold" style={{ background: chip, color: contrastText(chip) }}>
+              <LuSparkles className="h-4 w-4 shrink-0" aria-hidden="true" />
+              <span className="truncate">{fmt(s.todayOffer, { title: special })}</span>
+            </p>
+          )}
+        </div>
+        <dl className="mt-4 grid grid-cols-3 gap-2.5" aria-live="polite">
+          {tiles.map(([label, value]) => (
+            <div key={label} className="rounded-[16px] px-3.5 py-3 sm:px-4" style={{ background: alpha(fg, 0.1) }}>
+              <dt className="text-[12px] leading-snug opacity-80 sm:text-[12.5px]">{label}</dt>
+              <dd className="font-display text-[28px] font-semibold leading-tight tnum sm:text-[32px]">{value}</dd>
+            </div>
+          ))}
+        </dl>
+      </div>
+    </div>
+  );
+}
+
+export default function StaffTerminal({ s, csrf, currency, currencySymbol, initialMemberId, instructions, look, greeting, special, stats: initialStats }: {
   s: S;
   csrf: string;
   currency: string;
   currencySymbol: string;
   initialMemberId?: string | null;
   instructions?: string;
+  look: { primary: string; secondary: string };
+  greeting: string;
+  special: string | null;
+  stats: Stats;
 }) {
+  const [stats, setStats] = useState<Stats>(initialStats);
+  // what the success panel is waiting for, so its busy line names the right action
+  const [pending, setPending] = useState<'undo' | 'again'>('undo');
   const [member, setMember] = useState<Member | null>(null);
   const [code, setCode] = useState('');
   const [contact, setContact] = useState('');
@@ -139,7 +189,13 @@ export default function StaffTerminal({ s, csrf, currency, currencySymbol, initi
     return data;
   };
 
-  const loadRecent = () => api('/api/terminal/recent').then((d) => setRecent(d.items)).catch(() => undefined);
+  const loadRecent = () =>
+    api('/api/terminal/recent')
+      .then((d) => {
+        setRecent(d.items);
+        if (d.stats) setStats(d.stats);
+      })
+      .catch(() => undefined);
 
   useEffect(() => {
     try {
@@ -300,8 +356,11 @@ export default function StaffTerminal({ s, csrf, currency, currencySymbol, initi
     if (contact.trim()) lookup({ contact: contact.trim() });
   };
 
+  const onPrimary = contrastText(look.primary);
   return (
-    <div className="mx-auto grid grid-cols-1 max-w-[1100px] gap-5 lg:grid-cols-[1fr_340px]">
+    <>
+    <CounterBand s={s} look={look} greeting={greeting} special={special} stats={stats} />
+    <div className="mx-auto grid max-w-[1100px] grid-cols-1 gap-5 px-4 py-5 lg:grid-cols-[1fr_340px]">
       <div className="min-w-0">
         {success ? (
           <SuccessPanel
@@ -310,8 +369,23 @@ export default function StaffTerminal({ s, csrf, currency, currencySymbol, initi
             countdown={countdown}
             busy={busy}
             onNext={reset}
-            onUndo={success.undo ? () => undo(success.undo!) : undefined}
-            onAgain={success.again && member ? () => stampNow(member, success.again!, true) : undefined}
+            busyText={pending === 'undo' ? s.undoing : s.saving}
+            onUndo={
+              success.undo
+                ? () => {
+                    setPending('undo');
+                    undo(success.undo!);
+                  }
+                : undefined
+            }
+            onAgain={
+              success.again && member
+                ? () => {
+                    setPending('again');
+                    stampNow(member, success.again!, true);
+                  }
+                : undefined
+            }
             onOpen={success.undo && member ? () => setSuccess(null) : undefined}
           />
         ) : member ? (
@@ -333,15 +407,33 @@ export default function StaffTerminal({ s, csrf, currency, currencySymbol, initi
             />
           </>
         ) : (
-          <div className="card p-5 sm:p-6">
+          <div className="card p-4 sm:p-5">
             {scanning ? (
               <Scanner s={s} onCode={(raw) => lookup({ token: raw, code: raw })} onClose={() => setScanning(false)} />
             ) : (
-              <button type="button" className="btn btn-primary btn-lg w-full text-[17px]" style={{ minHeight: 64 }} onClick={() => setScanning(true)}>
-                <LuCamera className="h-6 w-6" aria-hidden="true" /> {s.scan}
+              <button
+                type="button"
+                className="relative flex w-full flex-col items-center justify-center gap-3 overflow-hidden rounded-[22px] px-6 py-9 text-center transition-transform active:scale-[0.99] sm:py-12"
+                style={{
+                  color: onPrimary,
+                  background: `radial-gradient(90% 120% at 100% 0%, ${alpha(mix(look.primary, '#ffffff', 0.4), 0.45)}, transparent 60%), linear-gradient(160deg, ${mix(look.primary, '#ffffff', 0.06)}, ${mix(look.primary, '#000000', 0.2)})`,
+                  boxShadow: `0 18px 34px -22px ${alpha(mix(look.primary, '#000000', 0.5), 0.9)}`,
+                }}
+                onClick={() => setScanning(true)}
+              >
+                <span className="flex h-20 w-20 items-center justify-center rounded-full sm:h-24 sm:w-24" style={{ background: alpha(onPrimary, 0.14) }}>
+                  <LuScanLine className="h-10 w-10 sm:h-12 sm:w-12" aria-hidden="true" />
+                </span>
+                <span className="text-[21px] font-semibold leading-tight sm:text-[24px]">{s.scan}</span>
+                <span className="text-[14.5px] opacity-80">{s.scanHint}</span>
               </button>
             )}
-            <form onSubmit={onSubmitCode as any} className="mt-5">
+            <form onSubmit={onSubmitCode as any} className="mt-5 px-1">
+              <p className="mb-2 flex items-center gap-3 text-[13px] text-muted-ink" aria-hidden="true">
+                <span className="h-px flex-1 bg-beige" />
+                {s.orCode}
+                <span className="h-px flex-1 bg-beige" />
+              </p>
               <label htmlFor="member-code" className="label">
                 {s.manual}
               </label>
@@ -389,7 +481,7 @@ export default function StaffTerminal({ s, csrf, currency, currencySymbol, initi
         {(member || success) && error && !action && <ErrorBox message={error} />}
       </div>
 
-      <aside className="space-y-4">
+      <aside className="grid content-start gap-4 sm:grid-cols-2 lg:grid-cols-1 [&>*:only-child]:sm:col-span-2 [&>*:only-child]:lg:col-span-1">
         {instructions && (
           <div className="card p-4">
             <h2 className="text-[14px] font-semibold">{s.instructions}</h2>
@@ -442,6 +534,7 @@ export default function StaffTerminal({ s, csrf, currency, currencySymbol, initi
         />
       )}
     </div>
+    </>
   );
 }
 
@@ -814,11 +907,12 @@ function ConfirmSheet({ s, member, action, currency, currencySymbol, api, initia
   );
 }
 
-function SuccessPanel({ s, success, countdown, busy, onNext, onUndo, onAgain, onOpen }: {
+function SuccessPanel({ s, success, countdown, busy, busyText, onNext, onUndo, onAgain, onOpen }: {
   s: S;
   success: Success;
   countdown: number;
   busy: boolean;
+  busyText: string;
   onNext: () => void;
   onUndo?: () => void;
   onAgain?: () => void;
@@ -875,7 +969,7 @@ function SuccessPanel({ s, success, countdown, busy, onNext, onUndo, onAgain, on
           {s.openCard}
         </button>
       )}
-      <p className="mt-3 text-[13px] text-muted-ink">{busy ? s.undoing : fmt(s.resetIn, { n: countdown })}</p>
+      <p className="mt-3 text-[13px] text-muted-ink">{busy ? busyText : fmt(s.resetIn, { n: countdown })}</p>
     </div>
   );
 }

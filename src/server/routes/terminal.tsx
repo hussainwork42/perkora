@@ -3,7 +3,7 @@ import type { Router } from '../http/router';
 import type { Ctx } from '../http/core';
 import { json, readBody, redirect } from '../http/core';
 import { render } from '../http/render';
-import { db, many, maybeOne, tx } from '../db';
+import { db, many, maybeOne, one, tx } from '../db';
 import { isReply, requireBusiness, type BusinessContext } from '../auth/guards';
 import { rateLimit } from '../auth/ratelimit';
 import { DomainError, notFound } from '../domain/errors';
@@ -14,6 +14,25 @@ import { dateShort, formatMemberCode, parseMoneyToMinor, relative, shortName, ti
 import { fmt } from '../../shared/i18n';
 import { localDate } from '../../shared/time';
 import { TerminalPage } from '../../ui/pages/TerminalPage';
+
+/** Today's numbers at the café, in its own day: stamps earned (less any taken back), rewards given, customers who visited. */
+export async function counterStats(bizId: string, timezone: string) {
+  const today = localDate(new Date(), timezone);
+  return one<{ stamps: number; rewards: number; customers: number }>(
+    db,
+    `with day as (select (($2::date)::timestamp at time zone $3) as start)
+     select
+       (select coalesce(sum(t.stamps_delta), 0) from loyalty_transactions t, day
+         where t.business_id = $1 and t.created_at >= day.start
+           and (t.transaction_type = 'earn'
+             or (t.transaction_type = 'reversal' and t.reverses_transaction_id in (
+                   select e.id from loyalty_transactions e, day d2
+                    where e.business_id = $1 and e.transaction_type = 'earn' and e.created_at >= d2.start))))::int as stamps,
+       (select count(*) from reward_redemptions r, day where r.business_id = $1 and r.status = 'completed' and r.redeemed_at >= day.start)::int as rewards,
+       (select count(distinct v.membership_id) from visits v where v.business_id = $1 and v.local_date = $2::date)::int as customers`,
+    [bizId, today, timezone],
+  );
+}
 
 async function terminalBiz(ctx: Ctx): Promise<BusinessContext> {
   const b = await requireBusiness(ctx);
@@ -97,7 +116,8 @@ export function terminalRoutes(r: Router) {
       const ok = await maybeOne(db, 'select 1 from loyalty_memberships where id = $1 and business_id = $2', [m, b.id]);
       if (ok) initial = m;
     }
-    return render(ctx, <TerminalPage biz={b} initialMemberId={initial} />, { title: ctx.t.terminal.title, noindex: true });
+    const stats = await counterStats(b.id, b.timezone);
+    return render(ctx, <TerminalPage biz={b} initialMemberId={initial} stats={stats} />, { title: ctx.t.terminal.title, noindex: true });
   });
 
   /** Opened by scanning a customer's QR with the device's own camera app. */
@@ -246,6 +266,7 @@ export function terminalRoutes(r: Router) {
     );
     return json({
       items: rows.map((r) => ({ id: r.id, label: r.description, who: shortName(r.name), time: timeOnly(r.created_at, biz.timezone, ctx.locale), delta: r.points_delta || r.stamps_delta })),
+      stats: await counterStats(biz.id, biz.timezone),
     });
   });
 }

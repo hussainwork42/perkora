@@ -1,8 +1,8 @@
 # Test report
 
-**Run date:** 11 December 2026 (twelfth release: redesigned customer home). Unit and integration 172/172, end-to-end 15/15 on fresh demo data. Checked by hand at iPhone 13 size (English and Turkish), for a new customer with no cards, and at 1280 px; no browser console errors.
+**Run date:** 11 December 2026 (thirteenth release: redesigned café card, QR pass and counter screen). Unit and integration 172/172, end-to-end 15/15 on fresh demo data. Checked by hand at iPhone 13 size and tablet (820 px) in English and Turkish, in the classic, minimal and a light-colour café style, and the counter at 390, 820 and 1280 px; no browser console errors.
 
-**Previous runs:** 3 December 2026 (eleventh release: offer of the day, richer café card, two café lists; 172/172 and 15/15), 3 December 2026 (tenth release: café menu and café preview extras; 162/162 and 15/15; one flaky run of `demo-flow` step 11, then four passes), 3 December 2026 (ninth release: demo café in Turkish, WhatsApp help button; 143/143 and 15/15), 1 December 2026 (eighth release: one-tap counter with Undo; owner and staff screens in Turkish).
+**Previous runs:** 11 December 2026 (twelfth release: redesigned customer home; 172/172 and 15/15), 3 December 2026 (eleventh release: offer of the day, richer café card, two café lists; 172/172 and 15/15), 3 December 2026 (tenth release: café menu and café preview extras; 162/162 and 15/15; one flaky run of `demo-flow` step 11, then four passes), 3 December 2026 (ninth release: demo café in Turkish, WhatsApp help button; 143/143 and 15/15), 1 December 2026 (eighth release: one-tap counter with Undo; owner and staff screens in Turkish).
 
 **Environment:**
 

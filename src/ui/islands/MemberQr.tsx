@@ -44,8 +44,8 @@ export default function MemberQr({ url, refreshing, error }: { url: string; refr
   }, [url]);
 
   return (
-    <div className="mx-auto mt-5 w-full max-w-[260px]">
-      <div className="relative aspect-square w-full overflow-hidden rounded-[16px] border border-beige bg-white p-2">
+    <div className="mx-auto w-full max-w-[260px]">
+      <div className="relative aspect-square w-full overflow-hidden rounded-[12px] bg-white">
         {svg ? (
           <div className="h-full w-full [&>svg]:h-full [&>svg]:w-full" dangerouslySetInnerHTML={{ __html: svg }} />
         ) : (

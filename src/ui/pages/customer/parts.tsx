@@ -27,7 +27,8 @@ export function Pass({ colours, labelledBy, children }: { colours: PassColours; 
       style={{
         color: fg,
         background: `radial-gradient(120% 80% at 100% 0%, ${alpha(mix(colours.primary, '#ffffff', 0.35), 0.55)} 0%, transparent 60%), linear-gradient(165deg, ${mix(colours.primary, '#ffffff', 0.08)} 0%, ${colours.primary} 45%, ${mix(colours.primary, '#000000', 0.22)} 100%)`,
-        boxShadow: `0 1px 0 rgba(255,255,255,0.12) inset, 0 22px 40px -20px ${alpha(mix(colours.primary, '#000000', 0.4), 0.75)}, 0 2px 6px rgba(36,25,22,0.12)`,
+        // a fine light edge keeps the card readable when it sits on a band of the same colour
+        boxShadow: `0 0 0 1px rgba(255,255,255,0.12) inset, 0 1px 0 rgba(255,255,255,0.16) inset, 0 22px 40px -20px ${alpha(mix(colours.primary, '#000000', 0.4), 0.75)}, 0 2px 6px rgba(36,25,22,0.12)`,
       }}
     >
       <div aria-hidden="true" className="pointer-events-none absolute inset-0 opacity-[0.06]" style={{ backgroundImage: 'radial-gradient(currentColor 1px, transparent 1.2px)', backgroundSize: '12px 12px' }} />
@@ -331,30 +332,34 @@ export function ProgrammeSummary({ p, currency }: { p: ProgrammeView; currency: 
 
 export { LuGift };
 
-/** The café's "Offer of the day", in its colours, at the top of the card and café page. */
-export function SpecialCard({ special, today, primary, className }: { special: Special; today: string; primary: string; className?: string }) {
+/** The café's "Offer of the day", in the café's second colour so it doesn't repeat the card. */
+export function SpecialCard({ special, today, colour, className }: { special: Special; today: string; colour: string; className?: string }) {
   const { t, locale } = usePage();
-  const fg = contrastText(primary);
+  const fg = contrastText(colour);
   const when = special.until === today ? t.wallet.specialToday : fmt(t.wallet.specialUntil, { date: dateNoYear(special.until, 'UTC', locale) });
   return (
     <section
-      className={cn('relative overflow-hidden rounded-[20px] p-5 shadow-card', className)}
-      style={{ background: `linear-gradient(135deg, ${primary}, ${mix(primary, '#000000', 0.22)})`, color: fg }}
+      className={cn('relative overflow-hidden rounded-[22px] p-5', className)}
+      style={{
+        background: `radial-gradient(90% 120% at 100% 0%, ${alpha(mix(colour, '#ffffff', 0.45), 0.5)}, transparent 60%), linear-gradient(150deg, ${mix(colour, '#ffffff', 0.05)}, ${mix(colour, '#000000', 0.18)})`,
+        color: fg,
+        boxShadow: `0 14px 28px -20px ${alpha(mix(colour, '#000000', 0.5), 0.9)}`,
+      }}
       aria-label={t.wallet.special}
     >
-      <div className="relative flex items-center justify-between gap-3">
-        <p className="flex items-center gap-1.5 text-[12px] font-semibold uppercase tracking-[0.1em] opacity-90">
+      <div className="flex items-center justify-between gap-3">
+        <p className="flex items-center gap-1.5 text-[13.5px] font-semibold" style={{ color: fg }}>
           <LuSparkles className="h-4 w-4" aria-hidden="true" /> {t.wallet.special}
         </p>
-        <span className="shrink-0 rounded-full px-2.5 py-0.5 text-[12px] font-semibold" style={{ background: alpha(fg, 0.16) }}>
+        <span className="shrink-0 rounded-full px-2.5 py-0.5 text-[12.5px] font-semibold" style={{ background: alpha(fg, 0.18), color: fg }}>
           {when}
         </span>
       </div>
-      <h2 className="relative mt-2 text-[21px] font-semibold leading-tight tracking-[-0.01em]" style={{ color: fg }}>
+      <h2 className="mt-2 font-display text-[23px] font-semibold leading-tight tracking-[-0.015em]" style={{ color: fg }}>
         {special.title}
       </h2>
       {special.details && (
-        <p className="relative mt-1 text-[14.5px] opacity-90" style={{ color: fg }}>
+        <p className="mt-1 text-[14.5px] opacity-90" style={{ color: fg }}>
           {special.details}
         </p>
       )}

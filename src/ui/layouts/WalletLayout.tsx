@@ -5,7 +5,7 @@ import { CafeMark, Logo } from '../components/brand';
 import { CafeBar, lightHeader, type CafeLook } from '../components/cafe-look';
 import { DemoBanner, LanguageSwitcher, WorkBar } from '../components/ui';
 import { Island } from '../islands/Island';
-import { cn, contrastText } from '../cn';
+import { cn, contrastText, mix } from '../cn';
 
 export interface WalletCafe extends CafeLook {
   slug: string;
@@ -13,7 +13,18 @@ export interface WalletCafe extends CafeLook {
   stampIcon: string;
 }
 
-export function WalletLayout({ cafe, tab, children, showTabs = true, referralsOn = true }: { cafe: WalletCafe; tab: string; children: ReactNode; showTabs?: boolean; referralsOn?: boolean }) {
+/**
+ * The band under the café's header that holds the customer's card. It continues the header
+ * (the café's colour, a darkened tone under a photo header, or paper for the minimal style),
+ * and stops part-way down the card so the card sits half on the band, like the home page.
+ */
+function stageColour(cafe: WalletCafe) {
+  if (cafe.layout === 'banner') return mix(cafe.primaryColour, '#1c1412', 0.55);
+  if (cafe.layout === 'minimal') return '#FFFDF9';
+  return cafe.primaryColour;
+}
+
+export function WalletLayout({ cafe, tab, children, showTabs = true, referralsOn = true, stage }: { cafe: WalletCafe; tab: string; children: ReactNode; showTabs?: boolean; referralsOn?: boolean; stage?: ReactNode }) {
   const { t } = usePage();
   const base = `/wallet/${cafe.slug}`;
   const tabs = [
@@ -24,7 +35,7 @@ export function WalletLayout({ cafe, tab, children, showTabs = true, referralsOn
     ...(referralsOn ? [{ key: 'refer', href: `${base}/refer`, label: t.wallet.tabs.refer, Icon: LuUserPlus }] : []),
   ];
   return (
-    <div className="min-h-screen bg-cream pb-24">
+    <div className="min-h-screen bg-sand pb-24">
       {cafe.isDemo && <DemoBanner />}
       <WorkBar />
       <CafeBar
@@ -38,7 +49,18 @@ export function WalletLayout({ cafe, tab, children, showTabs = true, referralsOn
           </a>
         }
       />
-      <main className="mx-auto max-w-[520px] px-4 pt-5">{children}</main>
+      {stage && (
+        <div
+          className="relative"
+          style={{
+            color: contrastText(stageColour(cafe)),
+            background: `linear-gradient(180deg, ${stageColour(cafe)} 0px, ${mix(stageColour(cafe), '#000000', cafe.layout === 'minimal' ? 0 : 0.12)} calc(100% - 104px), transparent calc(100% - 104px))`,
+          }}
+        >
+          <div className="mx-auto max-w-[520px] px-4 pt-3">{stage}</div>
+        </div>
+      )}
+      <main className={cn('mx-auto max-w-[520px] px-4', stage ? 'pt-3' : 'pt-5')}>{children}</main>
       {showTabs && (
         <nav className="fixed inset-x-0 bottom-0 z-20 border-t border-beige/70 bg-paper/85 backdrop-blur-xl backdrop-saturate-150" style={{ paddingBottom: 'env(safe-area-inset-bottom)' }} aria-label="Card sections">
           <div className="mx-auto flex max-w-[520px] px-1">

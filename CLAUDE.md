@@ -80,6 +80,8 @@ Recently shipped:
 
 - Customer home redesign (`src/ui/pages/customer/WalletHome.tsx`): espresso "wallet" band with greeting (time of day, Asia/Famagusta) and one useful sentence; the customer's cafés as passes in café colours (stamp dots, status, today's offer, QR button to `/wallet/:slug/code`); "More cafés on Perkora" as a swipe row on phones, two columns from `sm`; offers as one list; scan another café. No profile box; the avatar links to `/account`.
 
+- Café card, QR and counter redesign: `WalletLayout` takes a `stage` (a band continuing the café header: colour, darkened under a photo, paper for minimal) holding the main card; the card page groups challenges and offers in one "What's on" list and the menu with Find us in one panel; the offer of the day uses the café's second colour. `/wallet/:slug/code` is a full pass (no tabs). The counter has a band in the café's colours with a greeting, the offer of the day and today's numbers (`counterStats()` in `routes/terminal.tsx`, also returned by `/api/terminal/recent`), and a big scan button. The busy line after Add one more says "Saving…" (Undo keeps "Undoing…"). E2E reads the member code by `p.tracking-[0.12em]` on the QR page: keep that class.
+
 Open items:
 
 - Plan prices: the migrations seed Basic €9 and Premium €19; the live site (set in `/admin`) shows Basic €50 and Premium €75. Docs quote the live prices.

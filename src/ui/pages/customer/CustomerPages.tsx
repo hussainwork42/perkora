@@ -1,4 +1,4 @@
-import { LuChevronRight, LuMapPin, LuMessageCircle, LuQrCode, LuSparkles, LuUser, LuUserPlus, LuUtensils, LuNavigation, LuPhone, LuInstagram, LuSearch } from 'react-icons/lu';
+import { LuChevronRight, LuMapPin, LuMessageCircle, LuQrCode, LuSparkles, LuUser, LuUserPlus, LuUtensils, LuNavigation, LuPhone, LuInstagram, LuSearch, LuTrophy, LuCalendarClock, LuTicket } from 'react-icons/lu';
 import { MenuList } from '../../components/menu';
 import type { MenuSection } from '../../../server/domain/menu';
 import { usePage } from '../../page-context';
@@ -7,12 +7,12 @@ import { CafeMark, Logo, RewardBadgeIcon } from '../../components/brand';
 import { CafeHero } from '../../components/cafe-look';
 import { Alert, Button, Checkbox, DemoBanner, Field, FlashMessage, Form, Input, LanguageSwitcher, PasswordField, Select, TermsNote, WorkBar } from '../../components/ui';
 import { PlainCustomerLayout, WalletLayout, type WalletCafe } from '../../layouts/WalletLayout';
-import { ActivityList, ChallengeCard, OfferCard, PassButton, PointsPanel, ProgrammeSummary, SpecialCard, StampCardPanel, VoucherCard } from './parts';
+import { ActivityList, ChallengeCard, OfferCard, offerWhen, PassButton, PointsPanel, ProgrammeSummary, SpecialCard, StampCardPanel, VoucherCard } from './parts';
 import type { Special } from '../../../shared/schemas';
 import { fmt, plural, type Messages } from '../../../shared/i18n';
 import { dateNoYear, dateShort, formatMemberCode, num } from '../../../shared/format';
 import type { MemberView, OfferView, ProgrammeView, PublicCafe } from '../../../server/domain/views';
-import { alpha, contrastText, mix } from '../../cn';
+import { alpha, cn, contrastText, mix } from '../../cn';
 
 /* ---------------------------------------------------------------- public café page */
 
@@ -85,7 +85,7 @@ export function CafePublicPage({ cafe, programmes, offers, state, errors = {}, v
 
       <main className="mx-auto -mt-5 max-w-[560px] space-y-4 px-4">
         <FlashMessage />
-        {special && !(ownCafe && state !== 'preview') && state !== 'cafe-account' && state !== 'unavailable' && <SpecialCard special={special} today={today} primary={cafe.primaryColour} />}
+        {special && !(ownCafe && state !== 'preview') && state !== 'cafe-account' && state !== 'unavailable' && <SpecialCard special={special} today={today} colour={specialColour(cafe)} />}
         {ownCafe && state !== 'preview' ? (
           <section className="card p-5">
             <h2 className="text-[19px] font-semibold">{t.common.ownCafe}</h2>
@@ -340,13 +340,13 @@ export interface CardExtras {
 }
 
 /** Address, phone and Instagram, with one-tap buttons. */
-function FindUs({ info, colour }: { info: CardExtras['info']; colour: string }) {
+function FindUs({ info, colour, bare }: { info: CardExtras['info']; colour: string; bare?: boolean }) {
   const { t } = usePage();
   const ig = info.website?.startsWith('https://instagram.com/') ? info.website.slice('https://instagram.com/'.length) : null;
   if (!info.address && !info.phone && !ig) return null;
   const maps = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent([info.name, info.address].filter(Boolean).join(', '))}`;
   return (
-    <section className="card mt-5 p-5">
+    <section className={bare ? 'p-5' : 'card mt-5 p-5'}>
       <h2 className="text-[15px] font-semibold">{t.wallet.findUs}</h2>
       {info.address && (
         <p className="mt-1.5 flex items-start gap-2 text-[14.5px] text-muted-ink">
@@ -374,51 +374,143 @@ function FindUs({ info, colour }: { info: CardExtras['info']; colour: string }) 
   );
 }
 
+/** The offer of the day's colour: the café's second colour, unless it is the same as the first. */
+function specialColour(c: { primaryColour: string; secondaryColour: string }) {
+  return c.secondaryColour.toLowerCase() === c.primaryColour.toLowerCase() ? mix(c.primaryColour, '#ffffff', 0.25) : c.secondaryColour;
+}
+
+/** Challenges, offers on now and offers coming soon, as one calm list. */
+function WhatsOn({ cafe, offers, upcoming, challenges, tz }: { cafe: WalletCafe; offers: OfferView[]; upcoming: OfferView[]; challenges: MemberView['challenges']; tz: string }) {
+  const { t, locale } = usePage();
+  const shownOffers = offers.slice(0, 3);
+  const shownUpcoming = upcoming.slice(0, 2);
+  if (!challenges.length && !shownOffers.length && !shownUpcoming.length) return null;
+  const more = offers.length + upcoming.length > shownOffers.length + shownUpcoming.length;
+  const tint = alpha(cafe.secondaryColour, 0.14);
+  const ink = mix(cafe.secondaryColour, '#000000', 0.35);
+  return (
+    <section className="mt-6">
+      <div className="mb-2.5 flex items-baseline justify-between">
+        <h2 className="text-[17px] font-semibold">{t.wallet.whatsOn}</h2>
+        <a href={`/wallet/${cafe.slug}/offers`} className="text-[13.5px] link">
+          {more ? t.wallet.seeAllOffers : t.wallet.tabs.offers}
+        </a>
+      </div>
+      <ul className="divide-y divide-beige overflow-hidden rounded-[20px] bg-paper ring-1 ring-beige">
+        {challenges.map((c) => {
+          const unit = c.ruleType === 'distinct_days' ? t.wallet.challengeDays : t.wallet.challengeVisits;
+          const period = c.period === 'week' ? t.wallet.periodWeek : c.period === 'month' ? t.wallet.periodMonth : t.wallet.periodCampaign;
+          return (
+            <li key={c.id} className="flex gap-3.5 px-4 py-4">
+              <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-sage-tint text-sage-ink">
+                <LuTrophy className="h-[18px] w-[18px]" aria-hidden="true" />
+              </span>
+              <span className="min-w-0 flex-1">
+                <span className="block text-[15.5px] font-semibold leading-snug">{c.name}</span>
+                <span className="mt-0.5 block text-[13.5px] text-muted-ink">
+                  <span className="font-semibold text-ink tnum">
+                    {c.progress}/{c.required}
+                  </span>{' '}
+                  {unit} {period} → {c.rewardLabel}
+                </span>
+                <span className="mt-2 flex gap-1" aria-hidden="true">
+                  {Array.from({ length: c.required }, (_, k) => (
+                    <span key={k} className={cn('h-1.5 flex-1 rounded-full', k < c.progress ? 'bg-sage' : 'bg-beige')} />
+                  ))}
+                </span>
+                <span className="mt-1.5 block text-[12.5px] text-muted-ink">
+                  {c.completedThisPeriod ? t.wallet.challengeDone : fmt(t.wallet.challengeEnds, { date: dateShort(c.endDate, tz, locale) })}
+                </span>
+              </span>
+            </li>
+          );
+        })}
+        {[...shownOffers.map((o) => ({ o, soon: false })), ...shownUpcoming.map((o) => ({ o, soon: true }))].map(({ o, soon }) => {
+          const when = offerWhen(o, locale);
+          return (
+            <li key={o.id}>
+              <a href={`/wallet/${cafe.slug}/offers`} className="flex items-start gap-3.5 px-4 py-4 hover:bg-cream">
+                <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full" style={soon ? undefined : { background: tint, color: ink }}>
+                  {soon ? <LuCalendarClock className="h-[18px] w-[18px] text-muted-ink" aria-hidden="true" /> : <LuTicket className="h-[18px] w-[18px]" aria-hidden="true" />}
+                </span>
+                <span className="min-w-0 flex-1">
+                  <span className="block text-[15.5px] font-semibold leading-snug">{o.name}</span>
+                  {(when || o.description) && <span className="mt-0.5 line-clamp-2 block text-[13.5px] text-muted-ink">{when ?? o.description}</span>}
+                  <span className={cn('mt-2 inline-flex rounded-full px-2.5 py-0.5 text-[12.5px] font-semibold', soon ? 'bg-sand text-ink' : 'bg-success-tint text-success')}>
+                    {soon
+                      ? fmt(t.wallet.offerStartsOn, { date: dateNoYear(o.startDate, 'UTC', locale) })
+                      : o.endDate
+                        ? fmt(t.wallet.offerValid, { date: dateShort(o.endDate, tz, locale) })
+                        : t.wallet.offerNow}
+                  </span>
+                </span>
+                <LuChevronRight className="mt-1 h-5 w-5 shrink-0 text-muted" aria-hidden="true" />
+              </a>
+            </li>
+          );
+        })}
+      </ul>
+    </section>
+  );
+}
+
 export function WalletCardPage({ cafe, view, offers, welcome, referralsOn, referralPitch, tz, more }: { cafe: WalletCafe; view: MemberView; offers: OfferView[]; welcome?: boolean; referralsOn: boolean; referralPitch?: string | null; tz: string; more?: CardExtras }) {
   const { t, user } = usePage();
   const ready = view.vouchers.filter((v) => v.status === 'available');
   const stampColour = cafe.secondaryColour;
+  const pass = { primary: cafe.primaryColour, secondary: cafe.secondaryColour };
+  const [main, ...others] = view.programmes;
+  const counter = (
+    <PassButton href={`/wallet/${cafe.slug}/code`} colours={pass}>
+      <LuQrCode className="h-5 w-5" aria-hidden="true" /> {t.wallet.showAtCounter}
+    </PassButton>
+  );
+  const name = (user?.name ?? view.customer.name).split(' ')[0];
+  const hasCafePanel = more && (more.menu.total > 0 || more.info.address || more.info.phone || more.info.website?.startsWith('https://instagram.com/'));
   return (
-    <WalletLayout cafe={cafe} tab="card" referralsOn={referralsOn}>
+    <WalletLayout
+      cafe={cafe}
+      tab="card"
+      referralsOn={referralsOn}
+      stage={
+        <>
+          <p className="mb-3 text-[15px] opacity-80">{fmt(t.wallet.hello, { name })}</p>
+          {!main ? (
+            <div className="pb-[104px]">
+              <a href={`/wallet/${cafe.slug}/code`} className="btn btn-lg w-full bg-paper text-espresso">
+                <LuQrCode className="h-5 w-5" aria-hidden="true" /> {t.wallet.showAtCounter}
+              </a>
+            </div>
+          ) : main.type === 'stamps' ? (
+            <StampCardPanel p={main} color={stampColour} icon={cafe.stampIcon} pass={pass} footer={counter} />
+          ) : (
+            <PointsPanel p={main} pass={pass} footer={counter} />
+          )}
+        </>
+      }
+    >
       <Island name="WalletLive" props={{ url: `/api/wallet/${cafe.slug}/state`, hash: view.stateHash, message: t.wallet.updated }} />
+      <p className="text-center text-[12.5px] text-muted-ink tnum">
+        {t.wallet.memberCode} {formatMemberCode(view.membership.memberCode)}
+      </p>
       {welcome && (
-        <Alert tone="success" title={fmt(t.cafe.welcomeTitle, { cafe: cafe.name })} className="mb-4">
+        <Alert tone="success" title={fmt(t.cafe.welcomeTitle, { cafe: cafe.name })} className="mt-4">
           {t.cafe.welcomeBody}
         </Alert>
       )}
-      <FlashMessage />
-      <p className="mb-3 text-[15px] text-muted-ink">{fmt(t.wallet.hello, { name: (user?.name ?? view.customer.name).split(' ')[0] })}</p>
-
-      {view.programmes.length === 0 && (
-        <a href={`/wallet/${cafe.slug}/code`} className="btn btn-primary btn-lg w-full">
-          <LuQrCode className="h-5 w-5" aria-hidden="true" /> {t.wallet.showAtCounter}
-        </a>
-      )}
-      <div className="space-y-4">
-        {view.programmes.map((p, i) => {
-          const pass = i === 0 ? { primary: cafe.primaryColour, secondary: cafe.secondaryColour } : undefined;
-          const footer =
-            i === 0 ? (
-              <PassButton href={`/wallet/${cafe.slug}/code`} colours={pass!}>
-                <LuQrCode className="h-5 w-5" aria-hidden="true" /> {t.wallet.showAtCounter}
-              </PassButton>
-            ) : undefined;
-          return p.type === 'stamps' ? (
-            <StampCardPanel key={p.id} p={p} color={stampColour} icon={cafe.stampIcon} pass={pass} footer={footer} />
-          ) : (
-            <PointsPanel key={p.id} p={p} pass={pass} footer={footer} />
-          );
-        })}
+      <div className="mt-4 empty:hidden">
+        <FlashMessage />
       </div>
-      <p className="mt-2 text-center text-[12.5px] text-muted-ink tnum">
-        {t.wallet.memberCode} {formatMemberCode(view.membership.memberCode)}
-      </p>
 
-      {more?.special && <SpecialCard special={more.special} today={more.today} primary={cafe.primaryColour} className="mt-5" />}
+      {others.length > 0 && (
+        <div className="mt-4 space-y-4">
+          {others.map((p) => (p.type === 'stamps' ? <StampCardPanel key={p.id} p={p} color={stampColour} icon={cafe.stampIcon} /> : <PointsPanel key={p.id} p={p} />))}
+        </div>
+      )}
 
       {ready.length > 0 && (
-        <section className="mt-5">
-          <h2 className="mb-2.5 text-[15px] font-semibold">
+        <section className="mt-6">
+          <h2 className="mb-2.5 text-[17px] font-semibold">
             {t.wallet.rewardReady} <span className="badge badge-accent ml-1 tnum">{ready.length}</span>
           </h2>
           <div className="space-y-2.5">
@@ -429,56 +521,33 @@ export function WalletCardPage({ cafe, view, offers, welcome, referralsOn, refer
         </section>
       )}
 
-      <div className="mt-5 space-y-4">
-        {view.challenges.map((c) => (
-          <ChallengeCard key={c.id} c={c} tz={tz} />
-        ))}
-      </div>
+      {more?.special && <SpecialCard special={more.special} today={more.today} colour={specialColour(cafe)} className="mt-6" />}
 
-      {(offers.length > 0 || (more?.upcoming.length ?? 0) > 0) && (
-        <section className="mt-6">
-          <div className="mb-2.5 flex items-baseline justify-between">
-            <h2 className="text-[15px] font-semibold">{t.wallet.tabs.offers}</h2>
-            {offers.length + (more?.upcoming.length ?? 0) > 3 && (
-              <a href={`/wallet/${cafe.slug}/offers`} className="text-[13.5px] link">
-                {t.wallet.seeAll}
-              </a>
-            )}
-          </div>
-          <div className="space-y-2.5">
-            {offers.slice(0, 2).map((o) => (
-              <OfferCard key={o.id} o={o} tz={tz} />
-            ))}
-            {(more?.upcoming ?? []).slice(0, Math.max(1, 3 - Math.min(2, offers.length))).map((o) => (
-              <OfferCard key={o.id} o={o} tz={tz} upcoming />
-            ))}
-          </div>
-        </section>
-      )}
+      <WhatsOn cafe={cafe} offers={offers} upcoming={more?.upcoming ?? []} challenges={view.challenges} tz={tz} />
 
-      {more && more.menu.total > 0 && (
-        <section className="card mt-5 p-5">
-          <div className="mb-1 flex items-baseline justify-between gap-3">
-            <h2 className="flex items-center gap-2 text-[15px] font-semibold">
-              <LuUtensils className="h-4 w-4" style={{ color: cafe.primaryColour }} aria-hidden="true" /> {t.wallet.fromMenu}
-            </h2>
-            <a href={`/wallet/${cafe.slug}/menu`} className="text-[13.5px] link">
-              {t.wallet.seeMenu}
-            </a>
-          </div>
-          <MenuList sections={more.menu.preview} currency={more.menu.currency} accent={cafe.primaryColour} />
-          {more.menu.total > 4 && (
-            <a href={`/wallet/${cafe.slug}/menu`} className="btn btn-secondary btn-sm mt-3 w-full">
-              {t.wallet.seeMenu} · {more.menu.total}
-            </a>
+      {hasCafePanel && (
+        <section className="mt-6 overflow-hidden rounded-[20px] bg-paper ring-1 ring-beige">
+          {more!.menu.total > 0 && (
+            <div className="p-5">
+              <div className="mb-1 flex items-baseline justify-between gap-3">
+                <h2 className="flex items-center gap-2 text-[15px] font-semibold">
+                  <LuUtensils className="h-4 w-4" style={{ color: cafe.primaryColour }} aria-hidden="true" /> {t.wallet.fromMenu}
+                </h2>
+                <a href={`/wallet/${cafe.slug}/menu`} className="text-[13.5px] link">
+                  {more!.menu.total > 4 ? `${t.wallet.seeMenu} (${more!.menu.total})` : t.wallet.seeMenu}
+                </a>
+              </div>
+              <MenuList sections={more!.menu.preview} currency={more!.menu.currency} accent={cafe.primaryColour} />
+            </div>
           )}
+          <div className={more!.menu.total > 0 ? 'border-t border-beige' : ''}>
+            <FindUs info={more!.info} colour={cafe.primaryColour} bare />
+          </div>
         </section>
       )}
-
-      {more && <FindUs info={more.info} colour={cafe.primaryColour} />}
 
       {referralsOn && referralPitch && (
-        <a href={`/wallet/${cafe.slug}/refer`} className="card mt-5 flex items-center gap-4 p-4 hover:border-beige-strong">
+        <a href={`/wallet/${cafe.slug}/refer`} className="mt-6 flex items-center gap-4 rounded-[20px] bg-paper p-4 ring-1 ring-beige hover:ring-beige-strong">
           <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-sand text-espresso">
             <LuUserPlus className="h-5 w-5" aria-hidden="true" />
           </span>
@@ -490,16 +559,15 @@ export function WalletCardPage({ cafe, view, offers, welcome, referralsOn, refer
         </a>
       )}
 
-
       <section className="mt-6">
         <div className="mb-1 flex items-baseline justify-between">
-          <h2 className="text-[15px] font-semibold">{t.wallet.recentActivity}</h2>
+          <h2 className="text-[17px] font-semibold">{t.wallet.recentActivity}</h2>
           <a href={`/wallet/${cafe.slug}/activity`} className="text-[13.5px] link">
             {t.wallet.seeAll}
           </a>
         </div>
-        <div className="card px-4">
-          <ActivityList items={view.activity.slice(0, 5)} tz={tz} />
+        <div className="rounded-[20px] bg-paper px-4 ring-1 ring-beige">
+          <ActivityList items={view.activity.slice(0, 3)} tz={tz} />
         </div>
       </section>
       <Island name="InstallPrompt" props={{ title: t.wallet.installTitle, body: t.wallet.installBody, iosHint: t.wallet.installIos, install: t.wallet.install, close: t.common.close }} />
@@ -521,24 +589,63 @@ export function WalletMenuPage({ cafe, menu, currency, referralsOn }: { cafe: Wa
 
 export function WalletCodePage({ cafe, view, referralsOn }: { cafe: WalletCafe; view: MemberView; referralsOn: boolean }) {
   const { t } = usePage();
+  const fg = contrastText(cafe.primaryColour);
+  const main = view.programmes[0];
+  const need = main?.type === 'stamps' ? Number(main.config?.stampsRequired ?? 9) : 0;
+  const progress = main ? (main.type === 'stamps' ? `${Math.min(main.balance, need)}/${need}` : `${num(main.balance)} ${t.wallet.pointsUnit}`) : null;
   return (
-    <WalletLayout cafe={cafe} tab="card" referralsOn={referralsOn}>
-      <div className="card px-5 py-7 text-center">
-        <h1 className="text-[20px] font-semibold">{t.wallet.showAtCounter}</h1>
-        <p className="mx-auto mt-1 max-w-xs text-[14px] text-muted-ink">{view.customer.name}</p>
-        <Island
-          name="MemberQr"
-          props={{
-            url: `/api/wallet/${cafe.slug}/qr`,
-            refreshing: t.wallet.qrRefreshing,
-            error: t.wallet.qrError,
+    <WalletLayout
+      cafe={cafe}
+      tab="card"
+      referralsOn={referralsOn}
+      showTabs={false}
+      stage={
+        <section
+          className="relative overflow-hidden rounded-[28px] p-5"
+          style={{
+            color: fg,
+            background: `radial-gradient(120% 70% at 100% 0%, ${alpha(mix(cafe.primaryColour, '#ffffff', 0.38), 0.5)} 0%, transparent 60%), linear-gradient(165deg, ${mix(cafe.primaryColour, '#ffffff', 0.08)}, ${mix(cafe.primaryColour, '#000000', 0.22)})`,
+            boxShadow: `0 0 0 1px rgba(255,255,255,0.12) inset, 0 24px 44px -22px ${alpha(mix(cafe.primaryColour, '#000000', 0.45), 0.85)}`,
           }}
-        />
-        <p className="mt-5 text-[13px] text-muted-ink">{t.wallet.memberCode}</p>
-        <p className="font-display text-[30px] font-semibold tracking-[0.12em] tnum">{formatMemberCode(view.membership.memberCode)}</p>
-        <p className="mx-auto mt-4 max-w-xs text-[13px] text-muted-ink">{t.wallet.qrHelp}</p>
-      </div>
-      <a href={`/wallet/${cafe.slug}`} className="btn btn-secondary mt-4 w-full">
+          aria-labelledby="pass-title"
+        >
+          <div className="pointer-events-none absolute inset-0 opacity-[0.06]" style={{ backgroundImage: 'radial-gradient(currentColor 1px, transparent 1.2px)', backgroundSize: '12px 12px' }} aria-hidden="true" />
+          <div className="relative flex items-center gap-3">
+            <CafeMark name={cafe.name} logoUrl={cafe.logoUrl} colour={mix(cafe.primaryColour, '#ffffff', 0.14)} size={42} className="ring-1 ring-white/25" />
+            <span className="min-w-0 flex-1">
+              <span className="block truncate font-display text-[17px] font-semibold leading-tight">{cafe.name}</span>
+              <span className="block truncate text-[13px] opacity-75">{main?.name ?? t.common.poweredBy}</span>
+            </span>
+            {progress && (
+              <span className="shrink-0 rounded-full px-3 py-1 text-[13.5px] font-semibold tnum" style={{ background: alpha(fg, 0.16) }}>
+                {progress}
+              </span>
+            )}
+          </div>
+          <h1 id="pass-title" className="sr-only">
+            {t.wallet.showAtCounter}
+          </h1>
+          <div className="relative mx-auto mt-5 max-w-[292px] rounded-[22px] bg-white p-4 text-ink shadow-[0_10px_30px_-18px_rgba(0,0,0,0.5)]">
+            <Island
+              name="MemberQr"
+              props={{
+                url: `/api/wallet/${cafe.slug}/qr`,
+                refreshing: t.wallet.qrRefreshing,
+                error: t.wallet.qrError,
+              }}
+            />
+          </div>
+          <div className="relative mt-5 text-center">
+            <p className="text-[15px] font-semibold">{view.customer.name}</p>
+            <p className="mt-2 text-[12.5px] opacity-75">{t.wallet.memberCode}</p>
+            <p className="font-display text-[28px] font-semibold tracking-[0.12em] tnum">{formatMemberCode(view.membership.memberCode)}</p>
+          </div>
+        </section>
+      }
+    >
+      <p className="mx-auto mt-5 max-w-xs text-center text-[14px] text-muted-ink">{t.wallet.qrHelp}</p>
+      <p className="mx-auto mt-1.5 max-w-xs text-center text-[13px] text-muted">{t.wallet.qrBright}</p>
+      <a href={`/wallet/${cafe.slug}`} className="btn btn-secondary mt-6 w-full">
         {t.common.back}
       </a>
     </WalletLayout>
@@ -616,7 +723,7 @@ export function WalletOffersPage({ cafe, offers, upcoming = [], special, today, 
   return (
     <WalletLayout cafe={cafe} tab="offers" referralsOn={referralsOn}>
       <h1 className="text-[24px] font-semibold">{t.wallet.tabs.offers}</h1>
-      {special && today && <SpecialCard special={special} today={today} primary={cafe.primaryColour} className="mt-4" />}
+      {special && today && <SpecialCard special={special} today={today} colour={specialColour(cafe)} className="mt-4" />}
       <div className="mt-4 space-y-3">
         {offers.length === 0 && !special && upcoming.length === 0 ? (
           <p className="card p-6 text-center text-[14.5px] text-muted-ink">{t.wallet.offersEmpty}</p>

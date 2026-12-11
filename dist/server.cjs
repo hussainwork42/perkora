@@ -8743,6 +8743,9 @@ var init_en2 = __esm({
         menuTitle: "Menu",
         menuBody: "Drinks, food and prices",
         special: "Offer of the day",
+        whatsOn: "What\u2019s on",
+        seeAllOffers: "See all offers",
+        qrBright: "Tip: turn your screen brightness up so it scans first time.",
         specialToday: "Today only",
         specialUntil: "Until {date}",
         specialShort: "Today: {title}",
@@ -8882,6 +8885,7 @@ var init_en2 = __esm({
         quickStampHelp: "Scanning a card adds one stamp straight away.",
         undo: "Undo",
         undoing: "Undoing\u2026",
+        saving: "Saving\u2026",
         undone: "Undone",
         undoneBody: "Nothing was added to {name}\u2019s card.",
         undoExpired: "Too late to undo here. The owner can reverse it under Visits & stamps.",
@@ -8893,6 +8897,12 @@ var init_en2 = __esm({
         resetIn: "Ready for the next customer in {n}s",
         recentConfirm: "This customer got a stamp or points {n}s ago. Is this a separate purchase?",
         yesSeparate: "Yes, separate purchase",
+        statsStamps: "Stamps today",
+        statsRewards: "Rewards given",
+        statsCustomers: "Customers today",
+        scanHint: "Point the camera at the customer\u2019s card.",
+        orCode: "Or type the member code",
+        todayOffer: "Today\u2019s offer: {title}",
         recent: "Recent at this counter",
         noRecent: "Nothing yet today.",
         cannotAfford: "Needs {n} more points",
@@ -9450,6 +9460,9 @@ var init_tr = __esm({
         menuTitle: "Men\xFC",
         menuBody: "\u0130\xE7ecekler, yiyecekler ve fiyatlar",
         special: "G\xFCn\xFCn teklifi",
+        whatsOn: "Neler var",
+        seeAllOffers: "T\xFCm teklifler",
+        qrBright: "\u0130pucu: ilk seferde okunmas\u0131 i\xE7in ekran parlakl\u0131\u011F\u0131n\u0131 art\u0131r\u0131n.",
         specialToday: "Sadece bug\xFCn",
         specialUntil: "{date} tarihine kadar",
         specialShort: "Bug\xFCn: {title}",
@@ -9589,6 +9602,7 @@ var init_tr = __esm({
         quickStampHelp: "Kart okutulunca hemen bir damga eklenir.",
         undo: "Geri al",
         undoing: "Geri al\u0131n\u0131yor\u2026",
+        saving: "Kaydediliyor\u2026",
         undone: "Geri al\u0131nd\u0131",
         undoneBody: "{name} kart\u0131na hi\xE7bir \u015Fey eklenmedi.",
         undoExpired: "Burada geri almak i\xE7in \xE7ok ge\xE7. Kafe sahibi \u201CZiyaretler ve damgalar\u201D b\xF6l\xFCm\xFCnden geri alabilir.",
@@ -9600,6 +9614,12 @@ var init_tr = __esm({
         resetIn: "{n} sn i\xE7inde s\u0131radaki m\xFC\u015Fteriye haz\u0131r",
         recentConfirm: "Bu m\xFC\u015Fteri {n} sn \xF6nce damga ya da puan ald\u0131. Bu ayr\u0131 bir al\u0131\u015Fveri\u015F mi?",
         yesSeparate: "Evet, ayr\u0131 al\u0131\u015Fveri\u015F",
+        statsStamps: "Bug\xFCnk\xFC damgalar",
+        statsRewards: "Verilen \xF6d\xFCller",
+        statsCustomers: "Bug\xFCnk\xFC m\xFC\u015Fteriler",
+        scanHint: "Kameray\u0131 m\xFC\u015Fterinin kart\u0131na tutun.",
+        orCode: "Ya da \xFCye kodunu yaz\u0131n",
+        todayOffer: "Bug\xFCn\xFCn teklifi: {title}",
         recent: "Bu kasada son i\u015Flemler",
         noRecent: "Bug\xFCn hen\xFCz i\u015Flem yok.",
         cannotAfford: "{n} puan daha gerekli",
@@ -21784,8 +21804,8 @@ function MemberQr({ url, refreshing, error }) {
       document.removeEventListener("visibilitychange", onVisible);
     };
   }, [url]);
-  return /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("div", { className: "mx-auto mt-5 w-full max-w-[260px]", children: [
-    /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("div", { className: "relative aspect-square w-full overflow-hidden rounded-[16px] border border-beige bg-white p-2", children: [
+  return /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("div", { className: "mx-auto w-full max-w-[260px]", children: [
+    /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("div", { className: "relative aspect-square w-full overflow-hidden rounded-[12px] bg-white", children: [
       svg ? /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("div", { className: "h-full w-full [&>svg]:h-full [&>svg]:w-full", dangerouslySetInnerHTML: { __html: svg } }) : /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("div", { className: "flex h-full w-full items-center justify-center text-[13px] text-muted-ink", children: refreshing }),
       secondsLeft !== null && secondsLeft === 0 && /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("div", { className: "absolute inset-0 flex items-center justify-center bg-white/90 text-[13px] text-muted-ink", children: refreshing })
     ] }),
@@ -23098,949 +23118,6 @@ var init_format = __esm({
   }
 });
 
-// src/ui/islands/StaffTerminal.tsx
-function quickProgramme(m2) {
-  if (m2.vouchers.length > 0) return null;
-  const cards = m2.programmes.filter((p) => p.type === "stamps");
-  return cards.length === 1 ? cards[0] : null;
-}
-function awardSuccess(s, d, prog) {
-  const r2 = d.result;
-  const unit2 = r2.programmeType === "stamps" ? plural2(s.stampOne ?? "{n} stamp|{n} stamps", r2.credited) : `${r2.credited} ${s.points ?? "points"}`;
-  const lines = [fmt2(s.awarded, { n: unit2, programme: r2.programmeName })];
-  for (const b of r2.bonuses ?? []) lines.push(fmt2(s.bonusAdded, { campaign: b.campaignName, n: b.amount }));
-  for (const v of r2.vouchersIssued ?? []) lines.push(fmt2(s.unlocked, { reward: v.rewardName }));
-  for (const c of r2.challengeCompletions ?? []) lines.push(fmt2(s.challengeDone, { name: c.challengeName }));
-  if (r2.duplicate) lines.push(s.duplicate);
-  const after = d.member?.programmes?.find((x2) => x2.id === prog.id);
-  return {
-    title: s.success,
-    who: d.member?.shortName,
-    lines,
-    progress: after && after.type === "stamps" && after.stampsRequired ? { have: after.balance, need: after.stampsRequired } : void 0,
-    undo: r2.duplicate ? void 0 : { operationId: r2.operationId, memberId: r2.membershipId },
-    again: after && after.type === "stamps" ? after : void 0
-  };
-}
-function uuid() {
-  if (typeof crypto !== "undefined" && "randomUUID" in crypto) return crypto.randomUUID();
-  return "k" + Math.random().toString(36).slice(2) + Date.now().toString(36);
-}
-function StaffTerminal({ s, csrf, currency, currencySymbol, initialMemberId, instructions }) {
-  const [member, setMember] = (0, import_react8.useState)(null);
-  const [code, setCode] = (0, import_react8.useState)("");
-  const [contact, setContact] = (0, import_react8.useState)("");
-  const [showContact, setShowContact] = (0, import_react8.useState)(false);
-  const [busy, setBusy] = (0, import_react8.useState)(false);
-  const [error, setError] = (0, import_react8.useState)(null);
-  const [action, setAction] = (0, import_react8.useState)(null);
-  const [success, setSuccess] = (0, import_react8.useState)(null);
-  const [notice, setNotice] = (0, import_react8.useState)(null);
-  const [quick, setQuick] = (0, import_react8.useState)(true);
-  const [recentFor, setRecentFor] = (0, import_react8.useState)(null);
-  const busyRef = (0, import_react8.useRef)(false);
-  const [recent, setRecent] = (0, import_react8.useState)([]);
-  const [scanning, setScanning] = (0, import_react8.useState)(false);
-  const [countdown, setCountdown] = (0, import_react8.useState)(0);
-  const codeRef = (0, import_react8.useRef)(null);
-  const api = async (path5, body) => {
-    const r2 = await fetch(path5, {
-      method: body ? "POST" : "GET",
-      headers: { accept: "application/json", "content-type": "application/json", "x-csrf-token": csrf },
-      body: body ? JSON.stringify(body) : void 0,
-      credentials: "same-origin"
-    });
-    let data = null;
-    try {
-      data = await r2.json();
-    } catch {
-    }
-    if (!r2.ok) {
-      const err = new Error(data?.error?.message ?? `Request failed (${r2.status})`);
-      err.code = data?.error?.code;
-      err.details = data?.error?.details;
-      throw err;
-    }
-    return data;
-  };
-  const loadRecent = () => api("/api/terminal/recent").then((d) => setRecent(d.items)).catch(() => void 0);
-  (0, import_react8.useEffect)(() => {
-    try {
-      setQuick(localStorage.getItem(QUICK_KEY) !== "off");
-    } catch {
-    }
-    loadRecent();
-    if (initialMemberId) {
-      setBusy(true);
-      api(`/api/terminal/member/${initialMemberId}`).then((d) => setMember(d.member)).catch((e) => setError(e.message)).finally(() => setBusy(false));
-    }
-  }, []);
-  (0, import_react8.useEffect)(() => {
-    if (!success) return;
-    let n = 10;
-    setCountdown(n);
-    const t = setInterval(() => {
-      if (busyRef.current) return;
-      n -= 1;
-      setCountdown(n);
-      if (n <= 0) {
-        clearInterval(t);
-        reset();
-      }
-    }, 1e3);
-    return () => clearInterval(t);
-  }, [success]);
-  const reset = () => {
-    setMember(null);
-    setAction(null);
-    setSuccess(null);
-    setError(null);
-    setNotice(null);
-    setRecentFor(null);
-    setCode("");
-    setContact("");
-    setShowContact(false);
-    if (window.location.search) window.history.replaceState(null, "", "/terminal");
-    setTimeout(() => codeRef.current?.focus(), 50);
-  };
-  const toggleQuick = () => {
-    const next = !quick;
-    setQuick(next);
-    try {
-      localStorage.setItem(QUICK_KEY, next ? "on" : "off");
-    } catch {
-    }
-  };
-  const explain = (e) => e.code === "insufficient_balance" ? s.insufficient : navigator.onLine === false ? s.offline : fmt2(s.error, { message: e.message });
-  const stampNow = async (m2, prog, confirmSeparate = false) => {
-    busyRef.current = true;
-    setBusy(true);
-    setError(null);
-    setNotice(null);
-    try {
-      const d = await api("/api/terminal/award", {
-        membershipId: m2.id,
-        programmeId: prog.id,
-        quantity: 1,
-        currency,
-        confirmSeparatePurchase: confirmSeparate,
-        idempotencyKey: uuid()
-      });
-      setMember(d.member);
-      setSuccess(awardSuccess(s, d, prog));
-      loadRecent();
-    } catch (e) {
-      setSuccess(null);
-      setMember(m2);
-      if (e.code === "recent_award") {
-        setRecentFor(e.details?.secondsAgo ?? 0);
-        setAction({ kind: "award", prog });
-      } else setError(explain(e));
-    } finally {
-      busyRef.current = false;
-      setBusy(false);
-    }
-  };
-  const undo = async (u) => {
-    busyRef.current = true;
-    setBusy(true);
-    setError(null);
-    try {
-      const d = await api("/api/terminal/undo", { operationId: u.operationId, idempotencyKey: uuid() });
-      setSuccess(null);
-      setMember(d.member);
-      setNotice(fmt2(s.undoneBody, { name: d.member.shortName }));
-      loadRecent();
-    } catch (e) {
-      setError(e.code === "conflict" || e.code === "not_found" ? s.undoExpired : explain(e));
-    } finally {
-      busyRef.current = false;
-      setBusy(false);
-    }
-  };
-  const lookup = async (payload) => {
-    if (busyRef.current) return;
-    busyRef.current = true;
-    setBusy(true);
-    setError(null);
-    setNotice(null);
-    try {
-      const d = await api("/api/terminal/lookup", payload);
-      setScanning(false);
-      const m2 = d.member;
-      const prog = quick ? quickProgramme(m2) : null;
-      if (prog) {
-        busyRef.current = false;
-        await stampNow(m2, prog);
-        return;
-      }
-      setMember(m2);
-      if (quick && m2.vouchers.length > 0 && m2.programmes.some((p) => p.type === "stamps")) setNotice(s.rewardWaitingChoose);
-    } catch (e) {
-      setError(
-        e.code === "not_found" ? s.notFound : e.code === "invalid_token" || e.code === "token_expired" ? s.invalidCode : e.code === "other_cafe" ? s.otherCafe : navigator.onLine === false ? s.offline : fmt2(s.error, { message: e.message })
-      );
-    } finally {
-      busyRef.current = false;
-      setBusy(false);
-    }
-  };
-  const onSubmitCode = (e) => {
-    e.preventDefault();
-    const v = code.trim();
-    if (!v) return;
-    if (/PK1\./.test(v)) lookup({ token: v });
-    else lookup({ code: v });
-  };
-  const onSubmitContact = (e) => {
-    e.preventDefault();
-    if (contact.trim()) lookup({ contact: contact.trim() });
-  };
-  return /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("div", { className: "mx-auto grid grid-cols-1 max-w-[1100px] gap-5 lg:grid-cols-[1fr_340px]", children: [
-    /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("div", { className: "min-w-0", children: [
-      success ? /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(
-        SuccessPanel,
-        {
-          s,
-          success,
-          countdown,
-          busy,
-          onNext: reset,
-          onUndo: success.undo ? () => undo(success.undo) : void 0,
-          onAgain: success.again && member ? () => stampNow(member, success.again, true) : void 0,
-          onOpen: success.undo && member ? () => setSuccess(null) : void 0
-        }
-      ) : member ? /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)(import_jsx_runtime5.Fragment, { children: [
-        notice && /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(InfoBox, { message: notice }),
-        /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(
-          MemberPanel,
-          {
-            s,
-            member,
-            quick,
-            busy,
-            currencySymbol,
-            onBack: reset,
-            onQuick: (p) => stampNow(member, p),
-            onAction: (a) => {
-              setError(null);
-              setRecentFor(null);
-              setAction(a);
-            }
-          }
-        )
-      ] }) : /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("div", { className: "card p-5 sm:p-6", children: [
-        scanning ? /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(Scanner, { s, onCode: (raw) => lookup({ token: raw, code: raw }), onClose: () => setScanning(false) }) : /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("button", { type: "button", className: "btn btn-primary btn-lg w-full text-[17px]", style: { minHeight: 64 }, onClick: () => setScanning(true), children: [
-          /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(LuCamera, { className: "h-6 w-6", "aria-hidden": "true" }),
-          " ",
-          s.scan
-        ] }),
-        /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("form", { onSubmit: onSubmitCode, className: "mt-5", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("label", { htmlFor: "member-code", className: "label", children: s.manual }),
-          /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("div", { className: "flex gap-2", children: [
-            /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(
-              "input",
-              {
-                id: "member-code",
-                ref: codeRef,
-                className: "input flex-1 text-[18px] uppercase tracking-[0.08em] placeholder:normal-case placeholder:tracking-normal",
-                placeholder: s.manualPlaceholder,
-                value: code,
-                onChange: (e) => setCode(e.target.value),
-                autoComplete: "off",
-                autoCapitalize: "characters",
-                spellCheck: false,
-                inputMode: "text",
-                autoFocus: true
-              }
-            ),
-            /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("button", { className: "btn btn-secondary", type: "submit", disabled: busy || !code.trim(), children: [
-              busy ? /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(LuLoaderCircle, { className: "h-5 w-5 animate-spin", "aria-hidden": "true" }) : /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(LuSearch, { className: "h-5 w-5", "aria-hidden": "true" }),
-              s.find
-            ] })
-          ] })
-        ] }),
-        /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(QuickToggle, { s, on: quick, onToggle: toggleQuick }),
-        showContact ? /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("form", { onSubmit: onSubmitContact, className: "mt-4", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("label", { htmlFor: "member-contact", className: "label", children: s.contactLookup }),
-          /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("div", { className: "flex gap-2", children: [
-            /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("input", { id: "member-contact", className: "input flex-1", placeholder: s.contactPlaceholder, value: contact, onChange: (e) => setContact(e.target.value), autoComplete: "off" }),
-            /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("button", { className: "btn btn-secondary", type: "submit", disabled: busy || !contact.trim(), children: s.find })
-          ] })
-        ] }) : /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("button", { type: "button", className: "mt-3 text-[14px] link", onClick: () => setShowContact(true), children: s.contactLookup }),
-        error && /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(ErrorBox, { message: error })
-      ] }),
-      (member || success) && error && !action && /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(ErrorBox, { message: error })
-    ] }),
-    /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("aside", { className: "space-y-4", children: [
-      instructions && /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("div", { className: "card p-4", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("h2", { className: "text-[14px] font-semibold", children: s.instructions }),
-        /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("p", { className: "mt-1 whitespace-pre-line text-[13.5px] text-muted-ink", children: instructions })
-      ] }),
-      /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("div", { className: "card", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("h2", { className: "px-4 pt-4 text-[14px] font-semibold", children: s.recent }),
-        recent.length === 0 ? /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("p", { className: "px-4 pb-4 pt-2 text-[13.5px] text-muted-ink", children: s.noRecent }) : /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("ul", { className: "divide-y divide-beige px-4 pb-2", children: recent.map((r2) => /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("li", { className: "flex items-center justify-between gap-3 py-2.5 text-[13.5px]", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("span", { className: "min-w-0", children: [
-            /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("span", { className: "block truncate font-medium", children: r2.who }),
-            /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("span", { className: "block truncate text-muted-ink", children: r2.label })
-          ] }),
-          /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("span", { className: "shrink-0 text-right", children: [
-            r2.delta !== 0 && /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("span", { className: `block font-semibold tnum ${r2.delta > 0 ? "text-success" : "text-terracotta-ink"}`, children: r2.delta > 0 ? `+${r2.delta}` : r2.delta }),
-            /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("span", { className: "block text-[12px] text-muted-ink tnum", children: r2.time })
-          ] })
-        ] }, r2.id)) })
-      ] })
-    ] }),
-    action && member && /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(
-      ConfirmSheet,
-      {
-        s,
-        member,
-        action,
-        currency,
-        currencySymbol,
-        api,
-        initialRecentSeconds: recentFor,
-        onClose: () => {
-          setAction(null);
-          setRecentFor(null);
-        },
-        onDone: (m2, result) => {
-          setMember(m2);
-          setAction(null);
-          setRecentFor(null);
-          setSuccess(result);
-          loadRecent();
-        }
-      }
-    )
-  ] });
-}
-function InfoBox({ message }) {
-  return /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("div", { role: "status", className: "mb-3 flex gap-2.5 rounded-[12px] border border-beige bg-cream px-4 py-3 text-[14.5px]", children: [
-    /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(LuInfo, { className: "mt-0.5 h-[18px] w-[18px] shrink-0 text-muted-ink", "aria-hidden": "true" }),
-    /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("span", { children: message })
-  ] });
-}
-function QuickToggle({ s, on, onToggle }) {
-  return /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("div", { className: "mt-4 flex items-center gap-3 rounded-[12px] border border-beige bg-cream px-3.5 py-3", children: [
-    /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(LuZap, { className: "h-5 w-5 shrink-0 text-terracotta-ink", "aria-hidden": "true" }),
-    /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("span", { className: "min-w-0 flex-1", children: [
-      /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("span", { id: "quick-label", className: "block text-[14.5px] font-semibold", children: s.quickStamp }),
-      /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("span", { className: "block text-[13px] text-muted-ink", children: s.quickStampHelp })
-    ] }),
-    /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(
-      "button",
-      {
-        type: "button",
-        role: "switch",
-        "aria-checked": on,
-        "aria-labelledby": "quick-label",
-        onClick: onToggle,
-        className: `relative h-7 w-12 shrink-0 rounded-full transition-colors ${on ? "bg-espresso" : "bg-beige"}`,
-        children: /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("span", { className: `absolute top-1 h-5 w-5 rounded-full bg-paper shadow transition-[left] ${on ? "left-6" : "left-1"}` })
-      }
-    )
-  ] });
-}
-function ErrorBox({ message }) {
-  return /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("div", { role: "alert", className: "mt-4 flex gap-2.5 rounded-[12px] border border-error/25 bg-error-tint px-4 py-3 text-[14.5px]", children: [
-    /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(LuCircleAlert, { className: "mt-0.5 h-[18px] w-[18px] shrink-0 text-error", "aria-hidden": "true" }),
-    /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("span", { children: message })
-  ] });
-}
-function MemberPanel({ s, member, quick, busy, onBack, onAction, onQuick, currencySymbol }) {
-  return /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("div", { className: "card overflow-hidden", children: [
-    /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("div", { className: "flex items-center gap-3 border-b border-beige px-5 py-4", children: [
-      /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("button", { type: "button", className: "btn btn-ghost btn-sm -ml-2", onClick: onBack, "aria-label": s.nextCustomer, children: /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(LuChevronLeft, { className: "h-5 w-5", "aria-hidden": "true" }) }),
-      /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("div", { className: "min-w-0 flex-1", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("p", { className: "text-[12.5px] text-muted-ink", children: s.member }),
-        /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("h2", { className: "truncate text-[22px] font-semibold leading-tight", children: member.shortName }),
-        /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("p", { className: "text-[13px] text-muted-ink", children: [
-          member.memberCode,
-          " \xB7 ",
-          plural2(s.visits, member.visitCount),
-          " \xB7 ",
-          member.lastVisitLabel ? fmt2(s.lastVisit, { when: member.lastVisitLabel }) : member.sinceLabel
-        ] })
-      ] })
-    ] }),
-    /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("div", { className: "space-y-3 p-5", children: [
-      member.programmes.map((p) => /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("div", { className: "flex flex-col gap-3 rounded-[14px] border border-beige bg-cream px-4 py-3.5 sm:flex-row sm:items-center", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("div", { className: "min-w-0 flex-1", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("p", { className: "text-[13px] text-muted-ink", children: p.name }),
-          p.type === "stamps" ? /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("div", { children: [
-            /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("p", { className: "text-[20px] font-semibold tnum", children: [
-              p.balance,
-              " / ",
-              p.stampsRequired
-            ] }),
-            /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("div", { className: "mt-1.5 flex gap-1", "aria-hidden": "true", children: Array.from({ length: p.stampsRequired ?? 0 }, (_, i) => /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("span", { className: `h-2.5 flex-1 rounded-full ${i < p.balance ? "bg-terracotta" : "bg-beige"}` }, i)) })
-          ] }) : /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("p", { className: "text-[20px] font-semibold tnum", children: [
-            p.balance,
-            " ",
-            /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("span", { className: "text-[14px] font-normal text-muted-ink", children: s.points ?? "points" })
-          ] })
-        ] }),
-        /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("div", { className: "flex shrink-0 flex-col items-stretch gap-1.5 sm:w-44", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)(
-            "button",
-            {
-              type: "button",
-              className: "btn btn-primary btn-lg",
-              disabled: busy,
-              onClick: () => quick && p.type === "stamps" ? onQuick(p) : onAction({ kind: "award", prog: p }),
-              children: [
-                busy && quick && p.type === "stamps" ? /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(LuLoaderCircle, { className: "h-5 w-5 animate-spin", "aria-hidden": "true" }) : p.type === "stamps" ? /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(LuStamp, { className: "h-5 w-5", "aria-hidden": "true" }) : /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(LuStar, { className: "h-5 w-5", "aria-hidden": "true" }),
-                p.type === "stamps" ? s.addStamp : s.addPoints
-              ]
-            }
-          ),
-          quick && p.type === "stamps" && /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("button", { type: "button", className: "text-center text-[13.5px] link", onClick: () => onAction({ kind: "award", prog: p }), children: s.moreOptions })
-        ] })
-      ] }, p.id)),
-      /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("div", { className: "pt-2", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("h3", { className: "text-[14px] font-semibold", children: s.rewardsHeld }),
-        member.vouchers.length === 0 ? /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("p", { className: "mt-1 text-[13.5px] text-muted-ink", children: s.noRewardsHeld }) : /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("ul", { className: "mt-2 space-y-2", children: member.vouchers.map((v) => /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("li", { className: "flex items-center gap-3 rounded-[12px] border border-terracotta/40 bg-paper px-3.5 py-2.5", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(LuGift, { className: "h-5 w-5 shrink-0 text-terracotta-ink", "aria-hidden": "true" }),
-          /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("span", { className: "min-w-0 flex-1", children: [
-            /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("span", { className: "block truncate text-[15px] font-medium", children: v.name }),
-            v.expiresLabel && /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("span", { className: "block text-[12.5px] text-muted-ink", children: v.expiresLabel })
-          ] }),
-          /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("button", { type: "button", className: "btn btn-accent btn-sm", onClick: () => onAction({ kind: "voucher", voucher: v }), children: s.redeem })
-        ] }, v.id)) })
-      ] }),
-      member.programmes.filter((p) => p.type === "points" && p.catalogue.length).map((p) => /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("div", { className: "pt-2", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("h3", { className: "text-[14px] font-semibold", children: s.pointsRewards }),
-        /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("ul", { className: "mt-2 space-y-2", children: p.catalogue.map((r2) => {
-          const ok = p.balance >= r2.cost;
-          return /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("li", { className: "flex items-center gap-3 rounded-[12px] border border-beige bg-paper px-3.5 py-2.5", children: [
-            /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("span", { className: "min-w-0 flex-1", children: [
-              /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("span", { className: "block truncate text-[15px] font-medium", children: r2.name }),
-              /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("span", { className: "block text-[12.5px] text-muted-ink tnum", children: [
-                r2.cost,
-                " ",
-                s.points ?? "points",
-                !ok && ` \xB7 ${fmt2(s.cannotAfford, { n: r2.cost - p.balance })}`
-              ] })
-            ] }),
-            /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("button", { type: "button", className: "btn btn-secondary btn-sm", disabled: !ok, onClick: () => onAction({ kind: "points", prog: p, reward: r2 }), children: s.redeem })
-          ] }, r2.id);
-        }) })
-      ] }, p.id)),
-      /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("span", { className: "hidden", children: currencySymbol })
-    ] })
-  ] });
-}
-function ConfirmSheet({ s, member, action, currency, currencySymbol, api, initialRecentSeconds, onClose, onDone }) {
-  const [key] = (0, import_react8.useState)(uuid);
-  const [qty, setQty] = (0, import_react8.useState)(1);
-  const [amount, setAmount] = (0, import_react8.useState)("");
-  const [reference, setReference] = (0, import_react8.useState)("");
-  const [promo, setPromo] = (0, import_react8.useState)(false);
-  const [busy, setBusy] = (0, import_react8.useState)(false);
-  const [error, setError] = (0, import_react8.useState)(null);
-  const [recentSeconds, setRecentSeconds] = (0, import_react8.useState)(initialRecentSeconds ?? null);
-  const firstRef = (0, import_react8.useRef)(null);
-  (0, import_react8.useEffect)(() => {
-    const onKey = (e) => e.key === "Escape" && !busy && onClose();
-    document.addEventListener("keydown", onKey);
-    return () => document.removeEventListener("keydown", onKey);
-  }, [busy, onClose]);
-  let title = "";
-  let preview = [];
-  let canConfirm = true;
-  if (action.kind === "award") {
-    const p2 = action.prog;
-    if (p2.type === "stamps") {
-      const after = p2.balance + qty;
-      title = p2.name;
-      preview = [fmt2(s.willAdd, { n: plural2(s.stampOne ?? "{n} stamp|{n} stamps", qty), programme: p2.name }), fmt2(s.balanceChange, { from: `${p2.balance}/${p2.stampsRequired}`, to: `${Math.min(after, p2.stampsRequired)}/${p2.stampsRequired}` })];
-      if (after >= (p2.stampsRequired ?? Infinity) && p2.cardRewardName) preview.push(fmt2(s.rewardUnlocks, { reward: p2.cardRewardName }));
-    } else {
-      title = p2.name;
-      let pts = 0;
-      if (p2.earnMode === "per_currency_unit") {
-        const minor = parseMoneyToMinor(amount);
-        pts = minor ? Math.floor(minor * (p2.pointsPerUnit ?? 1) / 100) : 0;
-        canConfirm = pts > 0;
-      } else pts = qty * (p2.pointsPerPurchase ?? 0);
-      preview = pts > 0 ? [fmt2(s.willAdd, { n: `${pts} ${s.points ?? "points"}`, programme: p2.name }), fmt2(s.balanceChange, { from: p2.balance, to: p2.balance + pts })] : [];
-    }
-    if (promo && !p2.allowWithOtherPromotions) canConfirm = false;
-  } else if (action.kind === "voucher") {
-    title = fmt2(s.redeemReward, { reward: action.voucher.name });
-    preview = [s.redeemVoucher];
-  } else {
-    title = fmt2(s.redeemReward, { reward: action.reward.name });
-    preview = [fmt2(s.redeemCost, { n: action.reward.cost, from: action.prog.balance, to: action.prog.balance - action.reward.cost })];
-  }
-  const submit = async (confirmSeparate = false) => {
-    if (busy) return;
-    setBusy(true);
-    setError(null);
-    try {
-      let d;
-      if (action.kind === "award") {
-        d = await api("/api/terminal/award", {
-          membershipId: member.id,
-          programmeId: action.prog.id,
-          quantity: qty,
-          amount: amount || void 0,
-          currency,
-          referenceId: reference.trim() || void 0,
-          usedOtherPromotion: promo,
-          confirmSeparatePurchase: confirmSeparate,
-          idempotencyKey: key
-        });
-        onDone(d.member, awardSuccess(s, d, action.prog));
-      } else if (action.kind === "voucher") {
-        d = await api("/api/terminal/redeem", { membershipId: member.id, kind: "voucher", customerRewardId: action.voucher.id, idempotencyKey: key });
-        onDone(d.member, { title: s.redeemedTitle, lines: [d.result.rewardName, ...d.result.duplicate ? [s.duplicate] : []], code: d.result.redemptionCode });
-      } else {
-        d = await api("/api/terminal/redeem", { membershipId: member.id, kind: "points", rewardId: action.reward.id, idempotencyKey: key });
-        onDone(d.member, {
-          title: s.redeemedTitle,
-          lines: [d.result.rewardName, fmt2(s.balanceChange, { from: action.prog.balance, to: d.result.balanceAfter }), ...d.result.duplicate ? [s.duplicate] : []],
-          code: d.result.redemptionCode
-        });
-      }
-    } catch (e) {
-      if (e.code === "recent_award") {
-        setRecentSeconds(e.details?.secondsAgo ?? 0);
-      } else if (e.code === "insufficient_balance") {
-        setError(s.insufficient);
-      } else if (navigator.onLine === false) {
-        setError(s.offline);
-      } else {
-        setError(fmt2(s.error, { message: e.message }));
-      }
-    } finally {
-      setBusy(false);
-    }
-  };
-  const p = action.kind === "award" ? action.prog : null;
-  const maxQty = p?.type === "stamps" ? p.maxStampsPerTransaction ?? 1 : 10;
-  return /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("div", { className: "fixed inset-0 z-50 flex items-end justify-center bg-coffee/45 p-0 sm:items-center sm:p-6", role: "dialog", "aria-modal": "true", "aria-labelledby": "confirm-title", children: /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("div", { className: "animate-sheet-up w-full max-w-[480px] rounded-t-[22px] bg-paper p-5 shadow-2xl sm:rounded-[22px] sm:p-6", style: { paddingBottom: "max(20px, env(safe-area-inset-bottom))" }, children: [
-    /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("div", { className: "flex items-start justify-between gap-3", children: [
-      /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("div", { children: [
-        /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("p", { className: "text-[13px] text-muted-ink", children: member.shortName }),
-        /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("h2", { id: "confirm-title", className: "text-[20px] font-semibold", children: title })
-      ] }),
-      /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("button", { type: "button", className: "btn btn-ghost btn-sm -mr-2", onClick: onClose, disabled: busy, "aria-label": s.cancel ?? "Cancel", children: /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(LuX, { className: "h-5 w-5", "aria-hidden": "true" }) })
-    ] }),
-    p && /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("div", { className: "mt-4 space-y-4", children: [
-      p.type === "stamps" || p.earnMode === "per_purchase" ? maxQty > 1 && /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("div", { children: [
-        /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("p", { className: "label", children: p.type === "stamps" ? s.quantity : s.purchases }),
-        /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("div", { className: "flex items-center gap-3", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("button", { type: "button", className: "btn btn-secondary h-12 w-12 px-0", onClick: () => setQty((q) => Math.max(1, q - 1)), disabled: qty <= 1, "aria-label": "\u22121", children: /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(LuMinus, { className: "h-5 w-5", "aria-hidden": "true" }) }),
-          /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("span", { className: "w-10 text-center font-display text-[26px] font-semibold tnum", "aria-live": "polite", children: qty }),
-          /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("button", { type: "button", className: "btn btn-secondary h-12 w-12 px-0", onClick: () => setQty((q) => Math.min(maxQty, q + 1)), disabled: qty >= maxQty, "aria-label": "+1", children: /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(LuPlus, { className: "h-5 w-5", "aria-hidden": "true" }) })
-        ] })
-      ] }) : /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("div", { children: [
-        /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("label", { htmlFor: "amount", className: "label", children: fmt2(s.amount, { currency: currencySymbol }) }),
-        /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("input", { id: "amount", className: "input text-[20px] tnum", inputMode: "decimal", placeholder: "0.00", value: amount, onChange: (e) => setAmount(e.target.value), autoFocus: true, autoComplete: "off" })
-      ] }),
-      /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("div", { children: [
-        /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("label", { htmlFor: "reference", className: "label", children: [
-          s.reference,
-          " ",
-          /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("span", { className: "font-normal text-muted", children: [
-            "(",
-            s.optional ?? "optional",
-            ")"
-          ] })
-        ] }),
-        /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("input", { id: "reference", className: "input", value: reference, onChange: (e) => setReference(e.target.value), maxLength: 60, autoComplete: "off" }),
-        /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("p", { className: "hint", children: s.referenceHelp })
-      ] }),
-      /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("label", { className: "flex cursor-pointer items-start gap-3", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("input", { type: "checkbox", className: "checkbox mt-[3px]", checked: promo, onChange: (e) => setPromo(e.target.checked) }),
-        /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("span", { className: "text-[14.5px]", children: s.otherPromo })
-      ] }),
-      promo && !p.allowWithOtherPromotions && /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("p", { className: "rounded-[10px] bg-warning-tint px-3 py-2 text-[13.5px] text-warning-ink", children: s.otherPromoBlocked })
-    ] }),
-    preview.length > 0 && /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("div", { className: "mt-5 rounded-[14px] bg-cream px-4 py-3.5", children: preview.map((line, i) => /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("p", { className: i === 0 ? "text-[16px] font-semibold" : "mt-0.5 text-[14.5px] text-muted-ink tnum", children: line }, i)) }),
-    recentSeconds !== null ? /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("div", { className: "mt-5 rounded-[14px] border border-warning/40 bg-warning-tint p-4", children: [
-      /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("p", { className: "text-[14.5px] text-ink", children: fmt2(s.recentConfirm, { n: recentSeconds }) }),
-      /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("div", { className: "mt-3 flex flex-col-reverse gap-2 sm:grid sm:grid-cols-2", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("button", { type: "button", className: "btn btn-secondary", onClick: onClose, disabled: busy, children: s.cancel ?? "Cancel" }),
-        /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("button", { type: "button", className: "btn btn-primary", onClick: () => submit(true), disabled: busy, children: s.yesSeparate })
-      ] })
-    ] }) : /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)(
-      "button",
-      {
-        ref: firstRef,
-        type: "button",
-        className: "btn btn-primary btn-lg mt-5 w-full text-[17px]",
-        style: { minHeight: 58 },
-        onClick: () => submit(false),
-        disabled: busy || !canConfirm,
-        children: [
-          busy && /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(LuLoaderCircle, { className: "h-5 w-5 animate-spin", "aria-hidden": "true" }),
-          action.kind === "award" ? s.confirmAward : s.confirmRedeem
-        ]
-      }
-    ),
-    error && /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(ErrorBox, { message: error })
-  ] }) });
-}
-function SuccessPanel({ s, success, countdown, busy, onNext, onUndo, onAgain, onOpen }) {
-  return /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("div", { className: "card px-6 py-9 text-center", role: "status", "aria-live": "polite", children: [
-    /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("span", { className: "mx-auto flex h-20 w-20 items-center justify-center rounded-full bg-success text-white animate-stamp-in", children: /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(LuCheck, { className: "h-10 w-10", "aria-hidden": "true" }) }),
-    success.who && /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("p", { className: "mt-4 text-[15px] text-muted-ink", children: success.who }),
-    /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("h2", { className: `${success.who ? "mt-0.5" : "mt-4"} text-[26px] font-semibold`, children: success.title }),
-    /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("ul", { className: "mt-2 space-y-1", children: success.lines.map((l, i) => /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("li", { className: i === 0 ? "text-[17px] font-medium" : "text-[15px] text-muted-ink", children: l }, i)) }),
-    success.progress && /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("div", { className: "mx-auto mt-4 max-w-xs", children: [
-      /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("div", { className: "flex gap-1", "aria-hidden": "true", children: Array.from({ length: success.progress.need }, (_, i) => /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("span", { className: `h-2.5 flex-1 rounded-full ${i < success.progress.have ? "bg-terracotta" : "bg-beige"}` }, i)) }),
-      /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("p", { className: "mt-1.5 text-[13.5px] text-muted-ink tnum", children: fmt2(s.stampProgress, { have: success.progress.have, need: success.progress.need }) })
-    ] }),
-    success.code && /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("p", { className: "mt-4 text-[13px] text-muted-ink", children: [
-      s.redemptionCode,
-      ": ",
-      /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("span", { className: "font-semibold tracking-[0.08em] text-ink", children: success.code })
-    ] }),
-    /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("button", { type: "button", className: "btn btn-primary btn-lg mt-7 w-full max-w-xs", onClick: onNext, autoFocus: true, disabled: busy, children: s.nextCustomer }),
-    (onUndo || onAgain) && /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("div", { className: "mx-auto mt-3 grid w-full max-w-xs grid-cols-2 gap-2", children: [
-      onUndo && /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("button", { type: "button", className: "btn btn-secondary", onClick: onUndo, disabled: busy, children: [
-        /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(LuUndo2, { className: "h-[18px] w-[18px] shrink-0", "aria-hidden": "true" }),
-        " ",
-        s.undo
-      ] }),
-      onAgain && /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("button", { type: "button", className: `btn btn-secondary ${onUndo ? "" : "col-span-2"}`, onClick: onAgain, disabled: busy, children: [
-        /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(LuPlus, { className: "h-[18px] w-[18px] shrink-0", "aria-hidden": "true" }),
-        " ",
-        s.oneMore
-      ] })
-    ] }),
-    onOpen && /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("button", { type: "button", className: "mt-3 text-[14px] link", onClick: onOpen, disabled: busy, children: s.openCard }),
-    /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("p", { className: "mt-3 text-[13px] text-muted-ink", children: busy ? s.undoing : fmt2(s.resetIn, { n: countdown }) })
-  ] });
-}
-function Scanner({ s, onCode, onClose }) {
-  const { videoRef, problem, ready } = useQrScanner(onCode);
-  const message = problem === "denied" ? s.cameraDenied : problem === "insecure" ? s.cameraInsecure : problem === "nocamera" ? s.cameraMissing : problem ? s.cameraUnsupported : null;
-  return /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("div", { children: [
-    message ? /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("div", { role: "alert", className: "rounded-[12px] bg-warning-tint px-4 py-3 text-[14.5px] text-warning-ink", children: message }) : /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("div", { className: "relative overflow-hidden rounded-[14px] bg-coffee", children: [
-      /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("video", { ref: videoRef, className: "aspect-[4/3] w-full object-cover", muted: true, playsInline: true, autoPlay: true, "aria-label": s.scanning }),
-      /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("div", { className: "pointer-events-none absolute inset-8 rounded-[18px] border-2 border-cream/80", "aria-hidden": "true" }),
-      /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("p", { className: "absolute inset-x-0 bottom-3 text-center text-[13.5px] text-cream", "aria-live": "polite", children: ready ? s.scanning : s.cameraStarting })
-    ] }),
-    /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("button", { type: "button", className: "btn btn-secondary mt-3 w-full", onClick: onClose, children: s.stopScan })
-  ] });
-}
-var import_react8, import_jsx_runtime5, fmt2, plural2, QUICK_KEY;
-var init_StaffTerminal = __esm({
-  "src/ui/islands/StaffTerminal.tsx"() {
-    "use strict";
-    import_react8 = __toESM(require_react(), 1);
-    init_useQrScanner();
-    init_lu();
-    init_format();
-    import_jsx_runtime5 = __toESM(require_jsx_runtime(), 1);
-    fmt2 = (tmpl, v) => tmpl.replace(/\{(\w+)\}/g, (m2, k) => k in v ? String(v[k]) : m2);
-    plural2 = (tmpl, n, v = {}) => {
-      const [one3, other] = tmpl.split("|");
-      return fmt2(n === 1 ? one3 : other ?? one3, { n, ...v });
-    };
-    QUICK_KEY = "pk_quick_stamp";
-  }
-});
-
-// src/ui/islands/SidebarToggle.tsx
-function SidebarToggle() {
-  const [collapsed, setCollapsed] = (0, import_react9.useState)(false);
-  (0, import_react9.useEffect)(() => {
-    let v = false;
-    try {
-      v = localStorage.getItem("pk_sidebar") === "collapsed";
-    } catch {
-    }
-    setCollapsed(v);
-    document.documentElement.toggleAttribute("data-sidebar-collapsed", v);
-  }, []);
-  const toggle = () => {
-    const v = !collapsed;
-    setCollapsed(v);
-    document.documentElement.toggleAttribute("data-sidebar-collapsed", v);
-    try {
-      localStorage.setItem("pk_sidebar", v ? "collapsed" : "open");
-    } catch {
-    }
-  };
-  const Icon = collapsed ? LuPanelLeftOpen : LuPanelLeftClose;
-  return /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("button", { type: "button", onClick: toggle, className: "rounded-md p-1 text-muted-ink hover:bg-sand hover:text-ink", "aria-pressed": collapsed, "aria-label": collapsed ? "Expand sidebar" : "Collapse sidebar", children: /* @__PURE__ */ (0, import_jsx_runtime6.jsx)(Icon, { className: "h-4 w-4", "aria-hidden": "true" }) });
-}
-var import_react9, import_jsx_runtime6;
-var init_SidebarToggle = __esm({
-  "src/ui/islands/SidebarToggle.tsx"() {
-    "use strict";
-    import_react9 = __toESM(require_react(), 1);
-    init_lu();
-    import_jsx_runtime6 = __toESM(require_jsx_runtime(), 1);
-  }
-});
-
-// src/ui/islands/RewardPreview.tsx
-function RewardPreview({ formId, initial: initial2, s = EN }) {
-  const [v, setV] = (0, import_react10.useState)(initial2);
-  (0, import_react10.useEffect)(() => {
-    const form = document.getElementById(formId);
-    if (!form) return;
-    const read = () => {
-      const get = (n) => form.elements.namedItem(n)?.value ?? "";
-      setV({ name: get("name"), description: get("description"), icon: get("icon") || "gift", validity: get("validity_days"), cost: get("kind") === "points" ? get("points_cost") : "" });
-    };
-    form.addEventListener("input", read);
-    form.addEventListener("change", read);
-    return () => {
-      form.removeEventListener("input", read);
-      form.removeEventListener("change", read);
-    };
-  }, [formId]);
-  const Icon = ICONS[v.icon] ?? LuGift;
-  return /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("div", { className: "flex items-start gap-3.5 rounded-[14px] border border-terracotta/40 bg-paper p-4", children: [
-    /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("span", { className: "inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-terracotta-tint text-terracotta-ink", children: /* @__PURE__ */ (0, import_jsx_runtime7.jsx)(Icon, { className: "h-5 w-5", "aria-hidden": "true" }) }),
-    /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("div", { className: "min-w-0 flex-1", children: [
-      /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("p", { className: "text-[15.5px] font-semibold leading-snug", children: v.name || s.name }),
-      v.description && /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("p", { className: "mt-0.5 text-[14px] text-muted-ink", children: v.description }),
-      /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("p", { className: "mt-1 text-[13px] text-terracotta-ink", children: [
-        v.cost ? s.points.replace("{n}", v.cost) : s.ready,
-        v.validity ? s.valid.replace("{n}", v.validity) : ""
-      ] }),
-      /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("p", { className: "mt-2 text-[13px] text-muted-ink", children: s.tell })
-    ] })
-  ] });
-}
-var import_react10, import_jsx_runtime7, ICONS, EN;
-var init_RewardPreview = __esm({
-  "src/ui/islands/RewardPreview.tsx"() {
-    "use strict";
-    import_react10 = __toESM(require_react(), 1);
-    init_lu();
-    import_jsx_runtime7 = __toESM(require_jsx_runtime(), 1);
-    ICONS = { coffee: LuCoffee, cup: LuCupSoda, croissant: LuCroissant, cake: LuCake, gift: LuGift, percent: LuPercent, sparkles: LuSparkles, star: LuStar, heart: LuHeart };
-    EN = { name: "Reward name", points: "{n} points", ready: "Ready to redeem", valid: " \xB7 valid {n} days", tell: "Tell the staff you\u2019d like to use it, and show your card." };
-  }
-});
-
-// src/ui/islands/PrintButton.tsx
-function PrintButton({ label }) {
-  return /* @__PURE__ */ (0, import_jsx_runtime8.jsx)("button", { type: "button", className: "btn btn-primary", onClick: () => window.print(), children: label });
-}
-var import_jsx_runtime8;
-var init_PrintButton = __esm({
-  "src/ui/islands/PrintButton.tsx"() {
-    "use strict";
-    import_jsx_runtime8 = __toESM(require_jsx_runtime(), 1);
-  }
-});
-
-// src/ui/islands/ShowWhen.tsx
-function ShowWhen() {
-  (0, import_react11.useEffect)(() => {
-    const els = Array.from(document.querySelectorAll("[data-show-when]"));
-    const update = () => {
-      for (const el of els) {
-        const [field2, values] = (el.dataset.showWhen ?? "").split(":");
-        const form = el.closest("form") ?? document;
-        const inputs = Array.from(form.querySelectorAll(`[name="${field2}"]`));
-        let value = "";
-        for (const i of inputs) {
-          if (i instanceof HTMLInputElement && (i.type === "radio" || i.type === "checkbox")) {
-            if (i.checked) value = i.value;
-          } else value = i.value;
-        }
-        const show = values.split("|").includes(value);
-        el.hidden = !show;
-      }
-    };
-    update();
-    document.addEventListener("change", update);
-    return () => document.removeEventListener("change", update);
-  }, []);
-  return null;
-}
-var import_react11;
-var init_ShowWhen = __esm({
-  "src/ui/islands/ShowWhen.tsx"() {
-    "use strict";
-    import_react11 = __toESM(require_react(), 1);
-  }
-});
-
-// src/ui/islands/CafeScanner.tsx
-function CafeScanner({ labels, variant = "primary" }) {
-  const [open, setOpen] = (0, import_react12.useState)(false);
-  const [error, setError] = (0, import_react12.useState)(null);
-  return /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)("div", { className: "w-full", children: [
-    !open ? /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)("button", { type: "button", className: `btn ${variant === "primary" ? "btn-primary" : "btn-secondary"} w-full`, onClick: () => (setError(null), setOpen(true)), children: [
-      /* @__PURE__ */ (0, import_jsx_runtime9.jsx)(LuCamera, { className: "h-5 w-5", "aria-hidden": "true" }),
-      " ",
-      labels.open
-    ] }) : /* @__PURE__ */ (0, import_jsx_runtime9.jsx)(
-      ScannerView,
-      {
-        labels,
-        onClose: () => setOpen(false),
-        onCode: (raw) => {
-          const target = cafeTarget(raw);
-          if (target) {
-            window.location.href = target;
-            return;
-          }
-          setOpen(false);
-          setError(/\/t\/m\/|^PK1\./.test(raw) ? labels.memberCode : labels.notCafe);
-        }
-      }
-    ),
-    error && /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("p", { role: "alert", className: "mt-3 rounded-[12px] bg-warning-tint px-4 py-3 text-[14px] text-warning-ink", children: error })
-  ] });
-}
-function cafeTarget(raw) {
-  try {
-    const u = new URL(raw.trim(), window.location.origin);
-    if (u.origin !== window.location.origin) return null;
-    if (!/^\/c\/[a-z0-9-]+\/?$/.test(u.pathname)) return null;
-    return u.pathname + u.search;
-  } catch {
-    return null;
-  }
-}
-function ScannerView({ labels, onClose, onCode }) {
-  const { videoRef, problem, ready } = useQrScanner(onCode);
-  const message = problem === "denied" ? labels.denied : problem === "insecure" ? labels.insecure : problem === "nocamera" ? labels.nocamera : problem ? labels.unsupported : null;
-  return /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)("div", { children: [
-    message ? /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("p", { role: "alert", className: "rounded-[12px] bg-warning-tint px-4 py-3 text-[14px] text-warning-ink", children: message }) : /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)("div", { className: "relative overflow-hidden rounded-[16px] bg-coffee", children: [
-      /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("video", { ref: videoRef, className: "aspect-square w-full object-cover sm:aspect-[4/3]", muted: true, playsInline: true, autoPlay: true, "aria-label": labels.scanning }),
-      /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("div", { className: "pointer-events-none absolute inset-10 rounded-[18px] border-2 border-cream/80", "aria-hidden": "true" }),
-      /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("p", { className: "absolute inset-x-0 bottom-3 px-4 text-center text-[13.5px] text-cream", "aria-live": "polite", children: ready ? labels.scanning : labels.starting })
-    ] }),
-    /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)("button", { type: "button", className: "btn btn-secondary mt-3 w-full", onClick: onClose, children: [
-      /* @__PURE__ */ (0, import_jsx_runtime9.jsx)(LuX, { className: "h-4 w-4", "aria-hidden": "true" }),
-      " ",
-      labels.close
-    ] })
-  ] });
-}
-var import_react12, import_jsx_runtime9;
-var init_CafeScanner = __esm({
-  "src/ui/islands/CafeScanner.tsx"() {
-    "use strict";
-    import_react12 = __toESM(require_react(), 1);
-    init_lu();
-    init_useQrScanner();
-    import_jsx_runtime9 = __toESM(require_jsx_runtime(), 1);
-  }
-});
-
-// src/ui/islands/FillInput.tsx
-function FillInput({ target, label, options }) {
-  return /* @__PURE__ */ (0, import_jsx_runtime10.jsxs)("div", { className: "-mt-2 flex flex-wrap items-center gap-1.5", children: [
-    /* @__PURE__ */ (0, import_jsx_runtime10.jsx)("span", { className: "text-[13px] text-muted-ink", children: label }),
-    options.map((o) => /* @__PURE__ */ (0, import_jsx_runtime10.jsx)(
-      "button",
-      {
-        type: "button",
-        className: "rounded-full border border-beige-strong bg-paper px-2.5 py-1 text-[13px] hover:border-espresso",
-        onClick: () => {
-          const el = document.getElementById(target);
-          if (!el) return;
-          el.value = o;
-          el.focus();
-        },
-        children: o
-      },
-      o
-    ))
-  ] });
-}
-var import_jsx_runtime10;
-var init_FillInput = __esm({
-  "src/ui/islands/FillInput.tsx"() {
-    "use strict";
-    import_jsx_runtime10 = __toESM(require_jsx_runtime(), 1);
-  }
-});
-
-// src/ui/islands/ImagePicker.tsx
-function ImagePicker({ name, label, current: current2, maxSide = 1600, shape = "square", hint }) {
-  const input = (0, import_react13.useRef)(null);
-  const [preview, setPreview] = (0, import_react13.useState)(current2);
-  const [busy, setBusy] = (0, import_react13.useState)(false);
-  const onChange = async () => {
-    const el = input.current;
-    const file = el?.files?.[0];
-    if (!el || !file) return;
-    setBusy(true);
-    try {
-      const out = await shrink(file, maxSide);
-      if (out !== file && typeof DataTransfer !== "undefined") {
-        const dt = new DataTransfer();
-        dt.items.add(out);
-        el.files = dt.files;
-      }
-      const url = URL.createObjectURL(out);
-      setPreview(url);
-      document.dispatchEvent(new CustomEvent("brand-image", { detail: { field: name, url } }));
-    } finally {
-      setBusy(false);
-    }
-  };
-  return /* @__PURE__ */ (0, import_jsx_runtime11.jsxs)("div", { className: "flex items-center gap-4", children: [
-    /* @__PURE__ */ (0, import_jsx_runtime11.jsx)(
-      "span",
-      {
-        className: `flex shrink-0 items-center justify-center overflow-hidden rounded-[12px] border border-beige bg-sand ${shape === "wide" ? "h-16 w-28" : "h-16 w-16"}`,
-        "aria-hidden": "true",
-        children: preview ? /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("img", { src: preview, alt: "", className: "h-full w-full object-cover" }) : /* @__PURE__ */ (0, import_jsx_runtime11.jsx)(LuImagePlus, { className: "h-6 w-6 text-muted" })
-      }
-    ),
-    /* @__PURE__ */ (0, import_jsx_runtime11.jsxs)("span", { className: "min-w-0 flex-1", children: [
-      /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("input", { ref: input, id: name, name, type: "file", accept: "image/png,image/jpeg,image/webp", className: "block max-w-full text-[13.5px] text-muted-ink file:mr-3 file:cursor-pointer file:rounded-full file:border-0 file:bg-sand file:px-4 file:py-2 file:text-[13.5px] file:font-medium file:text-ink hover:file:bg-beige", onChange, "aria-label": label }),
-      /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("span", { className: "mt-1 block text-[12.5px] text-muted-ink", "aria-live": "polite", children: busy ? "\u2026" : hint })
-    ] })
-  ] });
-}
-async function shrink(file, maxSide) {
-  if (!/^image\/(png|jpeg|webp)$/.test(file.type)) return file;
-  const small = file.size <= 600 * 1024;
-  let bitmap;
-  try {
-    bitmap = await createImageBitmap(file);
-  } catch {
-    return file;
-  }
-  const w = bitmap.width;
-  const h = bitmap.height;
-  const scale2 = Math.min(1, maxSide / Math.max(w, h));
-  if (small && scale2 === 1) return file;
-  const canvas = document.createElement("canvas");
-  canvas.width = Math.round(w * scale2);
-  canvas.height = Math.round(h * scale2);
-  const ctx = canvas.getContext("2d");
-  if (!ctx) return file;
-  const keepPng = file.type === "image/png" && maxSide <= 800;
-  if (!keepPng) {
-    ctx.fillStyle = "#ffffff";
-    ctx.fillRect(0, 0, canvas.width, canvas.height);
-  }
-  ctx.drawImage(bitmap, 0, 0, canvas.width, canvas.height);
-  const type = keepPng ? "image/png" : "image/jpeg";
-  const blob = await new Promise((res) => canvas.toBlob(res, type, 0.84));
-  if (!blob) return file;
-  return new File([blob], file.name.replace(/\.\w+$/, keepPng ? ".png" : ".jpg"), { type });
-}
-var import_react13, import_jsx_runtime11;
-var init_ImagePicker = __esm({
-  "src/ui/islands/ImagePicker.tsx"() {
-    "use strict";
-    import_react13 = __toESM(require_react(), 1);
-    init_lu();
-    import_jsx_runtime11 = __toESM(require_jsx_runtime(), 1);
-  }
-});
-
 // ../../../opt/npm-tools/node_modules/clsx/dist/clsx.mjs
 function r(e) {
   var t, f, n = "";
@@ -24462,15 +23539,15 @@ var init_bundle_mjs = __esm({
       }
       return string;
     };
-    toValue = (mix3) => {
-      if (typeof mix3 === "string") {
-        return mix3;
+    toValue = (mix2) => {
+      if (typeof mix2 === "string") {
+        return mix2;
       }
       let resolvedValue;
       let string = "";
-      for (let k = 0; k < mix3.length; k++) {
-        if (mix3[k]) {
-          if (resolvedValue = toValue(mix3[k])) {
+      for (let k = 0; k < mix2.length; k++) {
+        if (mix2[k]) {
+          if (resolvedValue = toValue(mix2[k])) {
             string && (string += " ");
             string += resolvedValue;
           }
@@ -27397,6 +26474,1006 @@ var init_cn = __esm({
     "use strict";
     init_clsx();
     init_bundle_mjs();
+  }
+});
+
+// src/ui/islands/StaffTerminal.tsx
+function quickProgramme(m2) {
+  if (m2.vouchers.length > 0) return null;
+  const cards = m2.programmes.filter((p) => p.type === "stamps");
+  return cards.length === 1 ? cards[0] : null;
+}
+function awardSuccess(s, d, prog) {
+  const r2 = d.result;
+  const unit2 = r2.programmeType === "stamps" ? plural2(s.stampOne ?? "{n} stamp|{n} stamps", r2.credited) : `${r2.credited} ${s.points ?? "points"}`;
+  const lines = [fmt2(s.awarded, { n: unit2, programme: r2.programmeName })];
+  for (const b of r2.bonuses ?? []) lines.push(fmt2(s.bonusAdded, { campaign: b.campaignName, n: b.amount }));
+  for (const v of r2.vouchersIssued ?? []) lines.push(fmt2(s.unlocked, { reward: v.rewardName }));
+  for (const c of r2.challengeCompletions ?? []) lines.push(fmt2(s.challengeDone, { name: c.challengeName }));
+  if (r2.duplicate) lines.push(s.duplicate);
+  const after = d.member?.programmes?.find((x2) => x2.id === prog.id);
+  return {
+    title: s.success,
+    who: d.member?.shortName,
+    lines,
+    progress: after && after.type === "stamps" && after.stampsRequired ? { have: after.balance, need: after.stampsRequired } : void 0,
+    undo: r2.duplicate ? void 0 : { operationId: r2.operationId, memberId: r2.membershipId },
+    again: after && after.type === "stamps" ? after : void 0
+  };
+}
+function uuid() {
+  if (typeof crypto !== "undefined" && "randomUUID" in crypto) return crypto.randomUUID();
+  return "k" + Math.random().toString(36).slice(2) + Date.now().toString(36);
+}
+function CounterBand({ s, look, greeting, special, stats }) {
+  const fg = contrastText(look.primary);
+  const chip = look.secondary.toLowerCase() === look.primary.toLowerCase() ? mix(look.primary, "#ffffff", 0.25) : look.secondary;
+  const tiles = [
+    [s.statsStamps, stats.stamps],
+    [s.statsRewards, stats.rewards],
+    [s.statsCustomers, stats.customers]
+  ];
+  return /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("div", { style: { background: `linear-gradient(180deg, ${look.primary}, ${mix(look.primary, "#000000", 0.14)})`, color: fg }, children: /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("div", { className: "mx-auto max-w-[1100px] px-4 pb-6 pt-3", children: [
+    /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("div", { className: "flex flex-wrap items-center justify-between gap-3", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("h1", { className: "font-display text-[26px] font-semibold leading-tight tracking-[-0.02em] sm:text-[30px]", style: { color: fg }, children: greeting }),
+      special && /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("p", { className: "inline-flex max-w-full items-center gap-1.5 rounded-full px-3.5 py-1.5 text-[14px] font-semibold", style: { background: chip, color: contrastText(chip) }, children: [
+        /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(LuSparkles, { className: "h-4 w-4 shrink-0", "aria-hidden": "true" }),
+        /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("span", { className: "truncate", children: fmt2(s.todayOffer, { title: special }) })
+      ] })
+    ] }),
+    /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("dl", { className: "mt-4 grid grid-cols-3 gap-2.5", "aria-live": "polite", children: tiles.map(([label, value]) => /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("div", { className: "rounded-[16px] px-3.5 py-3 sm:px-4", style: { background: alpha(fg, 0.1) }, children: [
+      /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("dt", { className: "text-[12px] leading-snug opacity-80 sm:text-[12.5px]", children: label }),
+      /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("dd", { className: "font-display text-[28px] font-semibold leading-tight tnum sm:text-[32px]", children: value })
+    ] }, label)) })
+  ] }) });
+}
+function StaffTerminal({ s, csrf, currency, currencySymbol, initialMemberId, instructions, look, greeting, special, stats: initialStats }) {
+  const [stats, setStats] = (0, import_react8.useState)(initialStats);
+  const [pending, setPending] = (0, import_react8.useState)("undo");
+  const [member, setMember] = (0, import_react8.useState)(null);
+  const [code, setCode] = (0, import_react8.useState)("");
+  const [contact, setContact] = (0, import_react8.useState)("");
+  const [showContact, setShowContact] = (0, import_react8.useState)(false);
+  const [busy, setBusy] = (0, import_react8.useState)(false);
+  const [error, setError] = (0, import_react8.useState)(null);
+  const [action, setAction] = (0, import_react8.useState)(null);
+  const [success, setSuccess] = (0, import_react8.useState)(null);
+  const [notice, setNotice] = (0, import_react8.useState)(null);
+  const [quick, setQuick] = (0, import_react8.useState)(true);
+  const [recentFor, setRecentFor] = (0, import_react8.useState)(null);
+  const busyRef = (0, import_react8.useRef)(false);
+  const [recent, setRecent] = (0, import_react8.useState)([]);
+  const [scanning, setScanning] = (0, import_react8.useState)(false);
+  const [countdown, setCountdown] = (0, import_react8.useState)(0);
+  const codeRef = (0, import_react8.useRef)(null);
+  const api = async (path5, body) => {
+    const r2 = await fetch(path5, {
+      method: body ? "POST" : "GET",
+      headers: { accept: "application/json", "content-type": "application/json", "x-csrf-token": csrf },
+      body: body ? JSON.stringify(body) : void 0,
+      credentials: "same-origin"
+    });
+    let data = null;
+    try {
+      data = await r2.json();
+    } catch {
+    }
+    if (!r2.ok) {
+      const err = new Error(data?.error?.message ?? `Request failed (${r2.status})`);
+      err.code = data?.error?.code;
+      err.details = data?.error?.details;
+      throw err;
+    }
+    return data;
+  };
+  const loadRecent = () => api("/api/terminal/recent").then((d) => {
+    setRecent(d.items);
+    if (d.stats) setStats(d.stats);
+  }).catch(() => void 0);
+  (0, import_react8.useEffect)(() => {
+    try {
+      setQuick(localStorage.getItem(QUICK_KEY) !== "off");
+    } catch {
+    }
+    loadRecent();
+    if (initialMemberId) {
+      setBusy(true);
+      api(`/api/terminal/member/${initialMemberId}`).then((d) => setMember(d.member)).catch((e) => setError(e.message)).finally(() => setBusy(false));
+    }
+  }, []);
+  (0, import_react8.useEffect)(() => {
+    if (!success) return;
+    let n = 10;
+    setCountdown(n);
+    const t = setInterval(() => {
+      if (busyRef.current) return;
+      n -= 1;
+      setCountdown(n);
+      if (n <= 0) {
+        clearInterval(t);
+        reset();
+      }
+    }, 1e3);
+    return () => clearInterval(t);
+  }, [success]);
+  const reset = () => {
+    setMember(null);
+    setAction(null);
+    setSuccess(null);
+    setError(null);
+    setNotice(null);
+    setRecentFor(null);
+    setCode("");
+    setContact("");
+    setShowContact(false);
+    if (window.location.search) window.history.replaceState(null, "", "/terminal");
+    setTimeout(() => codeRef.current?.focus(), 50);
+  };
+  const toggleQuick = () => {
+    const next = !quick;
+    setQuick(next);
+    try {
+      localStorage.setItem(QUICK_KEY, next ? "on" : "off");
+    } catch {
+    }
+  };
+  const explain = (e) => e.code === "insufficient_balance" ? s.insufficient : navigator.onLine === false ? s.offline : fmt2(s.error, { message: e.message });
+  const stampNow = async (m2, prog, confirmSeparate = false) => {
+    busyRef.current = true;
+    setBusy(true);
+    setError(null);
+    setNotice(null);
+    try {
+      const d = await api("/api/terminal/award", {
+        membershipId: m2.id,
+        programmeId: prog.id,
+        quantity: 1,
+        currency,
+        confirmSeparatePurchase: confirmSeparate,
+        idempotencyKey: uuid()
+      });
+      setMember(d.member);
+      setSuccess(awardSuccess(s, d, prog));
+      loadRecent();
+    } catch (e) {
+      setSuccess(null);
+      setMember(m2);
+      if (e.code === "recent_award") {
+        setRecentFor(e.details?.secondsAgo ?? 0);
+        setAction({ kind: "award", prog });
+      } else setError(explain(e));
+    } finally {
+      busyRef.current = false;
+      setBusy(false);
+    }
+  };
+  const undo = async (u) => {
+    busyRef.current = true;
+    setBusy(true);
+    setError(null);
+    try {
+      const d = await api("/api/terminal/undo", { operationId: u.operationId, idempotencyKey: uuid() });
+      setSuccess(null);
+      setMember(d.member);
+      setNotice(fmt2(s.undoneBody, { name: d.member.shortName }));
+      loadRecent();
+    } catch (e) {
+      setError(e.code === "conflict" || e.code === "not_found" ? s.undoExpired : explain(e));
+    } finally {
+      busyRef.current = false;
+      setBusy(false);
+    }
+  };
+  const lookup = async (payload) => {
+    if (busyRef.current) return;
+    busyRef.current = true;
+    setBusy(true);
+    setError(null);
+    setNotice(null);
+    try {
+      const d = await api("/api/terminal/lookup", payload);
+      setScanning(false);
+      const m2 = d.member;
+      const prog = quick ? quickProgramme(m2) : null;
+      if (prog) {
+        busyRef.current = false;
+        await stampNow(m2, prog);
+        return;
+      }
+      setMember(m2);
+      if (quick && m2.vouchers.length > 0 && m2.programmes.some((p) => p.type === "stamps")) setNotice(s.rewardWaitingChoose);
+    } catch (e) {
+      setError(
+        e.code === "not_found" ? s.notFound : e.code === "invalid_token" || e.code === "token_expired" ? s.invalidCode : e.code === "other_cafe" ? s.otherCafe : navigator.onLine === false ? s.offline : fmt2(s.error, { message: e.message })
+      );
+    } finally {
+      busyRef.current = false;
+      setBusy(false);
+    }
+  };
+  const onSubmitCode = (e) => {
+    e.preventDefault();
+    const v = code.trim();
+    if (!v) return;
+    if (/PK1\./.test(v)) lookup({ token: v });
+    else lookup({ code: v });
+  };
+  const onSubmitContact = (e) => {
+    e.preventDefault();
+    if (contact.trim()) lookup({ contact: contact.trim() });
+  };
+  const onPrimary = contrastText(look.primary);
+  return /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)(import_jsx_runtime5.Fragment, { children: [
+    /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(CounterBand, { s, look, greeting, special, stats }),
+    /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("div", { className: "mx-auto grid max-w-[1100px] grid-cols-1 gap-5 px-4 py-5 lg:grid-cols-[1fr_340px]", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("div", { className: "min-w-0", children: [
+        success ? /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(
+          SuccessPanel,
+          {
+            s,
+            success,
+            countdown,
+            busy,
+            onNext: reset,
+            busyText: pending === "undo" ? s.undoing : s.saving,
+            onUndo: success.undo ? () => {
+              setPending("undo");
+              undo(success.undo);
+            } : void 0,
+            onAgain: success.again && member ? () => {
+              setPending("again");
+              stampNow(member, success.again, true);
+            } : void 0,
+            onOpen: success.undo && member ? () => setSuccess(null) : void 0
+          }
+        ) : member ? /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)(import_jsx_runtime5.Fragment, { children: [
+          notice && /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(InfoBox, { message: notice }),
+          /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(
+            MemberPanel,
+            {
+              s,
+              member,
+              quick,
+              busy,
+              currencySymbol,
+              onBack: reset,
+              onQuick: (p) => stampNow(member, p),
+              onAction: (a) => {
+                setError(null);
+                setRecentFor(null);
+                setAction(a);
+              }
+            }
+          )
+        ] }) : /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("div", { className: "card p-4 sm:p-5", children: [
+          scanning ? /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(Scanner, { s, onCode: (raw) => lookup({ token: raw, code: raw }), onClose: () => setScanning(false) }) : /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)(
+            "button",
+            {
+              type: "button",
+              className: "relative flex w-full flex-col items-center justify-center gap-3 overflow-hidden rounded-[22px] px-6 py-9 text-center transition-transform active:scale-[0.99] sm:py-12",
+              style: {
+                color: onPrimary,
+                background: `radial-gradient(90% 120% at 100% 0%, ${alpha(mix(look.primary, "#ffffff", 0.4), 0.45)}, transparent 60%), linear-gradient(160deg, ${mix(look.primary, "#ffffff", 0.06)}, ${mix(look.primary, "#000000", 0.2)})`,
+                boxShadow: `0 18px 34px -22px ${alpha(mix(look.primary, "#000000", 0.5), 0.9)}`
+              },
+              onClick: () => setScanning(true),
+              children: [
+                /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("span", { className: "flex h-20 w-20 items-center justify-center rounded-full sm:h-24 sm:w-24", style: { background: alpha(onPrimary, 0.14) }, children: /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(LuScanLine, { className: "h-10 w-10 sm:h-12 sm:w-12", "aria-hidden": "true" }) }),
+                /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("span", { className: "text-[21px] font-semibold leading-tight sm:text-[24px]", children: s.scan }),
+                /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("span", { className: "text-[14.5px] opacity-80", children: s.scanHint })
+              ]
+            }
+          ),
+          /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("form", { onSubmit: onSubmitCode, className: "mt-5 px-1", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("p", { className: "mb-2 flex items-center gap-3 text-[13px] text-muted-ink", "aria-hidden": "true", children: [
+              /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("span", { className: "h-px flex-1 bg-beige" }),
+              s.orCode,
+              /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("span", { className: "h-px flex-1 bg-beige" })
+            ] }),
+            /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("label", { htmlFor: "member-code", className: "label", children: s.manual }),
+            /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("div", { className: "flex gap-2", children: [
+              /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(
+                "input",
+                {
+                  id: "member-code",
+                  ref: codeRef,
+                  className: "input flex-1 text-[18px] uppercase tracking-[0.08em] placeholder:normal-case placeholder:tracking-normal",
+                  placeholder: s.manualPlaceholder,
+                  value: code,
+                  onChange: (e) => setCode(e.target.value),
+                  autoComplete: "off",
+                  autoCapitalize: "characters",
+                  spellCheck: false,
+                  inputMode: "text",
+                  autoFocus: true
+                }
+              ),
+              /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("button", { className: "btn btn-secondary", type: "submit", disabled: busy || !code.trim(), children: [
+                busy ? /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(LuLoaderCircle, { className: "h-5 w-5 animate-spin", "aria-hidden": "true" }) : /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(LuSearch, { className: "h-5 w-5", "aria-hidden": "true" }),
+                s.find
+              ] })
+            ] })
+          ] }),
+          /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(QuickToggle, { s, on: quick, onToggle: toggleQuick }),
+          showContact ? /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("form", { onSubmit: onSubmitContact, className: "mt-4", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("label", { htmlFor: "member-contact", className: "label", children: s.contactLookup }),
+            /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("div", { className: "flex gap-2", children: [
+              /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("input", { id: "member-contact", className: "input flex-1", placeholder: s.contactPlaceholder, value: contact, onChange: (e) => setContact(e.target.value), autoComplete: "off" }),
+              /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("button", { className: "btn btn-secondary", type: "submit", disabled: busy || !contact.trim(), children: s.find })
+            ] })
+          ] }) : /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("button", { type: "button", className: "mt-3 text-[14px] link", onClick: () => setShowContact(true), children: s.contactLookup }),
+          error && /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(ErrorBox, { message: error })
+        ] }),
+        (member || success) && error && !action && /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(ErrorBox, { message: error })
+      ] }),
+      /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("aside", { className: "grid content-start gap-4 sm:grid-cols-2 lg:grid-cols-1 [&>*:only-child]:sm:col-span-2 [&>*:only-child]:lg:col-span-1", children: [
+        instructions && /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("div", { className: "card p-4", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("h2", { className: "text-[14px] font-semibold", children: s.instructions }),
+          /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("p", { className: "mt-1 whitespace-pre-line text-[13.5px] text-muted-ink", children: instructions })
+        ] }),
+        /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("div", { className: "card", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("h2", { className: "px-4 pt-4 text-[14px] font-semibold", children: s.recent }),
+          recent.length === 0 ? /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("p", { className: "px-4 pb-4 pt-2 text-[13.5px] text-muted-ink", children: s.noRecent }) : /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("ul", { className: "divide-y divide-beige px-4 pb-2", children: recent.map((r2) => /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("li", { className: "flex items-center justify-between gap-3 py-2.5 text-[13.5px]", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("span", { className: "min-w-0", children: [
+              /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("span", { className: "block truncate font-medium", children: r2.who }),
+              /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("span", { className: "block truncate text-muted-ink", children: r2.label })
+            ] }),
+            /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("span", { className: "shrink-0 text-right", children: [
+              r2.delta !== 0 && /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("span", { className: `block font-semibold tnum ${r2.delta > 0 ? "text-success" : "text-terracotta-ink"}`, children: r2.delta > 0 ? `+${r2.delta}` : r2.delta }),
+              /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("span", { className: "block text-[12px] text-muted-ink tnum", children: r2.time })
+            ] })
+          ] }, r2.id)) })
+        ] })
+      ] }),
+      action && member && /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(
+        ConfirmSheet,
+        {
+          s,
+          member,
+          action,
+          currency,
+          currencySymbol,
+          api,
+          initialRecentSeconds: recentFor,
+          onClose: () => {
+            setAction(null);
+            setRecentFor(null);
+          },
+          onDone: (m2, result) => {
+            setMember(m2);
+            setAction(null);
+            setRecentFor(null);
+            setSuccess(result);
+            loadRecent();
+          }
+        }
+      )
+    ] })
+  ] });
+}
+function InfoBox({ message }) {
+  return /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("div", { role: "status", className: "mb-3 flex gap-2.5 rounded-[12px] border border-beige bg-cream px-4 py-3 text-[14.5px]", children: [
+    /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(LuInfo, { className: "mt-0.5 h-[18px] w-[18px] shrink-0 text-muted-ink", "aria-hidden": "true" }),
+    /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("span", { children: message })
+  ] });
+}
+function QuickToggle({ s, on, onToggle }) {
+  return /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("div", { className: "mt-4 flex items-center gap-3 rounded-[12px] border border-beige bg-cream px-3.5 py-3", children: [
+    /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(LuZap, { className: "h-5 w-5 shrink-0 text-terracotta-ink", "aria-hidden": "true" }),
+    /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("span", { className: "min-w-0 flex-1", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("span", { id: "quick-label", className: "block text-[14.5px] font-semibold", children: s.quickStamp }),
+      /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("span", { className: "block text-[13px] text-muted-ink", children: s.quickStampHelp })
+    ] }),
+    /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(
+      "button",
+      {
+        type: "button",
+        role: "switch",
+        "aria-checked": on,
+        "aria-labelledby": "quick-label",
+        onClick: onToggle,
+        className: `relative h-7 w-12 shrink-0 rounded-full transition-colors ${on ? "bg-espresso" : "bg-beige"}`,
+        children: /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("span", { className: `absolute top-1 h-5 w-5 rounded-full bg-paper shadow transition-[left] ${on ? "left-6" : "left-1"}` })
+      }
+    )
+  ] });
+}
+function ErrorBox({ message }) {
+  return /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("div", { role: "alert", className: "mt-4 flex gap-2.5 rounded-[12px] border border-error/25 bg-error-tint px-4 py-3 text-[14.5px]", children: [
+    /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(LuCircleAlert, { className: "mt-0.5 h-[18px] w-[18px] shrink-0 text-error", "aria-hidden": "true" }),
+    /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("span", { children: message })
+  ] });
+}
+function MemberPanel({ s, member, quick, busy, onBack, onAction, onQuick, currencySymbol }) {
+  return /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("div", { className: "card overflow-hidden", children: [
+    /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("div", { className: "flex items-center gap-3 border-b border-beige px-5 py-4", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("button", { type: "button", className: "btn btn-ghost btn-sm -ml-2", onClick: onBack, "aria-label": s.nextCustomer, children: /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(LuChevronLeft, { className: "h-5 w-5", "aria-hidden": "true" }) }),
+      /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("div", { className: "min-w-0 flex-1", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("p", { className: "text-[12.5px] text-muted-ink", children: s.member }),
+        /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("h2", { className: "truncate text-[22px] font-semibold leading-tight", children: member.shortName }),
+        /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("p", { className: "text-[13px] text-muted-ink", children: [
+          member.memberCode,
+          " \xB7 ",
+          plural2(s.visits, member.visitCount),
+          " \xB7 ",
+          member.lastVisitLabel ? fmt2(s.lastVisit, { when: member.lastVisitLabel }) : member.sinceLabel
+        ] })
+      ] })
+    ] }),
+    /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("div", { className: "space-y-3 p-5", children: [
+      member.programmes.map((p) => /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("div", { className: "flex flex-col gap-3 rounded-[14px] border border-beige bg-cream px-4 py-3.5 sm:flex-row sm:items-center", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("div", { className: "min-w-0 flex-1", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("p", { className: "text-[13px] text-muted-ink", children: p.name }),
+          p.type === "stamps" ? /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("div", { children: [
+            /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("p", { className: "text-[20px] font-semibold tnum", children: [
+              p.balance,
+              " / ",
+              p.stampsRequired
+            ] }),
+            /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("div", { className: "mt-1.5 flex gap-1", "aria-hidden": "true", children: Array.from({ length: p.stampsRequired ?? 0 }, (_, i) => /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("span", { className: `h-2.5 flex-1 rounded-full ${i < p.balance ? "bg-terracotta" : "bg-beige"}` }, i)) })
+          ] }) : /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("p", { className: "text-[20px] font-semibold tnum", children: [
+            p.balance,
+            " ",
+            /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("span", { className: "text-[14px] font-normal text-muted-ink", children: s.points ?? "points" })
+          ] })
+        ] }),
+        /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("div", { className: "flex shrink-0 flex-col items-stretch gap-1.5 sm:w-44", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)(
+            "button",
+            {
+              type: "button",
+              className: "btn btn-primary btn-lg",
+              disabled: busy,
+              onClick: () => quick && p.type === "stamps" ? onQuick(p) : onAction({ kind: "award", prog: p }),
+              children: [
+                busy && quick && p.type === "stamps" ? /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(LuLoaderCircle, { className: "h-5 w-5 animate-spin", "aria-hidden": "true" }) : p.type === "stamps" ? /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(LuStamp, { className: "h-5 w-5", "aria-hidden": "true" }) : /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(LuStar, { className: "h-5 w-5", "aria-hidden": "true" }),
+                p.type === "stamps" ? s.addStamp : s.addPoints
+              ]
+            }
+          ),
+          quick && p.type === "stamps" && /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("button", { type: "button", className: "text-center text-[13.5px] link", onClick: () => onAction({ kind: "award", prog: p }), children: s.moreOptions })
+        ] })
+      ] }, p.id)),
+      /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("div", { className: "pt-2", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("h3", { className: "text-[14px] font-semibold", children: s.rewardsHeld }),
+        member.vouchers.length === 0 ? /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("p", { className: "mt-1 text-[13.5px] text-muted-ink", children: s.noRewardsHeld }) : /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("ul", { className: "mt-2 space-y-2", children: member.vouchers.map((v) => /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("li", { className: "flex items-center gap-3 rounded-[12px] border border-terracotta/40 bg-paper px-3.5 py-2.5", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(LuGift, { className: "h-5 w-5 shrink-0 text-terracotta-ink", "aria-hidden": "true" }),
+          /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("span", { className: "min-w-0 flex-1", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("span", { className: "block truncate text-[15px] font-medium", children: v.name }),
+            v.expiresLabel && /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("span", { className: "block text-[12.5px] text-muted-ink", children: v.expiresLabel })
+          ] }),
+          /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("button", { type: "button", className: "btn btn-accent btn-sm", onClick: () => onAction({ kind: "voucher", voucher: v }), children: s.redeem })
+        ] }, v.id)) })
+      ] }),
+      member.programmes.filter((p) => p.type === "points" && p.catalogue.length).map((p) => /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("div", { className: "pt-2", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("h3", { className: "text-[14px] font-semibold", children: s.pointsRewards }),
+        /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("ul", { className: "mt-2 space-y-2", children: p.catalogue.map((r2) => {
+          const ok = p.balance >= r2.cost;
+          return /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("li", { className: "flex items-center gap-3 rounded-[12px] border border-beige bg-paper px-3.5 py-2.5", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("span", { className: "min-w-0 flex-1", children: [
+              /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("span", { className: "block truncate text-[15px] font-medium", children: r2.name }),
+              /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("span", { className: "block text-[12.5px] text-muted-ink tnum", children: [
+                r2.cost,
+                " ",
+                s.points ?? "points",
+                !ok && ` \xB7 ${fmt2(s.cannotAfford, { n: r2.cost - p.balance })}`
+              ] })
+            ] }),
+            /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("button", { type: "button", className: "btn btn-secondary btn-sm", disabled: !ok, onClick: () => onAction({ kind: "points", prog: p, reward: r2 }), children: s.redeem })
+          ] }, r2.id);
+        }) })
+      ] }, p.id)),
+      /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("span", { className: "hidden", children: currencySymbol })
+    ] })
+  ] });
+}
+function ConfirmSheet({ s, member, action, currency, currencySymbol, api, initialRecentSeconds, onClose, onDone }) {
+  const [key] = (0, import_react8.useState)(uuid);
+  const [qty, setQty] = (0, import_react8.useState)(1);
+  const [amount, setAmount] = (0, import_react8.useState)("");
+  const [reference, setReference] = (0, import_react8.useState)("");
+  const [promo, setPromo] = (0, import_react8.useState)(false);
+  const [busy, setBusy] = (0, import_react8.useState)(false);
+  const [error, setError] = (0, import_react8.useState)(null);
+  const [recentSeconds, setRecentSeconds] = (0, import_react8.useState)(initialRecentSeconds ?? null);
+  const firstRef = (0, import_react8.useRef)(null);
+  (0, import_react8.useEffect)(() => {
+    const onKey = (e) => e.key === "Escape" && !busy && onClose();
+    document.addEventListener("keydown", onKey);
+    return () => document.removeEventListener("keydown", onKey);
+  }, [busy, onClose]);
+  let title = "";
+  let preview = [];
+  let canConfirm = true;
+  if (action.kind === "award") {
+    const p2 = action.prog;
+    if (p2.type === "stamps") {
+      const after = p2.balance + qty;
+      title = p2.name;
+      preview = [fmt2(s.willAdd, { n: plural2(s.stampOne ?? "{n} stamp|{n} stamps", qty), programme: p2.name }), fmt2(s.balanceChange, { from: `${p2.balance}/${p2.stampsRequired}`, to: `${Math.min(after, p2.stampsRequired)}/${p2.stampsRequired}` })];
+      if (after >= (p2.stampsRequired ?? Infinity) && p2.cardRewardName) preview.push(fmt2(s.rewardUnlocks, { reward: p2.cardRewardName }));
+    } else {
+      title = p2.name;
+      let pts = 0;
+      if (p2.earnMode === "per_currency_unit") {
+        const minor = parseMoneyToMinor(amount);
+        pts = minor ? Math.floor(minor * (p2.pointsPerUnit ?? 1) / 100) : 0;
+        canConfirm = pts > 0;
+      } else pts = qty * (p2.pointsPerPurchase ?? 0);
+      preview = pts > 0 ? [fmt2(s.willAdd, { n: `${pts} ${s.points ?? "points"}`, programme: p2.name }), fmt2(s.balanceChange, { from: p2.balance, to: p2.balance + pts })] : [];
+    }
+    if (promo && !p2.allowWithOtherPromotions) canConfirm = false;
+  } else if (action.kind === "voucher") {
+    title = fmt2(s.redeemReward, { reward: action.voucher.name });
+    preview = [s.redeemVoucher];
+  } else {
+    title = fmt2(s.redeemReward, { reward: action.reward.name });
+    preview = [fmt2(s.redeemCost, { n: action.reward.cost, from: action.prog.balance, to: action.prog.balance - action.reward.cost })];
+  }
+  const submit = async (confirmSeparate = false) => {
+    if (busy) return;
+    setBusy(true);
+    setError(null);
+    try {
+      let d;
+      if (action.kind === "award") {
+        d = await api("/api/terminal/award", {
+          membershipId: member.id,
+          programmeId: action.prog.id,
+          quantity: qty,
+          amount: amount || void 0,
+          currency,
+          referenceId: reference.trim() || void 0,
+          usedOtherPromotion: promo,
+          confirmSeparatePurchase: confirmSeparate,
+          idempotencyKey: key
+        });
+        onDone(d.member, awardSuccess(s, d, action.prog));
+      } else if (action.kind === "voucher") {
+        d = await api("/api/terminal/redeem", { membershipId: member.id, kind: "voucher", customerRewardId: action.voucher.id, idempotencyKey: key });
+        onDone(d.member, { title: s.redeemedTitle, lines: [d.result.rewardName, ...d.result.duplicate ? [s.duplicate] : []], code: d.result.redemptionCode });
+      } else {
+        d = await api("/api/terminal/redeem", { membershipId: member.id, kind: "points", rewardId: action.reward.id, idempotencyKey: key });
+        onDone(d.member, {
+          title: s.redeemedTitle,
+          lines: [d.result.rewardName, fmt2(s.balanceChange, { from: action.prog.balance, to: d.result.balanceAfter }), ...d.result.duplicate ? [s.duplicate] : []],
+          code: d.result.redemptionCode
+        });
+      }
+    } catch (e) {
+      if (e.code === "recent_award") {
+        setRecentSeconds(e.details?.secondsAgo ?? 0);
+      } else if (e.code === "insufficient_balance") {
+        setError(s.insufficient);
+      } else if (navigator.onLine === false) {
+        setError(s.offline);
+      } else {
+        setError(fmt2(s.error, { message: e.message }));
+      }
+    } finally {
+      setBusy(false);
+    }
+  };
+  const p = action.kind === "award" ? action.prog : null;
+  const maxQty = p?.type === "stamps" ? p.maxStampsPerTransaction ?? 1 : 10;
+  return /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("div", { className: "fixed inset-0 z-50 flex items-end justify-center bg-coffee/45 p-0 sm:items-center sm:p-6", role: "dialog", "aria-modal": "true", "aria-labelledby": "confirm-title", children: /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("div", { className: "animate-sheet-up w-full max-w-[480px] rounded-t-[22px] bg-paper p-5 shadow-2xl sm:rounded-[22px] sm:p-6", style: { paddingBottom: "max(20px, env(safe-area-inset-bottom))" }, children: [
+    /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("div", { className: "flex items-start justify-between gap-3", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("div", { children: [
+        /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("p", { className: "text-[13px] text-muted-ink", children: member.shortName }),
+        /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("h2", { id: "confirm-title", className: "text-[20px] font-semibold", children: title })
+      ] }),
+      /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("button", { type: "button", className: "btn btn-ghost btn-sm -mr-2", onClick: onClose, disabled: busy, "aria-label": s.cancel ?? "Cancel", children: /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(LuX, { className: "h-5 w-5", "aria-hidden": "true" }) })
+    ] }),
+    p && /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("div", { className: "mt-4 space-y-4", children: [
+      p.type === "stamps" || p.earnMode === "per_purchase" ? maxQty > 1 && /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("div", { children: [
+        /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("p", { className: "label", children: p.type === "stamps" ? s.quantity : s.purchases }),
+        /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("div", { className: "flex items-center gap-3", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("button", { type: "button", className: "btn btn-secondary h-12 w-12 px-0", onClick: () => setQty((q) => Math.max(1, q - 1)), disabled: qty <= 1, "aria-label": "\u22121", children: /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(LuMinus, { className: "h-5 w-5", "aria-hidden": "true" }) }),
+          /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("span", { className: "w-10 text-center font-display text-[26px] font-semibold tnum", "aria-live": "polite", children: qty }),
+          /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("button", { type: "button", className: "btn btn-secondary h-12 w-12 px-0", onClick: () => setQty((q) => Math.min(maxQty, q + 1)), disabled: qty >= maxQty, "aria-label": "+1", children: /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(LuPlus, { className: "h-5 w-5", "aria-hidden": "true" }) })
+        ] })
+      ] }) : /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("div", { children: [
+        /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("label", { htmlFor: "amount", className: "label", children: fmt2(s.amount, { currency: currencySymbol }) }),
+        /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("input", { id: "amount", className: "input text-[20px] tnum", inputMode: "decimal", placeholder: "0.00", value: amount, onChange: (e) => setAmount(e.target.value), autoFocus: true, autoComplete: "off" })
+      ] }),
+      /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("div", { children: [
+        /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("label", { htmlFor: "reference", className: "label", children: [
+          s.reference,
+          " ",
+          /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("span", { className: "font-normal text-muted", children: [
+            "(",
+            s.optional ?? "optional",
+            ")"
+          ] })
+        ] }),
+        /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("input", { id: "reference", className: "input", value: reference, onChange: (e) => setReference(e.target.value), maxLength: 60, autoComplete: "off" }),
+        /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("p", { className: "hint", children: s.referenceHelp })
+      ] }),
+      /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("label", { className: "flex cursor-pointer items-start gap-3", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("input", { type: "checkbox", className: "checkbox mt-[3px]", checked: promo, onChange: (e) => setPromo(e.target.checked) }),
+        /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("span", { className: "text-[14.5px]", children: s.otherPromo })
+      ] }),
+      promo && !p.allowWithOtherPromotions && /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("p", { className: "rounded-[10px] bg-warning-tint px-3 py-2 text-[13.5px] text-warning-ink", children: s.otherPromoBlocked })
+    ] }),
+    preview.length > 0 && /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("div", { className: "mt-5 rounded-[14px] bg-cream px-4 py-3.5", children: preview.map((line, i) => /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("p", { className: i === 0 ? "text-[16px] font-semibold" : "mt-0.5 text-[14.5px] text-muted-ink tnum", children: line }, i)) }),
+    recentSeconds !== null ? /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("div", { className: "mt-5 rounded-[14px] border border-warning/40 bg-warning-tint p-4", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("p", { className: "text-[14.5px] text-ink", children: fmt2(s.recentConfirm, { n: recentSeconds }) }),
+      /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("div", { className: "mt-3 flex flex-col-reverse gap-2 sm:grid sm:grid-cols-2", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("button", { type: "button", className: "btn btn-secondary", onClick: onClose, disabled: busy, children: s.cancel ?? "Cancel" }),
+        /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("button", { type: "button", className: "btn btn-primary", onClick: () => submit(true), disabled: busy, children: s.yesSeparate })
+      ] })
+    ] }) : /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)(
+      "button",
+      {
+        ref: firstRef,
+        type: "button",
+        className: "btn btn-primary btn-lg mt-5 w-full text-[17px]",
+        style: { minHeight: 58 },
+        onClick: () => submit(false),
+        disabled: busy || !canConfirm,
+        children: [
+          busy && /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(LuLoaderCircle, { className: "h-5 w-5 animate-spin", "aria-hidden": "true" }),
+          action.kind === "award" ? s.confirmAward : s.confirmRedeem
+        ]
+      }
+    ),
+    error && /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(ErrorBox, { message: error })
+  ] }) });
+}
+function SuccessPanel({ s, success, countdown, busy, busyText, onNext, onUndo, onAgain, onOpen }) {
+  return /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("div", { className: "card px-6 py-9 text-center", role: "status", "aria-live": "polite", children: [
+    /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("span", { className: "mx-auto flex h-20 w-20 items-center justify-center rounded-full bg-success text-white animate-stamp-in", children: /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(LuCheck, { className: "h-10 w-10", "aria-hidden": "true" }) }),
+    success.who && /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("p", { className: "mt-4 text-[15px] text-muted-ink", children: success.who }),
+    /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("h2", { className: `${success.who ? "mt-0.5" : "mt-4"} text-[26px] font-semibold`, children: success.title }),
+    /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("ul", { className: "mt-2 space-y-1", children: success.lines.map((l, i) => /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("li", { className: i === 0 ? "text-[17px] font-medium" : "text-[15px] text-muted-ink", children: l }, i)) }),
+    success.progress && /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("div", { className: "mx-auto mt-4 max-w-xs", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("div", { className: "flex gap-1", "aria-hidden": "true", children: Array.from({ length: success.progress.need }, (_, i) => /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("span", { className: `h-2.5 flex-1 rounded-full ${i < success.progress.have ? "bg-terracotta" : "bg-beige"}` }, i)) }),
+      /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("p", { className: "mt-1.5 text-[13.5px] text-muted-ink tnum", children: fmt2(s.stampProgress, { have: success.progress.have, need: success.progress.need }) })
+    ] }),
+    success.code && /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("p", { className: "mt-4 text-[13px] text-muted-ink", children: [
+      s.redemptionCode,
+      ": ",
+      /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("span", { className: "font-semibold tracking-[0.08em] text-ink", children: success.code })
+    ] }),
+    /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("button", { type: "button", className: "btn btn-primary btn-lg mt-7 w-full max-w-xs", onClick: onNext, autoFocus: true, disabled: busy, children: s.nextCustomer }),
+    (onUndo || onAgain) && /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("div", { className: "mx-auto mt-3 grid w-full max-w-xs grid-cols-2 gap-2", children: [
+      onUndo && /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("button", { type: "button", className: "btn btn-secondary", onClick: onUndo, disabled: busy, children: [
+        /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(LuUndo2, { className: "h-[18px] w-[18px] shrink-0", "aria-hidden": "true" }),
+        " ",
+        s.undo
+      ] }),
+      onAgain && /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("button", { type: "button", className: `btn btn-secondary ${onUndo ? "" : "col-span-2"}`, onClick: onAgain, disabled: busy, children: [
+        /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(LuPlus, { className: "h-[18px] w-[18px] shrink-0", "aria-hidden": "true" }),
+        " ",
+        s.oneMore
+      ] })
+    ] }),
+    onOpen && /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("button", { type: "button", className: "mt-3 text-[14px] link", onClick: onOpen, disabled: busy, children: s.openCard }),
+    /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("p", { className: "mt-3 text-[13px] text-muted-ink", children: busy ? busyText : fmt2(s.resetIn, { n: countdown }) })
+  ] });
+}
+function Scanner({ s, onCode, onClose }) {
+  const { videoRef, problem, ready } = useQrScanner(onCode);
+  const message = problem === "denied" ? s.cameraDenied : problem === "insecure" ? s.cameraInsecure : problem === "nocamera" ? s.cameraMissing : problem ? s.cameraUnsupported : null;
+  return /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("div", { children: [
+    message ? /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("div", { role: "alert", className: "rounded-[12px] bg-warning-tint px-4 py-3 text-[14.5px] text-warning-ink", children: message }) : /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("div", { className: "relative overflow-hidden rounded-[14px] bg-coffee", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("video", { ref: videoRef, className: "aspect-[4/3] w-full object-cover", muted: true, playsInline: true, autoPlay: true, "aria-label": s.scanning }),
+      /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("div", { className: "pointer-events-none absolute inset-8 rounded-[18px] border-2 border-cream/80", "aria-hidden": "true" }),
+      /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("p", { className: "absolute inset-x-0 bottom-3 text-center text-[13.5px] text-cream", "aria-live": "polite", children: ready ? s.scanning : s.cameraStarting })
+    ] }),
+    /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("button", { type: "button", className: "btn btn-secondary mt-3 w-full", onClick: onClose, children: s.stopScan })
+  ] });
+}
+var import_react8, import_jsx_runtime5, fmt2, plural2, QUICK_KEY;
+var init_StaffTerminal = __esm({
+  "src/ui/islands/StaffTerminal.tsx"() {
+    "use strict";
+    import_react8 = __toESM(require_react(), 1);
+    init_useQrScanner();
+    init_lu();
+    init_format();
+    init_cn();
+    import_jsx_runtime5 = __toESM(require_jsx_runtime(), 1);
+    fmt2 = (tmpl, v) => tmpl.replace(/\{(\w+)\}/g, (m2, k) => k in v ? String(v[k]) : m2);
+    plural2 = (tmpl, n, v = {}) => {
+      const [one3, other] = tmpl.split("|");
+      return fmt2(n === 1 ? one3 : other ?? one3, { n, ...v });
+    };
+    QUICK_KEY = "pk_quick_stamp";
+  }
+});
+
+// src/ui/islands/SidebarToggle.tsx
+function SidebarToggle() {
+  const [collapsed, setCollapsed] = (0, import_react9.useState)(false);
+  (0, import_react9.useEffect)(() => {
+    let v = false;
+    try {
+      v = localStorage.getItem("pk_sidebar") === "collapsed";
+    } catch {
+    }
+    setCollapsed(v);
+    document.documentElement.toggleAttribute("data-sidebar-collapsed", v);
+  }, []);
+  const toggle = () => {
+    const v = !collapsed;
+    setCollapsed(v);
+    document.documentElement.toggleAttribute("data-sidebar-collapsed", v);
+    try {
+      localStorage.setItem("pk_sidebar", v ? "collapsed" : "open");
+    } catch {
+    }
+  };
+  const Icon = collapsed ? LuPanelLeftOpen : LuPanelLeftClose;
+  return /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("button", { type: "button", onClick: toggle, className: "rounded-md p-1 text-muted-ink hover:bg-sand hover:text-ink", "aria-pressed": collapsed, "aria-label": collapsed ? "Expand sidebar" : "Collapse sidebar", children: /* @__PURE__ */ (0, import_jsx_runtime6.jsx)(Icon, { className: "h-4 w-4", "aria-hidden": "true" }) });
+}
+var import_react9, import_jsx_runtime6;
+var init_SidebarToggle = __esm({
+  "src/ui/islands/SidebarToggle.tsx"() {
+    "use strict";
+    import_react9 = __toESM(require_react(), 1);
+    init_lu();
+    import_jsx_runtime6 = __toESM(require_jsx_runtime(), 1);
+  }
+});
+
+// src/ui/islands/RewardPreview.tsx
+function RewardPreview({ formId, initial: initial2, s = EN }) {
+  const [v, setV] = (0, import_react10.useState)(initial2);
+  (0, import_react10.useEffect)(() => {
+    const form = document.getElementById(formId);
+    if (!form) return;
+    const read = () => {
+      const get = (n) => form.elements.namedItem(n)?.value ?? "";
+      setV({ name: get("name"), description: get("description"), icon: get("icon") || "gift", validity: get("validity_days"), cost: get("kind") === "points" ? get("points_cost") : "" });
+    };
+    form.addEventListener("input", read);
+    form.addEventListener("change", read);
+    return () => {
+      form.removeEventListener("input", read);
+      form.removeEventListener("change", read);
+    };
+  }, [formId]);
+  const Icon = ICONS[v.icon] ?? LuGift;
+  return /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("div", { className: "flex items-start gap-3.5 rounded-[14px] border border-terracotta/40 bg-paper p-4", children: [
+    /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("span", { className: "inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-terracotta-tint text-terracotta-ink", children: /* @__PURE__ */ (0, import_jsx_runtime7.jsx)(Icon, { className: "h-5 w-5", "aria-hidden": "true" }) }),
+    /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("div", { className: "min-w-0 flex-1", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("p", { className: "text-[15.5px] font-semibold leading-snug", children: v.name || s.name }),
+      v.description && /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("p", { className: "mt-0.5 text-[14px] text-muted-ink", children: v.description }),
+      /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("p", { className: "mt-1 text-[13px] text-terracotta-ink", children: [
+        v.cost ? s.points.replace("{n}", v.cost) : s.ready,
+        v.validity ? s.valid.replace("{n}", v.validity) : ""
+      ] }),
+      /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("p", { className: "mt-2 text-[13px] text-muted-ink", children: s.tell })
+    ] })
+  ] });
+}
+var import_react10, import_jsx_runtime7, ICONS, EN;
+var init_RewardPreview = __esm({
+  "src/ui/islands/RewardPreview.tsx"() {
+    "use strict";
+    import_react10 = __toESM(require_react(), 1);
+    init_lu();
+    import_jsx_runtime7 = __toESM(require_jsx_runtime(), 1);
+    ICONS = { coffee: LuCoffee, cup: LuCupSoda, croissant: LuCroissant, cake: LuCake, gift: LuGift, percent: LuPercent, sparkles: LuSparkles, star: LuStar, heart: LuHeart };
+    EN = { name: "Reward name", points: "{n} points", ready: "Ready to redeem", valid: " \xB7 valid {n} days", tell: "Tell the staff you\u2019d like to use it, and show your card." };
+  }
+});
+
+// src/ui/islands/PrintButton.tsx
+function PrintButton({ label }) {
+  return /* @__PURE__ */ (0, import_jsx_runtime8.jsx)("button", { type: "button", className: "btn btn-primary", onClick: () => window.print(), children: label });
+}
+var import_jsx_runtime8;
+var init_PrintButton = __esm({
+  "src/ui/islands/PrintButton.tsx"() {
+    "use strict";
+    import_jsx_runtime8 = __toESM(require_jsx_runtime(), 1);
+  }
+});
+
+// src/ui/islands/ShowWhen.tsx
+function ShowWhen() {
+  (0, import_react11.useEffect)(() => {
+    const els = Array.from(document.querySelectorAll("[data-show-when]"));
+    const update = () => {
+      for (const el of els) {
+        const [field2, values] = (el.dataset.showWhen ?? "").split(":");
+        const form = el.closest("form") ?? document;
+        const inputs = Array.from(form.querySelectorAll(`[name="${field2}"]`));
+        let value = "";
+        for (const i of inputs) {
+          if (i instanceof HTMLInputElement && (i.type === "radio" || i.type === "checkbox")) {
+            if (i.checked) value = i.value;
+          } else value = i.value;
+        }
+        const show = values.split("|").includes(value);
+        el.hidden = !show;
+      }
+    };
+    update();
+    document.addEventListener("change", update);
+    return () => document.removeEventListener("change", update);
+  }, []);
+  return null;
+}
+var import_react11;
+var init_ShowWhen = __esm({
+  "src/ui/islands/ShowWhen.tsx"() {
+    "use strict";
+    import_react11 = __toESM(require_react(), 1);
+  }
+});
+
+// src/ui/islands/CafeScanner.tsx
+function CafeScanner({ labels, variant = "primary" }) {
+  const [open, setOpen] = (0, import_react12.useState)(false);
+  const [error, setError] = (0, import_react12.useState)(null);
+  return /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)("div", { className: "w-full", children: [
+    !open ? /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)("button", { type: "button", className: `btn ${variant === "primary" ? "btn-primary" : "btn-secondary"} w-full`, onClick: () => (setError(null), setOpen(true)), children: [
+      /* @__PURE__ */ (0, import_jsx_runtime9.jsx)(LuCamera, { className: "h-5 w-5", "aria-hidden": "true" }),
+      " ",
+      labels.open
+    ] }) : /* @__PURE__ */ (0, import_jsx_runtime9.jsx)(
+      ScannerView,
+      {
+        labels,
+        onClose: () => setOpen(false),
+        onCode: (raw) => {
+          const target = cafeTarget(raw);
+          if (target) {
+            window.location.href = target;
+            return;
+          }
+          setOpen(false);
+          setError(/\/t\/m\/|^PK1\./.test(raw) ? labels.memberCode : labels.notCafe);
+        }
+      }
+    ),
+    error && /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("p", { role: "alert", className: "mt-3 rounded-[12px] bg-warning-tint px-4 py-3 text-[14px] text-warning-ink", children: error })
+  ] });
+}
+function cafeTarget(raw) {
+  try {
+    const u = new URL(raw.trim(), window.location.origin);
+    if (u.origin !== window.location.origin) return null;
+    if (!/^\/c\/[a-z0-9-]+\/?$/.test(u.pathname)) return null;
+    return u.pathname + u.search;
+  } catch {
+    return null;
+  }
+}
+function ScannerView({ labels, onClose, onCode }) {
+  const { videoRef, problem, ready } = useQrScanner(onCode);
+  const message = problem === "denied" ? labels.denied : problem === "insecure" ? labels.insecure : problem === "nocamera" ? labels.nocamera : problem ? labels.unsupported : null;
+  return /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)("div", { children: [
+    message ? /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("p", { role: "alert", className: "rounded-[12px] bg-warning-tint px-4 py-3 text-[14px] text-warning-ink", children: message }) : /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)("div", { className: "relative overflow-hidden rounded-[16px] bg-coffee", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("video", { ref: videoRef, className: "aspect-square w-full object-cover sm:aspect-[4/3]", muted: true, playsInline: true, autoPlay: true, "aria-label": labels.scanning }),
+      /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("div", { className: "pointer-events-none absolute inset-10 rounded-[18px] border-2 border-cream/80", "aria-hidden": "true" }),
+      /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("p", { className: "absolute inset-x-0 bottom-3 px-4 text-center text-[13.5px] text-cream", "aria-live": "polite", children: ready ? labels.scanning : labels.starting })
+    ] }),
+    /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)("button", { type: "button", className: "btn btn-secondary mt-3 w-full", onClick: onClose, children: [
+      /* @__PURE__ */ (0, import_jsx_runtime9.jsx)(LuX, { className: "h-4 w-4", "aria-hidden": "true" }),
+      " ",
+      labels.close
+    ] })
+  ] });
+}
+var import_react12, import_jsx_runtime9;
+var init_CafeScanner = __esm({
+  "src/ui/islands/CafeScanner.tsx"() {
+    "use strict";
+    import_react12 = __toESM(require_react(), 1);
+    init_lu();
+    init_useQrScanner();
+    import_jsx_runtime9 = __toESM(require_jsx_runtime(), 1);
+  }
+});
+
+// src/ui/islands/FillInput.tsx
+function FillInput({ target, label, options }) {
+  return /* @__PURE__ */ (0, import_jsx_runtime10.jsxs)("div", { className: "-mt-2 flex flex-wrap items-center gap-1.5", children: [
+    /* @__PURE__ */ (0, import_jsx_runtime10.jsx)("span", { className: "text-[13px] text-muted-ink", children: label }),
+    options.map((o) => /* @__PURE__ */ (0, import_jsx_runtime10.jsx)(
+      "button",
+      {
+        type: "button",
+        className: "rounded-full border border-beige-strong bg-paper px-2.5 py-1 text-[13px] hover:border-espresso",
+        onClick: () => {
+          const el = document.getElementById(target);
+          if (!el) return;
+          el.value = o;
+          el.focus();
+        },
+        children: o
+      },
+      o
+    ))
+  ] });
+}
+var import_jsx_runtime10;
+var init_FillInput = __esm({
+  "src/ui/islands/FillInput.tsx"() {
+    "use strict";
+    import_jsx_runtime10 = __toESM(require_jsx_runtime(), 1);
+  }
+});
+
+// src/ui/islands/ImagePicker.tsx
+function ImagePicker({ name, label, current: current2, maxSide = 1600, shape = "square", hint }) {
+  const input = (0, import_react13.useRef)(null);
+  const [preview, setPreview] = (0, import_react13.useState)(current2);
+  const [busy, setBusy] = (0, import_react13.useState)(false);
+  const onChange = async () => {
+    const el = input.current;
+    const file = el?.files?.[0];
+    if (!el || !file) return;
+    setBusy(true);
+    try {
+      const out = await shrink(file, maxSide);
+      if (out !== file && typeof DataTransfer !== "undefined") {
+        const dt = new DataTransfer();
+        dt.items.add(out);
+        el.files = dt.files;
+      }
+      const url = URL.createObjectURL(out);
+      setPreview(url);
+      document.dispatchEvent(new CustomEvent("brand-image", { detail: { field: name, url } }));
+    } finally {
+      setBusy(false);
+    }
+  };
+  return /* @__PURE__ */ (0, import_jsx_runtime11.jsxs)("div", { className: "flex items-center gap-4", children: [
+    /* @__PURE__ */ (0, import_jsx_runtime11.jsx)(
+      "span",
+      {
+        className: `flex shrink-0 items-center justify-center overflow-hidden rounded-[12px] border border-beige bg-sand ${shape === "wide" ? "h-16 w-28" : "h-16 w-16"}`,
+        "aria-hidden": "true",
+        children: preview ? /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("img", { src: preview, alt: "", className: "h-full w-full object-cover" }) : /* @__PURE__ */ (0, import_jsx_runtime11.jsx)(LuImagePlus, { className: "h-6 w-6 text-muted" })
+      }
+    ),
+    /* @__PURE__ */ (0, import_jsx_runtime11.jsxs)("span", { className: "min-w-0 flex-1", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("input", { ref: input, id: name, name, type: "file", accept: "image/png,image/jpeg,image/webp", className: "block max-w-full text-[13.5px] text-muted-ink file:mr-3 file:cursor-pointer file:rounded-full file:border-0 file:bg-sand file:px-4 file:py-2 file:text-[13.5px] file:font-medium file:text-ink hover:file:bg-beige", onChange, "aria-label": label }),
+      /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("span", { className: "mt-1 block text-[12.5px] text-muted-ink", "aria-live": "polite", children: busy ? "\u2026" : hint })
+    ] })
+  ] });
+}
+async function shrink(file, maxSide) {
+  if (!/^image\/(png|jpeg|webp)$/.test(file.type)) return file;
+  const small = file.size <= 600 * 1024;
+  let bitmap;
+  try {
+    bitmap = await createImageBitmap(file);
+  } catch {
+    return file;
+  }
+  const w = bitmap.width;
+  const h = bitmap.height;
+  const scale2 = Math.min(1, maxSide / Math.max(w, h));
+  if (small && scale2 === 1) return file;
+  const canvas = document.createElement("canvas");
+  canvas.width = Math.round(w * scale2);
+  canvas.height = Math.round(h * scale2);
+  const ctx = canvas.getContext("2d");
+  if (!ctx) return file;
+  const keepPng = file.type === "image/png" && maxSide <= 800;
+  if (!keepPng) {
+    ctx.fillStyle = "#ffffff";
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
+  }
+  ctx.drawImage(bitmap, 0, 0, canvas.width, canvas.height);
+  const type = keepPng ? "image/png" : "image/jpeg";
+  const blob = await new Promise((res) => canvas.toBlob(res, type, 0.84));
+  if (!blob) return file;
+  return new File([blob], file.name.replace(/\.\w+$/, keepPng ? ".png" : ".jpg"), { type });
+}
+var import_react13, import_jsx_runtime11;
+var init_ImagePicker = __esm({
+  "src/ui/islands/ImagePicker.tsx"() {
+    "use strict";
+    import_react13 = __toESM(require_react(), 1);
+    init_lu();
+    import_jsx_runtime11 = __toESM(require_jsx_runtime(), 1);
   }
 });
 
@@ -31775,7 +31852,12 @@ var init_menu = __esm({
 });
 
 // src/ui/layouts/WalletLayout.tsx
-function WalletLayout({ cafe, tab, children, showTabs = true, referralsOn = true }) {
+function stageColour(cafe) {
+  if (cafe.layout === "banner") return mix(cafe.primaryColour, "#1c1412", 0.55);
+  if (cafe.layout === "minimal") return "#FFFDF9";
+  return cafe.primaryColour;
+}
+function WalletLayout({ cafe, tab, children, showTabs = true, referralsOn = true, stage }) {
   const { t } = usePage();
   const base = `/wallet/${cafe.slug}`;
   const tabs = [
@@ -31785,7 +31867,7 @@ function WalletLayout({ cafe, tab, children, showTabs = true, referralsOn = true
     { key: "activity", href: `${base}/activity`, label: t.wallet.tabs.activity, Icon: LuActivity },
     ...referralsOn ? [{ key: "refer", href: `${base}/refer`, label: t.wallet.tabs.refer, Icon: LuUserPlus }] : []
   ];
-  return /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("div", { className: "min-h-screen bg-cream pb-24", children: [
+  return /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("div", { className: "min-h-screen bg-sand pb-24", children: [
     cafe.isDemo && /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(DemoBanner, {}),
     /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(WorkBar, {}),
     /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(
@@ -31798,7 +31880,18 @@ function WalletLayout({ cafe, tab, children, showTabs = true, referralsOn = true
         right: /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("a", { href: "/account", className: cn("flex h-10 w-10 shrink-0 items-center justify-center rounded-full", lightHeader(cafe) ? "bg-sand hover:bg-beige" : "bg-white/15 hover:bg-white/25"), "aria-label": t.account.title, children: /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(LuUser, { className: "h-5 w-5", "aria-hidden": "true" }) })
       }
     ),
-    /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("main", { className: "mx-auto max-w-[520px] px-4 pt-5", children }),
+    stage && /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(
+      "div",
+      {
+        className: "relative",
+        style: {
+          color: contrastText(stageColour(cafe)),
+          background: `linear-gradient(180deg, ${stageColour(cafe)} 0px, ${mix(stageColour(cafe), "#000000", cafe.layout === "minimal" ? 0 : 0.12)} calc(100% - 104px), transparent calc(100% - 104px))`
+        },
+        children: /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("div", { className: "mx-auto max-w-[520px] px-4 pt-3", children: stage })
+      }
+    ),
+    /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("main", { className: cn("mx-auto max-w-[520px] px-4", stage ? "pt-3" : "pt-5"), children }),
     showTabs && /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("nav", { className: "fixed inset-x-0 bottom-0 z-20 border-t border-beige/70 bg-paper/85 backdrop-blur-xl backdrop-saturate-150", style: { paddingBottom: "env(safe-area-inset-bottom)" }, "aria-label": "Card sections", children: /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("div", { className: "mx-auto flex max-w-[520px] px-1", children: tabs.map(({ key, href, label, Icon }) => /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)(
       "a",
       {
@@ -31861,7 +31954,8 @@ function Pass({ colours, labelledBy, children }) {
       style: {
         color: fg,
         background: `radial-gradient(120% 80% at 100% 0%, ${alpha(mix(colours.primary, "#ffffff", 0.35), 0.55)} 0%, transparent 60%), linear-gradient(165deg, ${mix(colours.primary, "#ffffff", 0.08)} 0%, ${colours.primary} 45%, ${mix(colours.primary, "#000000", 0.22)} 100%)`,
-        boxShadow: `0 1px 0 rgba(255,255,255,0.12) inset, 0 22px 40px -20px ${alpha(mix(colours.primary, "#000000", 0.4), 0.75)}, 0 2px 6px rgba(36,25,22,0.12)`
+        // a fine light edge keeps the card readable when it sits on a band of the same colour
+        boxShadow: `0 0 0 1px rgba(255,255,255,0.12) inset, 0 1px 0 rgba(255,255,255,0.16) inset, 0 22px 40px -20px ${alpha(mix(colours.primary, "#000000", 0.4), 0.75)}, 0 2px 6px rgba(36,25,22,0.12)`
       },
       children: [
         /* @__PURE__ */ (0, import_jsx_runtime33.jsx)("div", { "aria-hidden": "true", className: "pointer-events-none absolute inset-0 opacity-[0.06]", style: { backgroundImage: "radial-gradient(currentColor 1px, transparent 1.2px)", backgroundSize: "12px 12px" } }),
@@ -31972,36 +32066,6 @@ function VoucherCard({ v, tz, compact }) {
     ] })
   ] });
 }
-function ChallengeCard({ c, tz }) {
-  const { t, locale: locale2 } = usePage();
-  const unit2 = c.ruleType === "distinct_days" ? t.wallet.challengeDays : t.wallet.challengeVisits;
-  const period = c.period === "week" ? t.wallet.periodWeek : c.period === "month" ? t.wallet.periodMonth : t.wallet.periodCampaign;
-  return /* @__PURE__ */ (0, import_jsx_runtime33.jsxs)("section", { className: "card p-5", children: [
-    /* @__PURE__ */ (0, import_jsx_runtime33.jsxs)("div", { className: "flex items-start gap-3", children: [
-      /* @__PURE__ */ (0, import_jsx_runtime33.jsx)("span", { className: "flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-sage-tint text-sage-ink", children: /* @__PURE__ */ (0, import_jsx_runtime33.jsx)(LuTrophy, { className: "h-5 w-5", "aria-hidden": "true" }) }),
-      /* @__PURE__ */ (0, import_jsx_runtime33.jsxs)("div", { className: "min-w-0 flex-1", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime33.jsx)("p", { className: "text-[12.5px] font-medium text-sage-ink", children: t.wallet.challengeTitle }),
-        /* @__PURE__ */ (0, import_jsx_runtime33.jsx)("h3", { className: "text-[16px] font-semibold leading-snug", children: c.name }),
-        c.description && /* @__PURE__ */ (0, import_jsx_runtime33.jsx)("p", { className: "mt-0.5 text-[14px] text-muted-ink", children: c.description })
-      ] })
-    ] }),
-    /* @__PURE__ */ (0, import_jsx_runtime33.jsx)("div", { className: "mt-4 flex gap-1.5", "aria-hidden": "true", children: Array.from({ length: c.required }, (_, i) => /* @__PURE__ */ (0, import_jsx_runtime33.jsx)("span", { className: cn("h-2 flex-1 rounded-full", i < c.progress ? "bg-sage" : "bg-beige") }, i)) }),
-    /* @__PURE__ */ (0, import_jsx_runtime33.jsxs)("p", { className: "mt-2.5 text-[14px]", children: [
-      /* @__PURE__ */ (0, import_jsx_runtime33.jsxs)("span", { className: "font-semibold tnum", children: [
-        c.progress,
-        " / ",
-        c.required
-      ] }),
-      " ",
-      unit2,
-      " ",
-      period,
-      " \u2192 ",
-      c.rewardLabel
-    ] }),
-    /* @__PURE__ */ (0, import_jsx_runtime33.jsx)("p", { className: "mt-1 text-[12.5px] text-muted-ink", children: c.completedThisPeriod ? t.wallet.challengeDone : fmt(t.wallet.challengeEnds, { date: dateShort(c.endDate, tz, locale2) }) })
-  ] });
-}
 function offerWhen(o, locale2) {
   const days = o.weekdays?.length && o.weekdays.length < 7 ? o.weekdays.map((d) => (locale2 === "tr" ? WEEKDAY_TR : WEEKDAY_EN)[d - 1]).join(", ") : null;
   const time = o.startTime || o.endTime ? `${o.startTime ?? "00:00"}\u2013${o.endTime ?? "24:00"}` : null;
@@ -32084,27 +32148,31 @@ function ProgrammeSummary({ p, currency }) {
     ] })
   ] });
 }
-function SpecialCard({ special, today, primary, className }) {
+function SpecialCard({ special, today, colour, className }) {
   const { t, locale: locale2 } = usePage();
-  const fg = contrastText(primary);
+  const fg = contrastText(colour);
   const when = special.until === today ? t.wallet.specialToday : fmt(t.wallet.specialUntil, { date: dateNoYear(special.until, "UTC", locale2) });
   return /* @__PURE__ */ (0, import_jsx_runtime33.jsxs)(
     "section",
     {
-      className: cn("relative overflow-hidden rounded-[20px] p-5 shadow-card", className),
-      style: { background: `linear-gradient(135deg, ${primary}, ${mix(primary, "#000000", 0.22)})`, color: fg },
+      className: cn("relative overflow-hidden rounded-[22px] p-5", className),
+      style: {
+        background: `radial-gradient(90% 120% at 100% 0%, ${alpha(mix(colour, "#ffffff", 0.45), 0.5)}, transparent 60%), linear-gradient(150deg, ${mix(colour, "#ffffff", 0.05)}, ${mix(colour, "#000000", 0.18)})`,
+        color: fg,
+        boxShadow: `0 14px 28px -20px ${alpha(mix(colour, "#000000", 0.5), 0.9)}`
+      },
       "aria-label": t.wallet.special,
       children: [
-        /* @__PURE__ */ (0, import_jsx_runtime33.jsxs)("div", { className: "relative flex items-center justify-between gap-3", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime33.jsxs)("p", { className: "flex items-center gap-1.5 text-[12px] font-semibold uppercase tracking-[0.1em] opacity-90", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime33.jsxs)("div", { className: "flex items-center justify-between gap-3", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime33.jsxs)("p", { className: "flex items-center gap-1.5 text-[13.5px] font-semibold", style: { color: fg }, children: [
             /* @__PURE__ */ (0, import_jsx_runtime33.jsx)(LuSparkles, { className: "h-4 w-4", "aria-hidden": "true" }),
             " ",
             t.wallet.special
           ] }),
-          /* @__PURE__ */ (0, import_jsx_runtime33.jsx)("span", { className: "shrink-0 rounded-full px-2.5 py-0.5 text-[12px] font-semibold", style: { background: alpha(fg, 0.16) }, children: when })
+          /* @__PURE__ */ (0, import_jsx_runtime33.jsx)("span", { className: "shrink-0 rounded-full px-2.5 py-0.5 text-[12.5px] font-semibold", style: { background: alpha(fg, 0.18), color: fg }, children: when })
         ] }),
-        /* @__PURE__ */ (0, import_jsx_runtime33.jsx)("h2", { className: "relative mt-2 text-[21px] font-semibold leading-tight tracking-[-0.01em]", style: { color: fg }, children: special.title }),
-        special.details && /* @__PURE__ */ (0, import_jsx_runtime33.jsx)("p", { className: "relative mt-1 text-[14.5px] opacity-90", style: { color: fg }, children: special.details })
+        /* @__PURE__ */ (0, import_jsx_runtime33.jsx)("h2", { className: "mt-2 font-display text-[23px] font-semibold leading-tight tracking-[-0.015em]", style: { color: fg }, children: special.title }),
+        special.details && /* @__PURE__ */ (0, import_jsx_runtime33.jsx)("p", { className: "mt-1 text-[14.5px] opacity-90", style: { color: fg }, children: special.details })
       ]
     }
   );
@@ -32376,7 +32444,7 @@ function CafePublicPage({ cafe, programmes, offers, state, errors = {}, values =
     ),
     /* @__PURE__ */ (0, import_jsx_runtime35.jsxs)("main", { className: "mx-auto -mt-5 max-w-[560px] space-y-4 px-4", children: [
       /* @__PURE__ */ (0, import_jsx_runtime35.jsx)(FlashMessage, {}),
-      special && !(ownCafe && state !== "preview") && state !== "cafe-account" && state !== "unavailable" && /* @__PURE__ */ (0, import_jsx_runtime35.jsx)(SpecialCard, { special, today, primary: cafe.primaryColour }),
+      special && !(ownCafe && state !== "preview") && state !== "cafe-account" && state !== "unavailable" && /* @__PURE__ */ (0, import_jsx_runtime35.jsx)(SpecialCard, { special, today, colour: specialColour(cafe) }),
       ownCafe && state !== "preview" ? /* @__PURE__ */ (0, import_jsx_runtime35.jsxs)("section", { className: "card p-5", children: [
         /* @__PURE__ */ (0, import_jsx_runtime35.jsx)("h2", { className: "text-[19px] font-semibold", children: t.common.ownCafe }),
         /* @__PURE__ */ (0, import_jsx_runtime35.jsx)("p", { className: "mt-1 text-[14.5px] text-muted-ink", children: t.common.ownCafeBody }),
@@ -32506,12 +32574,12 @@ function cafeScannerLabels(t) {
     nocamera: t.wallet.cameraMissing
   };
 }
-function FindUs({ info, colour }) {
+function FindUs({ info, colour, bare }) {
   const { t } = usePage();
   const ig = info.website?.startsWith("https://instagram.com/") ? info.website.slice("https://instagram.com/".length) : null;
   if (!info.address && !info.phone && !ig) return null;
   const maps = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent([info.name, info.address].filter(Boolean).join(", "))}`;
-  return /* @__PURE__ */ (0, import_jsx_runtime35.jsxs)("section", { className: "card mt-5 p-5", children: [
+  return /* @__PURE__ */ (0, import_jsx_runtime35.jsxs)("section", { className: bare ? "p-5" : "card mt-5 p-5", children: [
     /* @__PURE__ */ (0, import_jsx_runtime35.jsx)("h2", { className: "text-[15px] font-semibold", children: t.wallet.findUs }),
     info.address && /* @__PURE__ */ (0, import_jsx_runtime35.jsxs)("p", { className: "mt-1.5 flex items-start gap-2 text-[14.5px] text-muted-ink", children: [
       /* @__PURE__ */ (0, import_jsx_runtime35.jsx)(LuMapPin, { className: "mt-[3px] h-4 w-4 shrink-0", style: { color: colour }, "aria-hidden": "true" }),
@@ -32537,88 +32605,143 @@ function FindUs({ info, colour }) {
     ] })
   ] });
 }
+function specialColour(c) {
+  return c.secondaryColour.toLowerCase() === c.primaryColour.toLowerCase() ? mix(c.primaryColour, "#ffffff", 0.25) : c.secondaryColour;
+}
+function WhatsOn({ cafe, offers, upcoming, challenges, tz }) {
+  const { t, locale: locale2 } = usePage();
+  const shownOffers = offers.slice(0, 3);
+  const shownUpcoming = upcoming.slice(0, 2);
+  if (!challenges.length && !shownOffers.length && !shownUpcoming.length) return null;
+  const more = offers.length + upcoming.length > shownOffers.length + shownUpcoming.length;
+  const tint = alpha(cafe.secondaryColour, 0.14);
+  const ink = mix(cafe.secondaryColour, "#000000", 0.35);
+  return /* @__PURE__ */ (0, import_jsx_runtime35.jsxs)("section", { className: "mt-6", children: [
+    /* @__PURE__ */ (0, import_jsx_runtime35.jsxs)("div", { className: "mb-2.5 flex items-baseline justify-between", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime35.jsx)("h2", { className: "text-[17px] font-semibold", children: t.wallet.whatsOn }),
+      /* @__PURE__ */ (0, import_jsx_runtime35.jsx)("a", { href: `/wallet/${cafe.slug}/offers`, className: "text-[13.5px] link", children: more ? t.wallet.seeAllOffers : t.wallet.tabs.offers })
+    ] }),
+    /* @__PURE__ */ (0, import_jsx_runtime35.jsxs)("ul", { className: "divide-y divide-beige overflow-hidden rounded-[20px] bg-paper ring-1 ring-beige", children: [
+      challenges.map((c) => {
+        const unit2 = c.ruleType === "distinct_days" ? t.wallet.challengeDays : t.wallet.challengeVisits;
+        const period = c.period === "week" ? t.wallet.periodWeek : c.period === "month" ? t.wallet.periodMonth : t.wallet.periodCampaign;
+        return /* @__PURE__ */ (0, import_jsx_runtime35.jsxs)("li", { className: "flex gap-3.5 px-4 py-4", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime35.jsx)("span", { className: "flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-sage-tint text-sage-ink", children: /* @__PURE__ */ (0, import_jsx_runtime35.jsx)(LuTrophy, { className: "h-[18px] w-[18px]", "aria-hidden": "true" }) }),
+          /* @__PURE__ */ (0, import_jsx_runtime35.jsxs)("span", { className: "min-w-0 flex-1", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime35.jsx)("span", { className: "block text-[15.5px] font-semibold leading-snug", children: c.name }),
+            /* @__PURE__ */ (0, import_jsx_runtime35.jsxs)("span", { className: "mt-0.5 block text-[13.5px] text-muted-ink", children: [
+              /* @__PURE__ */ (0, import_jsx_runtime35.jsxs)("span", { className: "font-semibold text-ink tnum", children: [
+                c.progress,
+                "/",
+                c.required
+              ] }),
+              " ",
+              unit2,
+              " ",
+              period,
+              " \u2192 ",
+              c.rewardLabel
+            ] }),
+            /* @__PURE__ */ (0, import_jsx_runtime35.jsx)("span", { className: "mt-2 flex gap-1", "aria-hidden": "true", children: Array.from({ length: c.required }, (_, k) => /* @__PURE__ */ (0, import_jsx_runtime35.jsx)("span", { className: cn("h-1.5 flex-1 rounded-full", k < c.progress ? "bg-sage" : "bg-beige") }, k)) }),
+            /* @__PURE__ */ (0, import_jsx_runtime35.jsx)("span", { className: "mt-1.5 block text-[12.5px] text-muted-ink", children: c.completedThisPeriod ? t.wallet.challengeDone : fmt(t.wallet.challengeEnds, { date: dateShort(c.endDate, tz, locale2) }) })
+          ] })
+        ] }, c.id);
+      }),
+      [...shownOffers.map((o) => ({ o, soon: false })), ...shownUpcoming.map((o) => ({ o, soon: true }))].map(({ o, soon }) => {
+        const when = offerWhen(o, locale2);
+        return /* @__PURE__ */ (0, import_jsx_runtime35.jsx)("li", { children: /* @__PURE__ */ (0, import_jsx_runtime35.jsxs)("a", { href: `/wallet/${cafe.slug}/offers`, className: "flex items-start gap-3.5 px-4 py-4 hover:bg-cream", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime35.jsx)("span", { className: "flex h-10 w-10 shrink-0 items-center justify-center rounded-full", style: soon ? void 0 : { background: tint, color: ink }, children: soon ? /* @__PURE__ */ (0, import_jsx_runtime35.jsx)(LuCalendarClock, { className: "h-[18px] w-[18px] text-muted-ink", "aria-hidden": "true" }) : /* @__PURE__ */ (0, import_jsx_runtime35.jsx)(LuTicket, { className: "h-[18px] w-[18px]", "aria-hidden": "true" }) }),
+          /* @__PURE__ */ (0, import_jsx_runtime35.jsxs)("span", { className: "min-w-0 flex-1", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime35.jsx)("span", { className: "block text-[15.5px] font-semibold leading-snug", children: o.name }),
+            (when || o.description) && /* @__PURE__ */ (0, import_jsx_runtime35.jsx)("span", { className: "mt-0.5 line-clamp-2 block text-[13.5px] text-muted-ink", children: when ?? o.description }),
+            /* @__PURE__ */ (0, import_jsx_runtime35.jsx)("span", { className: cn("mt-2 inline-flex rounded-full px-2.5 py-0.5 text-[12.5px] font-semibold", soon ? "bg-sand text-ink" : "bg-success-tint text-success"), children: soon ? fmt(t.wallet.offerStartsOn, { date: dateNoYear(o.startDate, "UTC", locale2) }) : o.endDate ? fmt(t.wallet.offerValid, { date: dateShort(o.endDate, tz, locale2) }) : t.wallet.offerNow })
+          ] }),
+          /* @__PURE__ */ (0, import_jsx_runtime35.jsx)(LuChevronRight, { className: "mt-1 h-5 w-5 shrink-0 text-muted", "aria-hidden": "true" })
+        ] }) }, o.id);
+      })
+    ] })
+  ] });
+}
 function WalletCardPage({ cafe, view, offers, welcome, referralsOn, referralPitch, tz, more }) {
   const { t, user } = usePage();
   const ready = view.vouchers.filter((v) => v.status === "available");
   const stampColour = cafe.secondaryColour;
-  return /* @__PURE__ */ (0, import_jsx_runtime35.jsxs)(WalletLayout, { cafe, tab: "card", referralsOn, children: [
-    /* @__PURE__ */ (0, import_jsx_runtime35.jsx)(Island, { name: "WalletLive", props: { url: `/api/wallet/${cafe.slug}/state`, hash: view.stateHash, message: t.wallet.updated } }),
-    welcome && /* @__PURE__ */ (0, import_jsx_runtime35.jsx)(Alert, { tone: "success", title: fmt(t.cafe.welcomeTitle, { cafe: cafe.name }), className: "mb-4", children: t.cafe.welcomeBody }),
-    /* @__PURE__ */ (0, import_jsx_runtime35.jsx)(FlashMessage, {}),
-    /* @__PURE__ */ (0, import_jsx_runtime35.jsx)("p", { className: "mb-3 text-[15px] text-muted-ink", children: fmt(t.wallet.hello, { name: (user?.name ?? view.customer.name).split(" ")[0] }) }),
-    view.programmes.length === 0 && /* @__PURE__ */ (0, import_jsx_runtime35.jsxs)("a", { href: `/wallet/${cafe.slug}/code`, className: "btn btn-primary btn-lg w-full", children: [
-      /* @__PURE__ */ (0, import_jsx_runtime35.jsx)(LuQrCode, { className: "h-5 w-5", "aria-hidden": "true" }),
-      " ",
-      t.wallet.showAtCounter
-    ] }),
-    /* @__PURE__ */ (0, import_jsx_runtime35.jsx)("div", { className: "space-y-4", children: view.programmes.map((p, i) => {
-      const pass = i === 0 ? { primary: cafe.primaryColour, secondary: cafe.secondaryColour } : void 0;
-      const footer = i === 0 ? /* @__PURE__ */ (0, import_jsx_runtime35.jsxs)(PassButton, { href: `/wallet/${cafe.slug}/code`, colours: pass, children: [
-        /* @__PURE__ */ (0, import_jsx_runtime35.jsx)(LuQrCode, { className: "h-5 w-5", "aria-hidden": "true" }),
-        " ",
-        t.wallet.showAtCounter
-      ] }) : void 0;
-      return p.type === "stamps" ? /* @__PURE__ */ (0, import_jsx_runtime35.jsx)(StampCardPanel, { p, color: stampColour, icon: cafe.stampIcon, pass, footer }, p.id) : /* @__PURE__ */ (0, import_jsx_runtime35.jsx)(PointsPanel, { p, pass, footer }, p.id);
-    }) }),
-    /* @__PURE__ */ (0, import_jsx_runtime35.jsxs)("p", { className: "mt-2 text-center text-[12.5px] text-muted-ink tnum", children: [
-      t.wallet.memberCode,
-      " ",
-      formatMemberCode(view.membership.memberCode)
-    ] }),
-    more?.special && /* @__PURE__ */ (0, import_jsx_runtime35.jsx)(SpecialCard, { special: more.special, today: more.today, primary: cafe.primaryColour, className: "mt-5" }),
-    ready.length > 0 && /* @__PURE__ */ (0, import_jsx_runtime35.jsxs)("section", { className: "mt-5", children: [
-      /* @__PURE__ */ (0, import_jsx_runtime35.jsxs)("h2", { className: "mb-2.5 text-[15px] font-semibold", children: [
-        t.wallet.rewardReady,
-        " ",
-        /* @__PURE__ */ (0, import_jsx_runtime35.jsx)("span", { className: "badge badge-accent ml-1 tnum", children: ready.length })
-      ] }),
-      /* @__PURE__ */ (0, import_jsx_runtime35.jsx)("div", { className: "space-y-2.5", children: ready.map((v) => /* @__PURE__ */ (0, import_jsx_runtime35.jsx)(VoucherCard, { v, tz, compact: true }, v.id)) })
-    ] }),
-    /* @__PURE__ */ (0, import_jsx_runtime35.jsx)("div", { className: "mt-5 space-y-4", children: view.challenges.map((c) => /* @__PURE__ */ (0, import_jsx_runtime35.jsx)(ChallengeCard, { c, tz }, c.id)) }),
-    (offers.length > 0 || (more?.upcoming.length ?? 0) > 0) && /* @__PURE__ */ (0, import_jsx_runtime35.jsxs)("section", { className: "mt-6", children: [
-      /* @__PURE__ */ (0, import_jsx_runtime35.jsxs)("div", { className: "mb-2.5 flex items-baseline justify-between", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime35.jsx)("h2", { className: "text-[15px] font-semibold", children: t.wallet.tabs.offers }),
-        offers.length + (more?.upcoming.length ?? 0) > 3 && /* @__PURE__ */ (0, import_jsx_runtime35.jsx)("a", { href: `/wallet/${cafe.slug}/offers`, className: "text-[13.5px] link", children: t.wallet.seeAll })
-      ] }),
-      /* @__PURE__ */ (0, import_jsx_runtime35.jsxs)("div", { className: "space-y-2.5", children: [
-        offers.slice(0, 2).map((o) => /* @__PURE__ */ (0, import_jsx_runtime35.jsx)(OfferCard, { o, tz }, o.id)),
-        (more?.upcoming ?? []).slice(0, Math.max(1, 3 - Math.min(2, offers.length))).map((o) => /* @__PURE__ */ (0, import_jsx_runtime35.jsx)(OfferCard, { o, tz, upcoming: true }, o.id))
-      ] })
-    ] }),
-    more && more.menu.total > 0 && /* @__PURE__ */ (0, import_jsx_runtime35.jsxs)("section", { className: "card mt-5 p-5", children: [
-      /* @__PURE__ */ (0, import_jsx_runtime35.jsxs)("div", { className: "mb-1 flex items-baseline justify-between gap-3", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime35.jsxs)("h2", { className: "flex items-center gap-2 text-[15px] font-semibold", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime35.jsx)(LuUtensils, { className: "h-4 w-4", style: { color: cafe.primaryColour }, "aria-hidden": "true" }),
-          " ",
-          t.wallet.fromMenu
-        ] }),
-        /* @__PURE__ */ (0, import_jsx_runtime35.jsx)("a", { href: `/wallet/${cafe.slug}/menu`, className: "text-[13.5px] link", children: t.wallet.seeMenu })
-      ] }),
-      /* @__PURE__ */ (0, import_jsx_runtime35.jsx)(MenuList, { sections: more.menu.preview, currency: more.menu.currency, accent: cafe.primaryColour }),
-      more.menu.total > 4 && /* @__PURE__ */ (0, import_jsx_runtime35.jsxs)("a", { href: `/wallet/${cafe.slug}/menu`, className: "btn btn-secondary btn-sm mt-3 w-full", children: [
-        t.wallet.seeMenu,
-        " \xB7 ",
-        more.menu.total
-      ] })
-    ] }),
-    more && /* @__PURE__ */ (0, import_jsx_runtime35.jsx)(FindUs, { info: more.info, colour: cafe.primaryColour }),
-    referralsOn && referralPitch && /* @__PURE__ */ (0, import_jsx_runtime35.jsxs)("a", { href: `/wallet/${cafe.slug}/refer`, className: "card mt-5 flex items-center gap-4 p-4 hover:border-beige-strong", children: [
-      /* @__PURE__ */ (0, import_jsx_runtime35.jsx)("span", { className: "flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-sand text-espresso", children: /* @__PURE__ */ (0, import_jsx_runtime35.jsx)(LuUserPlus, { className: "h-5 w-5", "aria-hidden": "true" }) }),
-      /* @__PURE__ */ (0, import_jsx_runtime35.jsxs)("span", { className: "min-w-0 flex-1", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime35.jsx)("span", { className: "block text-[15.5px] font-semibold", children: t.wallet.inviteCardTitle }),
-        /* @__PURE__ */ (0, import_jsx_runtime35.jsx)("span", { className: "block text-[13.5px] text-muted-ink", children: fmt(t.wallet.inviteCardBody, { reward: referralPitch }) })
-      ] }),
-      /* @__PURE__ */ (0, import_jsx_runtime35.jsx)(LuChevronRight, { className: "h-5 w-5 text-muted", "aria-hidden": "true" })
-    ] }),
-    /* @__PURE__ */ (0, import_jsx_runtime35.jsxs)("section", { className: "mt-6", children: [
-      /* @__PURE__ */ (0, import_jsx_runtime35.jsxs)("div", { className: "mb-1 flex items-baseline justify-between", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime35.jsx)("h2", { className: "text-[15px] font-semibold", children: t.wallet.recentActivity }),
-        /* @__PURE__ */ (0, import_jsx_runtime35.jsx)("a", { href: `/wallet/${cafe.slug}/activity`, className: "text-[13.5px] link", children: t.wallet.seeAll })
-      ] }),
-      /* @__PURE__ */ (0, import_jsx_runtime35.jsx)("div", { className: "card px-4", children: /* @__PURE__ */ (0, import_jsx_runtime35.jsx)(ActivityList, { items: view.activity.slice(0, 5), tz }) })
-    ] }),
-    /* @__PURE__ */ (0, import_jsx_runtime35.jsx)(Island, { name: "InstallPrompt", props: { title: t.wallet.installTitle, body: t.wallet.installBody, iosHint: t.wallet.installIos, install: t.wallet.install, close: t.common.close } })
+  const pass = { primary: cafe.primaryColour, secondary: cafe.secondaryColour };
+  const [main2, ...others] = view.programmes;
+  const counter = /* @__PURE__ */ (0, import_jsx_runtime35.jsxs)(PassButton, { href: `/wallet/${cafe.slug}/code`, colours: pass, children: [
+    /* @__PURE__ */ (0, import_jsx_runtime35.jsx)(LuQrCode, { className: "h-5 w-5", "aria-hidden": "true" }),
+    " ",
+    t.wallet.showAtCounter
   ] });
+  const name = (user?.name ?? view.customer.name).split(" ")[0];
+  const hasCafePanel = more && (more.menu.total > 0 || more.info.address || more.info.phone || more.info.website?.startsWith("https://instagram.com/"));
+  return /* @__PURE__ */ (0, import_jsx_runtime35.jsxs)(
+    WalletLayout,
+    {
+      cafe,
+      tab: "card",
+      referralsOn,
+      stage: /* @__PURE__ */ (0, import_jsx_runtime35.jsxs)(import_jsx_runtime35.Fragment, { children: [
+        /* @__PURE__ */ (0, import_jsx_runtime35.jsx)("p", { className: "mb-3 text-[15px] opacity-80", children: fmt(t.wallet.hello, { name }) }),
+        !main2 ? /* @__PURE__ */ (0, import_jsx_runtime35.jsx)("div", { className: "pb-[104px]", children: /* @__PURE__ */ (0, import_jsx_runtime35.jsxs)("a", { href: `/wallet/${cafe.slug}/code`, className: "btn btn-lg w-full bg-paper text-espresso", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime35.jsx)(LuQrCode, { className: "h-5 w-5", "aria-hidden": "true" }),
+          " ",
+          t.wallet.showAtCounter
+        ] }) }) : main2.type === "stamps" ? /* @__PURE__ */ (0, import_jsx_runtime35.jsx)(StampCardPanel, { p: main2, color: stampColour, icon: cafe.stampIcon, pass, footer: counter }) : /* @__PURE__ */ (0, import_jsx_runtime35.jsx)(PointsPanel, { p: main2, pass, footer: counter })
+      ] }),
+      children: [
+        /* @__PURE__ */ (0, import_jsx_runtime35.jsx)(Island, { name: "WalletLive", props: { url: `/api/wallet/${cafe.slug}/state`, hash: view.stateHash, message: t.wallet.updated } }),
+        /* @__PURE__ */ (0, import_jsx_runtime35.jsxs)("p", { className: "text-center text-[12.5px] text-muted-ink tnum", children: [
+          t.wallet.memberCode,
+          " ",
+          formatMemberCode(view.membership.memberCode)
+        ] }),
+        welcome && /* @__PURE__ */ (0, import_jsx_runtime35.jsx)(Alert, { tone: "success", title: fmt(t.cafe.welcomeTitle, { cafe: cafe.name }), className: "mt-4", children: t.cafe.welcomeBody }),
+        /* @__PURE__ */ (0, import_jsx_runtime35.jsx)("div", { className: "mt-4 empty:hidden", children: /* @__PURE__ */ (0, import_jsx_runtime35.jsx)(FlashMessage, {}) }),
+        others.length > 0 && /* @__PURE__ */ (0, import_jsx_runtime35.jsx)("div", { className: "mt-4 space-y-4", children: others.map((p) => p.type === "stamps" ? /* @__PURE__ */ (0, import_jsx_runtime35.jsx)(StampCardPanel, { p, color: stampColour, icon: cafe.stampIcon }, p.id) : /* @__PURE__ */ (0, import_jsx_runtime35.jsx)(PointsPanel, { p }, p.id)) }),
+        ready.length > 0 && /* @__PURE__ */ (0, import_jsx_runtime35.jsxs)("section", { className: "mt-6", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime35.jsxs)("h2", { className: "mb-2.5 text-[17px] font-semibold", children: [
+            t.wallet.rewardReady,
+            " ",
+            /* @__PURE__ */ (0, import_jsx_runtime35.jsx)("span", { className: "badge badge-accent ml-1 tnum", children: ready.length })
+          ] }),
+          /* @__PURE__ */ (0, import_jsx_runtime35.jsx)("div", { className: "space-y-2.5", children: ready.map((v) => /* @__PURE__ */ (0, import_jsx_runtime35.jsx)(VoucherCard, { v, tz, compact: true }, v.id)) })
+        ] }),
+        more?.special && /* @__PURE__ */ (0, import_jsx_runtime35.jsx)(SpecialCard, { special: more.special, today: more.today, colour: specialColour(cafe), className: "mt-6" }),
+        /* @__PURE__ */ (0, import_jsx_runtime35.jsx)(WhatsOn, { cafe, offers, upcoming: more?.upcoming ?? [], challenges: view.challenges, tz }),
+        hasCafePanel && /* @__PURE__ */ (0, import_jsx_runtime35.jsxs)("section", { className: "mt-6 overflow-hidden rounded-[20px] bg-paper ring-1 ring-beige", children: [
+          more.menu.total > 0 && /* @__PURE__ */ (0, import_jsx_runtime35.jsxs)("div", { className: "p-5", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime35.jsxs)("div", { className: "mb-1 flex items-baseline justify-between gap-3", children: [
+              /* @__PURE__ */ (0, import_jsx_runtime35.jsxs)("h2", { className: "flex items-center gap-2 text-[15px] font-semibold", children: [
+                /* @__PURE__ */ (0, import_jsx_runtime35.jsx)(LuUtensils, { className: "h-4 w-4", style: { color: cafe.primaryColour }, "aria-hidden": "true" }),
+                " ",
+                t.wallet.fromMenu
+              ] }),
+              /* @__PURE__ */ (0, import_jsx_runtime35.jsx)("a", { href: `/wallet/${cafe.slug}/menu`, className: "text-[13.5px] link", children: more.menu.total > 4 ? `${t.wallet.seeMenu} (${more.menu.total})` : t.wallet.seeMenu })
+            ] }),
+            /* @__PURE__ */ (0, import_jsx_runtime35.jsx)(MenuList, { sections: more.menu.preview, currency: more.menu.currency, accent: cafe.primaryColour })
+          ] }),
+          /* @__PURE__ */ (0, import_jsx_runtime35.jsx)("div", { className: more.menu.total > 0 ? "border-t border-beige" : "", children: /* @__PURE__ */ (0, import_jsx_runtime35.jsx)(FindUs, { info: more.info, colour: cafe.primaryColour, bare: true }) })
+        ] }),
+        referralsOn && referralPitch && /* @__PURE__ */ (0, import_jsx_runtime35.jsxs)("a", { href: `/wallet/${cafe.slug}/refer`, className: "mt-6 flex items-center gap-4 rounded-[20px] bg-paper p-4 ring-1 ring-beige hover:ring-beige-strong", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime35.jsx)("span", { className: "flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-sand text-espresso", children: /* @__PURE__ */ (0, import_jsx_runtime35.jsx)(LuUserPlus, { className: "h-5 w-5", "aria-hidden": "true" }) }),
+          /* @__PURE__ */ (0, import_jsx_runtime35.jsxs)("span", { className: "min-w-0 flex-1", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime35.jsx)("span", { className: "block text-[15.5px] font-semibold", children: t.wallet.inviteCardTitle }),
+            /* @__PURE__ */ (0, import_jsx_runtime35.jsx)("span", { className: "block text-[13.5px] text-muted-ink", children: fmt(t.wallet.inviteCardBody, { reward: referralPitch }) })
+          ] }),
+          /* @__PURE__ */ (0, import_jsx_runtime35.jsx)(LuChevronRight, { className: "h-5 w-5 text-muted", "aria-hidden": "true" })
+        ] }),
+        /* @__PURE__ */ (0, import_jsx_runtime35.jsxs)("section", { className: "mt-6", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime35.jsxs)("div", { className: "mb-1 flex items-baseline justify-between", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime35.jsx)("h2", { className: "text-[17px] font-semibold", children: t.wallet.recentActivity }),
+            /* @__PURE__ */ (0, import_jsx_runtime35.jsx)("a", { href: `/wallet/${cafe.slug}/activity`, className: "text-[13.5px] link", children: t.wallet.seeAll })
+          ] }),
+          /* @__PURE__ */ (0, import_jsx_runtime35.jsx)("div", { className: "rounded-[20px] bg-paper px-4 ring-1 ring-beige", children: /* @__PURE__ */ (0, import_jsx_runtime35.jsx)(ActivityList, { items: view.activity.slice(0, 3), tz }) })
+        ] }),
+        /* @__PURE__ */ (0, import_jsx_runtime35.jsx)(Island, { name: "InstallPrompt", props: { title: t.wallet.installTitle, body: t.wallet.installBody, iosHint: t.wallet.installIos, install: t.wallet.install, close: t.common.close } })
+      ]
+    }
+  );
 }
 function WalletMenuPage({ cafe, menu, currency, referralsOn }) {
   const { t } = usePage();
@@ -32629,27 +32752,64 @@ function WalletMenuPage({ cafe, menu, currency, referralsOn }) {
 }
 function WalletCodePage({ cafe, view, referralsOn }) {
   const { t } = usePage();
-  return /* @__PURE__ */ (0, import_jsx_runtime35.jsxs)(WalletLayout, { cafe, tab: "card", referralsOn, children: [
-    /* @__PURE__ */ (0, import_jsx_runtime35.jsxs)("div", { className: "card px-5 py-7 text-center", children: [
-      /* @__PURE__ */ (0, import_jsx_runtime35.jsx)("h1", { className: "text-[20px] font-semibold", children: t.wallet.showAtCounter }),
-      /* @__PURE__ */ (0, import_jsx_runtime35.jsx)("p", { className: "mx-auto mt-1 max-w-xs text-[14px] text-muted-ink", children: view.customer.name }),
-      /* @__PURE__ */ (0, import_jsx_runtime35.jsx)(
-        Island,
+  const fg = contrastText(cafe.primaryColour);
+  const main2 = view.programmes[0];
+  const need = main2?.type === "stamps" ? Number(main2.config?.stampsRequired ?? 9) : 0;
+  const progress = main2 ? main2.type === "stamps" ? `${Math.min(main2.balance, need)}/${need}` : `${num2(main2.balance)} ${t.wallet.pointsUnit}` : null;
+  return /* @__PURE__ */ (0, import_jsx_runtime35.jsxs)(
+    WalletLayout,
+    {
+      cafe,
+      tab: "card",
+      referralsOn,
+      showTabs: false,
+      stage: /* @__PURE__ */ (0, import_jsx_runtime35.jsxs)(
+        "section",
         {
-          name: "MemberQr",
-          props: {
-            url: `/api/wallet/${cafe.slug}/qr`,
-            refreshing: t.wallet.qrRefreshing,
-            error: t.wallet.qrError
-          }
+          className: "relative overflow-hidden rounded-[28px] p-5",
+          style: {
+            color: fg,
+            background: `radial-gradient(120% 70% at 100% 0%, ${alpha(mix(cafe.primaryColour, "#ffffff", 0.38), 0.5)} 0%, transparent 60%), linear-gradient(165deg, ${mix(cafe.primaryColour, "#ffffff", 0.08)}, ${mix(cafe.primaryColour, "#000000", 0.22)})`,
+            boxShadow: `0 0 0 1px rgba(255,255,255,0.12) inset, 0 24px 44px -22px ${alpha(mix(cafe.primaryColour, "#000000", 0.45), 0.85)}`
+          },
+          "aria-labelledby": "pass-title",
+          children: [
+            /* @__PURE__ */ (0, import_jsx_runtime35.jsx)("div", { className: "pointer-events-none absolute inset-0 opacity-[0.06]", style: { backgroundImage: "radial-gradient(currentColor 1px, transparent 1.2px)", backgroundSize: "12px 12px" }, "aria-hidden": "true" }),
+            /* @__PURE__ */ (0, import_jsx_runtime35.jsxs)("div", { className: "relative flex items-center gap-3", children: [
+              /* @__PURE__ */ (0, import_jsx_runtime35.jsx)(CafeMark, { name: cafe.name, logoUrl: cafe.logoUrl, colour: mix(cafe.primaryColour, "#ffffff", 0.14), size: 42, className: "ring-1 ring-white/25" }),
+              /* @__PURE__ */ (0, import_jsx_runtime35.jsxs)("span", { className: "min-w-0 flex-1", children: [
+                /* @__PURE__ */ (0, import_jsx_runtime35.jsx)("span", { className: "block truncate font-display text-[17px] font-semibold leading-tight", children: cafe.name }),
+                /* @__PURE__ */ (0, import_jsx_runtime35.jsx)("span", { className: "block truncate text-[13px] opacity-75", children: main2?.name ?? t.common.poweredBy })
+              ] }),
+              progress && /* @__PURE__ */ (0, import_jsx_runtime35.jsx)("span", { className: "shrink-0 rounded-full px-3 py-1 text-[13.5px] font-semibold tnum", style: { background: alpha(fg, 0.16) }, children: progress })
+            ] }),
+            /* @__PURE__ */ (0, import_jsx_runtime35.jsx)("h1", { id: "pass-title", className: "sr-only", children: t.wallet.showAtCounter }),
+            /* @__PURE__ */ (0, import_jsx_runtime35.jsx)("div", { className: "relative mx-auto mt-5 max-w-[292px] rounded-[22px] bg-white p-4 text-ink shadow-[0_10px_30px_-18px_rgba(0,0,0,0.5)]", children: /* @__PURE__ */ (0, import_jsx_runtime35.jsx)(
+              Island,
+              {
+                name: "MemberQr",
+                props: {
+                  url: `/api/wallet/${cafe.slug}/qr`,
+                  refreshing: t.wallet.qrRefreshing,
+                  error: t.wallet.qrError
+                }
+              }
+            ) }),
+            /* @__PURE__ */ (0, import_jsx_runtime35.jsxs)("div", { className: "relative mt-5 text-center", children: [
+              /* @__PURE__ */ (0, import_jsx_runtime35.jsx)("p", { className: "text-[15px] font-semibold", children: view.customer.name }),
+              /* @__PURE__ */ (0, import_jsx_runtime35.jsx)("p", { className: "mt-2 text-[12.5px] opacity-75", children: t.wallet.memberCode }),
+              /* @__PURE__ */ (0, import_jsx_runtime35.jsx)("p", { className: "font-display text-[28px] font-semibold tracking-[0.12em] tnum", children: formatMemberCode(view.membership.memberCode) })
+            ] })
+          ]
         }
       ),
-      /* @__PURE__ */ (0, import_jsx_runtime35.jsx)("p", { className: "mt-5 text-[13px] text-muted-ink", children: t.wallet.memberCode }),
-      /* @__PURE__ */ (0, import_jsx_runtime35.jsx)("p", { className: "font-display text-[30px] font-semibold tracking-[0.12em] tnum", children: formatMemberCode(view.membership.memberCode) }),
-      /* @__PURE__ */ (0, import_jsx_runtime35.jsx)("p", { className: "mx-auto mt-4 max-w-xs text-[13px] text-muted-ink", children: t.wallet.qrHelp })
-    ] }),
-    /* @__PURE__ */ (0, import_jsx_runtime35.jsx)("a", { href: `/wallet/${cafe.slug}`, className: "btn btn-secondary mt-4 w-full", children: t.common.back })
-  ] });
+      children: [
+        /* @__PURE__ */ (0, import_jsx_runtime35.jsx)("p", { className: "mx-auto mt-5 max-w-xs text-center text-[14px] text-muted-ink", children: t.wallet.qrHelp }),
+        /* @__PURE__ */ (0, import_jsx_runtime35.jsx)("p", { className: "mx-auto mt-1.5 max-w-xs text-center text-[13px] text-muted", children: t.wallet.qrBright }),
+        /* @__PURE__ */ (0, import_jsx_runtime35.jsx)("a", { href: `/wallet/${cafe.slug}`, className: "btn btn-secondary mt-6 w-full", children: t.common.back })
+      ]
+    }
+  );
 }
 function WalletRewardsPage({ cafe, view, referralsOn, tz }) {
   const { t, locale: locale2 } = usePage();
@@ -32700,7 +32860,7 @@ function WalletOffersPage({ cafe, offers, upcoming = [], special, today, referra
   const { t } = usePage();
   return /* @__PURE__ */ (0, import_jsx_runtime35.jsxs)(WalletLayout, { cafe, tab: "offers", referralsOn, children: [
     /* @__PURE__ */ (0, import_jsx_runtime35.jsx)("h1", { className: "text-[24px] font-semibold", children: t.wallet.tabs.offers }),
-    special && today && /* @__PURE__ */ (0, import_jsx_runtime35.jsx)(SpecialCard, { special, today, primary: cafe.primaryColour, className: "mt-4" }),
+    special && today && /* @__PURE__ */ (0, import_jsx_runtime35.jsx)(SpecialCard, { special, today, colour: specialColour(cafe), className: "mt-4" }),
     /* @__PURE__ */ (0, import_jsx_runtime35.jsx)("div", { className: "mt-4 space-y-3", children: offers.length === 0 && !special && upcoming.length === 0 ? /* @__PURE__ */ (0, import_jsx_runtime35.jsx)("p", { className: "card p-6 text-center text-[14.5px] text-muted-ink", children: t.wallet.offersEmpty }) : offers.map((o) => /* @__PURE__ */ (0, import_jsx_runtime35.jsx)(OfferCard, { o, tz, segmentLabel: o.segment !== "all" ? segmentLabels[o.segment] : void 0 }, o.id)) }),
     upcoming.length > 0 && /* @__PURE__ */ (0, import_jsx_runtime35.jsxs)("section", { className: "mt-6", children: [
       /* @__PURE__ */ (0, import_jsx_runtime35.jsx)("h2", { className: "mb-2.5 text-[15px] font-semibold", children: t.wallet.comingSoon }),
@@ -34950,7 +35110,7 @@ var init_customer = __esm({
 });
 
 // src/ui/pages/TerminalPage.tsx
-function TerminalPage({ biz, initialMemberId }) {
+function TerminalPage({ biz, initialMemberId, stats }) {
   const { t, csrf, user } = usePage();
   const s = {
     ...t.terminal,
@@ -34961,44 +35121,51 @@ function TerminalPage({ biz, initialMemberId }) {
   };
   const showDashboard = biz.role === "owner" || can(biz, "view_customers") || can(biz, "view_reports") || can(biz, "manage_rewards");
   const symbol = biz.currency === "EUR" ? "\u20AC" : "\u20BA";
-  return /* @__PURE__ */ (0, import_jsx_runtime41.jsxs)("div", { className: "min-h-screen bg-sand/60", children: [
+  const fg = contrastText(biz.primaryColour);
+  const onDark = fg !== "#292421";
+  const hour = Number(new Intl.DateTimeFormat("en-GB", { hour: "numeric", hourCycle: "h23", timeZone: biz.timezone }).format(/* @__PURE__ */ new Date()));
+  const first = (user?.name ?? "").trim().split(/\s+/)[0] ?? "";
+  const key = hour < 12 ? "greetMorning" : hour < 18 ? "greetAfternoon" : "greetEvening";
+  const greeting = first ? fmt(t.wallet[key], { name: first }) : t.wallet[key].replace(/,?\s*\{name\}/, "");
+  const special = specialFor(biz.settings.special, localDate(/* @__PURE__ */ new Date(), biz.timezone));
+  return /* @__PURE__ */ (0, import_jsx_runtime41.jsxs)("div", { className: "min-h-screen bg-sand", children: [
     biz.isDemo && /* @__PURE__ */ (0, import_jsx_runtime41.jsx)(DemoBanner, {}),
-    /* @__PURE__ */ (0, import_jsx_runtime41.jsx)("header", { className: "border-b border-beige bg-paper", children: /* @__PURE__ */ (0, import_jsx_runtime41.jsxs)("div", { className: "mx-auto flex h-16 max-w-[1100px] items-center gap-3 px-4", children: [
-      /* @__PURE__ */ (0, import_jsx_runtime41.jsx)(CafeMark, { name: biz.name, colour: biz.primaryColour, logoUrl: biz.logoUploadId ? `/media/${biz.logoUploadId}` : null, size: 36 }),
+    /* @__PURE__ */ (0, import_jsx_runtime41.jsx)("header", { style: { background: biz.primaryColour, color: fg }, children: /* @__PURE__ */ (0, import_jsx_runtime41.jsxs)("div", { className: "mx-auto flex h-16 max-w-[1100px] items-center gap-3 px-4", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime41.jsx)(CafeMark, { name: biz.name, colour: mix(biz.primaryColour, "#ffffff", 0.14), logoUrl: biz.logoUploadId ? `/media/${biz.logoUploadId}` : null, size: 38, className: onDark ? "ring-1 ring-white/25" : "ring-1 ring-black/10" }),
       /* @__PURE__ */ (0, import_jsx_runtime41.jsxs)("div", { className: "min-w-0 flex-1", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime41.jsx)("p", { className: "truncate text-[15.5px] font-semibold leading-tight", children: biz.name }),
-        /* @__PURE__ */ (0, import_jsx_runtime41.jsxs)("p", { className: "flex items-center gap-1.5 text-[12.5px] text-muted-ink", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime41.jsx)(LogoMark, { className: "h-3.5 w-3.5" }),
+        /* @__PURE__ */ (0, import_jsx_runtime41.jsx)("p", { className: "truncate text-[16px] font-semibold leading-tight", children: biz.name }),
+        /* @__PURE__ */ (0, import_jsx_runtime41.jsxs)("p", { className: "flex items-center gap-1.5 text-[12.5px] opacity-75", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime41.jsx)(LogoMark, { className: "h-3.5 w-3.5", tone: onDark ? "light" : "dark" }),
           " ",
-          t.terminal.title,
-          " \xB7 ",
-          user?.name
+          t.terminal.title
         ] })
       ] }),
-      /* @__PURE__ */ (0, import_jsx_runtime41.jsx)(LanguageSwitcher, { className: "hidden sm:inline-flex" }),
-      showDashboard && /* @__PURE__ */ (0, import_jsx_runtime41.jsxs)("a", { href: "/dashboard", className: "btn btn-ghost btn-sm", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime41.jsx)(LanguageSwitcher, { className: "hidden sm:inline-flex", tone: onDark ? "dark" : "light" }),
+      showDashboard && /* @__PURE__ */ (0, import_jsx_runtime41.jsxs)("a", { href: "/dashboard", className: `btn btn-sm ${onDark ? "bg-white/12 text-current hover:bg-white/20" : "btn-ghost"}`, children: [
         /* @__PURE__ */ (0, import_jsx_runtime41.jsx)(LuLayoutDashboard, { className: "h-4 w-4", "aria-hidden": "true" }),
         /* @__PURE__ */ (0, import_jsx_runtime41.jsx)("span", { className: "hidden sm:inline", children: t.terminal.dashboard })
       ] }),
-      /* @__PURE__ */ (0, import_jsx_runtime41.jsx)(Form, { action: "/sign-out", children: /* @__PURE__ */ (0, import_jsx_runtime41.jsx)("button", { className: "btn btn-ghost btn-sm", type: "submit", "aria-label": t.common.signOut, children: /* @__PURE__ */ (0, import_jsx_runtime41.jsx)(LuLogOut, { className: "h-4 w-4", "aria-hidden": "true" }) }) })
+      /* @__PURE__ */ (0, import_jsx_runtime41.jsx)(Form, { action: "/sign-out", children: /* @__PURE__ */ (0, import_jsx_runtime41.jsx)("button", { className: `btn btn-sm ${onDark ? "bg-white/12 text-current hover:bg-white/20" : "btn-ghost"}`, type: "submit", "aria-label": t.common.signOut, children: /* @__PURE__ */ (0, import_jsx_runtime41.jsx)(LuLogOut, { className: "h-4 w-4", "aria-hidden": "true" }) }) })
     ] }) }),
-    /* @__PURE__ */ (0, import_jsx_runtime41.jsxs)("main", { className: "px-4 py-5", children: [
-      /* @__PURE__ */ (0, import_jsx_runtime41.jsx)("div", { className: "mx-auto max-w-[1100px]", children: /* @__PURE__ */ (0, import_jsx_runtime41.jsx)(FlashMessage, {}) }),
-      /* @__PURE__ */ (0, import_jsx_runtime41.jsx)(
-        Island,
-        {
-          name: "StaffTerminal",
-          props: {
-            s,
-            csrf,
-            currency: biz.currency,
-            currencySymbol: symbol,
-            initialMemberId,
-            instructions: biz.settings.staffInstructions || ""
-          }
+    /* @__PURE__ */ (0, import_jsx_runtime41.jsx)("div", { className: "mx-auto max-w-[1100px] px-4 empty:hidden", children: /* @__PURE__ */ (0, import_jsx_runtime41.jsx)(FlashMessage, {}) }),
+    /* @__PURE__ */ (0, import_jsx_runtime41.jsx)(
+      Island,
+      {
+        name: "StaffTerminal",
+        props: {
+          s,
+          csrf,
+          currency: biz.currency,
+          currencySymbol: symbol,
+          initialMemberId,
+          instructions: biz.settings.staffInstructions || "",
+          look: { primary: biz.primaryColour, secondary: biz.secondaryColour },
+          greeting,
+          special: special?.title ?? null,
+          stats
         }
-      )
-    ] })
+      }
+    )
   ] });
 }
 var import_jsx_runtime41;
@@ -35010,12 +35177,33 @@ var init_TerminalPage = __esm({
     init_Island();
     init_brand();
     init_ui();
+    init_cn();
     init_guards();
+    init_schemas();
+    init_time();
+    init_i18n();
     import_jsx_runtime41 = __toESM(require_jsx_runtime(), 1);
   }
 });
 
 // src/server/routes/terminal.tsx
+async function counterStats(bizId, timezone) {
+  const today = localDate(/* @__PURE__ */ new Date(), timezone);
+  return one(
+    db,
+    `with day as (select (($2::date)::timestamp at time zone $3) as start)
+     select
+       (select coalesce(sum(t.stamps_delta), 0) from loyalty_transactions t, day
+         where t.business_id = $1 and t.created_at >= day.start
+           and (t.transaction_type = 'earn'
+             or (t.transaction_type = 'reversal' and t.reverses_transaction_id in (
+                   select e.id from loyalty_transactions e, day d2
+                    where e.business_id = $1 and e.transaction_type = 'earn' and e.created_at >= d2.start))))::int as stamps,
+       (select count(*) from reward_redemptions r, day where r.business_id = $1 and r.status = 'completed' and r.redeemed_at >= day.start)::int as rewards,
+       (select count(distinct v.membership_id) from visits v where v.business_id = $1 and v.local_date = $2::date)::int as customers`,
+    [bizId, today, timezone]
+  );
+}
 async function terminalBiz(ctx) {
   const b = await requireBusiness(ctx);
   if (isReply(b)) throw new DomainError("forbidden", "Sign in with a staff account to use the terminal.", 401);
@@ -35068,7 +35256,8 @@ function terminalRoutes(r2) {
       const ok = await maybeOne(db, "select 1 from loyalty_memberships where id = $1 and business_id = $2", [m2, b.id]);
       if (ok) initial2 = m2;
     }
-    return render(ctx, /* @__PURE__ */ (0, import_jsx_runtime42.jsx)(TerminalPage, { biz: b, initialMemberId: initial2 }), { title: ctx.t.terminal.title, noindex: true });
+    const stats = await counterStats(b.id, b.timezone);
+    return render(ctx, /* @__PURE__ */ (0, import_jsx_runtime42.jsx)(TerminalPage, { biz: b, initialMemberId: initial2, stats }), { title: ctx.t.terminal.title, noindex: true });
   });
   r2.get("/t/m/:token", async (ctx) => {
     const b = await requireBusiness(ctx);
@@ -35204,7 +35393,8 @@ function terminalRoutes(r2) {
       [biz.id, today, biz.timezone]
     );
     return json({
-      items: rows.map((r3) => ({ id: r3.id, label: r3.description, who: shortName(r3.name), time: timeOnly(r3.created_at, biz.timezone, ctx.locale), delta: r3.points_delta || r3.stamps_delta }))
+      items: rows.map((r3) => ({ id: r3.id, label: r3.description, who: shortName(r3.name), time: timeOnly(r3.created_at, biz.timezone, ctx.locale), delta: r3.points_delta || r3.stamps_delta })),
+      stats: await counterStats(biz.id, biz.timezone)
     });
   });
 }
