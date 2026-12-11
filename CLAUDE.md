@@ -78,6 +78,8 @@ Recently shipped:
 - Offer of the day (`settings.special`: title, details, from, until; `specialFor()` in `src/shared/schemas.ts`; a bad value falls back to none without resetting other settings). Set in My café (`POST /dashboard/cafe/special`), on every plan; shown on the card, the offers tab, the café page and the customer's home. Offers & campaigns links to it.
 - Café card extras: offers starting in the next 14 days (`loadUpcomingOffers`), a menu peek, Find us (directions, call, Instagram). Customer home (`/wallet`): "Your cafés", then "More cafés on Perkora" (listed cafés the customer hasn't joined). The back arrow on wallet pages is `direct` (card → `/wallet`, tabs → card).
 
+- Customer home redesign (`src/ui/pages/customer/WalletHome.tsx`): espresso "wallet" band with greeting (time of day, Asia/Famagusta) and one useful sentence; the customer's cafés as passes in café colours (stamp dots, status, today's offer, QR button to `/wallet/:slug/code`); "More cafés on Perkora" as a swipe row on phones, two columns from `sm`; offers as one list; scan another café. No profile box; the avatar links to `/account`.
+
 Open items:
 
 - Plan prices: the migrations seed Basic €9 and Premium €19; the live site (set in `/admin`) shows Basic €50 and Premium €75. Docs quote the live prices.

@@ -288,7 +288,7 @@ export function customerRoutes(r: Router) {
     // cafés on Perkora this customer hasn't joined: today's offers first, then by name
     const others = await many<any>(
       db,
-      `select b.slug, b.name, b.logo_upload_id, b.primary_colour, b.address, b.city, b.settings, b.timezone, b.is_demo,
+      `select b.slug, b.name, b.logo_upload_id, b.banner_upload_id, b.primary_colour, b.address, b.city, b.settings, b.timezone, b.is_demo,
               (select json_build_object('need', (p.config->>'stampsRequired')::int,
                         'reward', (select r.name from rewards r where r.programme_id = p.id and r.is_card_reward and r.status <> 'archived' limit 1))
                  from loyalty_programmes p where p.business_id = b.id and p.status = 'active' and p.programme_type = 'stamps' order by p.created_at limit 1) as rule
@@ -306,6 +306,7 @@ export function customerRoutes(r: Router) {
         name: r.name,
         logoUrl: r.logo_upload_id ? `/media/${r.logo_upload_id}` : null,
         primaryColour: r.primary_colour,
+        bannerUrl: r.banner_upload_id ? `/media/${r.banner_upload_id}` : null,
         place: [r.address, r.city].filter(Boolean).join(', '),
         rule: r.rule?.need && r.rule?.reward ? { need: Number(r.rule.need), reward: r.rule.reward } : null,
         special: specialFor(parseSettings(r.settings).special, localDate(new Date(), r.timezone))?.title ?? null,

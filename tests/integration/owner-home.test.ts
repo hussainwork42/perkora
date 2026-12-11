@@ -226,7 +226,7 @@ describe('the customer’s home', () => {
     assert.match(home.text, /Next week special/);
     assert.match(home.text, /Starts/);
     assert.ok(!home.text.includes('We miss you'));
-    assert.match(home.text, /home\.guest@example\.com/);
+    assert.match(home.text, /href="\/account"/);
     // signed-in customers go straight to their cards
     assert.equal((await guest.get('/home')).location, '/wallet');
   });
